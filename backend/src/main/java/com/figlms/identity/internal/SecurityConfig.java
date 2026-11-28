@@ -59,12 +59,21 @@ class SecurityConfig {
                 .build();
     }
 
-    /** 401 with the same JSON body as every other error, plus the Basic challenge for scripts. */
+    /**
+     * 401 with the same JSON body as every other error, plus the Basic challenge for scripts. Browsers get no
+     * challenge: they would answer it with their own login window instead of the app's login page, and credentials
+     * typed there are sent with every later request. The web app's calls carry X-Requested-With: XMLHttpRequest, and
+     * every request of a current browser (downloads and typed URLs too) carries Sec-Fetch-Mode.
+     */
     @Bean
     AuthenticationEntryPoint authenticationEntryPoint() {
         return (request, response, e) -> {
             response.setStatus(HttpStatus.UNAUTHORIZED.value());
-            response.setHeader("WWW-Authenticate", "Basic realm=\"fig-lms\"");
+            boolean browser = "XMLHttpRequest".equals(request.getHeader("X-Requested-With"))
+                    || request.getHeader("Sec-Fetch-Mode") != null;
+            if (!browser) {
+                response.setHeader("WWW-Authenticate", "Basic realm=\"fig-lms\"");
+            }
             response.setContentType(MediaType.APPLICATION_JSON_VALUE);
             response.setCharacterEncoding(StandardCharsets.UTF_8.name());
             response.getWriter().write("{\"error\":\"UNAUTHENTICATED\",\"message\":\"Login required\"}");

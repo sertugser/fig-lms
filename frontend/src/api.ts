@@ -40,7 +40,8 @@ export function whenUnauthenticated(handler: (() => void) | null) {
 }
 
 async function request<T>(method: string, path: string, body?: BodyInit | object): Promise<T> {
-  const headers: Record<string, string> = { Accept: 'application/json' };
+  // X-Requested-With: the backend then answers 401 without a Basic challenge, so the browser shows no login window.
+  const headers: Record<string, string> = { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' };
   let payload: BodyInit | undefined;
   if (body instanceof FormData) {
     payload = body;

@@ -1,6 +1,7 @@
-import { Link, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+import { Link, Navigate, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { SessionProvider, useSession } from './session';
 import { ErrorBox } from './ui';
+import { Logo } from './logo';
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
 import Categories from './pages/Categories';
@@ -24,27 +25,53 @@ function Shell() {
   const location = useLocation();
   const navigate = useNavigate();
   if (loading) {
-    return <p className="muted page">Loading…</p>;
+    return (
+      <div className="splash" role="status">
+        <Logo size={44} />
+        <span className="muted">Loading…</span>
+      </div>
+    );
   }
   if (!me && location.pathname !== '/login') {
     return <Navigate to="/login" replace state={{ from: location.pathname }} />;
   }
+  if (!me) {
+    return (
+      <>
+        {startError != null && (
+          <div className="page">
+            <ErrorBox error={startError} />
+          </div>
+        )}
+        <Login />
+      </>
+    );
+  }
+  const initials = `${me.firstname.charAt(0)}${me.lastname.charAt(0)}`.toUpperCase();
   return (
     <>
       <header className="topbar">
-        <Link to="/" className="brand">
-          Fig LMS
-        </Link>
-        {me && (
-          <nav>
-            <Link to="/">My courses</Link>
-            <Link to="/categories">Course categories</Link>
-            <Link to="/plan">My study plan</Link>
+        <div className="topbar-inner">
+          <Link to="/" className="brand">
+            <Logo />
+            <span>Fig LMS</span>
+          </Link>
+          <nav className="mainnav" aria-label="Main">
+            <NavLink to="/" end>
+              My courses
+            </NavLink>
+            <NavLink to="/categories">Course categories</NavLink>
+            <NavLink to="/plan">My study plan</NavLink>
+          </nav>
+          <div className="usermenu">
+            <span className="avatar" aria-hidden="true">
+              {initials}
+            </span>
             <span className="user" data-testid="current-user">
               {me.firstname} {me.lastname}
             </span>
             <button
-              className="link"
+              className="secondary small"
               onClick={async () => {
                 // Straight to the login page: the next user should not land on this user's last page.
                 navigate('/login', { replace: true });
@@ -53,13 +80,12 @@ function Shell() {
             >
               Log out
             </button>
-          </nav>
-        )}
+          </div>
+        </div>
       </header>
       <main className="page">
-        {!me && <ErrorBox error={startError} />}
         <Routes>
-          <Route path="/login" element={me ? <Navigate to="/" replace /> : <Login />} />
+          <Route path="/login" element={<Navigate to="/" replace />} />
           <Route path="/" element={<Dashboard />} />
           <Route path="/categories" element={<Categories />} />
           <Route path="/courses/:shortname" element={<Course />} />
