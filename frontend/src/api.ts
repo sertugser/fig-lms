@@ -1,0 +1,236 @@
+// The backend's REST API (backend/src/main/java/com/figlms/*/internal/*Controller.java). Every call goes to the same
+// origin under /api: in development Vite forwards it, in Docker nginx does.
+
+export class ApiError extends Error {
+  constructor(
+    readonly status: number,
+    readonly code: string,
+    message: string,
+    readonly body: unknown,
+  ) {
+    super(message);
+  }
+}
+
+/** The CSRF token the backend puts in the XSRF-TOKEN cookie; session requests that change data must send it back. */
+export function csrfToken(cookie: string = document.cookie): string | null {
+  for (const part of cookie.split(';')) {
+    const [name, ...value] = part.trim().split('=');
+    if (name === 'XSRF-TOKEN') {
+      return decodeURIComponent(value.join('='));
+    }
+  }
+  return null;
+}
+
+/** The new system's error body is {"error": CODE, "message": text}; anything else gets a generic code. */
+export function toApiError(status: number, body: unknown): ApiError {
+  if (body && typeof body === 'object' && 'error' in body) {
+    const b = body as { error: unknown; message?: unknown };
+    return new ApiError(status, String(b.error), String(b.message ?? b.error), body);
+  }
+  return new ApiError(status, `HTTP_${status}`, `The server answered ${status}`, body);
+}
+
+let onUnauthenticated: (() => void) | null = null;
+
+/** Called when a call answers 401: the session has ended (timed out, or logged out in another tab). */
+export function whenUnauthenticated(handler: (() => void) | null) {
+  onUnauthenticated = handler;
+}
+
+async function request<T>(method: string, path: string, body?: BodyInit | object): Promise<T> {
+  const headers: Record<string, string> = { Accept: 'application/json' };
+  let payload: BodyInit | undefined;
+  if (body instanceof FormData) {
+    payload = body;
+  } else if (body !== undefined) {
+    headers['Content-Type'] = 'application/json';
+    payload = JSON.stringify(body);
+  }
+  if (method !== 'GET') {
+    const token = csrfToken();
+    if (token) {
+      headers['X-XSRF-TOKEN'] = token;
+    }
+  }
+  const response = await fetch(path, { method, headers, body: payload, credentials: 'same-origin' });
+  const text = await response.text();
+  let parsed: unknown = undefined;
+  if (text) {
+    try {
+      parsed = JSON.parse(text);
+    } catch {
+      parsed = text;
+    }
+  }
+  if (!response.ok) {
+    if (response.status === 401 && path !== '/api/identity/login') {
+      onUnauthenticated?.();
+    }
+    throw toApiError(response.status, parsed);
+  }
+  return parsed as T;
+}
+
+export const api = {
+  get: <T>(path: string) => request<T>('GET', path),
+  post: <T>(path: string, body?: BodyInit | object) => request<T>('POST', path, body ?? {}),
+  put: <T>(path: string, body?: object) => request<T>('PUT', path, body ?? {}),
+};
+
+// ---- shapes of the answers (only the fields the UI uses) ----
+
+export interface Me {
+  id: number;
+  username: string;
+  firstname: string;
+  lastname: string;
+  siteAdmin: boolean;
+}
+
+export interface CourseSummary {
+  shortname: string;
+  fullname: string;
+  visible: boolean;
+  showGrades: boolean;
+  startdate: string;
+  enddate: string | null;
+}
+
+export interface CourseDetails {
+  course: CourseSummary;
+  contacts: string[];
+  selfEnrolmentOpen: boolean;
+}
+
+export interface CourseAccess {
+  course: string;
+  access: boolean;
+  capabilities: string[];
+}
+
+export interface CategoryView {
+  id: number;
+  name: string;
+  parentId: number | null;
+  depth: number;
+  visible: boolean;
+  courses: { shortname: string; fullname: string; visible: boolean }[];
+}
+
+export type ReopenMethod = 'MANUAL' | 'AUTOMATIC' | 'UNTIL_PASS';
+
+export interface Assignment {
+  id: number;
+  course: string;
+  name: string;
+  intro: string | null;
+  allowSubmissionsFrom: string | null;
+  dueDate: string | null;
+  cutoffDate: string | null;
+  submissionDrafts: boolean;
+  requireStatement: boolean;
+  maxGrade: number;
+  gradePass: number | null;
+  reopenMethod: ReopenMethod;
+  maxAttempts: number;
+  onlineTextEnabled: boolean;
+  fileEnabled: boolean;
+  maxFiles: number;
+  maxUploadBytes: number;
+  acceptedTypes: string[];
+  available: boolean;
+  availabilityInfo: string;
+}
+
+export interface FileView {
+  id: number;
+  filename: string;
+  mimetype: string;
+  size: number;
+  url: string;
+}
+
+export interface Refusal {
+  code: string;
+  message: string;
+}
+
+export interface Submission {
+  assignmentId: number;
+  username: string;
+  attemptNumber: number;
+  status: string;
+  onlineText: string | null;
+  files: FileView[];
+  timeModified: string | null;
+  late: boolean;
+  effectiveDueDate: string | null;
+  cutoffDate: string | null;
+  extensionDueDate: string | null;
+  locked: boolean;
+  timeRemaining: number | null;
+  canEdit: boolean;
+  editRefusal: Refusal | null;
+  canSubmit: boolean;
+  statement: string | null;
+  grade: number | null;
+  maxGrade: number;
+  maxAttempts: number;
+  history: { attemptNumber: number; status: string; grade: number | null }[];
+}
+
+export interface SubmissionRow {
+  username: string;
+  fullName: string;
+  attemptNumber: number;
+  status: string;
+  timeModified: string | null;
+  late: boolean;
+  grade: number | null;
+  locked: boolean;
+}
+
+export interface GradeItem {
+  id: number;
+  name: string;
+  type: string;
+  grade: number | null;
+  gradeMax: number;
+  gradePass: number | null;
+  weight: number;
+  hidden: boolean;
+}
+
+export interface UserReport {
+  course: string;
+  username: string;
+  fullName: string;
+  items: GradeItem[];
+  total: number | null;
+  totalHidden: boolean;
+}
+
+export interface GraderReport {
+  course: string;
+  items: GradeItem[];
+  students: UserReport[];
+}
+
+export interface PrerequisiteCheck {
+  allowed: boolean;
+  reason: string;
+  missingPrerequisites: string[];
+}
+
+export interface StudyPlan {
+  student: string;
+  firstTerm: string;
+  creditLimit: number;
+  valid: boolean;
+  completed: string[];
+  terms: { term: string; credits: number; courses: { code: string; title: string; credits: number }[] }[];
+  unplanned: { code: string; title: string; credits: number; reason: string; message: string }[];
+  warnings: string[];
+}

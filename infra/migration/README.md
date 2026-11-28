@@ -72,7 +72,7 @@ Settings come from the environment or `infra/.env`:
 | `MOODLE_DB_HOST`, `MOODLE_DB_PORT`, `MOODLE_DB_NAME` | `localhost`, `55434`, `moodle` | Moodle's database (read only) |
 | `MOODLE_DB_USER`, `MOODLE_DB_PASSWORD` | `moodle`, – | the password is `MOODLE_DB_PASSWORD` of `infra/.env` |
 | `MOODLE_DB_PREFIX` | `mdl_` | |
-| `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD` | `localhost`, `5432`, `fig`, `fig`, – | the new system's database, the same variables the backend reads |
+| `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD` | `localhost`, `FIG_DB_PORT` or `55435`, `fig`, `fig`, `FIG_DB_PASSWORD` | the new system's database, the same variables the backend reads; without them the `fig-db` service of `infra/docker-compose.yml` |
 
 The report lists per entity how many rows were read, added, updated, unchanged and left out, with the reason for every left-out group. If the new schema rejects a row, the report counts it under the database's error message (for example the constraint it breaks), and **nothing** is saved.
 

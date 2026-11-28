@@ -26,10 +26,11 @@ Moodle bugs fixed in the new system: MDL-87490, MDL-85503.
 Requires Docker (Docker Desktop on macOS/Windows). Run from the repository root:
 ```bash
 cp infra/.env.example infra/.env                # once; edit the passwords if you like
-docker compose -f infra/docker-compose.yml up -d  # Moodle 5.3.1 + PostgreSQL 17
+docker compose -f infra/docker-compose.yml up -d  # Moodle 5.3.1 and the new system, each with PostgreSQL 17
 ./infra/sample-data/load.sh                     # sample courses, users, assignment, grades
 ```
 - Moodle: http://localhost:8000. Log in as `admin` with `MOODLE_ADMIN_PASSWORD` from `infra/.env`.
+- Fig LMS (the new system): http://localhost:8081. The same sample users (`student1`..`student5`, `teacher1`, `teacher2`, `admin`) log in with `SAMPLE_USER_PASSWORD` from `infra/.env`; the new system brings its sample data along (Flyway).
 - The first start builds the image and installs Moodle (about 5 minutes). Wait until `docker compose -f infra/docker-compose.yml logs moodle` shows `MOODLE_WS_TOKEN=...`.
 - REST token for the golden master tests: see [infra/README.md](infra/README.md#rest-api-token).
 
@@ -41,7 +42,7 @@ Requires Java 21 (Maven is downloaded by the wrapper):
 cd backend
 ./mvnw verify      # build, tests and the module boundary check (ModularityTest)
 ```
-Windows: use `mvnw.cmd verify`. CI runs the same command on every pull request. The backend gets its own PostgreSQL service in the Compose file once the first module stores data (#6).
+Windows: use `mvnw.cmd verify`. CI runs the same command on every pull request. In Docker the backend is the `fig-backend` service of `infra/docker-compose.yml`, with its own database `fig-db`.
 
 The database schema comes from Flyway migrations in `backend/src/main/resources/db/migration` (tests use H2 in PostgreSQL mode).
 To run the backend locally against PostgreSQL, set `POSTGRES_*` and `SAMPLE_USER_PASSWORD` from `.env.example`, then `./mvnw spring-boot:run`. Uploaded file contents go to `backend/data/files` (`FIG_FILES_ROOT` changes it; the folder is git-ignored).
@@ -55,13 +56,22 @@ curl -u student3:$SAMPLE_USER_PASSWORD http://localhost:8080/api/planning/studen
 ```
 The endpoints of each module are listed in its controller (`*Controller.java`, class comment). Errors always have the body `{"error": CODE, "message": text}`.
 
+### Frontend (new system)
+React 18 + Vite + TypeScript ([ADR-0004](docs/adr/0004-frontend-react-vite.md)). Requires Node.js 22 and a running backend:
+```bash
+cd frontend
+npm ci
+FIG_BACKEND_URL=http://localhost:8080 npm run dev   # http://localhost:5173, /api is forwarded to the backend
+npm test                                           # unit tests
+SAMPLE_USER_PASSWORD=... npm run e2e               # the demo steps in a browser (Playwright), see frontend/README.md
+```
+
 ## Repository layout
 ```
 backend/             Spring Boot application (modules: identity, course, advising, assignment, grading, files, planning)
-frontend/            React UI
+frontend/            React UI and its browser tests (frontend/e2e, Playwright)
 tests/golden-master/ Tests that feed the same inputs to Moodle and the new system and compare results
-tests/e2e/           Playwright tests (including click-count measurements)
-infra/               Docker Compose, sample data, data migration script
+infra/               Docker Compose, sample data, data migration
 docs/srs/            Software requirements specification and traceability matrix
 docs/adr/            Architecture decision records
 docs/ai-log/         AI usage log

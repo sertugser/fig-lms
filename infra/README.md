@@ -1,6 +1,6 @@
-# Local Moodle 5.3.1 (infra)
+# Local Moodle 5.3.1 and Fig LMS (infra)
 
-One command starts a Moodle 5.3.1 that everyone on the team uses for bug reproduction, rule checks, KPI baselines and golden master tests.
+One command starts a Moodle 5.3.1 that everyone on the team uses for bug reproduction, rule checks, KPI baselines and golden master tests, and next to it the new system (Fig LMS) for the side-by-side demo.
 
 ## Services
 | Service | What it is | Port |
@@ -8,6 +8,9 @@ One command starts a Moodle 5.3.1 that everyone on the team uses for bug reprodu
 | `moodle` | Moodle 5.3.1 (tag `v5.3.1`) on PHP 8.3 + Apache, image `moodlehq/moodle-php-apache:8.3` | `8000` → 80 |
 | `moodle-db` | PostgreSQL 17 | `127.0.0.1:55434` → 5432 (this machine only, for the [data migration](migration/README.md)) |
 | `moodle-cron` | Same image, runs `admin/cli/cron.php` every 60 s | - |
+| `fig-frontend` | The new system's UI (nginx serving `frontend/`, forwarding `/api` to `fig-backend`) | `8081` → 80 (`FIG_PORT`) |
+| `fig-backend` | The new system's backend (`backend/`, Java 21); Flyway creates the schema and the sample data on start | - |
+| `fig-db` | PostgreSQL 17 of the new system | `127.0.0.1:55435` → 5432 (`FIG_DB_PORT`, this machine only, for the data migration) |
 
 On the first start, the `moodle` container installs Moodle (`admin/cli/install_database.php`). On every start it runs [`moodle/fig-ws-setup.php`](moodle/fig-ws-setup.php), which turns on web services and REST and makes sure the REST token exists. Moodle data lives in the Docker volumes `moodle-db` and `moodledata`.
 
@@ -19,6 +22,7 @@ docker compose -f infra/docker-compose.yml up -d
 docker compose -f infra/docker-compose.yml logs -f moodle   # wait for "MOODLE_WS_TOKEN=...", then Ctrl+C
 ```
 Open http://localhost:8000. Admin login: `admin` / `MOODLE_ADMIN_PASSWORD` from `infra/.env`.
+The new system is at http://localhost:8081; its sample users have the password `SAMPLE_USER_PASSWORD` from `infra/.env`. Only the new system: `docker compose -f infra/docker-compose.yml up -d fig-frontend` (starts `fig-db` and `fig-backend` too). An `infra/.env` from before this change needs `FIG_DB_PASSWORD` (see `.env.example`).
 
 The first start takes about 5 minutes: building the image takes 1–2 minutes, then installing Moodle takes 2–4 minutes. Later starts take a few seconds.
 

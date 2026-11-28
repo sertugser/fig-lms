@@ -2,6 +2,7 @@
 #   cp infra/.env.example infra/.env
 #   docker compose -f infra/docker-compose.yml up -d
 # Moodle: http://localhost:8000 (first start installs Moodle, takes ~3-5 minutes; follow with `logs -f moodle`)
+# Fig LMS (the new system): http://localhost:8081 (fig-frontend -> fig-backend -> fig-db)
 name: fig-lms
 
 x-moodle-env: &moodle-env
@@ -74,6 +75,63 @@ services:
         condition: service_started
     restart: unless-stopped
 
+  # ---- the new system ----
+
+  fig-db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: fig
+      POSTGRES_USER: fig
+      POSTGRES_PASSWORD: ${FIG_DB_PASSWORD:?copy infra/.env.example to infra/.env}
+    # Published on this machine only, for the data migration (infra/migration) to write into.
+    ports:
+      - "127.0.0.1:${FIG_DB_PORT:-55435}:5432"
+    volumes:
+      - fig-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fig -d fig"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  fig-backend:
+    build: ../backend
+    image: fig-lms/backend:dev
+    environment:
+      POSTGRES_HOST: fig-db
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: fig
+      POSTGRES_USER: fig
+      POSTGRES_PASSWORD: ${FIG_DB_PASSWORD:?copy infra/.env.example to infra/.env}
+      # The sample users get the same password as in Moodle (Flyway sample data).
+      SAMPLE_USER_PASSWORD: ${SAMPLE_USER_PASSWORD:-}
+      FIG_COURSE_BROWSE_ALL_COURSES: ${FIG_COURSE_BROWSE_ALL_COURSES:-true}
+    volumes:
+      - fig-files:/data/files
+    depends_on:
+      fig-db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080 && printf 'GET /actuator/health HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q UP <&3"]
+      interval: 10s
+      timeout: 5s
+      start_period: 60s
+      retries: 10
+    restart: unless-stopped
+
+  fig-frontend:
+    build: ../frontend
+    image: fig-lms/frontend:dev
+    ports:
+      - "${FIG_PORT:-8081}:80"
+    depends_on:
+      fig-backend:
+        condition: service_healthy
+    restart: unless-stopped
+
 volumes:
   moodle-db:
   moodledata:
+  fig-db:
+  fig-files:
