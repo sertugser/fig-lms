@@ -11,11 +11,12 @@ One command starts a Moodle 5.3.1 that everyone on the team uses for bug reprodu
 | `fig-frontend` | The new system's UI (nginx serving `frontend/`, forwarding `/api` to `fig-backend`) | `8081` → 80 (`FIG_PORT`) |
 | `fig-backend` | The new system's backend (`backend/`, Java 21); Flyway creates the schema and the sample data on start | - |
 | `fig-db` | PostgreSQL 17 of the new system | `127.0.0.1:55435` → 5432 (`FIG_DB_PORT`, this machine only, for the data migration) |
+| `fig-migration` | The [data migration](migration/README.md) in a Java 21 container (profile `tools`, started only on request, e.g. by `./demo.sh migrate`) | - |
 
 On the first start, the `moodle` container installs Moodle (`admin/cli/install_database.php`). On every start it runs [`moodle/fig-ws-setup.php`](moodle/fig-ws-setup.php), which turns on web services and REST and makes sure the REST token exists. Moodle data lives in the Docker volumes `moodle-db` and `moodledata`.
 
 ## Start
-From the repository root:
+For the demo, `./demo.sh` in the repository root does all of this (and the demo settings, see the main [README](../README.md#quick-start-the-side-by-side-demo)); `./reset.sh` goes back to the demo start. By hand, from the repository root:
 ```bash
 cp infra/.env.example infra/.env                 # once
 docker compose -f infra/docker-compose.yml up -d

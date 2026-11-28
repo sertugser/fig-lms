@@ -22,19 +22,24 @@ Moodle bugs fixed in the new system: MDL-87490, MDL-85503.
   ```
 - **How to contribute:** see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Quick start
-Requires Docker (Docker Desktop on macOS/Windows). Run from the repository root:
+## Quick start: the side-by-side demo
+Requires Docker (Docker Desktop on macOS/Windows) and bash (on Windows: Git Bash or WSL). From the repository root:
 ```bash
-cp infra/.env.example infra/.env                # once; edit the passwords if you like
-docker compose -f infra/docker-compose.yml up -d  # Moodle 5.3.1 and the new system, each with PostgreSQL 17
-./infra/sample-data/load.sh                     # sample courses, users, assignment, grades
+./demo.sh          # Moodle 5.3.1 and the new system, each with PostgreSQL 17 and the same sample data
 ```
-- Moodle: http://localhost:8000. Log in as `admin` with `MOODLE_ADMIN_PASSWORD` from `infra/.env`.
-- Fig LMS (the new system): http://localhost:8081. The same sample users (`student1`..`student5`, `teacher1`, `teacher2`, `admin`) log in with `SAMPLE_USER_PASSWORD` from `infra/.env`; the new system brings its sample data along (Flyway).
-- The first start builds the image and installs Moodle (about 5 minutes). Wait until `docker compose -f infra/docker-compose.yml logs moodle` shows `MOODLE_WS_TOKEN=...`.
-- REST token for the golden master tests: see [infra/README.md](infra/README.md#rest-api-token).
+- The first run creates `infra/.env` (random database passwords, sample passwords from `infra/.env.example`), builds the images and installs Moodle: about 10 minutes, with internet. Later runs take a minute and work offline. The first `./demo.sh migrate` also downloads Maven and the migration's libraries, so run it once while preparing (`./reset.sh` empties the new system again). Both systems answer only on this machine (`localhost`).
+- Moodle: http://localhost:8000, `admin` with `MOODLE_ADMIN_PASSWORD`. The new system: http://localhost:8081, `admin`. The sample users `teacher1`, `teacher2`, `student1`..`student5` have `SAMPLE_USER_PASSWORD` in both. The passwords are in `infra/.env`.
+- `./demo.sh` also sets the demo settings: in Moodle a lockout after 5 failed logins in 15 minutes (the new system's default), and self enrolment in CS201 in both systems.
+- `./demo.sh migrate` copies the Moodle data into the new system and compares every row (demo step 0). `./demo.sh browse-off` turns course browsing off in both systems (step 8, MDL-85503), and `browse-on` turns it back on.
+- `./reset.sh` puts both systems back to the demo start (Moodle from the state saved on the first run, the new system with a new database). Run it before every run-through.
+- `./demo.sh stop` stops everything and keeps the data.
 
-Details, sample data contents and troubleshooting: [infra/README.md](infra/README.md).
+Without the script: `cp infra/.env.example infra/.env`, `docker compose -f infra/docker-compose.yml up -d`, then `./infra/sample-data/load.sh`. Details, sample data contents, the REST token for the golden master tests and troubleshooting: [infra/README.md](infra/README.md).
+
+## Results
+- **Golden master:** the 44 preserved rules give the same result in Moodle and the new system (181 scenarios), and the two bug fixes give the fixed result: `tests/golden-master/run-all.sh`, also in CI.
+- **KPIs:** every KPI with the Moodle baseline, the target and the new system's value: [docs/srs/kpi.md](docs/srs/kpi.md); the measurements and how to repeat them are in [docs/kpi/](docs/kpi/).
+- **Data migration:** `./infra/migration/verify.sh` (or `./demo.sh migrate`) copies the Moodle data and compares every row: [infra/migration/README.md](infra/migration/README.md).
 
 ### Backend (new system)
 Requires Java 21 (Maven is downloaded by the wrapper):
@@ -71,12 +76,15 @@ SAMPLE_USER_PASSWORD=... npm run e2e               # the demo steps in a browser
 backend/             Spring Boot application (modules: identity, course, advising, assignment, grading, files, planning)
 frontend/            React UI and its browser tests (frontend/e2e, Playwright)
 tests/golden-master/ Tests that feed the same inputs to Moodle and the new system and compare results
-infra/               Docker Compose, sample data, data migration
-docs/srs/            Software requirements specification and traceability matrix
+infra/               Docker Compose, sample data, data migration, demo settings (infra/demo)
+demo.sh, reset.sh    The side-by-side demo: start, prepare and reset both systems
+docs/srs/            Software requirements specification, KPI table and traceability matrix
+docs/kpi/            KPI measurements of Moodle and the new system, with their scripts and raw results
+docs/bugs/           The two Moodle bugs the new system fixes (MDL-85503, MDL-87490)
 docs/adr/            Architecture decision records
 docs/ai-log/         AI usage log
-docs/weekly/         Weekly progress reports
-docs/methodology/    Modernization methodology
+docs/methodology/    Modernization methodology and literature
+docs/presentation/   Presentation material in the repository
 ```
 
 ## License

@@ -43,7 +43,7 @@ services:
     image: fig-lms/moodle:5.3.1
     environment: *moodle-env
     ports:
-      - "${MOODLE_PORT:-8000}:80"
+      - "127.0.0.1:${MOODLE_PORT:-8000}:80"   # this machine only: the demo passwords are public
     volumes:
       - moodledata:/var/www/moodledata
       - ./sample-data:/opt/fig/sample-data:ro
@@ -124,14 +124,39 @@ services:
     build: ../frontend
     image: fig-lms/frontend:dev
     ports:
-      - "${FIG_PORT:-8081}:80"
+      - "127.0.0.1:${FIG_PORT:-8081}:80"
     depends_on:
       fig-backend:
         condition: service_healthy
     restart: unless-stopped
+
+  # The data migration (infra/migration) in a container, so the demo needs no Java on the machine. Only started on
+  # request: `docker compose --profile tools run --rm fig-migration [--dry-run|--expect-no-changes|verify]`
+  # (demo.sh migrate does this). The Maven downloads stay in the volume maven-repo, so later runs work offline.
+  fig-migration:
+    image: eclipse-temurin:21-jdk
+    profiles: ["tools"]
+    entrypoint: ["bash", "/src/container-run.sh"]
+    environment:
+      MOODLE_DB_HOST: moodle-db
+      MOODLE_DB_PORT: "5432"
+      MOODLE_DB_PASSWORD: ${MOODLE_DB_PASSWORD:?copy infra/.env.example to infra/.env}
+      POSTGRES_HOST: fig-db
+      POSTGRES_PORT: "5432"
+      POSTGRES_PASSWORD: ${FIG_DB_PASSWORD:?copy infra/.env.example to infra/.env}
+    volumes:
+      # Read only: the tool is copied and built inside the container, so no root-owned target/ lands on this machine.
+      - ./migration:/src:ro
+      - maven-repo:/root/.m2
+    depends_on:
+      moodle-db:
+        condition: service_healthy
+      fig-db:
+        condition: service_healthy
 
 volumes:
   moodle-db:
   moodledata:
   fig-db:
   fig-files:
+  maven-repo:

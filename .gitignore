@@ -34,3 +34,4 @@ backend/data/
 
 # File contents of a locally started backend (fig.files.root default)
 data/files/
+infra/.demo/
