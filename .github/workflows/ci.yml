@@ -18,8 +18,30 @@ jobs:
           distribution: temurin
           java-version: "21"
           cache: maven
-      # Build, unit tests and the module boundary check (ModularityTest runs ApplicationModules.verify()).
+      # Build, unit tests, the module boundary check (ModularityTest runs ApplicationModules.verify()) and the JaCoCo
+      # coverage report and check (at least 80% of the lines, MAINT-05).
       - run: ./mvnw -B verify
+      # Maintainability KPIs (docs/kpi/maintainability.md), measured as for Moodle: fails on a method with CCN above 15
+      # (MAINT-02, backend and frontend) or a module below 80% line coverage (MAINT-05).
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Maintainability KPIs
+        working-directory: .
+        # bash (not the default) so that pipefail is on and a failed --check is not hidden by tee.
+        shell: bash
+        run: |
+          sudo apt-get update -q >/dev/null
+          sudo apt-get install -y -q cloc >/dev/null
+          pip install -q lizard==1.26.1
+          python docs/kpi/maintainability/measure-fig.py target/maintainability --check | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage-and-maintainability
+          path: |
+            backend/target/site/jacoco/
+            target/maintainability/
 
   migration:
     # Data migration (infra/migration): migrates the Moodle sample data into a database built by the backend's

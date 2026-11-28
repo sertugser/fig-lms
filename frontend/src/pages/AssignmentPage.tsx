@@ -90,56 +90,7 @@ function MySubmission({ assignment }: { assignment: Assignment }) {
     <>
       <h2>Submission status</h2>
       {notice && <Notice>{notice}</Notice>}
-      <table className="status" data-testid="submission-status">
-        <tbody>
-          {s.maxAttempts !== 1 && (
-            <tr>
-              <th>Attempt number</th>
-              <td>
-                This is attempt {s.attemptNumber + 1}
-                {s.maxAttempts > 0 && ` (${s.maxAttempts} attempts allowed)`}.
-              </td>
-            </tr>
-          )}
-          <tr>
-            <th>Submission status</th>
-            <td data-testid="status">{statusLabel(s.status)}</td>
-          </tr>
-          <tr>
-            <th>Grading status</th>
-            <td>{s.grade === null ? 'Not graded' : 'Graded'}</td>
-          </tr>
-          <tr>
-            <th>Time remaining</th>
-            <td>{s.status === 'SUBMITTED' ? 'Assignment was submitted' : timeRemaining(s.timeRemaining)}</td>
-          </tr>
-          <tr>
-            <th>Last modified</th>
-            <td>
-              {dateTime(s.timeModified)}
-              {s.late && (
-                <span className="tag late" data-testid="late">
-                  Late
-                </span>
-              )}
-            </td>
-          </tr>
-          {s.files.length > 0 && (
-            <tr>
-              <th>File submissions</th>
-              <td>
-                <FileList files={s.files} />
-              </td>
-            </tr>
-          )}
-          {s.onlineText && (
-            <tr>
-              <th>Online text</th>
-              <td className="pre">{s.onlineText}</td>
-            </tr>
-          )}
-        </tbody>
-      </table>
+      <StatusTable s={s} />
 
       {s.grade !== null && (
         <p>
@@ -147,18 +98,7 @@ function MySubmission({ assignment }: { assignment: Assignment }) {
         </p>
       )}
 
-      {s.history.length > 0 && (
-        <details>
-          <summary>Previous attempts</summary>
-          <ul>
-            {s.history.map((h) => (
-              <li key={h.attemptNumber}>
-                Attempt {h.attemptNumber + 1}: {statusLabel(h.status)}, grade {grade(h.grade)}
-              </li>
-            ))}
-          </ul>
-        </details>
-      )}
+      <AttemptHistory history={s.history} />
 
       {editing ? (
         <EditSubmission
@@ -182,6 +122,78 @@ function MySubmission({ assignment }: { assignment: Assignment }) {
       )}
       {!editing && s.canSubmit && <SubmitForGrading assignment={assignment} submission={s} onDone={reload} />}
     </>
+  );
+}
+
+/** Moodle's submission status table for the student. */
+function StatusTable({ s }: { s: Submission }) {
+  return (
+    <table className="status" data-testid="submission-status">
+      <tbody>
+        {s.maxAttempts !== 1 && (
+          <tr>
+            <th>Attempt number</th>
+            <td>
+              This is attempt {s.attemptNumber + 1}
+              {s.maxAttempts > 0 && ` (${s.maxAttempts} attempts allowed)`}.
+            </td>
+          </tr>
+        )}
+        <tr>
+          <th>Submission status</th>
+          <td data-testid="status">{statusLabel(s.status)}</td>
+        </tr>
+        <tr>
+          <th>Grading status</th>
+          <td>{s.grade === null ? 'Not graded' : 'Graded'}</td>
+        </tr>
+        <tr>
+          <th>Time remaining</th>
+          <td>{s.status === 'SUBMITTED' ? 'Assignment was submitted' : timeRemaining(s.timeRemaining)}</td>
+        </tr>
+        <tr>
+          <th>Last modified</th>
+          <td>
+            {dateTime(s.timeModified)}
+            {s.late && (
+              <span className="tag late" data-testid="late">
+                Late
+              </span>
+            )}
+          </td>
+        </tr>
+        {s.files.length > 0 && (
+          <tr>
+            <th>File submissions</th>
+            <td>
+              <FileList files={s.files} />
+            </td>
+          </tr>
+        )}
+        {s.onlineText && (
+          <tr>
+            <th>Online text</th>
+            <td className="pre">{s.onlineText}</td>
+          </tr>
+        )}
+      </tbody>
+    </table>
+  );
+}
+
+function AttemptHistory({ history }: { history: Submission['history'] }) {
+  if (history.length === 0) return null;
+  return (
+    <details>
+      <summary>Previous attempts</summary>
+      <ul>
+        {history.map((h) => (
+          <li key={h.attemptNumber}>
+            Attempt {h.attemptNumber + 1}: {statusLabel(h.status)}, grade {grade(h.grade)}
+          </li>
+        ))}
+      </ul>
+    </details>
   );
 }
 

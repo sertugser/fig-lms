@@ -146,19 +146,13 @@ class CategoryService {
         Map<Long, CourseRepository.CategoryRow> byId = new HashMap<>();
         categories.forEach(c -> byId.put(c.id(), c));
 
+        boolean onlyOwnCourses = !user.siteAdmin() && !properties.browseAllCourses();
         for (CourseSummary course : courses) {
-            boolean canSee = user.siteAdmin() || course.visible()
-                    || access.has(caller, course.id(), Capability.COURSE_VIEW_HIDDEN);
-            boolean enrolled = access.isEnrolled(user.id(), course.id(), true);
-            boolean include = canSee && (user.siteAdmin() || properties.browseAllCourses() || enrolled);
-            if (include) {
+            if (shownTo(user, caller, course)) {
                 visibleCourses.computeIfAbsent(course.categoryId(), k -> new ArrayList<>())
                         .add(new CourseRef(course.shortname(), course.fullname(), course.visible()));
-                if (!user.siteAdmin() && !properties.browseAllCourses()) {
-                    for (CourseRepository.CategoryRow c = byId.get(course.categoryId()); c != null;
-                            c = c.parentId() == null ? null : byId.get(c.parentId())) {
-                        shownCategories.add(c.id());
-                    }
+                if (onlyOwnCourses) {
+                    addWithParents(byId, course.categoryId(), shownCategories);
                 }
             }
         }
@@ -172,6 +166,21 @@ class CategoryService {
             }
         }
         return view;
+    }
+
+    /** Whether the category view lists {@code course} for the user (see {@link #view}). */
+    private boolean shownTo(UserAccount user, String caller, CourseSummary course) {
+        boolean canSee = user.siteAdmin() || course.visible()
+                || access.has(caller, course.id(), Capability.COURSE_VIEW_HIDDEN);
+        boolean enrolled = access.isEnrolled(user.id(), course.id(), true);
+        return canSee && (user.siteAdmin() || properties.browseAllCourses() || enrolled);
+    }
+
+    private static void addWithParents(Map<Long, CourseRepository.CategoryRow> byId, long categoryId, Set<Long> shown) {
+        for (CourseRepository.CategoryRow c = byId.get(categoryId); c != null;
+                c = c.parentId() == null ? null : byId.get(c.parentId())) {
+            shown.add(c.id());
+        }
     }
 
     @Transactional(readOnly = true)

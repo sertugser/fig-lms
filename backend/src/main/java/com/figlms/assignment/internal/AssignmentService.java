@@ -241,32 +241,19 @@ class AssignmentService {
     }
 
     private AssignmentRepository.AssignmentRow merge(AssignmentRepository.AssignmentRow old, AssignmentInput in) {
-        String name = in.name() != null ? in.name().trim() : old.name();
-        if (name == null || name.isEmpty()) {
-            throw ApiException.invalid("NAME_REQUIRED", "You must supply a value here.");
-        }
-        if (name.length() > 255) {
-            throw ApiException.invalid("NAME_TOO_LONG", "The name can have at most 255 characters.");
-        }
+        String name = validName(in.name() != null ? in.name().trim() : old.name());
         double maxGrade = first(in.maxGrade(), old.maxGrade());
         if (maxGrade <= 0) {
             throw ApiException.invalid("INVALID_MAX_GRADE", "The maximum grade must be greater than zero.");
         }
-        Double gradePass = in.gradePass() != null ? (in.gradePass() == 0 ? null : in.gradePass()) : old.gradePass();
-        if (gradePass != null && (gradePass < 0 || gradePass > maxGrade)) {
-            throw ApiException.invalid("INVALID_GRADE_PASS", "The grade to pass can not be greater than the maximum possible grade " + format(maxGrade));
-        }
-        int maxAttempts = first(in.maxAttempts(), old.maxAttempts());
-        if (maxAttempts != -1 && (maxAttempts < 1 || maxAttempts > MAX_ATTEMPTS_LIMIT)) {
-            throw ApiException.invalid("INVALID_MAX_ATTEMPTS", "Maximum attempts must be -1 (unlimited) or 1 to " + MAX_ATTEMPTS_LIMIT + ".");
-        }
+        Double gradePass = validGradePass(in.gradePass() != null ? zeroIsNone(in.gradePass()) : old.gradePass(), maxGrade);
+        int maxAttempts = validMaxAttempts(first(in.maxAttempts(), old.maxAttempts()));
         int maxFiles = first(in.maxFiles(), old.maxFiles());
         long maxBytes = first(in.maxBytes(), old.maxBytes());
         if (maxFiles < 0 || maxBytes < 0) {
             throw ApiException.invalid("INVALID_FILE_LIMITS", "File limits can not be negative.");
         }
-        String restriction = in.availability() != null ? (in.availability().isBlank() ? null : in.availability())
-                : old.availability();
+        String restriction = in.availability() != null ? blankIsNone(in.availability()) : old.availability();
         availability.validate(restriction);
         AssignmentRepository.AssignmentRow row = new AssignmentRepository.AssignmentRow(old.id(), old.courseId(), name,
                 first(in.intro(), old.intro()),
@@ -279,6 +266,39 @@ class AssignmentService {
                 first(in.completion(), old.completion()), restriction, old.gradeItemId());
         validateDates(row);
         return row;
+    }
+
+    private static String validName(String name) {
+        if (name == null || name.isEmpty()) {
+            throw ApiException.invalid("NAME_REQUIRED", "You must supply a value here.");
+        }
+        if (name.length() > 255) {
+            throw ApiException.invalid("NAME_TOO_LONG", "The name can have at most 255 characters.");
+        }
+        return name;
+    }
+
+    /** A grade to pass of 0 means none, as in Moodle's form. */
+    private static Double zeroIsNone(Double gradePass) {
+        return gradePass == 0 ? null : gradePass;
+    }
+
+    private static String blankIsNone(String value) {
+        return value.isBlank() ? null : value;
+    }
+
+    private static Double validGradePass(Double gradePass, double maxGrade) {
+        if (gradePass != null && (gradePass < 0 || gradePass > maxGrade)) {
+            throw ApiException.invalid("INVALID_GRADE_PASS", "The grade to pass can not be greater than the maximum possible grade " + format(maxGrade));
+        }
+        return gradePass;
+    }
+
+    private static int validMaxAttempts(int maxAttempts) {
+        if (maxAttempts != -1 && (maxAttempts < 1 || maxAttempts > MAX_ATTEMPTS_LIMIT)) {
+            throw ApiException.invalid("INVALID_MAX_ATTEMPTS", "Maximum attempts must be -1 (unlimited) or 1 to " + MAX_ATTEMPTS_LIMIT + ".");
+        }
+        return maxAttempts;
     }
 
     /** REQ-ASG-01 settings form validation (Moodle {@code mod_assign_mod_form::validation()}). */

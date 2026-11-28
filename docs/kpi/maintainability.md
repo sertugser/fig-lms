@@ -1,7 +1,7 @@
-# Maintainability KPIs: Moodle baseline
+# Maintainability KPIs: Moodle baseline and new system
 
-Baseline for the Moodle code of our 6 modules (Moodle 5.3.1, tag `v5.3.1`, commit `cfe123f2`, the same version that `infra/` runs).
-At the end of the project the new system is measured the same way and compared against these numbers.
+Baseline for the Moodle code of our 6 modules (Moodle 5.3.1, tag `v5.3.1`, commit `cfe123f2`, the same version that `infra/` runs),
+and the new system measured the same way ([New system](#new-system)).
 
 ## Module to Moodle folder mapping
 Paths are relative to Moodle's `public/` folder. This is the same folder list as the team's cloc line-count table,
@@ -81,6 +81,38 @@ How to repeat: [phpunit-coverage/README.md](maintainability/phpunit-coverage/REA
 
 File and line for each function: `maintainability/results/top5.csv`.
 
+## New system
+
+Measured on 2026-11-28 with [measure-fig.py](maintainability/measure-fig.py): the same tools and definitions as for Moodle (cloc code lines, lizard CCN, CCN > 10 counts as complex), with JaCoCo 0.8.13 for line coverage. CI runs it on every pull request (`backend` job) and fails when a method has CCN above 15 (MAINT-02) or a backend module is below 80% line coverage (MAINT-05); `./mvnw verify` also fails below 80% for the backend as a whole. Raw numbers: `maintainability/results/fig/` (`modules.csv`, `top5.csv`, `functions.csv`); the JaCoCo report is the CI artifact `coverage-and-maintainability`.
+
+| Module | Code lines (Java) | Test lines | Test/code | Functions | Mean CCN | Max CCN | CCN > 10 | Line coverage |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Identity & access | 622 | 171 | 0.28 | 66 | 1.64 | 7 | 0 (0.0%) | 89.1% |
+| Courses & enrolment | 1,027 | 410 | 0.40 | 110 | 2.17 | 14 | 2 (1.8%) | 94.4% |
+| Advising | 1,310 | 644 | 0.49 | 118 | 2.63 | 13 | 3 (2.5%) | 93.2% |
+| Assignments | 1,144 | 485 | 0.42 | 108 | 2.38 | 13 | 3 (2.8%) | 86.4% |
+| Grading | 684 | 213 | 0.31 | 70 | 2.20 | 13 | 2 (2.9%) | 92.2% |
+| Study planner | 503 | 308 | 0.61 | 50 | 1.84 | 11 | 1 (2.0%) | 94.4% |
+| Files (no Moodle row) | 363 | 124 | 0.34 | 32 | 2.00 | 8 | 0 (0.0%) | 84.8% |
+| Frontend (TypeScript, all screens) | 1,449 | 177 | 0.12 | 139 | 2.14 | 11 | 1 (0.7%) | not measured |
+
+- **Scope.** A module is the package `com.figlms.<module>` (its `api` and `internal` packages); its tests are `backend/src/test/java/com/figlms/<module>`. The few classes directly in `com.figlms` (application, error handling, SQL helpers: 109 code lines) are shared, like Moodle's core libraries. Moodle's module rows include its UI code (JavaScript, Mustache), which is the separate frontend row here.
+- **Size.** The five rebuilt modules have 4,787 Java lines against Moodle's 165,493 PHP lines (2.9%). The new code covers only the rules in the SRS, not every plugin Moodle ships (LDAP, database enrolment, …).
+- **Refactoring for MAINT-02.** Seven backend methods and one frontend component (`MySubmission`, 18) were above 15 before this measurement (the highest `SubmissionService.save` with 29); they were split into smaller methods without changing behaviour (the unit tests and the golden master still pass).
+- **Test/code (MAINT-04)** counts only the unit and integration tests in the module's own test folder, as for Moodle. The golden master tests (`tests/golden-master`, 1,696 lines for the six rule classes) test the same modules through the API but sit outside them; with them the ratio is 0.55 to 0.74 for identity, course, advising, assignments and grading, still below the 0.8 target.
+
+## Comparison with the targets
+
+| KPI | Moodle 5.3.1 | New system | Target | Met |
+|---|---|---|---|---|
+| MAINT-01 Mean CCN | 3.31 to 4.78 per module | 1.64 to 2.63 per module | <= 3.0 per module | yes |
+| MAINT-02 Max CCN | 31 to 107 | 14 (backend), 11 (frontend) | <= 15, enforced in CI | yes |
+| MAINT-03 Complex-function share | 5.8 to 10.2% | 0.0 to 2.9% | <= 2% | no for advising (2.5%), assignments (2.8%) and grading (2.9%) |
+| MAINT-04 Test/code | 0.44 to 0.97 | 0.28 to 0.61 | >= 0.8 per module | no |
+| MAINT-05 Line coverage | 24.3 to 60.3% (30.8% together) | 86.4 to 94.4% (91.0% over all modules) | >= 80% per module, enforced in CI | yes |
+
+MAINT-03 and MAINT-04 are missed. The complex functions are the rule checks that follow Moodle's own order of conditions (for example `AdvisingController.otherCourseOfValid` with 13, one branch per criterion type of Moodle's completion criteria form); splitting them further would hide that order. The low test/code ratio comes with very short production code: the tests reach 86 to 94% of the lines with fewer lines than the code.
+
 ## KPIs
 
 | KPI | Definition | Unit | Moodle baseline | Proposed target (new system) |
@@ -101,6 +133,7 @@ Targets are proposals for discussion; they must also be realistic for Java/Sprin
 3. `python docs/kpi/maintainability/measure.py <moodle>/public docs/kpi/maintainability/results` (about 10 minutes on a laptop)
 
 4. Coverage (MAINT-05, about 35 minutes of test time plus a few minutes each for the image and the PHPUnit set-up): follow [phpunit-coverage/README.md](maintainability/phpunit-coverage/README.md). It builds a test variant of the Moodle image (`infra/moodle/Dockerfile.phpunit`), initialises PHPUnit with its own `phpu_` tables and data folder, runs `run_coverage.py` for every module and `summarize_coverage.py` for the numbers.
+5. New system (from the repository root, after `cd backend && ./mvnw verify`, which writes the JaCoCo report): `python docs/kpi/maintainability/measure-fig.py` (a few seconds). With `--check` it fails on a missed MAINT-02 or MAINT-05 target, as in CI.
 
 Definitions used by `measure.py`:
 - **Code lines**: cloc code lines (no blank lines, no comments), per language. The PHP column is the one to compare with the new system's Java code; "All languages" is the full size of what has to be rewritten.

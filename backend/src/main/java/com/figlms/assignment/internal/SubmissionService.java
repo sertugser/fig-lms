@@ -158,19 +158,64 @@ class SubmissionService {
         if (!textEnabled && !filesEnabled) {
             throw ApiException.conflict("NO_SUBMISSION_TYPES", "This assignment does not accept submissions online.");
         }
-        List<MultipartFile> newFiles = uploads == null ? List.of() : uploads.stream().filter(f -> !f.isEmpty()).toList();
+        List<MultipartFile> newFiles = nonEmpty(uploads);
         if (!filesEnabled && !newFiles.isEmpty()) {
             throw ApiException.invalid("FILE_SUBMISSIONS_DISABLED", "This assignment does not accept file submissions.");
         }
-        String text = textEnabled ? (onlineText != null ? onlineText
-                : submission != null ? submission.onlineText() : null) : null;
+        String text = textEnabled ? textAfterSave(onlineText, submission) : null;
 
         // Files after the save: kept ones plus new ones (a new file replaces a kept one of the same name).
         List<StoredFile> existing = submission == null ? List.of() : files.list(COMPONENT, AREA, submission.id());
         Set<Long> remove = removeFileIds == null ? Set.of() : new HashSet<>(removeFileIds);
+        Set<String> names = checkedUploadNames(row, newFiles);
+        long kept = existing.stream().filter(f -> !remove.contains(f.id()) && !names.contains(f.filename())).count();
+        boolean hasText = checkContent(row, filesEnabled, text, kept + names.size());
+
+        long submissionId = submission != null ? submission.id()
+                : repository.insertSubmission(row.id(), user.id(), 0, SubmissionStatus.NEW, now);
+        existing.stream().filter(f -> remove.contains(f.id())).forEach(f -> files.delete(f.id()));
+        storeUploads(submissionId, newFiles, user.id());
+        SubmissionStatus status = row.submissionDrafts() ? SubmissionStatus.DRAFT : SubmissionStatus.SUBMITTED;
+        repository.updateSubmission(submissionId, status, hasText ? text : null, now);
+        if (status == SubmissionStatus.SUBMITTED) {
+            submitted(row, user.id());
+        }
+        return view(row, user, caller);
+    }
+
+    private static List<MultipartFile> nonEmpty(List<MultipartFile> uploads) {
+        return uploads == null ? List.of() : uploads.stream().filter(f -> !f.isEmpty()).toList();
+    }
+
+    /**
+     * The file limit and "nothing was submitted" checks on what the submission holds after the save; returns whether
+     * it has online text.
+     */
+    private static boolean checkContent(AssignmentRepository.AssignmentRow row, boolean filesEnabled, String text,
+            long fileCount) {
+        if (filesEnabled && fileCount > row.maxFiles()) {
+            throw ApiException.invalid("TOO_MANY_FILES", "You can upload at most " + row.maxFiles() + " file(s).");
+        }
+        boolean hasText = text != null && !text.isBlank();
+        if (!hasText && fileCount == 0) {
+            throw ApiException.invalid("SUBMISSION_EMPTY", "Nothing was submitted");
+        }
+        return hasText;
+    }
+
+    /** The online text after a save: the new text if one was sent, otherwise the text saved before. */
+    private static String textAfterSave(String onlineText, AssignmentRepository.SubmissionRow submission) {
+        if (onlineText != null) {
+            return onlineText;
+        }
+        return submission != null ? submission.onlineText() : null;
+    }
+
+    /** Checks each upload's name, size and type (Moodle's file manager limits) and returns the cleaned names. */
+    private Set<String> checkedUploadNames(AssignmentRepository.AssignmentRow row, List<MultipartFile> uploads) {
         Set<String> names = new HashSet<>();
         long maxBytes = assignments.maxUploadBytes(row);
-        for (MultipartFile upload : newFiles) {
+        for (MultipartFile upload : uploads) {
             String name = FileNames.clean(upload.getOriginalFilename());
             if (name.isEmpty()) {
                 throw ApiException.invalid("INVALID_FILENAME", "Invalid file name");
@@ -184,36 +229,18 @@ class SubmissionService {
             }
             names.add(name);
         }
-        long kept = existing.stream().filter(f -> !remove.contains(f.id()) && !names.contains(f.filename())).count();
-        if (filesEnabled && kept + names.size() > row.maxFiles()) {
-            throw ApiException.invalid("TOO_MANY_FILES", "You can upload at most " + row.maxFiles() + " file(s).");
-        }
-        boolean hasText = text != null && !text.isBlank();
-        if (!hasText && kept + names.size() == 0) {
-            throw ApiException.invalid("SUBMISSION_EMPTY", "Nothing was submitted");
-        }
+        return names;
+    }
 
-        long submissionId = submission != null ? submission.id()
-                : repository.insertSubmission(row.id(), user.id(), 0, SubmissionStatus.NEW, now);
-        for (StoredFile file : existing) {
-            if (remove.contains(file.id())) {
-                files.delete(file.id());
-            }
-        }
-        for (MultipartFile upload : newFiles) {
+    private void storeUploads(long submissionId, List<MultipartFile> uploads, long userId) {
+        for (MultipartFile upload : uploads) {
             try (InputStream in = upload.getInputStream()) {
                 files.store(COMPONENT, AREA, submissionId, upload.getOriginalFilename(), upload.getContentType(), in,
-                        user.id());
+                        userId);
             } catch (IOException e) {
                 throw new UncheckedIOException(e);
             }
         }
-        SubmissionStatus status = row.submissionDrafts() ? SubmissionStatus.DRAFT : SubmissionStatus.SUBMITTED;
-        repository.updateSubmission(submissionId, status, hasText ? text : null, now);
-        if (status == SubmissionStatus.SUBMITTED) {
-            submitted(row, user.id());
-        }
-        return view(row, user, caller);
     }
 
     /**

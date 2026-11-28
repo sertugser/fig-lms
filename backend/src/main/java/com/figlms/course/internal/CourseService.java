@@ -67,16 +67,7 @@ class CourseService {
         String fullname = input.fullname() == null ? "" : input.fullname().strip();
         String shortname = input.shortname() == null ? "" : input.shortname().strip();
         String idnumber = emptyToNull(input.idnumber());
-        if (fullname.isEmpty()) {
-            throw ApiException.invalid("FULLNAME_REQUIRED", "Missing full name");
-        }
-        if (shortname.isEmpty()) {
-            throw ApiException.invalid("SHORTNAME_REQUIRED", "Missing short name");
-        }
-        if (fullname.length() > FULLNAME_MAX || shortname.length() > SHORTNAME_MAX
-                || (idnumber != null && idnumber.length() > IDNUMBER_MAX)) {
-            throw ApiException.invalid("FIELD_TOO_LONG", "Full name, short name or ID number is too long");
-        }
+        validateNames(fullname, shortname, idnumber);
         if (input.categoryId() == null) {
             throw ApiException.invalid("CATEGORY_REQUIRED", "A course needs a category");
         }
@@ -99,6 +90,20 @@ class CourseService {
             enrolments.enrolInternal(id, creator, Role.EDITING_TEACHER, null, null, creator.id());
         }
         return repository.course(id).orElseThrow();
+    }
+
+    /** Moodle's course form checks on the names, in its order: required first, then the field lengths. */
+    private static void validateNames(String fullname, String shortname, String idnumber) {
+        if (fullname.isEmpty()) {
+            throw ApiException.invalid("FULLNAME_REQUIRED", "Missing full name");
+        }
+        if (shortname.isEmpty()) {
+            throw ApiException.invalid("SHORTNAME_REQUIRED", "Missing short name");
+        }
+        if (fullname.length() > FULLNAME_MAX || shortname.length() > SHORTNAME_MAX
+                || (idnumber != null && idnumber.length() > IDNUMBER_MAX)) {
+            throw ApiException.invalid("FIELD_TOO_LONG", "Full name, short name or ID number is too long");
+        }
     }
 
     /**

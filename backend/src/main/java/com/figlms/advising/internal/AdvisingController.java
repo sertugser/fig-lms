@@ -111,38 +111,7 @@ class AdvisingController {
         access.require(caller.getName(), course.id(), Capability.COURSE_UPDATE);
         repository.deleteCriteria(course.id());
         for (CriterionInput c : body.criteria() == null ? List.<CriterionInput>of() : body.criteria()) {
-            if (c.type() == null) {
-                throw ApiException.invalid("INVALID_CRITERION", "Every criterion needs a type");
-            }
-            Long other = null;
-            switch (c.type()) {
-                case ACTIVITY -> repository.activity(c.activityKey()).filter(a -> a.courseId() == course.id())
-                        .orElseThrow(() -> ApiException.invalid("INVALID_CRITERION", "Unknown activity in this course: "
-                                + c.activityKey()));
-                case COURSE -> {
-                    other = courses.require(c.otherCourse()).id();
-                    if (other == course.id()) {
-                        throw ApiException.invalid("INVALID_CRITERION", "A course cannot depend on its own completion");
-                    }
-                }
-                case ROLE -> {
-                    if (c.role() == null || !c.role().isStaff()) {
-                        throw ApiException.invalid("INVALID_CRITERION", "A role criterion needs a teacher or manager role");
-                    }
-                }
-                case GRADE -> {
-                    if (c.gradePass() == null) {
-                        throw ApiException.invalid("INVALID_CRITERION", "A grade criterion needs gradePass");
-                    }
-                }
-                case DATE -> {
-                    if (c.timeEnd() == null) {
-                        throw ApiException.invalid("INVALID_CRITERION", "A date criterion needs timeEnd");
-                    }
-                }
-                case SELF -> {
-                }
-            }
+            Long other = otherCourseOfValid(course, c);
             repository.insertCriterion(course.id(), c.type(), c.activityKey(), other,
                     c.role() == null ? null : c.role().name(), c.gradePass(), c.timeEnd());
         }
@@ -151,6 +120,43 @@ class AdvisingController {
             body.methods().forEach((type, method) -> repository.setAggregation(course.id(), type.name(), method(method)));
         }
         return repository.criteria(course.id());
+    }
+
+    /** Checks one criterion as Moodle's criteria form does; returns the other course's id for a COURSE criterion. */
+    private Long otherCourseOfValid(CourseSummary course, CriterionInput c) {
+        if (c.type() == null) {
+            throw ApiException.invalid("INVALID_CRITERION", "Every criterion needs a type");
+        }
+        Long other = null;
+        switch (c.type()) {
+            case ACTIVITY -> repository.activity(c.activityKey()).filter(a -> a.courseId() == course.id())
+                    .orElseThrow(() -> ApiException.invalid("INVALID_CRITERION", "Unknown activity in this course: "
+                            + c.activityKey()));
+            case COURSE -> {
+                other = courses.require(c.otherCourse()).id();
+                if (other == course.id()) {
+                    throw ApiException.invalid("INVALID_CRITERION", "A course cannot depend on its own completion");
+                }
+            }
+            case ROLE -> {
+                if (c.role() == null || !c.role().isStaff()) {
+                    throw ApiException.invalid("INVALID_CRITERION", "A role criterion needs a teacher or manager role");
+                }
+            }
+            case GRADE -> {
+                if (c.gradePass() == null) {
+                    throw ApiException.invalid("INVALID_CRITERION", "A grade criterion needs gradePass");
+                }
+            }
+            case DATE -> {
+                if (c.timeEnd() == null) {
+                    throw ApiException.invalid("INVALID_CRITERION", "A date criterion needs timeEnd");
+                }
+            }
+            case SELF -> {
+            }
+        }
+        return other;
     }
 
     @GetMapping("/completion/{username}")

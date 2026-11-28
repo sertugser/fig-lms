@@ -240,24 +240,11 @@ class AvailabilityEvaluator implements AvailabilityService {
         List<Boolean> showChildren = null;
         boolean show = true;
         if (root) {
+            // Moodle's tree::__construct(): a root "&" or "!|" has one eye per child (showc), the others one (show).
             if (op.equals("&") || op.equals("!|")) {
-                JsonNode showc = node.get("showc");
-                if (showc == null || !showc.isArray() || showc.size() != children.size()) {
-                    throw invalid("->c, ->showc mismatch");
-                }
-                showChildren = new ArrayList<>();
-                for (JsonNode s : showc) {
-                    if (!s.isBoolean()) {
-                        throw invalid("->showc value not bool");
-                    }
-                    showChildren.add(s.asBoolean());
-                }
+                showChildren = showPerChild(node.get("showc"), children.size());
             } else {
-                JsonNode s = node.get("show");
-                if (s == null || !s.isBoolean()) {
-                    throw invalid("missing ->show");
-                }
-                show = s.asBoolean();
+                show = showWhole(node.get("show"));
             }
         }
         List<Node> parsed = new ArrayList<>();
@@ -265,6 +252,27 @@ class AvailabilityEvaluator implements AvailabilityService {
             parsed.add(child.has("op") ? tree(child, false) : condition(child));
         }
         return new Tree(negative, and, parsed, showChildren, show);
+    }
+
+    private static List<Boolean> showPerChild(JsonNode showc, int childCount) {
+        if (showc == null || !showc.isArray() || showc.size() != childCount) {
+            throw invalid("->c, ->showc mismatch");
+        }
+        List<Boolean> showChildren = new ArrayList<>();
+        for (JsonNode s : showc) {
+            if (!s.isBoolean()) {
+                throw invalid("->showc value not bool");
+            }
+            showChildren.add(s.asBoolean());
+        }
+        return showChildren;
+    }
+
+    private static boolean showWhole(JsonNode s) {
+        if (s == null || !s.isBoolean()) {
+            throw invalid("missing ->show");
+        }
+        return s.asBoolean();
     }
 
     private Node condition(JsonNode node) {

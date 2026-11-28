@@ -1,0 +1,247 @@
+{
+  "system": "fig",
+  "base_url": "http://localhost:8081",
+  "measured": "2026-11-28T20:19:25Z",
+  "checks": [
+    {
+      "kpi": "SEC-01",
+      "owasp": "A01",
+      "check": "student5 opens CS201 (not enrolled): course access",
+      "expected": "403",
+      "actual": "403",
+      "pass": "yes"
+    },
+    {
+      "kpi": "SEC-01",
+      "owasp": "A01",
+      "check": "student5 opens CS201 (not enrolled): assignment list",
+      "expected": "403",
+      "actual": "403",
+      "pass": "yes"
+    },
+    {
+      "kpi": "SEC-01",
+      "owasp": "A01",
+      "check": "student5 opens CS201 (not enrolled): participants",
+      "expected": "403",
+      "actual": "403",
+      "pass": "yes"
+    },
+    {
+      "kpi": "SEC-01",
+      "owasp": "A01",
+      "check": "student5 opens CS201 (not enrolled): own grades",
+      "expected": "403",
+      "actual": "403",
+      "pass": "yes"
+    },
+    {
+      "kpi": "SEC-02",
+      "owasp": "A01",
+      "check": "student1 opens enrolled CS101: assignment list",
+      "expected": "200",
+      "actual": "200",
+      "pass": "yes"
+    },
+    {
+      "kpi": "SEC-03",
+      "owasp": "A01",
+      "check": "student1 opens the grading list of assignment 1",
+      "expected": "403",
+      "actual": "403",
+      "pass": "yes"
+    },
+    {
+      "kpi": "SEC-03",
+      "owasp": "A01",
+      "check": "student1 has mod/assign:grade",
+      "expected": "false",
+      "actual": "false",
+      "pass": "yes"
+    },
+    {
+      "kpi": "SEC-03",
+      "owasp": "A01",
+      "check": "student1 grades student2 directly",
+      "expected": "403",
+      "actual": "403",
+      "pass": "yes"
+    },
+    {
+      "kpi": "SEC-04",
+      "owasp": "A01",
+      "check": "teacher1 opens the grading list",
+      "expected": "200",
+      "actual": "200",
+      "pass": "yes"
+    },
+    {
+      "kpi": "SEC-04",
+      "owasp": "A01",
+      "check": "course manager opens the grading list",
+      "expected": "200",
+      "actual": "200",
+      "pass": "yes"
+    },
+    {
+      "kpi": "SEC-05",
+      "owasp": "A01",
+      "check": "moodle/course:manageactivities: student",
+      "expected": "false",
+      "actual": "false",
+      "pass": "yes"
+    },
+    {
+      "kpi": "SEC-05",
+      "owasp": "A01",
+      "check": "moodle/course:manageactivities: editing teacher",
+      "expected": "true",
+      "actual": "true",
+      "pass": "yes"
+    },
+    {
+      "kpi": "SEC-05",
+      "owasp": "A01",
+      "check": "moodle/course:manageactivities: course manager",
+      "expected": "true",
+      "actual": "true",
+      "pass": "yes"
+    },
+    {
+      "kpi": "SEC-05",
+      "owasp": "A01",
+      "check": "moodle/course:manageactivities: site admin",
+      "expected": "true",
+      "actual": "true",
+      "pass": "yes"
+    },
+    {
+      "kpi": "SEC-06",
+      "owasp": "A01",
+      "check": "enrol/manual:enrol: student",
+      "expected": "false",
+      "actual": "false",
+      "pass": "yes"
+    },
+    {
+      "kpi": "SEC-06",
+      "owasp": "A01",
+      "check": "enrol/manual:enrol: editing teacher",
+      "expected": "true",
+      "actual": "true",
+      "pass": "yes"
+    },
+    {
+      "kpi": "SEC-06",
+      "owasp": "A01",
+      "check": "enrol/manual:enrol: course manager",
+      "expected": "true",
+      "actual": "true",
+      "pass": "yes"
+    },
+    {
+      "kpi": "SEC-06",
+      "owasp": "A01",
+      "check": "enrol/manual:enrol: site admin",
+      "expected": "true",
+      "actual": "true",
+      "pass": "yes"
+    },
+    {
+      "kpi": "SEC-05",
+      "owasp": "A01",
+      "check": "student1 creates an assignment directly",
+      "expected": "403",
+      "actual": "403",
+      "pass": "yes"
+    },
+    {
+      "kpi": "SEC-06",
+      "owasp": "A01",
+      "check": "student1 enrols student5 directly",
+      "expected": "403",
+      "actual": "403",
+      "pass": "yes"
+    },
+    {
+      "kpi": "SEC-07",
+      "owasp": "A07",
+      "check": "login with a wrong password",
+      "expected": "401",
+      "actual": "401",
+      "pass": "yes"
+    },
+    {
+      "kpi": "SEC-07",
+      "owasp": "A07",
+      "check": "the same cookie session afterwards (/me)",
+      "expected": "401",
+      "actual": "401",
+      "pass": "yes"
+    },
+    {
+      "kpi": "SEC-08",
+      "owasp": "A07",
+      "check": "right password after 4 failures",
+      "expected": "200",
+      "actual": "200",
+      "pass": "yes"
+    },
+    {
+      "kpi": "SEC-08",
+      "owasp": "A07",
+      "check": "right password after 5 failures (locked)",
+      "expected": "401",
+      "actual": "401",
+      "pass": "yes"
+    },
+    {
+      "kpi": "SEC-09",
+      "owasp": "A07",
+      "check": "minimum password length",
+      "expected": "12",
+      "actual": "12",
+      "pass": "yes"
+    },
+    {
+      "kpi": "SEC-09",
+      "owasp": "A07",
+      "check": "digit, lowercase, uppercase, other character required",
+      "expected": "1 1 1 1",
+      "actual": "1 1 1 1",
+      "pass": "yes"
+    },
+    {
+      "kpi": "SEC-09",
+      "owasp": "A07",
+      "check": "new account with an 11-character password: status, error",
+      "expected": "400 PASSWORD_POLICY",
+      "actual": "400 PASSWORD_POLICY",
+      "pass": "yes"
+    },
+    {
+      "kpi": "SEC-10",
+      "owasp": "A05",
+      "check": "inactive session timeout (s), at most 7200",
+      "expected": "7200",
+      "actual": "7200",
+      "pass": "yes"
+    },
+    {
+      "kpi": "SEC-11",
+      "owasp": "A03",
+      "check": "course short name ' OR '1'='1: status, database errors",
+      "expected": "404 0",
+      "actual": "404 0",
+      "pass": "yes"
+    },
+    {
+      "kpi": "SEC-11",
+      "owasp": "A03",
+      "check": "username ' OR '1'='1 in the user report: status, database errors",
+      "expected": "404 0",
+      "actual": "404 0",
+      "pass": "yes"
+    }
+  ]
+}
