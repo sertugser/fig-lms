@@ -56,6 +56,21 @@ class CourseEnrolmentTest {
     }
 
     @Test
+    void normal_newCourseHasManualEnabledAndGuestAndSelfDisabled() throws Exception {
+        mvc.perform(json(post("/api/course/courses"), "admin", """
+                        {"fullname":"Methods","shortname":"MTH1","categoryId":1,"startdate":"2026-09-28T00:00:00Z"}"""))
+                .andExpect(status().isCreated());
+        mvc.perform(get("/api/course/courses/MTH1/enrolment-methods").with(httpBasic("admin", PASSWORD)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[?(@.method == 'MANUAL')].enabled").value(true))
+                .andExpect(jsonPath("$[?(@.method == 'GUEST')].enabled").value(false))
+                .andExpect(jsonPath("$[?(@.method == 'SELF')].enabled").value(false))
+                .andExpect(jsonPath("$[0].enrolmentKey").doesNotExist());
+        mvc.perform(get("/api/course/courses/MTH1/enrolment-methods").with(httpBasic("student1", PASSWORD)))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
     void invalid_shortnameIsUnique() throws Exception {
         mvc.perform(json(post("/api/course/courses"), "admin", """
                         {"fullname":"Copy","shortname":"CS101","categoryId":1,"startdate":"2026-09-28T00:00:00Z"}"""))

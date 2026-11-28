@@ -38,7 +38,8 @@ jobs:
       - run: ./mvnw -B verify
 
   golden-master:
-    # Golden master tests: the helper tests, then #13 against the running backend and the saved Moodle snapshots.
+    # Golden master tests: the helper tests, then every preserved rule, both bug fixes and #13 against the running
+    # backend and the saved Moodle snapshots (CI has no Moodle).
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -67,11 +68,17 @@ jobs:
           distribution: temurin
           java-version: "21"
           cache: maven
-      # Builds and starts the backend, runs all golden master tests (#13 fails if the backend is not up), stops it.
+      # Builds and starts the backend, runs all golden master tests (they fail if the backend is not up), stops it.
       - name: Golden master tests, Moodle vs new system
         working-directory: tests/golden-master
-        run: ./run-prerequisite-golden-master.sh --all
-      - name: Comparison table
+        run: ./run-all.sh
+      - name: Comparison summary
         if: always()
         working-directory: tests/golden-master
-        run: cat target/golden-master/prerequisite.md >> "$GITHUB_STEP_SUMMARY" || true
+        run: ./summary.sh >> "$GITHUB_STEP_SUMMARY"
+      - name: Golden master reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: golden-master-reports
+          path: tests/golden-master/target/golden-master/

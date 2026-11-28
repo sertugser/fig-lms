@@ -55,8 +55,11 @@ public enum Capability {
     GRADE_VIEW_ALL("moodle/grade:viewall", EnumSet.of(TEACHER, EDITING_TEACHER, MANAGER)),
     /** {@code moodle/grade:viewhidden} (REQ-GRD-07). */
     GRADE_VIEW_HIDDEN("moodle/grade:viewhidden", EnumSet.of(TEACHER, EDITING_TEACHER, MANAGER)),
-    /** {@code moodle/grade:edit} (REQ-GRD-08). */
-    GRADE_EDIT("moodle/grade:edit", EnumSet.of(TEACHER, EDITING_TEACHER, MANAGER)),
+    /**
+     * {@code moodle/grade:edit} (REQ-GRD-08): editing teacher and manager only. A non-editing teacher grades in the
+     * activity ({@code mod/assign:grade}), not in the gradebook (found by the golden master, REQ-GRD-08-normal).
+     */
+    GRADE_EDIT("moodle/grade:edit", EnumSet.of(EDITING_TEACHER, MANAGER)),
     /** {@code moodle/grade:manage}: change grade items, categories and aggregation settings. */
     GRADE_MANAGE("moodle/grade:manage", EnumSet.of(EDITING_TEACHER, MANAGER));
 

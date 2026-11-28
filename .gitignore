@@ -31,3 +31,6 @@ __pycache__/
 
 # Uploaded file contents of a local run (fig.files.root)
 backend/data/
+
+# File contents of a locally started backend (fig.files.root default)
+data/files/

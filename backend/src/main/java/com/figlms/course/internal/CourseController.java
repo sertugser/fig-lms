@@ -146,6 +146,11 @@ class CourseController {
         return enrolments.assignableRoles(caller.getName(), courses.require(shortname).id());
     }
 
+    @GetMapping("/courses/{shortname}/enrolment-methods")
+    List<EnrolmentService.MethodView> enrolmentMethods(@PathVariable String shortname, Authentication caller) {
+        return enrolments.methods(caller.getName(), shortname);
+    }
+
     @PostMapping("/courses/{shortname}/enrolments")
     @ResponseStatus(HttpStatus.CREATED)
     EnrolmentService.EnrolmentView enrol(@PathVariable String shortname, @RequestBody EnrolmentService.ManualEnrolment body,

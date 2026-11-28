@@ -1,0 +1,311 @@
+[ {
+  "id" : "REQ-ADV-01-normal",
+  "kind" : "normal",
+  "moodle" : {
+    "s40" : false,
+    "s85" : true
+  },
+  "req" : "REQ-ADV-01",
+  "title" : "AND(P complete, from yesterday): passed yes, failed no"
+}, {
+  "id" : "REQ-ADV-01-boundary",
+  "kind" : "boundary",
+  "moodle" : {
+    "notComplete" : {
+      "s85" : false,
+      "snone" : true
+    },
+    "or" : {
+      "s40" : true,
+      "s72" : false,
+      "s85" : true
+    }
+  },
+  "req" : "REQ-ADV-01",
+  "title" : "OR(grade >= 80, P incomplete) and NOT(P complete)"
+}, {
+  "id" : "REQ-ADV-01-invalid",
+  "kind" : "invalid",
+  "moodle" : {
+    "rejected" : true
+  },
+  "req" : "REQ-ADV-01",
+  "title" : "An unknown operator (xor) is refused"
+}, {
+  "id" : "REQ-ADV-01-unauthorized",
+  "kind" : "unauthorized",
+  "moodle" : {
+    "opened" : false
+  },
+  "req" : "REQ-ADV-01",
+  "title" : "A student who does not meet the restriction cannot open R by its id"
+}, {
+  "id" : "REQ-ADV-02-normal",
+  "kind" : "normal",
+  "moodle" : {
+    "complete" : {
+      "s85" : true
+    },
+    "completeAndFailed" : {
+      "s40" : true,
+      "s85" : false
+    }
+  },
+  "req" : "REQ-ADV-02",
+  "title" : "\"Complete\" and \"complete and failed\""
+}, {
+  "id" : "REQ-ADV-02-boundary",
+  "kind" : "boundary",
+  "moodle" : {
+    "s40" : false,
+    "snone" : false
+  },
+  "req" : "REQ-ADV-02",
+  "title" : "\"Complete\" is not met by failed or not graded"
+}, {
+  "id" : "REQ-ADV-02-invalid",
+  "kind" : "invalid",
+  "moodle" : {
+    "missing" : {
+      "s85" : false
+    },
+    "notMissing" : {
+      "s85" : false
+    }
+  },
+  "req" : "REQ-ADV-02",
+  "title" : "A missing activity is never met, also inside NOT"
+}, {
+  "id" : "REQ-ADV-02-unauthorized",
+  "kind" : "unauthorized",
+  "moodle" : {
+    "snone" : false
+  },
+  "req" : "REQ-ADV-02",
+  "title" : "An activity of another course is treated as missing"
+}, {
+  "id" : "REQ-ADV-03-normal",
+  "kind" : "normal",
+  "moodle" : {
+    "from" : {
+      "snone" : true
+    },
+    "until" : {
+      "snone" : true
+    }
+  },
+  "req" : "REQ-ADV-03",
+  "title" : "\"From an hour ago\" and \"until in an hour\" are met"
+}, {
+  "id" : "REQ-ADV-03-boundary",
+  "kind" : "boundary",
+  "moodle" : {
+    "from" : {
+      "snone" : false
+    },
+    "notFrom" : {
+      "snone" : true
+    },
+    "until" : {
+      "snone" : false
+    }
+  },
+  "req" : "REQ-ADV-03",
+  "title" : "\"From in an hour\" and \"until an hour ago\" are not met; NOT swaps them"
+}, {
+  "id" : "REQ-ADV-03-invalid",
+  "kind" : "invalid",
+  "moodle" : {
+    "rejected" : true
+  },
+  "req" : "REQ-ADV-03",
+  "title" : "A direction other than >= or < is refused"
+}, {
+  "id" : "REQ-ADV-03-unauthorized",
+  "kind" : "unauthorized",
+  "moodle" : {
+    "opened" : false
+  },
+  "req" : "REQ-ADV-03",
+  "title" : "A student cannot open R by its id before its date"
+}, {
+  "id" : "REQ-ADV-04-normal",
+  "kind" : "normal",
+  "moodle" : {
+    "atLeast72" : {
+      "s85" : true
+    },
+    "below72" : {
+      "s40" : true
+    }
+  },
+  "req" : "REQ-ADV-04",
+  "title" : "At least 72 %: 85 yes; below 72 %: 40 yes"
+}, {
+  "id" : "REQ-ADV-04-boundary",
+  "kind" : "boundary",
+  "moodle" : {
+    "atLeast72" : {
+      "s72" : true
+    },
+    "below72" : {
+      "s72" : false
+    }
+  },
+  "req" : "REQ-ADV-04",
+  "title" : "Exactly 72 %: \"at least 72\" yes, \"below 72\" no"
+}, {
+  "id" : "REQ-ADV-04-invalid",
+  "kind" : "invalid",
+  "moodle" : {
+    "snone" : false
+  },
+  "req" : "REQ-ADV-04",
+  "title" : "Without a grade the condition is never met, even \"at least 0 %\""
+}, {
+  "id" : "REQ-ADV-04-unauthorized",
+  "kind" : "unauthorized",
+  "moodle" : {
+    "opened" : false
+  },
+  "req" : "REQ-ADV-04",
+  "title" : "A student below the grade cannot open R by its id"
+}, {
+  "id" : "REQ-ADV-05-normal",
+  "kind" : "normal",
+  "moodle" : {
+    "completedA" : true,
+    "didNotCompleteA" : false
+  },
+  "req" : "REQ-ADV-05",
+  "title" : "B requires completion of A: complete for who completed A only"
+}, {
+  "id" : "REQ-ADV-05-boundary",
+  "kind" : "boundary",
+  "moodle" : {
+    "all" : false,
+    "any" : true
+  },
+  "req" : "REQ-ADV-05",
+  "title" : "One of two criteria met: not complete with ALL, complete with ANY"
+}, {
+  "id" : "REQ-ADV-05-invalid",
+  "kind" : "invalid",
+  "moodle" : {
+    "complete" : false,
+    "tracked" : false
+  },
+  "req" : "REQ-ADV-05",
+  "title" : "Without completion criteria nothing is tracked and nothing is complete"
+}, {
+  "id" : "REQ-ADV-05-unauthorized",
+  "kind" : "unauthorized",
+  "moodle" : {
+    "allowed" : false
+  },
+  "req" : "REQ-ADV-05",
+  "title" : "A student may not mark another student complete"
+}, {
+  "id" : "REQ-ADV-06-normal",
+  "kind" : "normal",
+  "moodle" : {
+    "open" : false,
+    "shown" : true,
+    "text" : "Not available unless: The activity Golden P is marked complete"
+  },
+  "req" : "REQ-ADV-06",
+  "title" : "A shown restriction: greyed out with \"Not available unless: ...\""
+}, {
+  "id" : "REQ-ADV-06-boundary",
+  "kind" : "boundary",
+  "moodle" : {
+    "heading" : "Not available unless any of:",
+    "open" : false,
+    "shown" : true
+  },
+  "req" : "REQ-ADV-06",
+  "title" : "An OR tree says \"Not available unless any of:\""
+}, {
+  "id" : "REQ-ADV-06-invalid",
+  "kind" : "invalid",
+  "moodle" : {
+    "open" : false,
+    "shown" : false,
+    "text" : ""
+  },
+  "req" : "REQ-ADV-06",
+  "title" : "A hidden child that fails in an AND tree hides the whole item"
+}, {
+  "id" : "REQ-ADV-06-unauthorized",
+  "kind" : "unauthorized",
+  "moodle" : {
+    "opened" : false
+  },
+  "req" : "REQ-ADV-06",
+  "title" : "A hidden restricted item cannot be opened by its id"
+}, {
+  "id" : "REQ-ADV-07-normal",
+  "kind" : "normal",
+  "moodle" : {
+    "opened" : true
+  },
+  "req" : "REQ-ADV-07",
+  "title" : "A non-editing teacher opens a hidden restricted item"
+}, {
+  "id" : "REQ-ADV-07-boundary",
+  "kind" : "boundary",
+  "moodle" : {
+    "editingteacher" : true,
+    "manager" : true
+  },
+  "req" : "REQ-ADV-07",
+  "title" : "Editing teacher and manager may too"
+}, {
+  "id" : "REQ-ADV-07-invalid",
+  "kind" : "invalid",
+  "moodle" : {
+    "opened" : false
+  },
+  "req" : "REQ-ADV-07",
+  "title" : "A teacher of another course may not open it"
+}, {
+  "id" : "REQ-ADV-07-unauthorized",
+  "kind" : "unauthorized",
+  "moodle" : {
+    "allowed" : false
+  },
+  "req" : "REQ-ADV-07",
+  "title" : "A student has no moodle/course:ignoreavailabilityrestrictions"
+}, {
+  "id" : "REQ-ADV-08-normal",
+  "kind" : "normal",
+  "moodle" : {
+    "active" : true
+  },
+  "req" : "REQ-ADV-08",
+  "title" : "A student is enrolled in B although A is not complete"
+}, {
+  "id" : "REQ-ADV-08-boundary",
+  "kind" : "boundary",
+  "moodle" : {
+    "mayEnrol" : true
+  },
+  "req" : "REQ-ADV-08",
+  "title" : "With self enrolment on, a student without A may enrol in B"
+}, {
+  "id" : "REQ-ADV-08-invalid",
+  "kind" : "invalid",
+  "moodle" : {
+    "rejected" : true
+  },
+  "req" : "REQ-ADV-08",
+  "title" : "A restriction cannot refer to another course"
+}, {
+  "id" : "REQ-ADV-08-unauthorized",
+  "kind" : "unauthorized",
+  "moodle" : {
+    "access" : false
+  },
+  "req" : "REQ-ADV-08",
+  "title" : "Completing A does not give access to B without an enrolment"
+} ]

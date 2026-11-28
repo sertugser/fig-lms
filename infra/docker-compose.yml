@@ -46,6 +46,8 @@ services:
     volumes:
       - moodledata:/var/www/moodledata
       - ./sample-data:/opt/fig/sample-data:ro
+      # Moodle side of the golden master rule scenarios (tests/golden-master/moodle).
+      - ../tests/golden-master/moodle:/opt/fig/golden:ro
     depends_on:
       moodle-db:
         condition: service_healthy

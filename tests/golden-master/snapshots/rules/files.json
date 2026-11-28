@@ -1,0 +1,214 @@
+[ {
+  "id" : "REQ-FIL-01-normal",
+  "kind" : "normal",
+  "moodle" : {
+    "bothRead" : true,
+    "contentOnDisk" : true,
+    "sameHash" : true
+  },
+  "req" : "REQ-FIL-01",
+  "title" : "The same bytes under two names share one stored content"
+}, {
+  "id" : "REQ-FIL-01-boundary",
+  "kind" : "boundary",
+  "moodle" : {
+    "sameHash" : false
+  },
+  "req" : "REQ-FIL-01",
+  "title" : "Bytes that differ in one character get different contents"
+}, {
+  "id" : "REQ-FIL-01-invalid",
+  "kind" : "invalid",
+  "moodle" : {
+    "otherUnchanged" : true
+  },
+  "req" : "REQ-FIL-01",
+  "title" : "Replacing one of two files with the same content leaves the other as it was"
+}, {
+  "id" : "REQ-FIL-01-unauthorized",
+  "kind" : "unauthorized",
+  "moodle" : {
+    "mayRead" : false
+  },
+  "req" : "REQ-FIL-01",
+  "title" : "Owning the same bytes does not let a student read another student's file"
+}, {
+  "id" : "REQ-FIL-02-normal",
+  "kind" : "normal",
+  "moodle" : {
+    "files" : 1,
+    "secondContent" : true
+  },
+  "req" : "REQ-FIL-02",
+  "title" : "Storing a.txt twice in the same place keeps one file with the second content"
+}, {
+  "id" : "REQ-FIL-02-boundary",
+  "kind" : "boundary",
+  "moodle" : {
+    "filesOfA" : 1,
+    "filesOfB" : 1
+  },
+  "req" : "REQ-FIL-02",
+  "title" : "The same name in two places gives two files"
+}, {
+  "id" : "REQ-FIL-02-invalid",
+  "kind" : "invalid",
+  "moodle" : {
+    "duplicateRejected" : true
+  },
+  "req" : "REQ-FIL-02",
+  "title" : "The database itself refuses a second row for the same name and place"
+}, {
+  "id" : "REQ-FIL-02-unauthorized",
+  "kind" : "unauthorized",
+  "moodle" : {
+    "mayEditOther" : false,
+    "otherUnchanged" : true
+  },
+  "req" : "REQ-FIL-02",
+  "title" : "A student saving a.txt does not touch another student's a.txt"
+}, {
+  "id" : "REQ-FIL-03-normal",
+  "kind" : "normal",
+  "moodle" : {
+    "contentOnDisk" : true,
+    "otherReads" : true
+  },
+  "req" : "REQ-FIL-03",
+  "title" : "Deleting one of two files with the same content keeps the content"
+}, {
+  "id" : "REQ-FIL-03-boundary",
+  "kind" : "boundary",
+  "moodle" : {
+    "contentOnDisk" : false
+  },
+  "req" : "REQ-FIL-03",
+  "title" : "Deleting the last file of a content removes the content"
+}, {
+  "id" : "REQ-FIL-03-invalid",
+  "kind" : "invalid",
+  "moodle" : {
+    "newContentOnDisk" : true,
+    "oldContentOnDisk" : false
+  },
+  "req" : "REQ-FIL-03",
+  "title" : "Replacing a file by new bytes removes the old content when nothing else uses it"
+}, {
+  "id" : "REQ-FIL-03-unauthorized",
+  "kind" : "unauthorized",
+  "moodle" : {
+    "mayDeleteOther" : false,
+    "otherFileStays" : true
+  },
+  "req" : "REQ-FIL-03",
+  "title" : "A student cannot delete another student's file"
+}, {
+  "id" : "REQ-FIL-04-normal",
+  "kind" : "normal",
+  "moodle" : {
+    "name" : "My report (final) 2.txt",
+    "stored" : true
+  },
+  "req" : "REQ-FIL-04",
+  "title" : "An ordinary name stays as it is"
+}, {
+  "id" : "REQ-FIL-04-boundary",
+  "kind" : "boundary",
+  "moodle" : {
+    "characters" : {
+      "name" : "abcdefghij.txt",
+      "stored" : true
+    },
+    "path" : {
+      "name" : "....etcpasswd",
+      "stored" : true
+    }
+  },
+  "req" : "REQ-FIL-04",
+  "title" : "../../etc/passwd becomes ....etcpasswd, forbidden characters go"
+}, {
+  "id" : "REQ-FIL-04-invalid",
+  "kind" : "invalid",
+  "moodle" : {
+    "stored" : false
+  },
+  "req" : "REQ-FIL-04",
+  "title" : "The name .. is refused"
+}, {
+  "id" : "REQ-FIL-04-unauthorized",
+  "kind" : "unauthorized",
+  "moodle" : {
+    "filesInSubmission" : 1,
+    "name" : "......moodledataevil.txt"
+  },
+  "req" : "REQ-FIL-04",
+  "title" : "A name with a path cannot put the file outside the submission"
+}, {
+  "id" : "REQ-FIL-05-normal",
+  "kind" : "normal",
+  "moodle" : {
+    "owner" : true,
+    "teacher" : true
+  },
+  "req" : "REQ-FIL-05",
+  "title" : "The owner and a teacher of the course may download"
+}, {
+  "id" : "REQ-FIL-05-boundary",
+  "kind" : "boundary",
+  "moodle" : {
+    "owner" : false
+  },
+  "req" : "REQ-FIL-05",
+  "title" : "An owner whose enrolment is suspended may not"
+}, {
+  "id" : "REQ-FIL-05-invalid",
+  "kind" : "invalid",
+  "moodle" : {
+    "found" : false
+  },
+  "req" : "REQ-FIL-05",
+  "title" : "A file id that does not exist is not found"
+}, {
+  "id" : "REQ-FIL-05-unauthorized",
+  "kind" : "unauthorized",
+  "moodle" : {
+    "notLoggedIn" : false,
+    "otherStudent" : false,
+    "teacherOfAnotherCourse" : false
+  },
+  "req" : "REQ-FIL-05",
+  "title" : "Another student, a teacher of another course, and no login may not"
+}, {
+  "id" : "REQ-FIL-06-normal",
+  "kind" : "normal",
+  "moodle" : {
+    "maxBytes" : 20971520
+  },
+  "req" : "REQ-FIL-06",
+  "title" : "Only the site limit: 20 MB"
+}, {
+  "id" : "REQ-FIL-06-boundary",
+  "kind" : "boundary",
+  "moodle" : {
+    "above" : 20971520,
+    "below" : 1000
+  },
+  "req" : "REQ-FIL-06",
+  "title" : "An activity limit below the site limit wins; one above it does not"
+}, {
+  "id" : "REQ-FIL-06-invalid",
+  "kind" : "invalid",
+  "moodle" : {
+    "stored" : false
+  },
+  "req" : "REQ-FIL-06",
+  "title" : "A file above the limit is refused"
+}, {
+  "id" : "REQ-FIL-06-unauthorized",
+  "kind" : "unauthorized",
+  "moodle" : {
+    "allowed" : false
+  },
+  "req" : "REQ-FIL-06",
+  "title" : "A student may not change the activity limit"
+} ]

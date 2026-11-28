@@ -1,0 +1,225 @@
+[ {
+  "id" : "REQ-IDN-01-normal",
+  "kind" : "normal",
+  "moodle" : {
+    "login" : true
+  },
+  "req" : "REQ-IDN-01",
+  "title" : "The right password logs in"
+}, {
+  "id" : "REQ-IDN-01-boundary",
+  "kind" : "boundary",
+  "moodle" : {
+    "login" : false
+  },
+  "req" : "REQ-IDN-01",
+  "title" : "A suspended account cannot log in, even with the right password"
+}, {
+  "id" : "REQ-IDN-01-invalid",
+  "kind" : "invalid",
+  "moodle" : {
+    "login" : false
+  },
+  "req" : "REQ-IDN-01",
+  "title" : "A wrong password does not log in"
+}, {
+  "id" : "REQ-IDN-01-unauthorized",
+  "kind" : "unauthorized",
+  "moodle" : {
+    "login" : false
+  },
+  "req" : "REQ-IDN-01",
+  "title" : "An unknown username does not log in"
+}, {
+  "id" : "REQ-IDN-02-normal",
+  "kind" : "normal",
+  "moodle" : {
+    "allowed" : true
+  },
+  "req" : "REQ-IDN-02",
+  "title" : "Editing teacher may see all grades of the course"
+}, {
+  "id" : "REQ-IDN-02-boundary",
+  "kind" : "boundary",
+  "moodle" : {
+    "allowed" : true
+  },
+  "req" : "REQ-IDN-02",
+  "title" : "Site administrator may see all grades without any role in the course"
+}, {
+  "id" : "REQ-IDN-02-invalid",
+  "kind" : "invalid",
+  "moodle" : {
+    "allowed" : false
+  },
+  "req" : "REQ-IDN-02",
+  "title" : "A role in another course gives nothing in this course"
+}, {
+  "id" : "REQ-IDN-02-unauthorized",
+  "kind" : "unauthorized",
+  "moodle" : {
+    "allowed" : false
+  },
+  "req" : "REQ-IDN-02",
+  "title" : "Student may not see all grades of the course"
+}, {
+  "id" : "REQ-IDN-03-normal",
+  "kind" : "normal",
+  "moodle" : {
+    "access" : true
+  },
+  "req" : "REQ-IDN-03",
+  "title" : "An enrolled student may enter the course"
+}, {
+  "id" : "REQ-IDN-03-boundary",
+  "kind" : "boundary",
+  "moodle" : {
+    "access" : false
+  },
+  "req" : "REQ-IDN-03",
+  "title" : "A suspended enrolment does not give access"
+}, {
+  "id" : "REQ-IDN-03-invalid",
+  "kind" : "invalid",
+  "moodle" : {
+    "access" : false
+  },
+  "req" : "REQ-IDN-03",
+  "title" : "A user who is not enrolled may not enter"
+}, {
+  "id" : "REQ-IDN-03-unauthorized",
+  "kind" : "unauthorized",
+  "moodle" : {
+    "access" : false
+  },
+  "req" : "REQ-IDN-03",
+  "title" : "Enrolled in one course, asking for another course id"
+}, {
+  "id" : "REQ-IDN-04-normal",
+  "kind" : "normal",
+  "moodle" : {
+    "allowed" : true
+  },
+  "req" : "REQ-IDN-04",
+  "title" : "Editing teacher may create an activity"
+}, {
+  "id" : "REQ-IDN-04-boundary",
+  "kind" : "boundary",
+  "moodle" : {
+    "allowed" : true
+  },
+  "req" : "REQ-IDN-04",
+  "title" : "Editing teacher may grade submissions of an assignment"
+}, {
+  "id" : "REQ-IDN-04-invalid",
+  "kind" : "invalid",
+  "moodle" : {
+    "allowed" : false
+  },
+  "req" : "REQ-IDN-04",
+  "title" : "Student may not grade submissions of an assignment"
+}, {
+  "id" : "REQ-IDN-04-unauthorized",
+  "kind" : "unauthorized",
+  "moodle" : {
+    "allowed" : false
+  },
+  "req" : "REQ-IDN-04",
+  "title" : "Student may not create an activity"
+}, {
+  "id" : "REQ-IDN-05-normal",
+  "kind" : "normal",
+  "moodle" : {
+    "allowed" : true
+  },
+  "req" : "REQ-IDN-05",
+  "title" : "Editing teacher may enrol users through manual enrolment"
+}, {
+  "id" : "REQ-IDN-05-boundary",
+  "kind" : "boundary",
+  "moodle" : {
+    "allowed" : false
+  },
+  "req" : "REQ-IDN-05",
+  "title" : "Non-editing teacher may not enrol users"
+}, {
+  "id" : "REQ-IDN-05-invalid",
+  "kind" : "invalid",
+  "moodle" : {
+    "allowed" : false
+  },
+  "req" : "REQ-IDN-05",
+  "title" : "Editing teacher of another course may not enrol users here"
+}, {
+  "id" : "REQ-IDN-05-unauthorized",
+  "kind" : "unauthorized",
+  "moodle" : {
+    "allowed" : false
+  },
+  "req" : "REQ-IDN-05",
+  "title" : "Student may not enrol users"
+}, {
+  "id" : "REQ-IDN-06-normal",
+  "kind" : "normal",
+  "moodle" : {
+    "login" : false
+  },
+  "req" : "REQ-IDN-06",
+  "title" : "After 5 wrong passwords even the right one is refused"
+}, {
+  "id" : "REQ-IDN-06-boundary",
+  "kind" : "boundary",
+  "moodle" : {
+    "login" : true
+  },
+  "req" : "REQ-IDN-06",
+  "title" : "After 4 wrong passwords the right one still logs in"
+}, {
+  "id" : "REQ-IDN-06-invalid",
+  "kind" : "invalid",
+  "moodle" : {
+    "login" : true
+  },
+  "req" : "REQ-IDN-06",
+  "title" : "A successful login in between starts the count again"
+}, {
+  "id" : "REQ-IDN-06-unauthorized",
+  "kind" : "unauthorized",
+  "moodle" : {
+    "login" : true
+  },
+  "req" : "REQ-IDN-06",
+  "title" : "Wrong passwords for one account do not lock another"
+}, {
+  "id" : "REQ-IDN-07-normal",
+  "kind" : "normal",
+  "moodle" : {
+    "accepted" : true
+  },
+  "req" : "REQ-IDN-07",
+  "title" : "A 12-character password with digit, lower, upper and symbol is accepted"
+}, {
+  "id" : "REQ-IDN-07-boundary",
+  "kind" : "boundary",
+  "moodle" : {
+    "accepted" : false
+  },
+  "req" : "REQ-IDN-07",
+  "title" : "The same kind of password with 11 characters is refused"
+}, {
+  "id" : "REQ-IDN-07-invalid",
+  "kind" : "invalid",
+  "moodle" : {
+    "accepted" : false
+  },
+  "req" : "REQ-IDN-07",
+  "title" : "A long password without a symbol is refused"
+}, {
+  "id" : "REQ-IDN-07-unauthorized",
+  "kind" : "unauthorized",
+  "moodle" : {
+    "allowed" : false
+  },
+  "req" : "REQ-IDN-07",
+  "title" : "A student may not create accounts"
+} ]

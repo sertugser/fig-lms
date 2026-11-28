@@ -15,7 +15,13 @@ import java.util.Map;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Reports and gradebook setup for people (REQ-GRD-01..08), with the access rules of Moodle's grade reports. */
+/**
+ * Reports and gradebook setup for people (REQ-GRD-01..08), with the access rules of Moodle's grade reports.
+ *
+ * <p>The reports are not read-only transactions: the first read of a new course's gradebook creates its top category
+ * and course total ({@link Gradebook#ensureRoot}), which PostgreSQL refuses in a read-only transaction (found by the
+ * golden master; H2 does not enforce read-only).
+ */
 @Service
 @Transactional
 class GradeReports {
@@ -75,7 +81,6 @@ class GradeReports {
      * REQ-GRD-06: a student reads only their own grades, and only with {@code moodle/grade:view} and "Show gradebook
      * to students" on. Staff with {@code moodle/grade:viewall} read anyone's.
      */
-    @Transactional(readOnly = true)
     UserReport userReport(String caller, String shortname, String username) {
         CourseSummary course = courses.require(shortname);
         UserAccount target = users.require(username);
@@ -96,7 +101,6 @@ class GradeReports {
     }
 
     /** All students' grades: {@code moodle/grade:viewall} only (REQ-GRD-08). */
-    @Transactional(readOnly = true)
     GraderReport graderReport(String caller, String shortname) {
         CourseSummary course = courses.require(shortname);
         if (!access.has(caller, course.id(), Capability.GRADE_VIEW_ALL)) {
@@ -192,7 +196,6 @@ class GradeReports {
         return repository.category(categoryId).orElseThrow();
     }
 
-    @Transactional(readOnly = true)
     List<GradingRepository.CategoryRow> categories(String caller, String shortname) {
         CourseSummary course = courses.require(shortname);
         access.require(caller, course.id(), Capability.GRADE_VIEW_ALL);

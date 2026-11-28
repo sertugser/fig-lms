@@ -1,0 +1,335 @@
+[ {
+  "id" : "REQ-CRS-01-normal",
+  "kind" : "normal",
+  "moodle" : {
+    "created" : true
+  },
+  "req" : "REQ-CRS-01",
+  "title" : "Admin creates a course in a category"
+}, {
+  "id" : "REQ-CRS-01-boundary",
+  "kind" : "boundary",
+  "moodle" : {
+    "firstEmptyIdnumber" : true,
+    "lowerCaseNextToUpperCase" : true,
+    "secondEmptyIdnumber" : true
+  },
+  "req" : "REQ-CRS-01",
+  "title" : "Short names are case-sensitive and empty ID numbers may repeat"
+}, {
+  "id" : "REQ-CRS-01-invalid",
+  "kind" : "invalid",
+  "moodle" : {
+    "takenIdnumber" : {
+      "created" : false,
+      "error" : "courseidnumbertaken"
+    },
+    "takenShortname" : {
+      "created" : false,
+      "error" : "shortnametaken"
+    },
+    "unknownCategory" : {
+      "created" : false,
+      "error" : "unknowncategory"
+    }
+  },
+  "req" : "REQ-CRS-01",
+  "title" : "Taken short name, taken ID number and unknown category are refused"
+}, {
+  "id" : "REQ-CRS-01-unauthorized",
+  "kind" : "unauthorized",
+  "moodle" : {
+    "student" : false,
+    "teacher" : false
+  },
+  "req" : "REQ-CRS-01",
+  "title" : "Student and teacher may not create courses"
+}, {
+  "id" : "REQ-CRS-02-normal",
+  "kind" : "normal",
+  "moodle" : {
+    "created" : true
+  },
+  "req" : "REQ-CRS-02",
+  "title" : "A course without an end date is created"
+}, {
+  "id" : "REQ-CRS-02-boundary",
+  "kind" : "boundary",
+  "moodle" : {
+    "created" : true
+  },
+  "req" : "REQ-CRS-02",
+  "title" : "End date equal to the start date is accepted"
+}, {
+  "id" : "REQ-CRS-02-invalid",
+  "kind" : "invalid",
+  "moodle" : {
+    "endBeforeStart" : {
+      "created" : false,
+      "error" : "enddatebeforestartdate"
+    },
+    "endWithoutStart" : {
+      "created" : false,
+      "error" : "nostartdatenoenddate"
+    }
+  },
+  "req" : "REQ-CRS-02",
+  "title" : "End before start, and an end without a start, are refused"
+}, {
+  "id" : "REQ-CRS-02-unauthorized",
+  "kind" : "unauthorized",
+  "moodle" : {
+    "allowed" : false
+  },
+  "req" : "REQ-CRS-02",
+  "title" : "An editing teacher may not create a course, with any dates"
+}, {
+  "id" : "REQ-CRS-03-normal",
+  "kind" : "normal",
+  "moodle" : {
+    "methods" : {
+      "guest" : false,
+      "manual" : true,
+      "self" : false
+    }
+  },
+  "req" : "REQ-CRS-03",
+  "title" : "A new course has manual enrolment enabled, guest and self disabled"
+}, {
+  "id" : "REQ-CRS-03-boundary",
+  "kind" : "boundary",
+  "moodle" : {
+    "visible" : false
+  },
+  "req" : "REQ-CRS-03",
+  "title" : "A course created in a hidden category is hidden"
+}, {
+  "id" : "REQ-CRS-03-invalid",
+  "kind" : "invalid",
+  "moodle" : {
+    "visible" : true
+  },
+  "req" : "REQ-CRS-03",
+  "title" : "A visibility given explicitly is kept, even in a hidden category"
+}, {
+  "id" : "REQ-CRS-03-unauthorized",
+  "kind" : "unauthorized",
+  "moodle" : {
+    "student" : false,
+    "teacher" : false
+  },
+  "req" : "REQ-CRS-03",
+  "title" : "Student and teacher have no moodle/course:create in a category"
+}, {
+  "id" : "REQ-CRS-04-normal",
+  "kind" : "normal",
+  "moodle" : {
+    "depth" : 2,
+    "pathIsParentThenChild" : true
+  },
+  "req" : "REQ-CRS-04",
+  "title" : "A subcategory has depth 2 and the path parent/child"
+}, {
+  "id" : "REQ-CRS-04-boundary",
+  "kind" : "boundary",
+  "moodle" : {
+    "name255" : {
+      "created" : true
+    },
+    "name256" : {
+      "created" : false,
+      "error" : "categorytoolong"
+    }
+  },
+  "req" : "REQ-CRS-04",
+  "title" : "A 255-character name is accepted, 256 characters are refused"
+}, {
+  "id" : "REQ-CRS-04-invalid",
+  "kind" : "invalid",
+  "moodle" : {
+    "emptyName" : {
+      "created" : false,
+      "error" : "categorynamerequired"
+    },
+    "moveUnderOwnChild" : {
+      "error" : "cannotmovecategory",
+      "moved" : false
+    },
+    "takenIdnumber" : {
+      "created" : false,
+      "error" : "categoryidnumbertaken"
+    }
+  },
+  "req" : "REQ-CRS-04",
+  "title" : "Empty name, taken ID number and a move under the own child are refused"
+}, {
+  "id" : "REQ-CRS-04-unauthorized",
+  "kind" : "unauthorized",
+  "moodle" : {
+    "allowed" : false
+  },
+  "req" : "REQ-CRS-04",
+  "title" : "An editing teacher may not manage categories"
+}, {
+  "id" : "REQ-CRS-05-normal",
+  "kind" : "normal",
+  "moodle" : {
+    "active" : true,
+    "roles" : [ "student" ]
+  },
+  "req" : "REQ-CRS-05",
+  "title" : "Manual enrolment as student gives an active enrolment and the student role"
+}, {
+  "id" : "REQ-CRS-05-boundary",
+  "kind" : "boundary",
+  "moodle" : {
+    "enrolments" : 1
+  },
+  "req" : "REQ-CRS-05",
+  "title" : "Enrolling the same user twice keeps one enrolment"
+}, {
+  "id" : "REQ-CRS-05-invalid",
+  "kind" : "invalid",
+  "moodle" : {
+    "enrolled" : false
+  },
+  "req" : "REQ-CRS-05",
+  "title" : "Enrolling into a course that does not exist is refused"
+}, {
+  "id" : "REQ-CRS-05-unauthorized",
+  "kind" : "unauthorized",
+  "moodle" : {
+    "enrolled" : false,
+    "error" : "nopermissions"
+  },
+  "req" : "REQ-CRS-05",
+  "title" : "A student may not enrol another user"
+}, {
+  "id" : "REQ-CRS-06-normal",
+  "kind" : "normal",
+  "moodle" : {
+    "active" : true
+  },
+  "req" : "REQ-CRS-06",
+  "title" : "An enrolment from yesterday until tomorrow is active"
+}, {
+  "id" : "REQ-CRS-06-boundary",
+  "kind" : "boundary",
+  "moodle" : {
+    "endedYesterday" : false,
+    "startsTomorrow" : false
+  },
+  "req" : "REQ-CRS-06",
+  "title" : "Starting tomorrow, or ended yesterday, is not active"
+}, {
+  "id" : "REQ-CRS-06-invalid",
+  "kind" : "invalid",
+  "moodle" : {
+    "active" : false
+  },
+  "req" : "REQ-CRS-06",
+  "title" : "An enrolment that ends before it starts is never active"
+}, {
+  "id" : "REQ-CRS-06-unauthorized",
+  "kind" : "unauthorized",
+  "moodle" : {
+    "methodDisabled" : false,
+    "suspended" : false
+  },
+  "req" : "REQ-CRS-06",
+  "title" : "A suspended enrolment, or one of a disabled method, is not active"
+}, {
+  "id" : "REQ-CRS-07-normal",
+  "kind" : "normal",
+  "moodle" : {
+    "studentIsContact" : false,
+    "teacherIsContact" : true
+  },
+  "req" : "REQ-CRS-07",
+  "title" : "An editing teacher is a course contact, a student is not"
+}, {
+  "id" : "REQ-CRS-07-boundary",
+  "kind" : "boundary",
+  "moodle" : {
+    "assignable" : [ "student", "teacher" ]
+  },
+  "req" : "REQ-CRS-07",
+  "title" : "An editing teacher may assign exactly non-editing teacher and student"
+}, {
+  "id" : "REQ-CRS-07-invalid",
+  "kind" : "invalid",
+  "moodle" : {
+    "enrolled" : false,
+    "error" : "wsusercannotassign"
+  },
+  "req" : "REQ-CRS-07",
+  "title" : "An editing teacher may not enrol someone as editing teacher"
+}, {
+  "id" : "REQ-CRS-07-unauthorized",
+  "kind" : "unauthorized",
+  "moodle" : {
+    "enrolled" : false,
+    "error" : "nopermissions"
+  },
+  "req" : "REQ-CRS-07",
+  "title" : "A student may not enrol a teacher"
+}, {
+  "id" : "REQ-CRS-08-normal",
+  "kind" : "normal",
+  "moodle" : {
+    "days" : 30,
+    "enrolled" : true
+  },
+  "req" : "REQ-CRS-08",
+  "title" : "Self enrolment with a 30-day period ends 30 days after it starts"
+}, {
+  "id" : "REQ-CRS-08-boundary",
+  "kind" : "boundary",
+  "moodle" : {
+    "second" : {
+      "days" : null,
+      "enrolled" : true
+    },
+    "third" : {
+      "enrolled" : false,
+      "error" : "maxenrolledreached"
+    }
+  },
+  "req" : "REQ-CRS-08",
+  "title" : "With at most 2 users the second may enrol, the third may not"
+}, {
+  "id" : "REQ-CRS-08-invalid",
+  "kind" : "invalid",
+  "moodle" : {
+    "afterEnd" : {
+      "enrolled" : false,
+      "error" : "canntenrollate"
+    },
+    "alreadyEnrolled" : {
+      "enrolled" : false,
+      "error" : "canntenrol"
+    },
+    "beforeStart" : {
+      "enrolled" : false,
+      "error" : "canntenrolearly"
+    },
+    "newEnrolmentsOff" : {
+      "enrolled" : false,
+      "error" : "canntenrol"
+    },
+    "wrongKey" : {
+      "enrolled" : false,
+      "error" : "passwordinvalid"
+    }
+  },
+  "req" : "REQ-CRS-08",
+  "title" : "Wrong key, too early, too late, no new enrolments, already enrolled"
+}, {
+  "id" : "REQ-CRS-08-unauthorized",
+  "kind" : "unauthorized",
+  "moodle" : {
+    "enrolled" : false
+  },
+  "req" : "REQ-CRS-08",
+  "title" : "Someone who is not logged in (the guest) may not enrol"
+} ]

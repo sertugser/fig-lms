@@ -33,3 +33,7 @@ fig:
     # File contents, named by their SHA-256 hash (see the files module). Keep it outside the web root.
     root: ${FIG_FILES_ROOT:./data/files}
     max-bytes: 20MB
+  course:
+    # Moodle moodle/category:viewcourselist for logged-in users. false = users see only the categories and courses
+    # they are enrolled in (REQ-CRS-10, the fix of MDL-85503).
+    browse-all-courses: ${FIG_COURSE_BROWSE_ALL_COURSES:true}
