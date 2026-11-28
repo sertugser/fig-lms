@@ -130,6 +130,19 @@ class CourseEnrolmentTest {
     }
 
     @Test
+    void normal_accessListsWhatTheCallerMayDoInTheCourse() throws Exception {
+        mvc.perform(get("/api/course/courses/CS101/access").with(httpBasic("teacher1", PASSWORD)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.capabilities[?(@ == 'mod/assign:grade')]").exists())
+                .andExpect(jsonPath("$.capabilities[?(@ == 'moodle/course:manageactivities')]").exists())
+                .andExpect(jsonPath("$.capabilities[?(@ == 'mod/assign:submit')]").doesNotExist());
+        mvc.perform(get("/api/course/courses/CS101/access").with(httpBasic("student3", PASSWORD)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.capabilities[?(@ == 'mod/assign:submit')]").exists())
+                .andExpect(jsonPath("$.capabilities[?(@ == 'mod/assign:grade')]").doesNotExist());
+    }
+
+    @Test
     void boundary_enrolmentStartsStrictlyAfterItsStartTime() throws Exception {
         mvc.perform(json(post("/api/course/courses/MATH101/enrolments"), "teacher2",
                         "{\"username\":\"student1\",\"role\":\"STUDENT\",\"timeStart\":\"2026-12-01T00:00:00Z\"}"))

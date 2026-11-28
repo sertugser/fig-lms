@@ -32,7 +32,8 @@ import org.springframework.web.bind.annotation.RestController;
  * GET    /courses/defaults                    proposed start and end date for a new course
  * POST   /courses                             {fullname, shortname, idnumber, categoryId, startdate, enddate, visible}
  * GET    /courses/{shortname}                 summary, contacts, self enrolment open?
- * GET    /courses/{shortname}/access          200 if the caller may enter the course, else 403 NOT_ENROLLED
+ * GET    /courses/{shortname}/access          200 with the caller's capabilities there if they may enter the course,
+ *                                             else 403 NOT_ENROLLED
  * PUT    /courses/{shortname}/show-grades     {showGrades}
  * GET    /my-courses                          courses with an active enrolment
  * GET    /courses/{shortname}/participants
@@ -123,7 +124,11 @@ class CourseController {
     Map<String, Object> access(@PathVariable String shortname, Authentication caller) {
         CourseSummary course = courses.require(shortname);
         access.requireCourseAccess(caller.getName(), course.id());
-        return Map.of("course", shortname, "access", true);
+        // What the caller may do here (Moodle's pages ask has_capability() for each button); the frontend uses it.
+        List<String> capabilities = java.util.Arrays.stream(com.figlms.identity.api.Capability.values())
+                .filter(c -> access.has(caller.getName(), course.id(), c))
+                .map(com.figlms.identity.api.Capability::moodleName).toList();
+        return Map.of("course", shortname, "access", true, "capabilities", capabilities);
     }
 
     @PutMapping("/courses/{shortname}/show-grades")

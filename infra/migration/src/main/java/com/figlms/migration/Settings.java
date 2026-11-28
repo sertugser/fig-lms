@@ -16,8 +16,10 @@ import java.util.Map;
  * <li>Moodle: {@code MOODLE_DB_HOST} (localhost), {@code MOODLE_DB_PORT} (55434, published by docker-compose.yml),
  * {@code MOODLE_DB_NAME} (moodle), {@code MOODLE_DB_USER} (moodle), {@code MOODLE_DB_PASSWORD},
  * {@code MOODLE_DB_PREFIX} (mdl_).</li>
- * <li>New system: {@code POSTGRES_HOST} (localhost), {@code POSTGRES_PORT} (5432), {@code POSTGRES_DB} (fig),
- * {@code POSTGRES_USER} (fig), {@code POSTGRES_PASSWORD}, the same variables the backend reads.</li>
+ * <li>New system: {@code POSTGRES_HOST} (localhost), {@code POSTGRES_PORT} (55435), {@code POSTGRES_DB} (fig),
+ * {@code POSTGRES_USER} (fig), {@code POSTGRES_PASSWORD}, the same variables the backend reads. Without them the
+ * port and password of the {@code fig-db} service of docker-compose.yml are used ({@code FIG_DB_PORT},
+ * {@code FIG_DB_PASSWORD} of {@code infra/.env}).</li>
  * </ul>
  */
 record Settings(String moodleUrl, String moodleUser, String moodlePassword, String prefix, String figUrl, String figUser,
@@ -29,9 +31,9 @@ record Settings(String moodleUrl, String moodleUser, String moodlePassword, Stri
                 "jdbc:postgresql://" + get("MOODLE_DB_HOST", file, "localhost") + ":" + get("MOODLE_DB_PORT", file, "55434")
                         + "/" + get("MOODLE_DB_NAME", file, "moodle"),
                 get("MOODLE_DB_USER", file, "moodle"), get("MOODLE_DB_PASSWORD", file, ""), get("MOODLE_DB_PREFIX", file, "mdl_"),
-                "jdbc:postgresql://" + get("POSTGRES_HOST", file, "localhost") + ":" + get("POSTGRES_PORT", file, "5432") + "/"
+                "jdbc:postgresql://" + get("POSTGRES_HOST", file, "localhost") + ":" + get("POSTGRES_PORT", file, get("FIG_DB_PORT", file, "55435")) + "/"
                         + get("POSTGRES_DB", file, "fig"),
-                get("POSTGRES_USER", file, "fig"), get("POSTGRES_PASSWORD", file, ""));
+                get("POSTGRES_USER", file, "fig"), get("POSTGRES_PASSWORD", file, get("FIG_DB_PASSWORD", file, "")));
     }
 
     Connection moodle() throws SQLException {
