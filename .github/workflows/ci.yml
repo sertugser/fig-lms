@@ -179,3 +179,9 @@ jobs:
       - uses: actions/checkout@v4
       - run: docker build -t fig-lms/backend:ci backend
       - run: docker build -t fig-lms/frontend:ci frontend
+      # The demo scripts and the Compose file (with the example settings) are valid.
+      - name: Demo scripts and Compose file
+        run: |
+          for f in demo.sh reset.sh infra/sample-data/load.sh infra/migration/container-run.sh; do bash -n "$f"; done
+          cp infra/.env.example infra/.env
+          docker compose -f infra/docker-compose.yml --profile tools config -q
