@@ -96,6 +96,21 @@ class IdentityTest {
     }
 
     @Test
+    void invalid_webAppCallWithoutLoginGets401WithoutBrowserLoginWindow() throws Exception {
+        mvc.perform(get("/api/identity/me").header("X-Requested-With", "XMLHttpRequest"))
+                .andExpect(status().isUnauthorized())
+                .andExpect(header().doesNotExist("WWW-Authenticate"))
+                .andExpect(jsonPath("$.error").value("UNAUTHENTICATED"));
+    }
+
+    @Test
+    void invalid_browserDownloadWithoutLoginGets401WithoutBrowserLoginWindow() throws Exception {
+        mvc.perform(get("/api/files/1").header("Sec-Fetch-Mode", "navigate"))
+                .andExpect(status().isUnauthorized())
+                .andExpect(header().doesNotExist("WWW-Authenticate"));
+    }
+
+    @Test
     void normal_adminCreatesAUser() throws Exception {
         mvc.perform(post("/api/identity/users").with(httpBasic("admin", PASSWORD)).contentType(MediaType.APPLICATION_JSON)
                         .content("""

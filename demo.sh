@@ -13,6 +13,9 @@
 set -euo pipefail
 # Git Bash on Windows: pass container paths such as /var/www to docker unchanged.
 export MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL='*'
+# Without that conversion, a Windows program such as Git Bash's curl gets /dev/null literally and cannot write to it.
+null_device=/dev/null
+case "$(uname -s)" in MINGW*) null_device=NUL ;; esac  # Git Bash; MSYS2 and Cygwin curl know /dev/null
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$root"
 compose=(docker compose -f infra/docker-compose.yml)
@@ -38,7 +41,7 @@ load_env() { set -a; . "$env_file"; set +a; }
 wait_for() {
     local i
     for ((i = 0; i < $4; i += 5)); do
-        [[ "$(curl -s --max-time 10 -o /dev/null -w '%{http_code}' "$2" || true)" == "$3" ]] && return 0
+        [[ "$(curl -s --max-time 10 -o "$null_device" -w '%{http_code}' "$2" || true)" == "$3" ]] && return 0
         sleep 5
     done
     echo "$1 did not answer at $2 within $4 seconds. Logs: docker compose -f infra/docker-compose.yml logs" >&2
@@ -55,7 +58,7 @@ moodle_demo() { "${compose[@]}" exec -T -u www-data moodle php -- "$1" <infra/de
 # fig_admin <method> <path> [json]: a call as the new system's administrator (sample password).
 fig_admin() {
     # The password goes in on stdin, not on the command line (where ps would show it).
-    curl -fsS --max-time 30 -o /dev/null -K - -X "$1" -H 'Content-Type: application/json' \
+    curl -fsS --max-time 30 -o "$null_device" -K - -X "$1" -H 'Content-Type: application/json' \
         ${3:+-d "$3"} "$(fig_url)$2" <<<"user = \"admin:$SAMPLE_USER_PASSWORD\""
 }
 
