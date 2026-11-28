@@ -9,4 +9,4 @@
 # Needs Java 21, Docker and the Moodle stack of infra/ with its sample data. Windows: Git Bash or WSL.
 set -euo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-FIG_MIGRATE_FROM_MOODLE=1 "$root/tests/golden-master/run-prerequisite-golden-master.sh" --all
+FIG_MIGRATE_FROM_MOODLE=1 "$root/tests/golden-master/run-all.sh"

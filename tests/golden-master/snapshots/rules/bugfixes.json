@@ -1,0 +1,29 @@
+[ {
+  "id" : "REQ-CRS-10-bugfix",
+  "kind" : "bugfix",
+  "moodle" : {
+    "admin" : {
+      "categoryShown" : true,
+      "enrolledCourseShown" : true,
+      "otherCourseShown" : true
+    },
+    "student" : {
+      "categoryShown" : false,
+      "enrolledCourseShown" : false,
+      "otherCourseShown" : false
+    }
+  },
+  "req" : "REQ-CRS-10",
+  "title" : "MDL-85503: without course browsing a student still finds the category and course they are enrolled in"
+}, {
+  "id" : "REQ-ASG-08-bugfix",
+  "kind" : "bugfix",
+  "moodle" : {
+    "attempt" : 1,
+    "canEdit" : true,
+    "filesInCurrentAttempt" : 0,
+    "status" : "reopened"
+  },
+  "req" : "REQ-ASG-08",
+  "title" : "MDL-87490: reverting an ungraded submission to draft keeps the same attempt and its file"
+} ]

@@ -73,6 +73,7 @@ From `lib/db/install.xml`. Only the columns these rules use are listed.
 - **An enrolment with end before start** is saved and silently never becomes active. No error is shown when it is created through the API.
 - **The self-enrolment limit also counts suspended users**, so suspending users does not free up places.
 - **"Enrolled" and "active" are different things** in Moodle (`is_enrolled($onlyactive = false/true)`). Reports and the golden master tests have to say which one they compare.
+- **Golden master (2026-11-28).** Every rule REQ-CRS-01..08 has four scenarios in [`tests/golden-master`](../../../tests/golden-master/README.md#5-every-preserved-rule-and-the-two-bug-fixes) (32/32 same as Moodle), and REQ-CRS-10 a bug-fix scenario (MDL-85503 shown in Moodle, fixed in the new system). To compare the enrolment methods of a new course (REQ-CRS-03 normal: manual on, guest and self off), the new system got `GET /api/course/courses/{shortname}/enrolment-methods` (needs `moodle/course:update`). It has no guest account and no front page, so two scenarios use a stand-in: REQ-CRS-05 invalid enrols into an unknown course on both sides instead of the front page, and REQ-CRS-08 unauthorized uses a caller who is not logged in where Moodle uses the guest.
 
 ## Screenshots (Moodle 5.3.1, Docker setup from #8)
 | File | Rule |

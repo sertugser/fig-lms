@@ -17,6 +17,8 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <junit.version>5.11.4</junit.version>
     <jackson.version>2.18.2</jackson.version>
+    <!-- ./mvnw compile exec:java runs this; -Dexec.mainClass=... picks another command -->
+    <exec.mainClass>com.figlms.goldenmaster.FetchSnapshots</exec.mainClass>
   </properties>
 
   <dependencies>
@@ -31,6 +33,13 @@
       <version>${junit.version}</version>
       <scope>test</scope>
     </dependency>
+    <dependency>
+      <!-- the files rules read fil_file directly (content hash, the unique name constraint) -->
+      <groupId>org.postgresql</groupId>
+      <artifactId>postgresql</artifactId>
+      <version>42.7.11</version>
+      <scope>test</scope>
+    </dependency>
   </dependencies>
 
   <build>
@@ -39,15 +48,18 @@
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
         <version>3.5.2</version>
+        <configuration>
+          <excludes>
+            <!-- needs the backend with FIG_COURSE_BROWSE_ALL_COURSES=false; run-all.sh runs it with -Dtest -->
+            <exclude>**/BugFixGoldenMasterTest.java</exclude>
+          </excludes>
+        </configuration>
       </plugin>
-      <!-- ./mvnw compile exec:java  fetches snapshots from the running Moodle -->
+      <!-- ./mvnw compile exec:java  fetches snapshots from the running Moodle (see exec.mainClass) -->
       <plugin>
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>exec-maven-plugin</artifactId>
         <version>3.5.0</version>
-        <configuration>
-          <mainClass>com.figlms.goldenmaster.FetchSnapshots</mainClass>
-        </configuration>
       </plugin>
     </plugins>
   </build>

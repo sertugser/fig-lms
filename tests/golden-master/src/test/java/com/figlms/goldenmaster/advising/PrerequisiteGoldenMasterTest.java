@@ -57,7 +57,7 @@ class PrerequisiteGoldenMasterTest {
         backend = FigBackendClient.fromEnvironment();
         if (!backend.isUp()) {
             String message = "The new system is not running at " + backend.baseUrl()
-                    + ". Start it first, or run ./run-prerequisite-golden-master.sh (see tests/golden-master/README.md).";
+                    + ". Start it first, or run ./run-all.sh (see tests/golden-master/README.md).";
             if (Boolean.getBoolean("golden.requireBackend")) {
                 fail(message);
             }

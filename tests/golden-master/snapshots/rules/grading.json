@@ -1,0 +1,282 @@
+[ {
+  "id" : "REQ-GRD-01-normal",
+  "kind" : "normal",
+  "moodle" : {
+    "total" : 60
+  },
+  "req" : "REQ-GRD-01",
+  "title" : "Mean of grades of A=80 and B=40 is 60"
+}, {
+  "id" : "REQ-GRD-01-boundary",
+  "kind" : "boundary",
+  "moodle" : {
+    "max" : 80,
+    "median" : 70,
+    "min" : 40
+  },
+  "req" : "REQ-GRD-01",
+  "title" : "Median, lowest and highest of 80, 40 and 70"
+}, {
+  "id" : "REQ-GRD-01-invalid",
+  "kind" : "invalid",
+  "moodle" : {
+    "total" : null
+  },
+  "req" : "REQ-GRD-01",
+  "title" : "Grades in another course do not count for this course"
+}, {
+  "id" : "REQ-GRD-01-unauthorized",
+  "kind" : "unauthorized",
+  "moodle" : {
+    "allowed" : false
+  },
+  "req" : "REQ-GRD-01",
+  "title" : "A student may not change the aggregation (moodle/grade:manage)"
+}, {
+  "id" : "REQ-GRD-02-normal",
+  "kind" : "normal",
+  "moodle" : {
+    "total" : 50
+  },
+  "req" : "REQ-GRD-02",
+  "title" : "Weighted mean of A=80 (weight 1) and B=40 (weight 3) is 50"
+}, {
+  "id" : "REQ-GRD-02-boundary",
+  "kind" : "boundary",
+  "moodle" : {
+    "total" : 80
+  },
+  "req" : "REQ-GRD-02",
+  "title" : "An item with weight 0 is ignored"
+}, {
+  "id" : "REQ-GRD-02-invalid",
+  "kind" : "invalid",
+  "moodle" : {
+    "total" : null
+  },
+  "req" : "REQ-GRD-02",
+  "title" : "When all weights are 0 the total is empty"
+}, {
+  "id" : "REQ-GRD-02-unauthorized",
+  "kind" : "unauthorized",
+  "moodle" : {
+    "allowed" : false
+  },
+  "req" : "REQ-GRD-02",
+  "title" : "A student may not change the weight of an item"
+}, {
+  "id" : "REQ-GRD-03-normal",
+  "kind" : "normal",
+  "moodle" : {
+    "total" : 60
+  },
+  "req" : "REQ-GRD-03",
+  "title" : "Mean of A=80, B=40, C empty, empty grades excluded: 60"
+}, {
+  "id" : "REQ-GRD-03-boundary",
+  "kind" : "boundary",
+  "moodle" : {
+    "mean" : 40,
+    "weightedMean" : 33.33
+  },
+  "req" : "REQ-GRD-03",
+  "title" : "The same with empty grades counted as 0: 40 (weighted mean: 33.33)"
+}, {
+  "id" : "REQ-GRD-03-invalid",
+  "kind" : "invalid",
+  "moodle" : {
+    "emptyCounted" : null,
+    "emptyExcluded" : null
+  },
+  "req" : "REQ-GRD-03",
+  "title" : "A student without any grade has an empty total, with either setting"
+}, {
+  "id" : "REQ-GRD-03-unauthorized",
+  "kind" : "unauthorized",
+  "moodle" : {
+    "allowed" : false
+  },
+  "req" : "REQ-GRD-03",
+  "title" : "A student may not change \"exclude empty grades\""
+}, {
+  "id" : "REQ-GRD-04-normal",
+  "kind" : "normal",
+  "moodle" : {
+    "emptyCounted" : 60,
+    "emptyExcluded" : 80
+  },
+  "req" : "REQ-GRD-04",
+  "title" : "Mean with drop lowest 1 of 80 and 40 (C empty, excluded): 80"
+}, {
+  "id" : "REQ-GRD-04-boundary",
+  "kind" : "boundary",
+  "moodle" : {
+    "dropLow" : 1,
+    "keepHigh" : 0,
+    "total" : 75
+  },
+  "req" : "REQ-GRD-04",
+  "title" : "Drop lowest together with keep highest: keep highest is reset to 0"
+}, {
+  "id" : "REQ-GRD-04-invalid",
+  "kind" : "invalid",
+  "moodle" : {
+    "dropMoreThanThereAre" : null,
+    "keepHighest1" : 80
+  },
+  "req" : "REQ-GRD-04",
+  "title" : "Dropping more grades than there are, and keeping highest 1"
+}, {
+  "id" : "REQ-GRD-04-unauthorized",
+  "kind" : "unauthorized",
+  "moodle" : {
+    "allowed" : false
+  },
+  "req" : "REQ-GRD-04",
+  "title" : "A student may not set drop lowest"
+}, {
+  "id" : "REQ-GRD-05-normal",
+  "kind" : "normal",
+  "moodle" : {
+    "stored" : 75.5
+  },
+  "req" : "REQ-GRD-05",
+  "title" : "A grade inside the range is stored as given"
+}, {
+  "id" : "REQ-GRD-05-boundary",
+  "kind" : "boundary",
+  "moodle" : {
+    "aboveMaximum" : 100,
+    "atMaximum" : 100
+  },
+  "req" : "REQ-GRD-05",
+  "title" : "The maximum is kept, 150 for a maximum of 100 is stored as 100"
+}, {
+  "id" : "REQ-GRD-05-invalid",
+  "kind" : "invalid",
+  "moodle" : {
+    "stored" : 0
+  },
+  "req" : "REQ-GRD-05",
+  "title" : "-5 for a minimum of 0 is stored as 0"
+}, {
+  "id" : "REQ-GRD-05-unauthorized",
+  "kind" : "unauthorized",
+  "moodle" : {
+    "allowed" : false
+  },
+  "req" : "REQ-GRD-05",
+  "title" : "A student may not enter grades (moodle/grade:edit)"
+}, {
+  "id" : "REQ-GRD-06-normal",
+  "kind" : "normal",
+  "moodle" : {
+    "items" : {
+      "Item A" : 80,
+      "Item B" : 40,
+      "Item C" : null
+    }
+  },
+  "req" : "REQ-GRD-06",
+  "title" : "A student reads their own grades"
+}, {
+  "id" : "REQ-GRD-06-boundary",
+  "kind" : "boundary",
+  "moodle" : {
+    "error" : "nopermissiontoviewgrades"
+  },
+  "req" : "REQ-GRD-06",
+  "title" : "\"Show gradebook to students\" off: the student may not read their own grades"
+}, {
+  "id" : "REQ-GRD-06-invalid",
+  "kind" : "invalid",
+  "moodle" : {
+    "error" : "nopermissiontoviewgrades"
+  },
+  "req" : "REQ-GRD-06",
+  "title" : "A student asks for the grades of another student"
+}, {
+  "id" : "REQ-GRD-06-unauthorized",
+  "kind" : "unauthorized",
+  "moodle" : {
+    "error" : "nopermissions"
+  },
+  "req" : "REQ-GRD-06",
+  "title" : "A student asks for the grades of all students of the course"
+}, {
+  "id" : "REQ-GRD-07-normal",
+  "kind" : "normal",
+  "moodle" : {
+    "seesA" : true,
+    "seesB" : false
+  },
+  "req" : "REQ-GRD-07",
+  "title" : "A hidden item is not shown to the student"
+}, {
+  "id" : "REQ-GRD-07-boundary",
+  "kind" : "boundary",
+  "moodle" : {
+    "seesB" : true
+  },
+  "req" : "REQ-GRD-07",
+  "title" : "A teacher with moodle/grade:viewhidden still sees the hidden item"
+}, {
+  "id" : "REQ-GRD-07-invalid",
+  "kind" : "invalid",
+  "moodle" : {
+    "seesA" : true,
+    "seesB" : false
+  },
+  "req" : "REQ-GRD-07",
+  "title" : "A single hidden grade is not shown, the item stays"
+}, {
+  "id" : "REQ-GRD-07-unauthorized",
+  "kind" : "unauthorized",
+  "moodle" : {
+    "allowed" : false
+  },
+  "req" : "REQ-GRD-07",
+  "title" : "A student may not hide or show items (moodle/grade:hide)"
+}, {
+  "id" : "REQ-GRD-08-normal",
+  "kind" : "normal",
+  "moodle" : {
+    "edit" : false,
+    "viewAll" : true
+  },
+  "req" : "REQ-GRD-08",
+  "title" : "A non-editing teacher sees all grades but may not edit them in the gradebook"
+}, {
+  "id" : "REQ-GRD-08-boundary",
+  "kind" : "boundary",
+  "moodle" : {
+    "editingteacher" : {
+      "edit" : true,
+      "viewAll" : true
+    },
+    "manager" : {
+      "edit" : true,
+      "viewAll" : true
+    }
+  },
+  "req" : "REQ-GRD-08",
+  "title" : "Editing teacher and manager may edit and see all grades"
+}, {
+  "id" : "REQ-GRD-08-invalid",
+  "kind" : "invalid",
+  "moodle" : {
+    "edit" : false,
+    "viewAll" : false
+  },
+  "req" : "REQ-GRD-08",
+  "title" : "A teacher of another course may do neither here"
+}, {
+  "id" : "REQ-GRD-08-unauthorized",
+  "kind" : "unauthorized",
+  "moodle" : {
+    "edit" : false,
+    "viewAll" : false
+  },
+  "req" : "REQ-GRD-08",
+  "title" : "A student may do neither"
+} ]

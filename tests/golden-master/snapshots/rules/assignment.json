@@ -1,0 +1,252 @@
+[ {
+  "id" : "REQ-ASG-01-normal",
+  "kind" : "normal",
+  "moodle" : {
+    "saved" : true
+  },
+  "req" : "REQ-ASG-01",
+  "title" : "In an open window the student saves work"
+}, {
+  "id" : "REQ-ASG-01-boundary",
+  "kind" : "boundary",
+  "moodle" : {
+    "afterCutoff" : false,
+    "afterCutoffWithLaterExtension" : true,
+    "beforeOpening" : false,
+    "noCutoffAfterDue" : true
+  },
+  "req" : "REQ-ASG-01",
+  "title" : "Before opening, after cut-off, after cut-off with a later extension, no cut-off"
+}, {
+  "id" : "REQ-ASG-01-invalid",
+  "kind" : "invalid",
+  "moodle" : {
+    "cutoffBeforeDue" : false,
+    "dueEqualsOpening" : false,
+    "valid" : true
+  },
+  "req" : "REQ-ASG-01",
+  "title" : "Due date equal to opening, and cut-off before the due date, are refused"
+}, {
+  "id" : "REQ-ASG-01-unauthorized",
+  "kind" : "unauthorized",
+  "moodle" : {
+    "allowed" : false
+  },
+  "req" : "REQ-ASG-01",
+  "title" : "A student may not grant an extension"
+}, {
+  "id" : "REQ-ASG-02-normal",
+  "kind" : "normal",
+  "moodle" : {
+    "late" : false,
+    "saved" : true
+  },
+  "req" : "REQ-ASG-02",
+  "title" : "Work saved before the due date is not late"
+}, {
+  "id" : "REQ-ASG-02-boundary",
+  "kind" : "boundary",
+  "moodle" : {
+    "late" : true,
+    "saved" : true
+  },
+  "req" : "REQ-ASG-02",
+  "title" : "After the due date but before the cut-off: saved, and late"
+}, {
+  "id" : "REQ-ASG-02-invalid",
+  "kind" : "invalid",
+  "moodle" : {
+    "late" : false,
+    "saved" : true
+  },
+  "req" : "REQ-ASG-02",
+  "title" : "After the due date with a later extension: not late"
+}, {
+  "id" : "REQ-ASG-02-unauthorized",
+  "kind" : "unauthorized",
+  "moodle" : {
+    "allowed" : false
+  },
+  "req" : "REQ-ASG-02",
+  "title" : "A student may not read the submission status of another student"
+}, {
+  "id" : "REQ-ASG-03-normal",
+  "kind" : "normal",
+  "moodle" : {
+    "savedAgain" : true
+  },
+  "req" : "REQ-ASG-03",
+  "title" : "An eligible student edits a draft"
+}, {
+  "id" : "REQ-ASG-03-boundary",
+  "kind" : "boundary",
+  "moodle" : {
+    "assignmentLock" : false,
+    "gradebookLock" : false
+  },
+  "req" : "REQ-ASG-03",
+  "title" : "A locked submission or a locked gradebook grade blocks editing"
+}, {
+  "id" : "REQ-ASG-03-invalid",
+  "kind" : "invalid",
+  "moodle" : {
+    "editAfterSubmit" : false
+  },
+  "req" : "REQ-ASG-03",
+  "title" : "With drafts on, a submitted attempt is closed to the student"
+}, {
+  "id" : "REQ-ASG-03-unauthorized",
+  "kind" : "unauthorized",
+  "moodle" : {
+    "saved" : false
+  },
+  "req" : "REQ-ASG-03",
+  "title" : "A user who is not enrolled may not save"
+}, {
+  "id" : "REQ-ASG-04-normal",
+  "kind" : "normal",
+  "moodle" : {
+    "canEdit" : true,
+    "status" : "draft"
+  },
+  "req" : "REQ-ASG-04",
+  "title" : "With drafts on, saved work is a draft and stays editable"
+}, {
+  "id" : "REQ-ASG-04-boundary",
+  "kind" : "boundary",
+  "moodle" : {
+    "status" : "submitted"
+  },
+  "req" : "REQ-ASG-04",
+  "title" : "With drafts off, saved work is submitted at once"
+}, {
+  "id" : "REQ-ASG-04-invalid",
+  "kind" : "invalid",
+  "moodle" : {
+    "editAfter" : false,
+    "status" : "submitted",
+    "withStatement" : true,
+    "withoutStatement" : false
+  },
+  "req" : "REQ-ASG-04",
+  "title" : "Submitting without accepting the statement is refused; accepted it is submitted"
+}, {
+  "id" : "REQ-ASG-04-unauthorized",
+  "kind" : "unauthorized",
+  "moodle" : {
+    "saved" : false
+  },
+  "req" : "REQ-ASG-04",
+  "title" : "A teacher has no mod/assign:submit and cannot submit work"
+}, {
+  "id" : "REQ-ASG-05-normal",
+  "kind" : "normal",
+  "moodle" : {
+    "files" : 1,
+    "saved" : true
+  },
+  "req" : "REQ-ASG-05",
+  "title" : "File-only, at most 1 file: one file is stored on the attempt"
+}, {
+  "id" : "REQ-ASG-05-boundary",
+  "kind" : "boundary",
+  "moodle" : {
+    "moreThanTheLimitStored" : false,
+    "twoFiles" : 2
+  },
+  "req" : "REQ-ASG-05",
+  "title" : "At most 2 files: 2 are stored, 3 never become more than 2"
+}, {
+  "id" : "REQ-ASG-05-invalid",
+  "kind" : "invalid",
+  "moodle" : {
+    "files" : 0,
+    "saved" : false
+  },
+  "req" : "REQ-ASG-05",
+  "title" : "A file-only save with no file is refused"
+}, {
+  "id" : "REQ-ASG-05-unauthorized",
+  "kind" : "unauthorized",
+  "moodle" : {
+    "allowed" : false
+  },
+  "req" : "REQ-ASG-05",
+  "title" : "A student may not change the file settings of the assignment"
+}, {
+  "id" : "REQ-ASG-06-normal",
+  "kind" : "normal",
+  "moodle" : {
+    "second" : {
+      "attempt" : 1,
+      "granted" : true,
+      "status" : "reopened"
+    },
+    "third" : false
+  },
+  "req" : "REQ-ASG-06",
+  "title" : "At most 2 attempts: the second is granted as attempt 1, a third is not"
+}, {
+  "id" : "REQ-ASG-06-boundary",
+  "kind" : "boundary",
+  "moodle" : {
+    "attempt" : 2,
+    "granted" : true,
+    "status" : "reopened"
+  },
+  "req" : "REQ-ASG-06",
+  "title" : "Unlimited attempts: attempt 1 to 2 is granted"
+}, {
+  "id" : "REQ-ASG-06-invalid",
+  "kind" : "invalid",
+  "moodle" : {
+    "granted" : false
+  },
+  "req" : "REQ-ASG-06",
+  "title" : "Without a submission the direct action grants no attempt"
+}, {
+  "id" : "REQ-ASG-06-unauthorized",
+  "kind" : "unauthorized",
+  "moodle" : {
+    "granted" : false
+  },
+  "req" : "REQ-ASG-06",
+  "title" : "A student may not grant attempts"
+}, {
+  "id" : "REQ-ASG-07-normal",
+  "kind" : "normal",
+  "moodle" : {
+    "optionOff" : 0,
+    "optionOn" : 1
+  },
+  "req" : "REQ-ASG-07",
+  "title" : "Manual: a grade without \"allow another attempt\" keeps attempt 0, with it opens 1"
+}, {
+  "id" : "REQ-ASG-07-boundary",
+  "kind" : "boundary",
+  "moodle" : {
+    "afterGrading" : 1,
+    "afterRegradingAttempt0" : 1
+  },
+  "req" : "REQ-ASG-07",
+  "title" : "Automatic: grading opens attempt 1; regrading the older attempt opens nothing"
+}, {
+  "id" : "REQ-ASG-07-invalid",
+  "kind" : "invalid",
+  "moodle" : {
+    "failed" : 1,
+    "passed" : 0
+  },
+  "req" : "REQ-ASG-07",
+  "title" : "Until pass: a failing grade opens another attempt, a passing one does not"
+}, {
+  "id" : "REQ-ASG-07-unauthorized",
+  "kind" : "unauthorized",
+  "moodle" : {
+    "graded" : false,
+    "latestAttempt" : 0
+  },
+  "req" : "REQ-ASG-07",
+  "title" : "A student may not grade, so cannot reopen anything"
+} ]

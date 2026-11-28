@@ -13,9 +13,15 @@ src/main/java/com/figlms/goldenmaster/
   GoldenAssert.java     assertMatchesGolden(...)
   FetchSnapshots.java   the "fetch" command
   FigBackendClient.java REST client for the new system (FIG_BACKEND_URL, SAMPLE_USER_PASSWORD)
+  rules/FetchRules.java runs the rule scenarios in Moodle and saves snapshots/rules/<module>.json
 src/test/java/...       tests of the helper with fake data (no Moodle needed)
   advising/PrerequisiteGoldenMasterTest.java   #13: prerequisite check, Moodle vs new system
-run-prerequisite-golden-master.sh            runs #13 in one command
+  rules/<Module>RulesGoldenMasterTest.java     the preserved rules of one module, Moodle vs new system (section 5)
+  rules/BugFixGoldenMasterTest.java            MDL-85503 and MDL-87490: the bug in Moodle, the fix in the new system
+moodle/                 the Moodle side of the rule scenarios (PHP, runs inside the Moodle container)
+run-all.sh              every golden master test in one command, and the summary
+run-prerequisite-golden-master.sh            only #13 (calls run-all.sh)
+summary.sh              target/golden-master/summary.md from the reports
 snapshots/              expected results saved from Moodle 5.3.1 + the sample data of infra/
 ```
 
@@ -89,7 +95,7 @@ when not allowed (mapping: [advising SRS](../../docs/srs/modules/advising.md#pre
 
 One command (Java 21 and Docker; Windows: Git Bash or WSL):
 ```bash
-./run-prerequisite-golden-master.sh
+./run-prerequisite-golden-master.sh      # only #13; ./run-all.sh runs every golden master test
 ```
 It starts a throwaway PostgreSQL 17 in Docker, builds and starts the backend on port 18080 with the sample data, runs the test,
 prints the table below and stops everything again. With your own PostgreSQL, set `POSTGRES_HOST`, `POSTGRES_PORT`,
@@ -120,3 +126,68 @@ Limits:
   boundary cases are the ones in the SRS: failed below the pass grade, and submitted but not graded.
 - The reason field (`PREREQUISITES_COMPLETED`, ...) exists only in the new system and is shown, not compared.
 - Intentional difference (REQ-ADV-08): Moodle still lets student3 enrol in CS201; the new system says no.
+
+## 5. Every preserved rule and the two bug fixes
+`./run-all.sh` runs everything above and, for each of the 44 preserved rules of the SRS (identity, course and enrolment,
+grading, advising, assignment, files), four scenarios: **normal**, **boundary**, **invalid** and **unauthorized**. The same
+scenario runs in Moodle 5.3.1 and in the new system, and the outcomes must be equal. Result on 2026-11-28:
+
+| Module | Scenarios | Same as Moodle |
+|---|---:|---:|
+| Identity (REQ-IDN-01..07) | 28 | 28 |
+| Course and enrolment (REQ-CRS-01..08) | 32 | 32 |
+| Grading (REQ-GRD-01..08) | 32 | 32 |
+| Advising (REQ-ADV-01..08) | 32 | 32 |
+| Assignment (REQ-ASG-01..07) | 28 | 28 |
+| Files (REQ-FIL-01..06) | 24 | 24 |
+| Bug fixes (MDL-85503, MDL-87490) | 2 | 0, both fixed on purpose |
+| #13 prerequisite check | 5 | 5 |
+
+The report of each module is `target/golden-master/rules-<module>.md` (scenario, Moodle's outcome, the new system's
+outcome, SAME or DIFF); `target/golden-master/summary.md` puts them together, and CI shows it in the job summary.
+
+Every preserved rule of the module's SRS file must have the four kinds; a test fails if one is missing on either side.
+A refusal counts only when it is 401/403 or a 4xx with the new system's error code, so a crash cannot pass as "refused".
+
+**How a scenario works.** The Moodle side is a PHP closure in `moodle/<module>.php`. It sets up its own users, courses and
+activities with Moodle's data generator, acts through Moodle's own functions (web service functions where a user acts,
+`has_capability()`, the assignment and gradebook classes) and returns a small outcome such as `{"allowed": false}`.
+`moodle/run.php` runs each closure in a database transaction that is rolled back, so the sample data is never changed. The
+new system's side, in `rules/<Module>RulesGoldenMasterTest`, does the same through the REST API with its own uniquely named
+users and courses, and returns the same kind of outcome. Neither side returns ids or times. Where Moodle's defaults differ
+from the new system's documented settings (lockout, password policy, the grade limits, the site upload limit), the Moodle
+scenario sets Moodle like the new system first, so the rule is compared and not the setting.
+
+**Bug fixes.** `moodle/bugfixes.php` shows each bug in Moodle; `BugFixGoldenMasterTest` checks that Moodle's snapshot still
+shows it and that the new system gives the fixed result instead (FIXED). MDL-85503 needs "browse all courses" off, so
+`run-all.sh` restarts the backend with `FIG_COURSE_BROWSE_ALL_COURSES=false` for this test only; plain `./mvnw test` leaves it
+out.
+
+**Refresh the Moodle side** after a change to `moodle/` or to the sample data (Moodle running, from `tests/golden-master/`):
+```bash
+./mvnw -q compile exec:java -Dexec.mainClass=com.figlms.goldenmaster.rules.FetchRules                 # all modules
+./mvnw -q compile exec:java -Dexec.mainClass=com.figlms.goldenmaster.rules.FetchRules -Dexec.args=files
+```
+The scenario files are mounted read-only into the Moodle container at `/opt/fig/golden` (`infra/docker-compose.yml`); if the
+stack ran before this folder existed, start it again once with `docker compose -f infra/docker-compose.yml up -d`.
+`FIG_DEBUG=1` in the container prints the message of every exception a scenario throws.
+
+**Against a backend you started yourself:** set `FIG_BACKEND_URL` and `SAMPLE_USER_PASSWORD` as in section 4. The files
+rules also read the new system's database and files folder (the content hash, the unique name constraint, whether a
+content is still on disk), so they need the backend's `POSTGRES_*` settings and `FIG_FILES_ROOT`.
+
+**Limits and stand-ins**
+- Neither system's clock can be set from outside, so dates are an hour or a day before or after now.
+- The new system has no guest account and no site front page: CRS-05 invalid enrols into an unknown course on both
+  sides instead of the front page, and CRS-08 unauthorized uses a caller who is not logged in, where Moodle uses the guest.
+- The new system has no folders inside a file area, so FIL-04 unauthorized compares the number of files and the cleaned
+  name; the Moodle side also fails if the file left the top folder of the submission.
+- FIL-03 unauthorized: Moodle has no call that names another student's file, so its side asks whether the student may
+  edit the other submission; the new system's side tries to remove the other student's file by its id.
+- Moodle's default install forces "keep highest" in the gradebook (`grade_keephigh_flag`); the grading scenarios turn the
+  forcing off, as the new system lets the category decide (REQ-GRD-04).
+
+**Found by these tests and fixed in this change:** the grade report answered 500 for a course without a grade book yet
+(it created the root category inside a read-only transaction), and a non-editing teacher could edit grades
+(`moodle/grade:edit` belongs only to editing teachers and managers in Moodle). The tests also needed one new endpoint,
+`GET /api/course/courses/{shortname}/enrolment-methods`, to read which enrolment methods a new course has.

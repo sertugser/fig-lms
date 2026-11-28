@@ -45,6 +45,10 @@ class EnrolmentService {
     record EnrolmentView(EnrolmentMethod method, String status, Instant timeStart, Instant timeEnd, boolean active) {
     }
 
+    /** One enrolment method of a course, as Moodle's "Enrolment methods" page lists it (without the enrolment key). */
+    record MethodView(EnrolmentMethod method, boolean enabled, Role defaultRole) {
+    }
+
     private final CourseRepository repository;
     private final AccessControl access;
     private final UserDirectory users;
@@ -109,6 +113,15 @@ class EnrolmentService {
         Instant end = method.enrolPeriodSeconds() != null && method.enrolPeriodSeconds() > 0
                 ? now.plus(Duration.ofSeconds(method.enrolPeriodSeconds())) : null;
         return enrolThrough(method, course, user, method.defaultRole(), now, end, user.id());
+    }
+
+    /** The course's enrolment methods (REQ-CRS-03): staff who may change the course ({@code moodle/course:update}). */
+    List<MethodView> methods(String caller, String shortname) {
+        CourseSummary course = requireCourse(shortname);
+        access.require(caller, course.id(), Capability.COURSE_UPDATE);
+        return repository.methods(course.id()).stream()
+                .map(m -> new MethodView(m.method(), m.enabled(), m.defaultRole()))
+                .toList();
     }
 
     /** Self enrolment settings ({@code enrol/self:config}). The method is created disabled with every new course. */
