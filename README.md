@@ -50,6 +50,8 @@ Accounts are stored in the database. The sample users (`student1`..`student5`, `
 curl -u student3:$SAMPLE_USER_PASSWORD "http://localhost:8080/api/advising/prerequisite-check?student=student3&course=CS201"
 # {"student":"student3","course":"CS201","allowed":false,"reason":"PREREQUISITES_MISSING","missingPrerequisites":["CS101"]}
 curl -u student1:$SAMPLE_USER_PASSWORD http://localhost:8080/api/grading/courses/CS101/users/student1
+curl -u student3:$SAMPLE_USER_PASSWORD http://localhost:8080/api/planning/students/student3/plan
+# CS101 in 2027-SPRING, CS201 in 2027-FALL, ... (study planner, ADR-0003)
 ```
 The endpoints of each module are listed in its controller (`*Controller.java`, class comment). Errors always have the body `{"error": CODE, "message": text}`.
 

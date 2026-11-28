@@ -40,7 +40,7 @@ Moodle bugs fixed in the new system: MDL-87490 (assignments), MDL-85503 (course 
 ### 1.4 References
 - ISO/IEC/IEEE 29148:2018, Systems and software engineering — Life cycle processes — Requirements engineering
 - Moodle 5.3.1 source, tag `v5.3.1`: https://github.com/moodle/moodle/tree/v5.3.1
-- [ADR-0001](../adr/0001-language-and-architecture.md), [ADR-0002](../adr/0002-module-dependencies-and-files.md), [CONTRIBUTING.md](../../CONTRIBUTING.md), [AI usage log rules](../ai-log/README.md)
+- [ADR-0001](../adr/0001-language-and-architecture.md), [ADR-0002](../adr/0002-module-dependencies-and-files.md), [ADR-0003](../adr/0003-study-planner-timefold.md), [CONTRIBUTING.md](../../CONTRIBUTING.md), [AI usage log rules](../ai-log/README.md)
 
 ## 2. Overall description
 

@@ -7,7 +7,7 @@ Every requirement from [SRS.md](SRS.md) with the issue that defines it, the code
 - **Test:** test class (backend) or golden master test (`tests/golden-master/`). For preserved rules, the module's `verify_rules.php` shows the Moodle side.
 - An empty cell means: not done yet.
 
-Status on 2026-11-27: requirements written for six modules (49 requirements); identity, course, advising, assignment, grading and files are implemented (core modules PR). The study planner is next.
+Status on 2026-11-28: 61 requirements. Identity, course, advising, assignment, grading and files are implemented (core modules PR); advisor approval, the credit limit and the study planner are implemented (study planner PR).
 
 ## Identity & access
 
@@ -49,6 +49,8 @@ Status on 2026-11-27: requirements written for six modules (49 requirements); id
 | REQ-ADV-07 | preserved | #4 | `advising.internal.AvailabilityEvaluator` (`moodle/course:ignoreavailabilityrestrictions`) | `AvailabilityAndCompletionTest`, `AssignmentFlowTest` |
 | REQ-ADV-08 | preserved | #4 | `advising.internal.CompletionTracker` (course criterion); the new enrolment check is `PrerequisiteEnrolmentRule` (REQ-ADV-09) | `AvailabilityAndCompletionTest`, `CourseEnrolmentTest` |
 | REQ-ADV-09 | new | #4, #6 | `advising.api.PrerequisiteService`, `advising.internal.PrerequisiteController` | `PrerequisiteServiceTest`, `PrerequisiteControllerTest`, `AssignmentFlowTest`; golden master `PrerequisiteGoldenMasterTest` (#13) |
+| REQ-ADV-10 | new | | `advising.internal.ApprovalService`, `ApprovalController`, `ApprovalEnrolmentRule` | `ApprovalAndCreditTest` |
+| REQ-ADV-11 | new | | `advising.api.CreditPolicy`, `advising.internal.CreditLimitEnrolmentRule` | `ApprovalAndCreditTest`, `StudyPlannerCreditLimitTest` |
 
 ## Assignments
 
@@ -92,7 +94,16 @@ Status on 2026-11-27: requirements written for six modules (49 requirements); id
 
 | Requirement | Type | Issue | Code | Test |
 |---|---|---|---|---|
-| (none yet) | | | | |
+| REQ-PLN-01 | new | | `planning.internal.StudyPlanner.plan`, `PlanningController` | `StudyPlannerTest` |
+| REQ-PLN-02 | new | | `planning.internal.StudyPlanConstraints.prerequisitesFirst` | `StudyPlannerTest` |
+| REQ-PLN-03 | new | | `planning.internal.StudyPlanConstraints.termCreditLimit`, `advising.api.CreditPolicy` | `StudyPlannerTest`, `StudyPlannerCreditLimitTest` |
+| REQ-PLN-04 | new | | `planning.internal.StudyPlanConstraints.offeredTerm`, `Term.firstAfter` | `StudyPlannerTest` |
+| REQ-PLN-05 | new | | `planning.internal.StudyPlanConstraints.everyCoursePlanned`, `StudyPlanner.explain` | `StudyPlannerTest`, `StudyPlannerCreditLimitTest` |
+| REQ-PLN-06 | new | | `planning.internal.StudyPlanConstraints.preferredCredits`, `StudyPlanner.setPreferences` | `StudyPlannerTest` |
+| REQ-PLN-07 | new | | `planning.internal.StudyPlanConstraints.spreadHardCourses` | `StudyPlannerTest` |
+| REQ-PLN-08 | new | | `planning.internal.StudyPlanConstraints.finishEarly` | `StudyPlannerTest` |
+| REQ-PLN-09 | new | | `planning.internal.StudyPlanner` (solver configuration) | `StudyPlannerTest` |
+| REQ-PLN-10 | new | | `planning.internal.StudyPlanner.requireMayRead`, `advising.api.AdvisorDirectory` | `StudyPlannerTest` |
 
 ## Non-functional
 

@@ -39,7 +39,7 @@ identity  <- course <- grading <- advising <- assignment
    ^           ^         ^          ^           |
    |           +---------+----------+-----------+
    +--- files <------------------------------- -+
-planning (empty so far)
+planning -> advising, identity (added by ADR-0003)
 ```
 
 * `identity` depends on nothing. `course` uses `identity`. `grading` uses `course` and `identity`. `advising` uses `course`, `grading` and `identity`. `files` uses `identity`. `assignment` uses all of them.

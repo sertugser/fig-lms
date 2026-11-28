@@ -20,6 +20,8 @@
   <properties>
     <java.version>21</java.version>
     <spring-modulith.version>1.4.14</spring-modulith.version>
+    <!-- 1.x is the line built for Spring Boot 3.5; 2.x needs Spring Boot 4 (ADR-0003). -->
+    <timefold-solver.version>1.35.0</timefold-solver.version>
   </properties>
 
   <dependencyManagement>
@@ -28,6 +30,13 @@
         <groupId>org.springframework.modulith</groupId>
         <artifactId>spring-modulith-bom</artifactId>
         <version>${spring-modulith.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>ai.timefold.solver</groupId>
+        <artifactId>timefold-solver-bom</artifactId>
+        <version>${timefold-solver.version}</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>
@@ -54,6 +63,11 @@
     <dependency>
       <groupId>org.springframework.modulith</groupId>
       <artifactId>spring-modulith-starter-core</artifactId>
+    </dependency>
+    <!-- Study planner (planning module, ADR-0003): hard and soft constraints. -->
+    <dependency>
+      <groupId>ai.timefold.solver</groupId>
+      <artifactId>timefold-solver-core</artifactId>
     </dependency>
     <dependency>
       <groupId>org.flywaydb</groupId>
@@ -82,6 +96,11 @@
     <dependency>
       <groupId>org.springframework.security</groupId>
       <artifactId>spring-security-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>ai.timefold.solver</groupId>
+      <artifactId>timefold-solver-test</artifactId>
       <scope>test</scope>
     </dependency>
     <dependency>
