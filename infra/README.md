@@ -6,7 +6,7 @@ One command starts a Moodle 5.3.1 that everyone on the team uses for bug reprodu
 | Service | What it is | Port |
 |---|---|---|
 | `moodle` | Moodle 5.3.1 (tag `v5.3.1`) on PHP 8.3 + Apache, image `moodlehq/moodle-php-apache:8.3` | `8000` → 80 |
-| `moodle-db` | PostgreSQL 17 | not published |
+| `moodle-db` | PostgreSQL 17 | `127.0.0.1:55434` → 5432 (this machine only, for the [data migration](migration/README.md)) |
 | `moodle-cron` | Same image, runs `admin/cli/cron.php` every 60 s | - |
 
 On the first start, the `moodle` container installs Moodle (`admin/cli/install_database.php`). On every start it runs [`moodle/fig-ws-setup.php`](moodle/fig-ws-setup.php), which turns on web services and REST and makes sure the REST token exists. Moodle data lives in the Docker volumes `moodle-db` and `moodledata`.
@@ -42,6 +42,9 @@ Running it again does nothing (it checks for category `FIG-ENG`).
 | Completion | student1 and student2 completed CS101. student3 did not, yet is enrolled in CS201, because Moodle does not block enrolment on prerequisites ([MDL-22648](https://moodle.atlassian.net/browse/MDL-22648)). |
 
 All sample users have the password `SAMPLE_USER_PASSWORD` from `infra/.env`.
+
+## Data migration
+[`migration/`](migration/README.md) copies this Moodle's data (users, courses, enrolments, grades, assignments, completion) into the new system's database and checks the result row by row. One command does the whole check against the running Moodle: `./infra/migration/verify.sh`.
 
 ## REST API token
 Web services, the REST protocol and an external service **`fig_golden_master`** are set up automatically. The service holds only read functions: courses, categories, enrolments, users, completion, assignments and grades. The full list is in [`moodle/fig-ws-setup.php`](moodle/fig-ws-setup.php).
