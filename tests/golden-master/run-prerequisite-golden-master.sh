@@ -6,8 +6,10 @@
 #
 # 1. Starts a throwaway PostgreSQL 17 in Docker (container fig-golden-master-db, port 55432), unless POSTGRES_HOST is set.
 # 2. Builds the backend and starts it on port 18080 with the sample data (Flyway).
-# 3. Runs PrerequisiteGoldenMasterTest: Moodle live if it runs and MOODLE_WS_TOKEN is set, otherwise the saved snapshots.
-# 4. Stops the backend and the database again, and prints the comparison table.
+# 3. With FIG_MIGRATE_FROM_MOODLE=1 (infra/migration/verify.sh sets it): migrates the data of the running Moodle into
+#    that database, checks that a second run changes nothing, and compares every migrated row with Moodle.
+# 4. Runs PrerequisiteGoldenMasterTest: Moodle live if it runs and MOODLE_WS_TOKEN is set, otherwise the saved snapshots.
+# 5. Stops the backend and the database again, and prints the comparison table.
 #
 # Needs Java 21 and, without POSTGRES_HOST, Docker. Windows: run it in Git Bash or WSL.
 set -euo pipefail
@@ -58,6 +60,18 @@ for _ in $(seq 1 90); do
     fi
     sleep 1
 done
+
+if [[ "${FIG_MIGRATE_FROM_MOODLE:-}" == "1" ]]; then
+    migration="$root/infra/migration"
+    echo "Migrating the Moodle data into the new system..."
+    "$migration/migrate.sh"
+    echo "Running the migration again (must change nothing)..."
+    "$migration/migrate.sh" --expect-no-changes
+    echo "Comparing every migrated row with Moodle..."
+    mkdir -p "$here/target/golden-master"
+    (cd "$migration" && ./mvnw -B -q compile exec:java -Dexec.mainClass=com.figlms.migration.Verify) \
+        | tee "$here/target/golden-master/migration.md"
+fi
 
 cd "$here"
 if [[ "${1:-}" == "--all" ]]; then

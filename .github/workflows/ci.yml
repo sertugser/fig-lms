@@ -21,6 +21,22 @@ jobs:
       # Build, unit tests and the module boundary check (ModularityTest runs ApplicationModules.verify()).
       - run: ./mvnw -B verify
 
+  migration:
+    # Data migration (infra/migration): migrates the Moodle sample data into a database built by the backend's
+    # Flyway scripts and checks the result (H2, no Moodle needed).
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: infra/migration
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - run: ./mvnw -B verify
+
   golden-master:
     # Golden master tests: the helper tests, then #13 against the running backend and the saved Moodle snapshots.
     runs-on: ubuntu-latest
