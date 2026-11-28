@@ -1,6 +1,6 @@
-# Performance KPIs: Moodle baseline
+# Performance KPIs: Moodle baseline and new system
 
-Baseline response times of Moodle 5.3.1 (`v5.3.1`) for the pages and calls our modules replace. At the end of the project, the new system is measured with the same script, on the same machine and with the same data, and compared against these numbers.
+Baseline response times of Moodle 5.3.1 (`v5.3.1`) for the pages and calls our modules replace, and the new system measured against Moodle on the same machine, on the same day and with the same data ([section below](#new-system-and-moodle-on-the-same-machine-2026-11-28)).
 
 ## Results
 
@@ -17,6 +17,35 @@ Each KPI was measured in 3 runs. Baseline runs (PERF-01…05): one user, 5 warm-
 
 - **Errors:** 0% in every run. Every response was HTTP 200, was not redirected to the login page, and contained the expected content.
 - **Load (PERF-06):** about 1,080 course page requests per run (17.8–18.0 per second). Under 20 concurrent users, the median is about 2× and the p95 about 4× the single-user value (37.6 → 80.3 ms median, 40.4 → 158.5 ms p95).
+
+## New system and Moodle on the same machine (2026-11-28)
+
+The rule behind the targets is that the new system must not be slower than Moodle on the same machine and with the same data. Both systems were measured on one machine on the same day, alternating in three rounds (Moodle baseline, new system baseline, Moodle load, new system load) with [`performance/run-both.sh`](performance/run-both.sh). Moodle used the unchanged [`moodle-perf.js`](performance/moodle-perf.js), the new system [`fig-perf.js`](performance/fig-perf.js) with the same KPIs, users, sample sizes and load. The table is produced by [`performance/compare.py`](performance/compare.py); raw results are in [`performance/results/2026-11-28/`](performance/results/2026-11-28/).
+
+| KPI | What | Runs | Moodle median (ms) | Moodle p95 (ms) | New median (ms) | New p95 (ms) | New p95 ≤ Moodle p95 |
+|---|---|---:|---:|---:|---:|---:|---|
+| PERF-01 | Login (POST + redirect to dashboard) | 3 + 3 | 198.0 | 240.8 | **86.8** | **99.9** | yes |
+| PERF-02 | Course page (CS101, student) | 3 + 3 | 87.3 | 112.0 | **10.8** | **13.7** | yes |
+| PERF-03 | Assignment page (submission status, student) | 3 + 3 | 129.9 | 150.8 | **15.8** | **22.1** | yes |
+| PERF-04 | Gradebook (grader report, teacher) | 3 + 3 | 124.5 | 141.7 | **14.9** | **18.3** | yes |
+| PERF-05 | REST core_course_get_courses | 3 + 3 | 34.6 | 41.5 | **2.4** | **3.2** | yes |
+| PERF-06 | Course page, 20 concurrent users | 3 + 3 | 105.3 | 150.8 | **12.4** | **21.5** | yes |
+
+- **The new system meets every target** on this machine: its p95 is below Moodle's for all six KPIs, with 0% errors in every run (all checks passed: HTTP 200 and the expected content). Under load (PERF-06) it served about 1,180 course pages per run (19.5/s; the 1 s think time sets the rate) with a p95 of 21.5 ms, against Moodle's 150.8 ms.
+- **Login (PERF-01)** is the closest result (99.9 ms against 240.8 ms p95). Most of it is the password hash check (bcrypt), which is slow on purpose.
+- **What a page is.** A Moodle page is one HTML response. A screen of the new system is static files, which the browser caches after the first visit, plus the API calls the screen makes; `fig-perf.js` times those calls as `frontend/src/pages/*.tsx` makes them (calls made one after another add up, calls made at the same time count with the slower one). For example the course page is `/api/course/courses/CS101` and `/access` together, then the assignment list. All calls go through the `fig-frontend` nginx, as in the browser. Browser rendering is not included for either system.
+- **PERF-05** in the new system is the category view as administrator (`GET /api/course/categories`, which lists every course), with a session instead of Moodle's web service token.
+- The start-up probe `GET /api/identity/me` without a session answers 401 on purpose; `fig-perf.js` tells k6 that this answer is expected, so it does not count as a failed request.
+
+| | |
+|---|---|
+| Machine | Cloud Linux container, Intel Xeon @ 2.10 GHz, 4 vCPUs, 15 GB RAM, Linux 6.18 |
+| Docker | Docker 29.9.3 |
+| Moodle | 5.3.1 with the sample data, as in the baseline (`infra/docker-compose.yml`), PHP 8.3.37, PostgreSQL 17.12, cron running |
+| New system | `infra/docker-compose.yml` services `fig-db` (PostgreSQL 17.12), `fig-backend` (Java 21.0.13, Spring Boot 3.5), `fig-frontend` (nginx 1.27) with the same sample data |
+| Load tool | k6 v2.4.0 on the same machine |
+
+This machine is slower than the MacBook of the baseline (for one user Moodle's p95 is 2.1 to 2.8 times higher here; under load it is about the same), so only numbers measured on the same machine are compared. The baseline table above stays as it was measured.
 
 ## KPIs
 
@@ -50,6 +79,10 @@ for r in 1 2 3; do
   k6 run -q -e MODE=load     -e RUN=$r docs/kpi/performance/moodle-perf.js; sleep 10
 done
 python3 docs/kpi/performance/summarize.py
+```
+Both systems on the same machine (Moodle on port 8000 and the new system on 8081, both with the sample data; about 30 minutes):
+```bash
+./docs/kpi/performance/run-both.sh docs/kpi/performance/results/$(date +%F)
 ```
 One full round takes about 4 minutes. Results go to `docs/kpi/performance/results/<mode>-run<N>.json`.
 

@@ -1,0 +1,36 @@
+{
+  "mode": "load",
+  "run": "3",
+  "finished": "2026-11-28T20:17:38.156Z",
+  "base_url": "http://localhost:8000",
+  "metrics": {
+    "perf_login": null,
+    "perf_course_page": null,
+    "perf_assign_page": null,
+    "perf_gradebook": null,
+    "perf_rest_get_courses": null,
+    "perf_load_course_page": {
+      "count": 1060,
+      "min": 69.02199,
+      "med": 105.332633,
+      "avg": 112.00860324811336,
+      "p(90)": 145.7487996,
+      "p(95)": 167.1212887,
+      "max": 299.744414
+    },
+    "perf_load_requests": {
+      "count": 1060,
+      "rate": 17.348787722712057
+    },
+    "perf_errors": {
+      "rate": 0,
+      "passes": 0,
+      "fails": 1080
+    },
+    "http_req_failed": {
+      "rate": 0,
+      "passes": 0,
+      "fails": 1141
+    }
+  }
+}

@@ -91,14 +91,7 @@ class EnrolmentService {
         if (repository.enrolment(method.id(), user.id()).isPresent() || !method.enabled() || !method.allowNew()) {
             throw inactive();
         }
-        if (method.enrolStart() != null && method.enrolStart().isAfter(now)) {
-            throw ApiException.invalid("ENROLMENT_NOT_STARTED",
-                    "You cannot enrol yet; enrolment starts on " + DateTimeFormatter.ISO_INSTANT.format(method.enrolStart()));
-        }
-        if (method.enrolEnd() != null && method.enrolEnd().isBefore(now)) {
-            throw ApiException.invalid("ENROLMENT_ENDED", "You cannot enrol any more, since enrolment ended on "
-                    + DateTimeFormatter.ISO_INSTANT.format(method.enrolEnd()));
-        }
+        requireEnrolmentOpen(method, now);
         // The limit counts every user of the method, suspended ones too (Moodle behaviour, see course.md).
         if (method.maxEnrolled() > 0 && repository.countEnrolments(method.id()) >= method.maxEnrolled()) {
             throw ApiException.conflict("MAX_ENROLLED", "Maximum number of users allowed to self-enrol was already reached.");
@@ -110,9 +103,25 @@ class EnrolmentService {
                 && !Objects.equals(method.enrolmentKey(), key)) {
             throw ApiException.invalid("WRONG_ENROLMENT_KEY", "Incorrect enrolment key, please try again");
         }
-        Instant end = method.enrolPeriodSeconds() != null && method.enrolPeriodSeconds() > 0
+        return enrolThrough(method, course, user, method.defaultRole(), now, periodEnd(method, now), user.id());
+    }
+
+    /** The method's enrolment window: enrolStart and enrolEnd. */
+    private static void requireEnrolmentOpen(CourseRepository.MethodRow method, Instant now) {
+        if (method.enrolStart() != null && method.enrolStart().isAfter(now)) {
+            throw ApiException.invalid("ENROLMENT_NOT_STARTED",
+                    "You cannot enrol yet; enrolment starts on " + DateTimeFormatter.ISO_INSTANT.format(method.enrolStart()));
+        }
+        if (method.enrolEnd() != null && method.enrolEnd().isBefore(now)) {
+            throw ApiException.invalid("ENROLMENT_ENDED", "You cannot enrol any more, since enrolment ended on "
+                    + DateTimeFormatter.ISO_INSTANT.format(method.enrolEnd()));
+        }
+    }
+
+    /** The end of a new enrolment: the method's enrolment duration from now, or none. */
+    private static Instant periodEnd(CourseRepository.MethodRow method, Instant now) {
+        return method.enrolPeriodSeconds() != null && method.enrolPeriodSeconds() > 0
                 ? now.plus(Duration.ofSeconds(method.enrolPeriodSeconds())) : null;
-        return enrolThrough(method, course, user, method.defaultRole(), now, end, user.id());
     }
 
     /** The course's enrolment methods (REQ-CRS-03): staff who may change the course ({@code moodle/course:update}). */

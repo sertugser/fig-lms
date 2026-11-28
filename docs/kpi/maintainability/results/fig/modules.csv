@@ -1,0 +1,9 @@
+module,src_files,src_lines,test_files,test_lines,test_to_code_ratio,functions,ccn_mean,ccn_median,ccn_max,functions_over_limit,pct_over_limit,executable_lines,covered_lines,line_coverage_pct
+identity,18,622,2,171,0.275,66,1.64,1.0,7,0,0.0,275,245,89.1
+course,17,1027,3,410,0.399,110,2.17,1.0,14,2,1.8,478,451,94.4
+advising,28,1310,5,644,0.492,118,2.63,1.0,13,3,2.5,618,576,93.2
+assignment,14,1144,2,485,0.424,108,2.38,1.0,13,3,2.8,587,507,86.4
+grading,12,684,2,213,0.311,70,2.2,1.0,13,2,2.9,347,320,92.2
+planning,12,503,3,308,0.612,50,1.84,1.0,11,1,2.0,248,234,94.4
+files,12,363,2,124,0.342,32,2,1.0,8,0,0.0,145,123,84.8
+frontend,16,1449,2,177,0.122,139,2.14,1,11,1,0.7,,,
