@@ -2,7 +2,7 @@
 
 The same user flows on both systems under load, with [k6](https://grafana.com/docs/k6/) (used here: 2.4.0) and the same test users.
 
-**Status:** written without running systems. Nothing here has been run against Moodle or the new system yet.
+**Status:** tried against both systems on 2026-11-30 with 2 users for 20 s (login, grade: no errors); k6 also carried the background load of the browser tests. The full run at 20, 50 and 100 users has not finished yet.
 
 ## Run
 Needs Docker, Python 3 and k6 (`winget install -e --id GrafanaLabs.k6`).
@@ -35,7 +35,7 @@ Results go to `tests/load/results/<time>/summary.md`, with one JSON file per run
 ## Real browser users (`ui/`)
 [Artillery](https://www.artillery.io/docs/reference/engines/playwright) (2.0.34) starts Chrome users that type, click and wait on the screens like a person. Flows: `login`, `grade`, `enrol`, in [`ui/flows.js`](ui/flows.js).
 
-**Status:** run only against fake pages. The selectors for the new system come from its source code; the Moodle selectors are not checked against a running Moodle.
+**Status:** run against both systems on 2026-11-30; numbers in [docs/kpi/performance/side-by-side-2026-11-30](../../docs/kpi/performance/side-by-side-2026-11-30/README.md).
 
 Needs Node 22.18 or newer. `npm ci` also downloads Chromium.
 ```bash
@@ -53,8 +53,27 @@ python tests/load/ui/run_ui.py test --background 50,100      # 3. C: the same wi
 - The browsers, k6 and both systems share one machine. Raise the number of users step by step: when the times of both systems grow together, the machine is the limit, not the systems.
 - `seed` also turns off Moodle's guided tours, which would cover the pages of new users.
 
+## JMeter (`jmeter/`)
+**Status:** plans and runner written, never run against the systems.
+
+The `login` and `grade` flows again with [Apache JMeter](https://jmeter.apache.org/) 5.6.3 (needs Java and
+`JMETER_HOME`). [`jmeter/moodle.jmx`](jmeter/moodle.jmx) and [`jmeter/fig.jmx`](jmeter/fig.jmx) open in the JMeter window.
+```bash
+python tests/load/jmeter/run_jmeter.py --flows login --vus 2 --duration 20   # short trial first
+python tests/load/jmeter/run_jmeter.py                                       # 20, 50 and 100 users: about 25 minutes
+```
+
+## Module recordings
+**Status:** written, never run. One example video each of assignment (with file upload), advising (prerequisite) and
+planning; login, enrolment and grades come from `run_ui.py record`.
+```bash
+node tests/load/ui/record_modules.js tests/load/results/modules   # changes the sample data: ./reset.sh afterwards
+```
+
 ## Tests of the runners
 ```bash
 python -m unittest discover -s tests/load -p "test_*.py"
 python -m unittest discover -s tests/load/ui -p "test_*.py"
+python -m unittest discover -s tests/load/jmeter -p "test_*.py"
+node --test tests/load/ui/test_flows.js
 ```

@@ -35,3 +35,6 @@ backend/data/
 # File contents of a locally started backend (fig.files.root default)
 data/files/
 infra/.demo/
+
+# Raw output of the load and browser tests (tests/load)
+tests/load/results/

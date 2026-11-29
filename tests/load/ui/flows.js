@@ -28,6 +28,7 @@ async function type(field, text) {
 
 /** Clicks, then waits until the result shows. */
 async function wait(test, name, click, result) {
+  if (await result.isVisible()) throw new Error(`${name}: the result is on the screen before the click`);
   await test.step(name, async () => {
     await click.click();
     await result.waitFor({ state: 'visible' });
@@ -84,10 +85,18 @@ async function fig_enrol(page, vu, events, test) {
 }
 
 // ---- Moodle ---------------------------------------------------------------------------------------------------
-// Not run against a running Moodle yet: check these selectors with the first recording.
+
+const dashboard = (page) => page.getByRole('menuitem', { name: 'Dashboard' });
+// The course list of the dashboard.
+const myCourse = (page, name) => page.locator('[data-region="myoverview"]').getByRole('link', { name }).first();
+// The tab of a course page; the entry of the closed user menu with the same name is hidden.
+const gradesTab = (page) => page.getByRole('menuitem', { name: 'Grades' });
 
 async function moodleSignIn(page, test, user) {
   await page.goto('/login/index.php');
+  // Moodle's scripts replace the password field after the page shows: what is typed before that is lost.
+  await page.waitForFunction(() => window.M?.util?.pending_js?.length === 0);
+  await page.locator('#username').fill(''); // filled in with the last username after a log out
   await type(page.locator('#username'), user);
   await type(page.locator('#password'), PASSWORD);
   await wait(test, 'login', page.locator('#loginbtn'), page.locator('#user-menu-toggle'));
@@ -101,7 +110,7 @@ async function moodle_login(page, vu, events, test) {
     // Log out through the user menu, as a user does.
     await page.locator('#user-menu-toggle').click();
     await page.getByRole('menuitem', { name: 'Log out' }).click();
-    await page.getByRole('link', { name: 'Log in' }).first().waitFor();
+    await page.locator('#loginbtn').waitFor();
   }
 }
 
@@ -109,20 +118,21 @@ async function moodle_grade(page, vu, events, test) {
   await moodleSignIn(page, test, nextUser());
   for (let i = 0; i < ITERATIONS; i++) {
     await think(page);
-    await page.goto('/my/courses.php');
-    await wait(test, 'open_course', page.getByRole('link', { name: COURSE }).first(),
-      page.getByRole('link', { name: 'Grades' }).first());
+    await wait(test, 'open_course', myCourse(page, COURSE), gradesTab(page));
     await think(page);
-    await wait(test, 'open_grades', page.getByRole('link', { name: 'Grades' }).first(),
-      page.getByRole('table').getByText('Assignment 1').first());
+    await wait(test, 'open_grades', gradesTab(page), page.getByRole('table').getByText('Assignment 1').first());
+    await think(page);
+    await dashboard(page).click();
   }
 }
 
 async function moodle_enrol(page, vu, events, test) {
   await moodleSignIn(page, test, nextUser());
   await think(page);
+  // Moodle lists only the categories first: reaching the course takes a second click, which is part of this step.
   await test.step('open_catalogue', async () => {
     await page.goto('/course/index.php');
+    await page.getByRole('link', { name: 'Engineering' }).click();
     await page.getByRole('link', { name: ENROL_COURSE }).first().waitFor();
   });
   await think(page);
@@ -132,10 +142,11 @@ async function moodle_enrol(page, vu, events, test) {
   await wait(test, 'enrol', page.getByRole('button', { name: 'Enrol me' }),
     page.getByText('You are enrolled in the course'));
   await think(page);
-  await test.step('see_my_course', async () => {
-    await page.goto('/my/courses.php');
-    await page.getByRole('link', { name: ENROL_COURSE }).first().waitFor();
-  });
+  await wait(test, 'see_my_course', dashboard(page), myCourse(page, ENROL_COURSE));
 }
 
-module.exports = { fig_login, fig_grade, fig_enrol, moodle_login, moodle_grade, moodle_enrol };
+module.exports = {
+  fig_login, fig_grade, fig_enrol, moodle_login, moodle_grade, moodle_enrol,
+  figSignIn, moodleSignIn, // record_modules.js
+  wait, // test_flows.js
+};
