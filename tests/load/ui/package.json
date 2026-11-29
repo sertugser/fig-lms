@@ -1,0 +1,11 @@
+{
+  "name": "fig-lms-load-ui",
+  "private": true,
+  "description": "Real browser scenarios for Moodle and the new system (Artillery + Playwright)",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "devDependencies": {
+    "artillery": "2.0.34"
+  }
+}

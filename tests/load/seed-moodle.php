@@ -52,4 +52,8 @@ if (!$selfinstance) {
     $DB->set_field('enrol', 'customint6', 1, ['id' => $selfinstance->id]);
 }
 
+// The guided tours open over the pages of every new user and would block the browser tests (./reset.sh restores them).
+$DB->set_field('tool_usertours_tours', 'enabled', 0);
+purge_all_caches();
+
 echo "Moodle: $created test user(s) created, $count enrolled in CS101 (id {$cs101->id}), self enrolment in MATH101 on.\n";

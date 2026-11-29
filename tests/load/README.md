@@ -32,7 +32,29 @@ Results go to `tests/load/results/<time>/summary.md`, with one JSON file per run
 - k6 runs on the same machine as the systems and uses its CPU. Compare only runs of the same machine and day, with nothing else busy.
 - Run these against your own local systems only.
 
-## Tests of the runner
+## Real browser users (`ui/`)
+[Artillery](https://www.artillery.io/docs/reference/engines/playwright) (2.0.34) starts Chrome users that type, click and wait on the screens like a person. Flows: `login`, `grade`, `enrol`, in [`ui/flows.js`](ui/flows.js).
+
+**Status:** run only against fake pages. The selectors for the new system come from its source code; the Moodle selectors are not checked against a running Moodle.
+
+Needs Node 22.18 or newer. `npm ci` also downloads Chromium.
+```bash
+cd tests/load/ui && npm ci && cd ../../..
+python tests/load/ui/run_ui.py record                        # 1. watch one user per flow and system, saved as video
+./reset.sh && python tests/load/run.py seed                  #    the recording used test users: start again
+python tests/load/ui/run_ui.py test                          # 2. A: 1, 5 and 10 browser users
+./reset.sh && python tests/load/run.py seed
+python tests/load/ui/run_ui.py test --background 50,100      # 3. C: the same with 50 and 100 k6 users behind them
+```
+- The table (`results/ui-<time>/summary.md`) shows, per step, the wait from the click until the result is on the screen. Typing and the 1 s pause between steps are not counted.
+- A run whose k6 load stopped, left no numbers or had more than 1 % errors is shown as `FAILED`, without numbers.
+- `enrol` uses every test user once per run of this command; reset and seed before repeating it.
+- Videos are saved only by `record`: recording uses CPU and would change the times.
+- The browsers, k6 and both systems share one machine. Raise the number of users step by step: when the times of both systems grow together, the machine is the limit, not the systems.
+- `seed` also turns off Moodle's guided tours, which would cover the pages of new users.
+
+## Tests of the runners
 ```bash
 python -m unittest discover -s tests/load -p "test_*.py"
+python -m unittest discover -s tests/load/ui -p "test_*.py"
 ```
