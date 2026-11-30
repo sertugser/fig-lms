@@ -237,6 +237,6 @@ and a request with redirects counts once.
 - In one trial run of 5 users after the fixes, 1 Moodle user timed out; 120 further log-ins did not repeat it.
 
 ## Screen recordings and presentation
-[`docs/presentation/fig-lms-test-comparison.pptx`](../../../presentation/fig-lms-test-comparison.pptx) (videos inside) and
-the [PDF](../../../presentation/fig-lms-test-comparison.pdf). The recordings are demonstrations; no number above was
+[`docs/presentation/eski-yeni-moodle-test-karsilastirmasi.pptx`](../../../presentation/eski-yeni-moodle-test-karsilastirmasi.pptx) (videos inside) and
+the [PDF](../../../presentation/eski-yeni-moodle-test-karsilastirmasi.pdf). The recordings are demonstrations; no number above was
 measured while recording.
