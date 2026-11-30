@@ -82,6 +82,7 @@ async function fig_enrol(page, vu, events, test) {
   await think(page);
   await wait(test, 'see_my_course', page.getByRole('link', { name: 'My courses' }),
     page.getByRole('link', { name: ENROL_COURSE }));
+  await think(page);
 }
 
 // ---- Moodle ---------------------------------------------------------------------------------------------------
@@ -143,6 +144,7 @@ async function moodle_enrol(page, vu, events, test) {
     page.getByText('You are enrolled in the course'));
   await think(page);
   await wait(test, 'see_my_course', dashboard(page), myCourse(page, ENROL_COURSE));
+  await think(page);
 }
 
 module.exports = {

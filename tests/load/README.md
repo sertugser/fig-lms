@@ -2,7 +2,7 @@
 
 The same user flows on both systems under load, with [k6](https://grafana.com/docs/k6/) (used here: 2.4.0) and the same test users.
 
-**Status:** tried against both systems on 2026-11-30 with 2 users for 20 s (login, grade: no errors); k6 also carried the background load of the browser tests. The full run at 20, 50 and 100 users has not finished yet.
+**Status:** run against both systems on 2026-11-30 at 20, 50 and 100 users (login, grade: no errors); results in [docs/kpi/performance/side-by-side-2026-11-30](../../docs/kpi/performance/side-by-side-2026-11-30/README.md).
 
 ## Run
 Needs Docker, Python 3 and k6 (`winget install -e --id GrafanaLabs.k6`).
@@ -54,7 +54,7 @@ python tests/load/ui/run_ui.py test --background 50,100      # 3. C: the same wi
 - `seed` also turns off Moodle's guided tours, which would cover the pages of new users.
 
 ## JMeter (`jmeter/`)
-**Status:** plans and runner written, never run against the systems.
+**Status:** run against both systems on 2026-11-30, same flows and user numbers as k6; no errors after a warm-up.
 
 The `login` and `grade` flows again with [Apache JMeter](https://jmeter.apache.org/) 5.6.3 (needs Java and
 `JMETER_HOME`). [`jmeter/moodle.jmx`](jmeter/moodle.jmx) and [`jmeter/fig.jmx`](jmeter/fig.jmx) open in the JMeter window.
@@ -64,7 +64,7 @@ python tests/load/jmeter/run_jmeter.py                                       # 2
 ```
 
 ## Module recordings
-**Status:** written, never run. One example video each of assignment (with file upload), advising (prerequisite) and
+**Status:** run on 2026-11-30. One example video each of assignment (with file upload), advising (prerequisite) and
 planning; login, enrolment and grades come from `run_ui.py record`.
 ```bash
 node tests/load/ui/record_modules.js tests/load/results/modules   # changes the sample data: ./reset.sh afterwards

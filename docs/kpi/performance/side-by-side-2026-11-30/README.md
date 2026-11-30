@@ -1,4 +1,4 @@
-# Moodle 5.3.1 and the new system side by side: browser tests, 2026-11-30
+# Moodle 5.3.1 and the new system side by side: browser and load tests, 2026-11-30
 
 Run on one Windows 11 machine (12 logical CPUs, 31 GB RAM): both systems in Docker Desktop, the browsers and k6 on the
 host. Code: [`tests/load`](../../../../tests/load/README.md). All data is synthetic: the sample data plus 100 generated
@@ -182,6 +182,46 @@ Wait = from the click until the result is on the screen, in a real Chrome driven
 | enrol | 10 | 100 | fig | enrol | 10 | 48 | 61 | 0 |
 | enrol | 10 | 100 | fig | see_my_course | 10 | 47 | 63 | 0 |
 
+## k6 load test (2 minutes per run)
+
+Time = server time of the requests of one flow. Before it, both systems were reset, 100 users seeded and a short
+warm-up run.
+
+| Flow | Users at once | System | Flows done | Median (ms) | p95 (ms) | Errors (%) | Requests/s |
+|---|---:|---|---:|---:|---:|---:|---:|
+| login | 20 | moodle | 1991 | 165.2 | 224.8 | 0.00 | 65.6 |
+| login | 20 | fig | 2240 | 73.6 | 85.7 | 0.00 | 55.6 |
+| login | 50 | moodle | 4661 | 212.4 | 266.2 | 0.00 | 153.5 |
+| login | 50 | fig | 5535 | 81.5 | 112.0 | 0.00 | 137.0 |
+| login | 100 | moodle | 4073 | 1561.9 | 2705.4 | 0.00 | 132.4 |
+| login | 100 | fig | 10270 | 112.0 | 488.9 | 0.00 | 254.2 |
+| grade | 20 | moodle | 2177 | 80.6 | 152.3 | 0.00 | 18.6 |
+| grade | 20 | fig | 2341 | 24.0 | 29.5 | 0.00 | 39.2 |
+| grade | 50 | moodle | 5330 | 88.4 | 122.0 | 0.00 | 45.7 |
+| grade | 50 | fig | 5860 | 22.7 | 25.2 | 0.00 | 98.0 |
+| grade | 100 | moodle | 10320 | 100.6 | 145.0 | 0.00 | 88.3 |
+| grade | 100 | fig | 11700 | 23.0 | 25.5 | 0.00 | 196.2 |
+
+## JMeter load test (2 minutes per run)
+
+The same flows with Apache JMeter 5.6.3, after a new reset, seeding and warm-up. Its elapsed time includes connecting,
+and a request with redirects counts once.
+
+| Flow | Users at once | System | Flows done | Median (ms) | p95 (ms) | Errors (%) | Requests/s |
+|---|---:|---|---:|---:|---:|---:|---:|
+| login | 20 | moodle | 1972 | 167.0 | 216.0 | 0.00 | 82.2 |
+| login | 20 | fig | 2202 | 74.0 | 93.0 | 0.00 | 55.1 |
+| login | 50 | moodle | 4600 | 215.0 | 277.0 | 0.00 | 191.7 |
+| login | 50 | fig | 5503 | 77.0 | 94.0 | 0.00 | 137.6 |
+| login | 100 | moodle | 5099 | 1074.0 | 1720.0 | 0.00 | 212.5 |
+| login | 100 | fig | 10877 | 83.0 | 109.0 | 0.00 | 272.0 |
+| grade | 20 | moodle | 2181 | 77.0 | 95.0 | 0.00 | 19.0 |
+| grade | 20 | fig | 2320 | 24.0 | 27.0 | 0.00 | 39.2 |
+| grade | 50 | moodle | 5324 | 78.0 | 101.0 | 0.00 | 46.5 |
+| grade | 50 | fig | 5786 | 24.0 | 28.0 | 0.00 | 97.7 |
+| grade | 100 | moodle | 10203 | 102.0 | 179.0 | 0.00 | 89.2 |
+| grade | 100 | fig | 11500 | 24.0 | 28.0 | 0.00 | 194.2 |
+
 ## Limits of these numbers
 - One run of each case. With 1 browser user a step has 1 to 3 samples, so its median and p95 say little.
 - Waits of the new system sit near 47, 95 and 109 ms: Playwright checks the screen in steps, so differences of a few
@@ -189,14 +229,14 @@ Wait = from the click until the result is on the screen, in a real Chrome driven
 - Both systems, the browsers and the load share one machine.
 - The new system covers selected subsystems of Moodle, not all of it: its pages do less work than Moodle's.
 - Moodle's `open_catalogue` includes a second click (category, then course); the new system lists the courses at once.
+- The first JMeter trial, right after a reset, had one HTTP 500 from Moodle's dashboard (1 of 30 log-ins, cold caches). Runs after a warm-up had no errors.
 
 ## Faults of the test scripts found and fixed before these runs
 - Moodle fills in the last username after a log out; the script typed it a second time.
 - Moodle's scripts replace the password field after the page shows; characters typed before that were lost.
 - In one trial run of 5 users after the fixes, 1 Moodle user timed out; 120 further log-ins did not repeat it.
 
-## Not done yet
-- k6 load test (`run.py test`: login and grade at 20, 50, 100 users): started, stopped before it finished.
-- JMeter (`jmeter/run_jmeter.py`): plans and runner written, never run against the systems.
-- Module recordings (`ui/record_modules.js`: assignment, advising, planning): written, never run.
-- Demonstration video under background load, presentation with videos, PDF.
+## Screen recordings and presentation
+[`docs/presentation/fig-lms-test-comparison.pptx`](../../../presentation/fig-lms-test-comparison.pptx) (videos inside) and
+the [PDF](../../../presentation/fig-lms-test-comparison.pdf). The recordings are demonstrations; no number above was
+measured while recording.
