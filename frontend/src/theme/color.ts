@@ -173,8 +173,47 @@ function courses(mode: Mode, palette: Palette, tokens: Record<string, string>, c
   });
 }
 
+const SHADES = {
+  light: {
+    bg: '--n-50',
+    surface: '--n-0',
+    sunken: '--n-100',
+    raised: '--n-0',
+    primarySoft: '--p-100',
+    text: '--n-900',
+    muted: n(600, 700, 800),
+    line: '--n-200',
+    strongLine: n(500, 600, 700),
+    primaries: p(600, 700, 800, 900, 950),
+    onPrimary: '--n-0',
+    onPrimarySoft: p(700, 800, 900, 950),
+    statusSoft: 100,
+    statusSteps: [600, 700, 800, 900],
+    shadow: '--n-800',
+    scrim: '66',
+  },
+  dark: {
+    bg: '--n-950',
+    surface: '--n-900',
+    sunken: '--n-950',
+    raised: '--n-850',
+    primarySoft: '--p-900',
+    text: '--n-100',
+    muted: n(400, 300, 200),
+    line: '--n-800',
+    strongLine: n(500, 400, 300),
+    primaries: p(400, 300, 200, 100),
+    onPrimary: '--n-950',
+    onPrimarySoft: p(200, 100, 50),
+    statusSoft: 950,
+    statusSteps: [300, 200, 100],
+    shadow: '--n-950',
+    scrim: '99',
+  },
+};
+
 function semantic(mode: Mode, palette: Palette, courseChroma: number): Record<string, string> {
-  const light = mode === 'light';
+  const shade = SHADES[mode];
   const t: Record<string, string> = {};
   const set = (name: string, value: string) => {
     t[`--color-${name}`] = value;
@@ -182,39 +221,37 @@ function semantic(mode: Mode, palette: Palette, courseChroma: number): Record<st
   const ref = (name: string) => reference(name);
   const value = (name: string) => lookup(t[`--color-${name}`], palette);
 
-  set('bg', ref(light ? '--n-50' : '--n-950'));
-  set('surface', ref(light ? '--n-0' : '--n-900'));
-  set('surface-sunken', ref(light ? '--n-100' : '--n-950'));
-  set('surface-raised', ref(light ? '--n-0' : '--n-850'));
+  set('bg', ref(shade.bg));
+  set('surface', ref(shade.surface));
+  set('surface-sunken', ref(shade.sunken));
+  set('surface-raised', ref(shade.raised));
   const grounds = () => [t['--color-bg'], t['--color-surface'], t['--color-surface-sunken'], t['--color-surface-raised']];
 
-  set('primary-soft', ref(light ? '--p-100' : '--p-900'));
-  set('text', ref(light ? '--n-900' : '--n-100'));
-  set('muted', pick(palette, light ? n(600, 700, 800) : n(400, 300, 200), [...grounds(), t['--color-primary-soft']], 4.55));
-  set('border', ref(light ? '--n-200' : '--n-800'));
-  set('track', ref(light ? '--n-200' : '--n-800'));
-  set('border-strong', pick(palette, light ? n(500, 600, 700) : n(500, 400, 300), grounds(), 3.05));
+  set('primary-soft', ref(shade.primarySoft));
+  set('text', ref(shade.text));
+  set('muted', pick(palette, shade.muted, [...grounds(), t['--color-primary-soft']], 4.55));
+  set('border', ref(shade.line));
+  set('track', ref(shade.line));
+  set('border-strong', pick(palette, shade.strongLine, grounds(), 3.05));
 
-  const primaries = light ? p(600, 700, 800, 900, 950) : p(400, 300, 200, 100);
-  const on = light ? '--n-0' : '--n-950';
-  set('on-primary', ref(on));
-  set('primary', pick(palette, primaries, [...grounds(), t['--color-on-primary']], 4.55));
-  const chosen = primaries.findIndex((name) => ref(name) === t['--color-primary']);
-  set('primary-hover', ref(primaries[Math.min(chosen + 1, primaries.length - 1)]));
+  set('on-primary', ref(shade.onPrimary));
+  set('primary', pick(palette, shade.primaries, [...grounds(), t['--color-on-primary']], 4.55));
+  const chosen = shade.primaries.findIndex((name) => ref(name) === t['--color-primary']);
+  set('primary-hover', ref(shade.primaries[Math.min(chosen + 1, shade.primaries.length - 1)]));
   set('link', t['--color-primary']);
   set('focus', t['--color-primary']);
-  set('on-primary-soft', pick(palette, light ? p(700, 800, 900, 950) : p(200, 100, 50), [t['--color-primary-soft'], t['--color-surface']], 4.55));
+  set('on-primary-soft', pick(palette, shade.onPrimarySoft, [t['--color-primary-soft'], t['--color-surface']], 4.55));
 
   for (const status of ['success', 'warning', 'danger']) {
-    const soft = `--${status}-${light ? 100 : 950}`;
+    const soft = `--${status}-${shade.statusSoft}`;
     set(`${status}-soft`, ref(soft));
-    const steps = (light ? [600, 700, 800, 900] : [300, 200, 100]).map((s) => `--${status}-${s}`);
+    const steps = shade.statusSteps.map((s) => `--${status}-${s}`);
     set(status, pick(palette, steps, [ref(soft), ...grounds()], 4.55));
   }
   set('pass', t['--color-success']);
   set('fail', t['--color-danger']);
-  set('shadow', ref(light ? '--n-800' : '--n-950'));
-  set('scrim', palette['--n-950'] + (light ? '66' : '99'));
+  set('shadow', ref(shade.shadow));
+  set('scrim', palette['--n-950'] + shade.scrim);
   set('glass', glass(value('surface'), [value('text'), value('muted')]));
   courses(mode, palette, t, courseChroma);
   return t;
