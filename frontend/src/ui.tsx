@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { ApiError } from './api';
+import { Toast } from './components/toast';
 
 /**
  * Loads data with {@code load}; reload() runs it again (after a change). When the deps change (another course, another
@@ -46,11 +47,7 @@ export function ErrorBox({ error }: { error: unknown }) {
 }
 
 export function Notice({ children }: { children: ReactNode }) {
-  return (
-    <div className="alert ok" role="status">
-      {children}
-    </div>
-  );
+  return <Toast>{children}</Toast>;
 }
 
 export function Loading({ error }: { error?: unknown }) {

@@ -1,9 +1,16 @@
 import { Link, useParams } from 'react-router-dom';
-import { api, type GraderReport, type UserReport } from '../api';
+import { api, type GradeItem, type GraderReport, type UserReport } from '../api';
+import { EmptyTrayArt } from '../art';
 import { CAN, courseAccess, has } from '../capabilities';
+import { Badge } from '../components/badge';
+import { courseColor } from '../course-view';
 import { grade } from '../format';
+import { Meter } from '../grade-meter';
+import { gradeView } from '../grade-view';
+import { LoadFailed } from '../load-failed';
 import { useSession } from '../session';
-import { Loading, useLoad } from '../ui';
+import { plural } from '../term-progress';
+import { useLoad } from '../ui';
 
 /** The student's own grades (user report, REQ-GRD-06/07) or every student's (grader report, REQ-GRD-08). FLOW-02. */
 export default function Grades() {
@@ -17,78 +24,149 @@ export default function Grades() {
     }
     return { user: await api.get<UserReport>(`/api/grading/courses/${c}/users/${encodeURIComponent(me!.username)}`) };
   }, [shortname, me?.username]);
-  if (!data) return <Loading error={error} />;
+  if (!data) return error ? <LoadFailed title="The grades did not load" error={error} /> : <GradesSkeleton />;
   return (
-    <>
+    <div className={`c${courseColor(shortname)}`}>
       <p className="crumbs">
         <Link to={`/courses/${shortname}`}>{shortname}</Link> / Grades
       </p>
       {data.user && <UserGrades report={data.user} />}
       {data.grader && <GraderGrades report={data.grader} />}
-    </>
+    </div>
   );
 }
 
+/** "How am I doing in this course?": the total first, then each item with its bar. */
 function UserGrades({ report }: { report: UserReport }) {
   return (
     <>
-      <h1>Grades: {report.fullName}</h1>
-      <table data-testid="user-report">
-        <thead>
-          <tr>
-            <th>Grade item</th>
-            <th>Weight</th>
-            <th>Grade</th>
-            <th>Range</th>
+      <header className="hero grade-hero">
+        <h1>Grades: {report.fullName}</h1>
+        <p className="grade-total">
+          <span>Course total</span>
+          <b data-testid="course-total">{report.totalHidden ? '–' : grade(report.total)}</b>
+        </p>
+      </header>
+      {report.items.length === 0 && <NothingYet text="No grade items yet." />}
+      <table data-testid="user-report" className="grade-list" role="table" hidden={report.items.length === 0}>
+        <thead role="rowgroup">
+          <tr role="row">
+            <th role="columnheader">Grade item</th>
+            <th role="columnheader">Weight</th>
+            <th role="columnheader">Grade</th>
+            <th role="columnheader">Range</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody role="rowgroup">
           {report.items.map((i) => (
-            <tr key={i.id}>
-              <td>{i.name}</td>
-              <td>{+i.weight.toFixed(2)}</td>
-              <td>{grade(i.grade)}</td>
-              <td>0–{i.gradeMax}</td>
-            </tr>
+            <GradeRow key={i.id} item={i} />
           ))}
-          <tr className="total">
-            <td>Course total</td>
-            <td />
-            <td data-testid="course-total">{report.totalHidden ? '–' : grade(report.total)}</td>
-            <td />
-          </tr>
         </tbody>
       </table>
     </>
   );
 }
 
+function GradeRow({ item }: { item: GradeItem }) {
+  const look = gradeView(item.grade, item.gradeMax, item.gradePass);
+  return (
+    <tr role="row" className={look.verdict === 'below' ? 'below' : undefined}>
+      <td role="cell" className="item-name">
+        {item.name}
+      </td>
+      <td role="cell" className="item-weight" data-label="Weight">
+        {+item.weight.toFixed(2)}
+      </td>
+      <td role="cell" className="item-grade">
+        <span className="score">{grade(item.grade)}</span>
+        <Meter look={look} />
+        {look.verdict && (
+          <Badge tone={look.verdict === 'passed' ? 'success' : 'danger'}>{look.verdict === 'passed' ? 'Passed' : 'Below pass mark'}</Badge>
+        )}
+      </td>
+      <td role="cell" className="item-range" data-label="Range">
+        0–{item.gradeMax}
+      </td>
+    </tr>
+  );
+}
+
+/** "Who has which grade?": every student against every item. */
 function GraderGrades({ report }: { report: GraderReport }) {
+  const rows = report.students.map((s) => ({
+    student: s,
+    cells: report.items.map((item) => {
+      const value = s.items.find((i) => i.id === item.id)?.grade ?? null;
+      return { id: item.id, value, below: gradeView(value, item.gradeMax, item.gradePass).verdict === 'below' };
+    }),
+  }));
+  const anyBelow = rows.some((r) => r.cells.some((c) => c.below));
   return (
     <>
       <h1>Grader report</h1>
-      <table data-testid="grader-report">
-        <thead>
-          <tr>
-            <th>Student</th>
-            {report.items.map((i) => (
-              <th key={i.id}>{i.name}</th>
-            ))}
-            <th>Course total</th>
-          </tr>
-        </thead>
-        <tbody>
-          {report.students.map((s) => (
-            <tr key={s.username} data-testid={`grades-${s.username}`}>
-              <td>{s.fullName}</td>
-              {report.items.map((item) => (
-                <td key={item.id}>{grade(s.items.find((i) => i.id === item.id)?.grade ?? null)}</td>
+      <p className="muted">
+        {plural(report.students.length, 'student')} · {plural(report.items.length, 'grade item')}
+        {anyBelow && ' · marked grades are below the pass mark'}
+      </p>
+      {report.students.length === 0 && <NothingYet text="No students in this course yet." />}
+      <div className="scroll" role="region" aria-label="Grades of every student" tabIndex={0} hidden={report.students.length === 0}>
+        <table data-testid="grader-report" className="grader">
+          <thead>
+            <tr>
+              <th>Student</th>
+              {report.items.map((i) => (
+                <th key={i.id}>{i.name}</th>
               ))}
-              <td className="total">{grade(s.total)}</td>
+              <th>Course total</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {rows.map(({ student: s, cells }) => (
+              <tr key={s.username} data-testid={`grades-${s.username}`}>
+                <td>{s.fullName}</td>
+                {cells.map((c) => (
+                  <td key={c.id}>
+                    <span className={c.below ? 'mark' : undefined}>{grade(c.value)}</span>
+                    {c.below && <span className="sr-only"> (below pass mark)</span>}
+                  </td>
+                ))}
+                <td className="total">{grade(s.total)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  );
+}
+
+function NothingYet({ text }: { text: string }) {
+  return (
+    <section className="state">
+      <EmptyTrayArt />
+      <p>{text}</p>
+    </section>
+  );
+}
+
+function GradesSkeleton() {
+  return (
+    <>
+      <p className="sr-only" role="status">
+        Loading…
+      </p>
+      <div aria-hidden="true">
+        <div className="hero grade-hero">
+          <span className="bone wide" />
+          <span className="bone" />
+        </div>
+        {[0, 1, 2].map((i) => (
+          <div key={i} className="card">
+            <span className="bone wide" />
+            <span className="bone" />
+          </div>
+        ))}
+      </div>
     </>
   );
 }

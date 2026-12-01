@@ -38,3 +38,5 @@ infra/.demo/
 
 # Raw output of the load and browser tests (tests/load)
 tests/load/results/
+
+docs/design-audit/**/*.mp4

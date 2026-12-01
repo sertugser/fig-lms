@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fig LMS variants</title>
+<style>
+@font-face { font-family: Display; src: url('../../../frontend/node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2') format('woff2'); font-weight: 200 800; }
+@font-face { font-family: Body; src: url('../../../frontend/node_modules/@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2') format('woff2'); font-weight: 200 800; }
+:root { --bg: #faf6f3; --surface: #fff; --sunken: #f4ece7; --text: #241a15; --muted: #6a5a52; --primary: #c2410c; --primary-soft: #ffe9dc;
+  --v: #6a3fa8; --vs: #efe8fb; --o: #1b5f9e; --os: #e2eefa; --ok: #1e5f30; --oks: #e2f3e7; --bad: #a30f2d; --bads: #fde8eb;
+  --card: 20px; --inner: 14px; --ctl: 12px;
+  --s1: 0 1px 2px rgb(94 52 28 / .06), 0 4px 12px -2px rgb(94 52 28 / .07), 0 12px 32px -8px rgb(94 52 28 / .08);
+  --s2: 0 2px 4px rgb(94 52 28 / .06), 0 12px 24px -6px rgb(94 52 28 / .12), 0 28px 56px -16px rgb(94 52 28 / .16); }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--bg); color: var(--text); font: 16px/1.55 Body, sans-serif; }
+h1, h2, h3, .d { font-family: Display, sans-serif; line-height: 1.12; letter-spacing: -.02em; }
+h1 { font-size: 2.25rem; font-weight: 800; } h2 { font-size: 1.375rem; } h3 { font-size: 1.125rem; }
+.page { max-width: 1120px; margin: 0 auto; padding: 32px 20px 48px; display: grid; gap: 24px; }
+.muted { color: var(--muted); }
+.card { background: var(--surface); border-radius: var(--card); box-shadow: var(--s1); padding: 24px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px; border-radius: var(--ctl); background: var(--primary); color: #fff; font-weight: 700; border: 0; font: 700 1rem Body; }
+.btn.soft { background: var(--primary-soft); color: #8f2f06; }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 2px 12px; border-radius: 999px; background: var(--sunken); color: var(--muted); font-size: .8125rem; font-weight: 700; }
+.pill.bad { background: var(--bads); color: var(--bad); } .pill.ok { background: var(--oks); color: var(--ok); }
+.row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.cv { --c: var(--v); --cs: var(--vs); } .co { --c: var(--o); --cs: var(--os); }
+.ticks { display: flex; gap: 3px; align-items: center; height: 14px; }
+.ticks i { flex: 1; height: 8px; border-radius: 999px; background: rgb(0 0 0 / .08); }
+.ticks i.p { background: var(--c); } .ticks i.n { background: var(--c); height: 14px; }
+.leaf { width: 60px; height: 60px; border-radius: var(--inner); background: var(--cs); color: var(--c); display: grid; place-content: center; text-align: center; font-weight: 700; font-size: .8125rem; line-height: 1.15; }
+.leaf b { font: 800 1.5rem/1 Display; }
+.date-big { font: 800 5.5rem/.9 Display; color: var(--primary); letter-spacing: -.04em; }
+.input { width: 100%; min-height: 88px; border: 2px solid var(--v); border-radius: var(--ctl); font: 800 3rem Display; color: var(--v); padding: 0 20px; display: flex; align-items: center; justify-content: space-between; }
+.input small { font: 400 1rem Body; color: var(--muted); }
+.meter { position: relative; height: 14px; border-radius: 999px; background: var(--cs); }
+.meter i { position: absolute; inset: 0 22% 0 0; border-radius: 999px; background: var(--c); }
+.meter u { position: absolute; left: 50%; top: -5px; bottom: -5px; width: 3px; border-radius: 999px; background: var(--text); }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 10px 24px; } dt { color: var(--muted); } dd { font-weight: 700; }
+.cols { display: grid; gap: 24px; } @media (min-width: 900px) { .cols.side { grid-template-columns: 340px minmax(0, 1fr); align-items: start; } .cols.main { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: start; } .cols.three { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; } .cols.two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+
+<main class="page" id="dashboard-a" hidden>
+  <div class="row" style="justify-content: space-between"><div><h1>My courses</h1><p class="muted">Welcome back, Ali. You are enrolled in 2 courses. 2 are running this week: open one to see what is due.</p></div><div class="row"><span class="pill">Tuesday 1 December 2026</span><button class="btn soft">Browse courses</button><button class="btn">Plan my terms</button></div></div>
+  <div class="cols two">
+    <section class="card co" style="padding: 0; overflow: hidden"><div style="background: var(--c); color: #fff; padding: 24px; min-height: 140px; display: flex; align-items: flex-end"><span class="d" style="font-size: 3rem; font-weight: 800">CS201</span></div><div style="padding: 24px; display: grid; gap: 12px"><h2>Data Structures</h2><p><b class="d" style="color: var(--c); font-size: 1.375rem">Week 10</b> of 17</p><div class="ticks"><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="n"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="muted">56% of the term has passed · 52 days left</p></div></section>
+    <section class="card cv" style="padding: 0; overflow: hidden"><div style="background: var(--c); color: #fff; padding: 24px; min-height: 140px; display: flex; align-items: flex-end"><span class="d" style="font-size: 3rem; font-weight: 800">CS101</span></div><div style="padding: 24px; display: grid; gap: 12px"><h2>Introduction to Programming</h2><p><b class="d" style="color: var(--c); font-size: 1.375rem">Week 10</b> of 17</p><div class="ticks"><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="n"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="muted">56% of the term has passed · 52 days left</p></div></section>
+  </div>
+</main>
+
+<main class="page" id="dashboard-b" hidden>
+  <div class="row" style="justify-content: space-between; align-items: flex-end"><div class="row" style="gap: 24px"><div class="card" style="padding: 16px 24px; text-align: center"><div class="date-big">1</div><b>Tuesday</b><div class="muted">December 2026</div></div><div style="max-width: 440px"><h1>My courses</h1><p class="muted">Welcome back, Ali. You are enrolled in 2 courses. 2 are running this week: open one to see what is due.</p></div></div><div class="row"><button class="btn soft">Browse courses</button><button class="btn">Plan my terms</button></div></div>
+  <section class="card co" style="background: var(--cs); display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; align-items: center"><div><span class="pill" style="background: var(--c); color: #fff">CS201</span><h2 style="font-size: 1.75rem; margin-top: 12px">Data Structures</h2><p class="muted">Sept 2026 – Jan 2027</p></div><div class="card" style="border-radius: var(--inner); padding: 16px 20px; display: grid; gap: 8px"><p><b class="d" style="color: var(--c); font-size: 1.375rem">Week 10</b> of 17</p><div class="ticks"><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="n"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="muted" style="font-size: .875rem">56% of the term has passed · 52 days left</p></div></section>
+  <section class="card cv" style="background: var(--cs); display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; align-items: center"><div><span class="pill" style="background: var(--c); color: #fff">CS101</span><h2 style="font-size: 1.75rem; margin-top: 12px">Introduction to Programming</h2><p class="muted">Sept 2026 – Jan 2027</p></div><div class="card" style="border-radius: var(--inner); padding: 16px 20px; display: grid; gap: 8px"><p><b class="d" style="color: var(--c); font-size: 1.375rem">Week 10</b> of 17</p><div class="ticks"><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="n"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="muted" style="font-size: .875rem">56% of the term has passed · 52 days left</p></div></section>
+</main>
+
+<main class="page" id="dashboard-c" hidden>
+  <div class="cols side"><div class="card" style="background: var(--primary); color: #fff; display: grid; gap: 16px"><div class="date-big" style="color: #fff">1</div><div><b>Tuesday</b><div>December 2026</div></div><h1>My courses</h1><p>Welcome back, Ali. You are enrolled in 2 courses. 2 are running this week: open one to see what is due.</p><button class="btn soft">Browse courses</button><button class="btn soft">Plan my terms</button></div>
+  <div style="display: grid; gap: 16px">
+    <section class="card co row" style="justify-content: space-between"><div class="row"><div class="leaf">CS<b>201</b></div><div><h3>Data Structures</h3><p class="muted">Week 10 of 17 · 52 days left</p></div></div><div class="ticks" style="width: 200px"><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="n"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></section>
+    <section class="card cv row" style="justify-content: space-between"><div class="row"><div class="leaf">CS<b>101</b></div><div><h3>Introduction to Programming</h3><p class="muted">Week 10 of 17 · 52 days left</p></div></div><div class="ticks" style="width: 200px"><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="n"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></section>
+  </div></div>
+</main>
+
+<main class="page cv" id="course-a" hidden>
+  <header class="card" style="background: var(--c); color: #fff; padding: 32px 32px 72px"><h1>Introduction to Programming</h1><p>Teacher: Ayse Yilmaz · Sept 2026 – Jan 2027 · Week 10 of 17</p><div class="row" style="margin-top: 16px"><button class="btn soft">Grades</button></div></header>
+  <article class="card" style="margin: -72px 24px 0; box-shadow: var(--s2)"><p class="d" style="font-size: 2.25rem; font-weight: 800; color: var(--c)">Due in 5 days 23 hours</p><h3>Assignment 2: recursion</h3><p class="muted">Due 7 Dec 2026, 15:52 · No cut-off</p></article>
+  <h2>Assignments</h2>
+  <div style="display: grid; gap: 12px"><h3>Coming up</h3><div class="card row" style="padding: 16px"><div class="leaf">Dec<b>21</b></div><div><b>Assignment 3: reading notes</b><p class="muted">Due 21 Dec 2026, 15:52 · No cut-off</p></div></div><h3>Past due</h3><div class="card row" style="padding: 16px"><div class="leaf">Nov<b>16</b></div><div style="flex: 1"><b>Assignment 1</b><p class="muted">Due 16 Nov 2026, 02:59 · Cut-off 23 Nov 2026, 02:59</p></div><span class="pill">Cut-off passed</span></div></div>
+</main>
+
+<main class="page cv" id="course-b" hidden>
+  <div class="cols side">
+    <aside class="card" style="background: var(--cs); display: grid; gap: 14px"><h1 style="color: var(--c)">Introduction to Programming</h1><p>Teacher: Ayse Yilmaz<br><span class="muted">Sept 2026 – Jan 2027</span></p><div class="card" style="border-radius: var(--inner); padding: 16px; display: grid; gap: 8px"><p><b class="d" style="color: var(--c); font-size: 1.375rem">Week 10</b> of 17</p><div class="ticks"><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="n"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="muted" style="font-size: .875rem">56% of the term has passed · 52 days left</p></div><button class="btn">Grades</button></aside>
+    <div style="display: grid; gap: 12px"><h2>Assignments</h2><article class="card" style="box-shadow: var(--s2); display: grid; gap: 4px"><p class="d" style="font-size: 2.25rem; font-weight: 800; color: var(--c)">Due in 5 days 23 hours</p><h3>Assignment 2: recursion</h3><p class="muted">Due 7 Dec 2026, 15:52 · No cut-off</p></article><h3 style="margin-top: 16px">Coming up</h3><div class="card row" style="padding: 14px"><div class="leaf">Dec<b>21</b></div><div><b>Assignment 3: reading notes</b><p class="muted">Due 21 Dec 2026, 15:52 · No cut-off</p></div></div><h3 style="margin-top: 16px">No due date</h3><div class="card row" style="padding: 14px"><div class="leaf"><b>–</b></div><div><b>Open reflection with no due date</b><p class="muted">No due date · No cut-off</p></div></div><h3 style="margin-top: 16px">Past due</h3><div class="card row" style="padding: 14px; box-shadow: none; background: var(--sunken)"><div class="leaf" style="background: var(--surface); color: var(--muted)">Nov<b>16</b></div><div style="flex: 1"><b>Assignment 1</b><p class="muted">Due 16 Nov 2026, 02:59 · Cut-off 23 Nov 2026, 02:59</p></div><span class="pill">Cut-off passed</span></div></div>
+  </div>
+</main>
+
+<main class="page cv" id="course-c" hidden>
+  <header class="card" style="background: var(--cs)"><h1 style="color: var(--c)">Introduction to Programming</h1><p>Teacher: Ayse Yilmaz · Sept 2026 – Jan 2027 · Week 10 of 17</p></header>
+  <h2>Assignments</h2>
+  <div class="cols three"><div style="display: grid; gap: 12px"><h3>Coming up</h3><article class="card"><p class="d" style="font-size: 1.75rem; font-weight: 800; color: var(--c)">Due in 5 days 23 hours</p><b>Assignment 2: recursion</b></article><article class="card"><b>Assignment 3: reading notes</b><p class="muted">Due 21 Dec 2026</p></article></div><div style="display: grid; gap: 12px"><h3>No due date</h3><article class="card"><b>Open reflection with no due date</b><p class="muted">No cut-off</p></article></div><div style="display: grid; gap: 12px"><h3>Past due</h3><article class="card"><b>Assignment 1</b><p class="muted">Due 16 Nov 2026</p><span class="pill">Cut-off passed</span></article></div></div>
+</main>
+
+<main class="page cv" id="grading-a" hidden>
+  <header><h1 style="color: var(--c)">student4</h1><p class="muted">Submission for Assignment 1 · Due 16 Nov 2026, 02:59</p></header>
+  <div class="cols main"><section class="card" style="display: grid; gap: 16px"><h2>Submission</h2><dl><dt>Attempt</dt><dd>1</dd><dt>Submission status</dt><dd><span class="pill ok">Submitted for grading</span></dd><dt>Last modified</dt><dd>18 Nov 2026, 12:00 <span class="pill bad">Late</span></dd><dt>Files</dt><dd>No files</dd><dt>Current grade</dt><dd>–</dd></dl><div><button class="btn soft">Revert the submission to draft</button></div></section>
+  <form class="card" style="background: var(--cs); display: grid; gap: 16px; box-shadow: var(--s2)"><h2>Grade</h2><div><b>Grade out of 100</b><div class="input" style="background: #fff"><span>78</span></div></div><div class="meter"><i></i><u></u></div><p style="color: var(--ok); font-weight: 700">Passes · pass mark 50</p><button class="btn" type="button">Save changes</button></form></div>
+</main>
+
+<main class="page cv" id="grading-b" hidden>
+  <header><h1 style="color: var(--c)">student4</h1><p class="muted">Submission for Assignment 1 · Due 16 Nov 2026, 02:59</p></header>
+  <form class="card" style="background: var(--cs); display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; align-items: end"><div><b>Grade out of 100</b><div class="input" style="background: #fff"><span>78</span></div></div><div style="display: grid; gap: 10px; padding-bottom: 14px"><div class="meter"><i></i><u></u></div><p style="color: var(--ok); font-weight: 700">Passes · pass mark 50</p></div><button class="btn" type="button" style="min-height: 88px">Save changes</button></form>
+  <section class="card" style="display: grid; gap: 16px"><h2>Submission</h2><dl><dt>Attempt</dt><dd>1</dd><dt>Submission status</dt><dd><span class="pill ok">Submitted for grading</span></dd><dt>Last modified</dt><dd>18 Nov 2026, 12:00 <span class="pill bad">Late</span></dd><dt>Files</dt><dd>No files</dd><dt>Current grade</dt><dd>–</dd></dl><div><button class="btn soft">Revert the submission to draft</button></div></section>
+</main>
+
+<main class="page cv" id="grading-c" hidden>
+  <div style="max-width: 640px; margin: 0 auto; width: 100%; display: grid; gap: 16px"><article class="card" style="padding: 0; overflow: hidden"><header style="background: var(--cs); padding: 24px"><h1 style="color: var(--c)">student4</h1><p>Submission for Assignment 1 · Due 16 Nov 2026, 02:59</p></header><div style="padding: 24px; display: grid; gap: 16px"><h2>Submission</h2><div class="row"><span class="pill ok">Submitted for grading</span><span class="pill bad">Late</span><span class="pill">Attempt 1</span></div><p class="muted">No files · Last modified 18 Nov 2026, 12:00</p><h2>Grade</h2><div><b>Grade out of 100</b><div class="input"><span>78</span></div></div><div class="meter"><i></i><u></u></div><p style="color: var(--ok); font-weight: 700">Passes · pass mark 50</p><button class="btn" type="button">Save changes</button><button class="btn soft" type="button">Revert the submission to draft</button></div></article></div>
+</main>
+
+<script>
+document.getElementById(location.hash.slice(1) || 'dashboard-a').hidden = false;
+</script>
+</body>
+</html>
