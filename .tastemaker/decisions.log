@@ -1,0 +1,22 @@
+2026-12-01 pending-review | home | structure | one colour band per course with a week ruler, date numeral as the one rule-break; awaiting keep/change
+2026-12-01 pending-review | all screens | typography-colour | Bricolage Grotesque + Atkinson Hyperlegible Next, fig green kept, 8 course colours; awaiting keep/change
+2026-12-01 rejected | all screens | colour | fig green theme: the user does not like it and asked for a lighter theme
+2026-12-01 kept | all screens | colour | theme B coral orange, light only; chosen from three pictures
+2026-12-01 rejected | all screens | brand-layout | nothing designed before this redesign may stay, logo included
+2026-12-01 pending-review | all screens | logo | mark A (banded fig) applied; B (cut fig) and C (open-book fig) offered
+2026-12-01 kept | all screens | logo | the user supplied the Moodle logo and asked to use it; replaces the fig marks
+2026-12-01 kept | home, shell, login | all | coral theme, Moodle logo, course bands: "Tut, derse geç"
+2026-12-01 pending-review | course | structure | colour header with term ruler, next due put forward, other assignments grouped by date (table replaced by list); awaiting keep/change
+2026-12-01 kept | course | structure | coloured header, next due first, grouped rows: "Tut, ödeve geç"
+2026-12-01 pending-review | assignment hand-in | structure | step track, large state headline with time left, drop area with chosen files, status table beside; awaiting keep/change
+2026-12-01 kept | assignment hand-in | structure | step track, large state headline, drop area, status table beside: "Tut". The three first screens are accepted
+2026-12-01 pending-review | catalogue | structure | one colour tile per course under its category, nested categories indented; awaiting keep/change
+2026-12-01 kept | catalogue | structure | colour tiles under category headings: "Tut, notlara geç"
+2026-12-01 pending-review | grades | structure | course total first, one band per item with bar and pass mark; teacher report with sticky student column and marked failing grades; awaiting keep/change
+2026-12-01 kept | grades | structure | total first, bands with bar and pass mark, teacher table: "Geç"
+2026-12-01 pending-review | study plan | structure | numbered term timeline with credit bar and course tiles, unplanned list; awaiting keep/change
+2026-12-01 kept | study plan | structure | numbered term timeline: "Tut, not vermeye geç"
+2026-12-01 pending-review | grading | structure | submission left, sticky grade panel right with large input and live pass-mark preview; awaiting keep/change
+2026-12-01 kept | grading | structure | submission left, grade panel with pass-mark preview: "Tut, ödev oluşturmaya geç"
+2026-12-01 pending-review | new assignment | structure | panelled form with a live "what students will see" summary beside; awaiting keep/change
+2026-12-01 kept | new assignment | structure | panelled form with summary: "Tut". Every screen of the redesign is accepted

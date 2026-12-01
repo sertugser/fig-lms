@@ -1,0 +1,94 @@
+.preview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+  gap: var(--space-4);
+}
+.preview-frame {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--gap-stack);
+  padding: var(--space-4);
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--page-wash), var(--color-bg);
+  color: var(--color-text);
+}
+.preview-frame > h2 {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+.preview-frame .card,
+.preview-frame .state,
+.preview-frame .segmented {
+  margin: 0;
+}
+.preview-frame .state {
+  grid-template-columns: minmax(0, 1fr);
+  padding: var(--space-5);
+  gap: var(--space-3);
+  text-align: center;
+}
+.preview-frame .state .art {
+  width: 120px;
+  justify-self: center;
+}
+.preview-frame .state .alert {
+  margin: 0;
+}
+.preview-floating {
+  display: grid;
+}
+.preview-floating > * {
+  grid-area: 1 / 1;
+}
+.preview-stripes {
+  display: grid;
+  grid-auto-flow: column;
+}
+.preview-stripes span {
+  background: var(--course);
+}
+.preview-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--surface-floating);
+  backdrop-filter: var(--blur-floating);
+  box-shadow: var(--shadow-3);
+}
+.preview-bar .avatar {
+  margin-left: auto;
+}
+.preview-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.preview-courses {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+.preview-course {
+  display: grid;
+  padding: var(--space-3);
+  border-radius: var(--radius-inner);
+  background: var(--course-soft);
+  font-size: var(--text-sm);
+}
+.preview-course b {
+  color: var(--course);
+  font: var(--weight-heavy) var(--text-lg) / var(--leading-tight) var(--font-display);
+}
+.preview-course span {
+  color: var(--color-muted);
+}
+.preview-toast {
+  pointer-events: auto;
+}

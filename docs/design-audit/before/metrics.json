@@ -1,0 +1,3333 @@
+{
+ "login-default-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "1",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "48px": 1,
+   "16px": 6,
+   "14.4px": 1
+  },
+  "radii": {
+   "10px": 3
+  },
+  "shadows": {}
+ },
+ "login-default-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "1",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "48px": 1,
+   "16px": 6,
+   "14.4px": 1
+  },
+  "radii": {
+   "10px": 3
+  },
+  "shadows": {}
+ },
+ "login-error-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "1",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "48px": 1,
+   "16px": 7,
+   "13.6px": 1,
+   "14.4px": 1
+  },
+  "radii": {
+   "10px": 4
+  },
+  "shadows": {}
+ },
+ "login-error-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "1",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "48px": 1,
+   "16px": 7,
+   "13.6px": 1,
+   "14.4px": 1
+  },
+  "radii": {
+   "10px": 4
+  },
+  "shadows": {}
+ },
+ "login-busy-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "1",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "48px": 1,
+   "16px": 6,
+   "14.4px": 1
+  },
+  "radii": {
+   "10px": 3
+  },
+  "shadows": {}
+ },
+ "login-busy-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "1",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "48px": 1,
+   "16px": 6,
+   "14.4px": 1
+  },
+  "radii": {
+   "10px": 3
+  },
+  "shadows": {}
+ },
+ "login-backend-down-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "1",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "16px": 7,
+   "13.6px": 1,
+   "48px": 1,
+   "14.4px": 1
+  },
+  "radii": {
+   "10px": 4
+  },
+  "shadows": {}
+ },
+ "login-backend-down-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "1",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "16px": 7,
+   "13.6px": 1,
+   "48px": 1,
+   "14.4px": 1
+  },
+  "radii": {
+   "10px": 4
+  },
+  "shadows": {}
+ },
+ "splash-loading-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 0,
+  "headings": "",
+  "skippedHeadings": 0,
+  "mainLandmarks": 0,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "16px": 1
+  },
+  "radii": {},
+  "shadows": {}
+ },
+ "splash-loading-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 0,
+  "headings": "",
+  "skippedHeadings": 0,
+  "mainLandmarks": 0,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "16px": 1
+  },
+  "radii": {},
+  "shadows": {}
+ },
+ "dashboard-student-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "1",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 3,
+   "13.6px": 1,
+   "16px": 8,
+   "14.4px": 5,
+   "120px": 1,
+   "20px": 1,
+   "38.4px": 1,
+   "21.6px": 2,
+   "20.8px": 2,
+   "18.4px": 2
+  },
+  "radii": {
+   "10px": 6,
+   "50%": 1,
+   "14px": 2,
+   "2px": 34
+  },
+  "shadows": {
+   "rgba(120, 60, 20, 0.06) 0px 2px 10px 0px": 4
+  }
+ },
+ "dashboard-student-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "1",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 1,
+   "14.4px": 5,
+   "88px": 1,
+   "20px": 1,
+   "16px": 7,
+   "38.4px": 1,
+   "21.6px": 2,
+   "20.8px": 2,
+   "18.4px": 2
+  },
+  "radii": {
+   "50%": 1,
+   "10px": 3,
+   "14px": 2,
+   "2px": 34
+  },
+  "shadows": {
+   "rgba(120, 60, 20, 0.06) 0px 2px 10px 0px": 4
+  }
+ },
+ "dashboard-teacher-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "1",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 3,
+   "13.6px": 1,
+   "16px": 8,
+   "14.4px": 5,
+   "120px": 1,
+   "20px": 1,
+   "38.4px": 1,
+   "21.6px": 2,
+   "20.8px": 2,
+   "18.4px": 2
+  },
+  "radii": {
+   "10px": 6,
+   "50%": 1,
+   "14px": 2,
+   "2px": 34
+  },
+  "shadows": {
+   "rgba(120, 60, 20, 0.06) 0px 2px 10px 0px": 4
+  }
+ },
+ "dashboard-teacher-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "1",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 1,
+   "14.4px": 5,
+   "88px": 1,
+   "20px": 1,
+   "16px": 7,
+   "38.4px": 1,
+   "21.6px": 2,
+   "20.8px": 2,
+   "18.4px": 2
+  },
+  "radii": {
+   "50%": 1,
+   "10px": 3,
+   "14px": 2,
+   "2px": 34
+  },
+  "shadows": {
+   "rgba(120, 60, 20, 0.06) 0px 2px 10px 0px": 4
+  }
+ },
+ "dashboard-empty-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "12",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 3,
+   "13.6px": 1,
+   "16px": 9,
+   "14.4px": 1,
+   "120px": 1,
+   "20px": 1,
+   "38.4px": 1,
+   "21.6px": 1
+  },
+  "radii": {
+   "10px": 6,
+   "50%": 1,
+   "14px": 1
+  },
+  "shadows": {}
+ },
+ "dashboard-empty-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "12",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 1,
+   "14.4px": 1,
+   "88px": 1,
+   "20px": 1,
+   "16px": 8,
+   "38.4px": 1,
+   "21.6px": 1
+  },
+  "radii": {
+   "50%": 1,
+   "10px": 3,
+   "14px": 1
+  },
+  "shadows": {}
+ },
+ "dashboard-loading-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "1",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 3,
+   "13.6px": 1,
+   "16px": 5,
+   "14.4px": 1,
+   "120px": 1,
+   "20px": 1,
+   "38.4px": 1
+  },
+  "radii": {
+   "10px": 6,
+   "50%": 1,
+   "14px": 3,
+   "2px": 12
+  },
+  "shadows": {
+   "rgba(120, 60, 20, 0.06) 0px 2px 10px 0px": 3
+  }
+ },
+ "dashboard-loading-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "1",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 1,
+   "14.4px": 1,
+   "88px": 1,
+   "20px": 1,
+   "16px": 4,
+   "38.4px": 1
+  },
+  "radii": {
+   "50%": 1,
+   "10px": 3,
+   "14px": 3,
+   "2px": 12
+  },
+  "shadows": {
+   "rgba(120, 60, 20, 0.06) 0px 2px 10px 0px": 3
+  }
+ },
+ "dashboard-error-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "12",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 3,
+   "13.6px": 2,
+   "16px": 7,
+   "14.4px": 1,
+   "120px": 1,
+   "20px": 1,
+   "38.4px": 1,
+   "21.6px": 1
+  },
+  "radii": {
+   "10px": 7,
+   "50%": 1,
+   "14px": 1
+  },
+  "shadows": {}
+ },
+ "dashboard-error-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "12",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 2,
+   "14.4px": 1,
+   "88px": 1,
+   "20px": 1,
+   "16px": 6,
+   "38.4px": 1,
+   "21.6px": 1
+  },
+  "radii": {
+   "50%": 1,
+   "10px": 4,
+   "14px": 1
+  },
+  "shadows": {}
+ },
+ "categories-filled-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "12",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 3,
+   "13.6px": 1,
+   "16px": 3,
+   "14.4px": 1,
+   "32px": 1,
+   "21.6px": 1,
+   "25.6px": 3,
+   "18.4px": 3
+  },
+  "radii": {
+   "10px": 4,
+   "50%": 1,
+   "14px": 3
+  },
+  "shadows": {}
+ },
+ "categories-filled-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "12",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 1,
+   "14.4px": 1,
+   "32px": 1,
+   "16px": 2,
+   "21.6px": 1,
+   "25.6px": 3,
+   "18.4px": 3
+  },
+  "radii": {
+   "50%": 1,
+   "10px": 1,
+   "14px": 3
+  },
+  "shadows": {}
+ },
+ "categories-empty-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "1",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 3,
+   "13.6px": 1,
+   "16px": 2,
+   "14.4px": 1,
+   "32px": 1
+  },
+  "radii": {
+   "10px": 4,
+   "50%": 1,
+   "14px": 1
+  },
+  "shadows": {}
+ },
+ "categories-empty-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "1",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 1,
+   "14.4px": 1,
+   "32px": 1,
+   "16px": 1
+  },
+  "radii": {
+   "50%": 1,
+   "10px": 1,
+   "14px": 1
+  },
+  "shadows": {}
+ },
+ "categories-loading-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 0,
+  "headings": "",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 3,
+   "13.6px": 1,
+   "16px": 1,
+   "14.4px": 1
+  },
+  "radii": {
+   "10px": 4,
+   "50%": 1,
+   "2px": 4,
+   "14px": 3
+  },
+  "shadows": {}
+ },
+ "categories-loading-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 0,
+  "headings": "",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 1,
+   "14.4px": 1
+  },
+  "radii": {
+   "50%": 1,
+   "10px": 1,
+   "2px": 4,
+   "14px": 3
+  },
+  "shadows": {}
+ },
+ "categories-error-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 0,
+  "headings": "2",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 3,
+   "13.6px": 2,
+   "16px": 3,
+   "14.4px": 1,
+   "21.6px": 1
+  },
+  "radii": {
+   "10px": 5,
+   "50%": 1,
+   "14px": 1
+  },
+  "shadows": {}
+ },
+ "categories-error-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 0,
+  "headings": "2",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 2,
+   "14.4px": 1,
+   "21.6px": 1,
+   "16px": 2
+  },
+  "radii": {
+   "50%": 1,
+   "10px": 2,
+   "14px": 1
+  },
+  "shadows": {}
+ },
+ "course-enrol-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "12",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 5,
+   "13.6px": 1,
+   "16px": 6,
+   "14.4px": 2,
+   "41.6px": 1,
+   "18.4px": 1,
+   "21.6px": 1
+  },
+  "radii": {
+   "10px": 5,
+   "50%": 1,
+   "14px": 2,
+   "2px": 17
+  },
+  "shadows": {
+   "rgba(120, 60, 20, 0.06) 0px 2px 10px 0px": 1
+  }
+ },
+ "course-enrol-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "12",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 1,
+   "14.4px": 2,
+   "15.2px": 2,
+   "33.6px": 1,
+   "16px": 5,
+   "18.4px": 1,
+   "21.6px": 1
+  },
+  "radii": {
+   "50%": 1,
+   "10px": 2,
+   "14px": 2,
+   "2px": 17
+  },
+  "shadows": {
+   "rgba(120, 60, 20, 0.06) 0px 2px 10px 0px": 1
+  }
+ },
+ "course-enrol-refused-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "12",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 5,
+   "13.6px": 2,
+   "16px": 7,
+   "14.4px": 2,
+   "41.6px": 1,
+   "18.4px": 1,
+   "21.6px": 1
+  },
+  "radii": {
+   "10px": 6,
+   "50%": 1,
+   "14px": 2,
+   "2px": 17
+  },
+  "shadows": {
+   "rgba(120, 60, 20, 0.06) 0px 2px 10px 0px": 1
+  }
+ },
+ "course-enrol-refused-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "12",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 2,
+   "14.4px": 2,
+   "15.2px": 2,
+   "33.6px": 1,
+   "16px": 6,
+   "18.4px": 1,
+   "21.6px": 1
+  },
+  "radii": {
+   "50%": 1,
+   "10px": 3,
+   "14px": 2,
+   "2px": 17
+  },
+  "shadows": {
+   "rgba(120, 60, 20, 0.06) 0px 2px 10px 0px": 1
+  }
+ },
+ "course-empty-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "12",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 5,
+   "13.6px": 1,
+   "16px": 7,
+   "14.4px": 2,
+   "41.6px": 1,
+   "18.4px": 1,
+   "21.6px": 1
+  },
+  "radii": {
+   "10px": 6,
+   "50%": 1,
+   "14px": 2,
+   "2px": 17
+  },
+  "shadows": {
+   "rgba(120, 60, 20, 0.06) 0px 2px 10px 0px": 1
+  }
+ },
+ "course-empty-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "12",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 1,
+   "14.4px": 2,
+   "15.2px": 2,
+   "33.6px": 1,
+   "16px": 6,
+   "18.4px": 1,
+   "21.6px": 1
+  },
+  "radii": {
+   "50%": 1,
+   "10px": 3,
+   "14px": 2,
+   "2px": 17
+  },
+  "shadows": {
+   "rgba(120, 60, 20, 0.06) 0px 2px 10px 0px": 1
+  }
+ },
+ "course-loading-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 0,
+  "headings": "",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 3,
+   "13.6px": 1,
+   "16px": 1,
+   "14.4px": 1
+  },
+  "radii": {
+   "10px": 7,
+   "50%": 1,
+   "14px": 4,
+   "2px": 8
+  },
+  "shadows": {}
+ },
+ "course-loading-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 0,
+  "headings": "",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 1,
+   "14.4px": 1
+  },
+  "radii": {
+   "50%": 1,
+   "10px": 4,
+   "14px": 4,
+   "2px": 8
+  },
+  "shadows": {}
+ },
+ "course-error-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 0,
+  "headings": "2",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 3,
+   "13.6px": 2,
+   "16px": 3,
+   "14.4px": 1,
+   "21.6px": 1
+  },
+  "radii": {
+   "10px": 5,
+   "50%": 1,
+   "14px": 1
+  },
+  "shadows": {}
+ },
+ "course-error-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 0,
+  "headings": "2",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 2,
+   "14.4px": 1,
+   "21.6px": 1,
+   "16px": 2
+  },
+  "radii": {
+   "50%": 1,
+   "10px": 2,
+   "14px": 1
+  },
+  "shadows": {}
+ },
+ "assignment-graded-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "12",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 5,
+   "13.6px": 1,
+   "16px": 18,
+   "14.4px": 3,
+   "32px": 1,
+   "44.8px": 1,
+   "21.6px": 1
+  },
+  "radii": {
+   "10px": 4,
+   "50%": 3,
+   "14px": 2
+  },
+  "shadows": {
+   "rgba(120, 60, 20, 0.06) 0px 2px 10px 0px": 1
+  }
+ },
+ "assignment-graded-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "12",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 1,
+   "14.4px": 1,
+   "15.2px": 2,
+   "32px": 1,
+   "16px": 17,
+   "12.8px": 2,
+   "28px": 1,
+   "21.6px": 1
+  },
+  "radii": {
+   "50%": 3,
+   "10px": 1,
+   "14px": 2
+  },
+  "shadows": {
+   "rgba(120, 60, 20, 0.06) 0px 2px 10px 0px": 1
+  }
+ },
+ "assignment-closed-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "12",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 5,
+   "13.6px": 1,
+   "16px": 18,
+   "14.4px": 5,
+   "32px": 1,
+   "44.8px": 1,
+   "21.6px": 1
+  },
+  "radii": {
+   "10px": 4,
+   "50%": 3,
+   "14px": 2
+  },
+  "shadows": {
+   "rgba(120, 60, 20, 0.06) 0px 2px 10px 0px": 1
+  }
+ },
+ "assignment-closed-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "12",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 1,
+   "14.4px": 1,
+   "15.2px": 2,
+   "32px": 1,
+   "16px": 17,
+   "12.8px": 4,
+   "28px": 1,
+   "21.6px": 1
+  },
+  "radii": {
+   "50%": 3,
+   "10px": 1,
+   "14px": 2
+  },
+  "shadows": {
+   "rgba(120, 60, 20, 0.06) 0px 2px 10px 0px": 1
+  }
+ },
+ "assignment-loading-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 0,
+  "headings": "",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 3,
+   "13.6px": 1,
+   "16px": 1,
+   "14.4px": 1
+  },
+  "radii": {
+   "10px": 4,
+   "50%": 1,
+   "14px": 1,
+   "2px": 3
+  },
+  "shadows": {
+   "rgba(120, 60, 20, 0.06) 0px 2px 10px 0px": 1
+  }
+ },
+ "assignment-loading-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 0,
+  "headings": "",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 1,
+   "14.4px": 1
+  },
+  "radii": {
+   "50%": 1,
+   "10px": 1,
+   "14px": 1,
+   "2px": 3
+  },
+  "shadows": {
+   "rgba(120, 60, 20, 0.06) 0px 2px 10px 0px": 1
+  }
+ },
+ "assignment-error-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 0,
+  "headings": "2",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 3,
+   "13.6px": 2,
+   "16px": 3,
+   "14.4px": 1,
+   "21.6px": 1
+  },
+  "radii": {
+   "10px": 5,
+   "50%": 1,
+   "14px": 1
+  },
+  "shadows": {}
+ },
+ "assignment-error-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 0,
+  "headings": "2",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 2,
+   "14.4px": 1,
+   "21.6px": 1,
+   "16px": 2
+  },
+  "radii": {
+   "50%": 1,
+   "10px": 2,
+   "14px": 1
+  },
+  "shadows": {}
+ },
+ "submissions-filled-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "12",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [
+   {
+    "element": "a \"Grade\"",
+    "width": 42,
+    "height": 21
+   },
+   {
+    "element": "a \"Grade\"",
+    "width": 42,
+    "height": 21
+   },
+   {
+    "element": "a \"Grade\"",
+    "width": 42,
+    "height": 21
+   },
+   {
+    "element": "a \"Grade\"",
+    "width": 42,
+    "height": 21
+   },
+   {
+    "element": "a \"Grade\"",
+    "width": 42,
+    "height": 21
+   }
+  ],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 5,
+   "13.6px": 2,
+   "16px": 33,
+   "14.4px": 5,
+   "32px": 1,
+   "21.6px": 1
+  },
+  "radii": {
+   "10px": 4,
+   "50%": 1,
+   "14px": 1,
+   "6px": 1
+  },
+  "shadows": {}
+ },
+ "submissions-filled-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "12",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [
+   {
+    "element": "a \"Grade\"",
+    "width": 42,
+    "height": 21
+   },
+   {
+    "element": "a \"Grade\"",
+    "width": 42,
+    "height": 21
+   },
+   {
+    "element": "a \"Grade\"",
+    "width": 42,
+    "height": 21
+   },
+   {
+    "element": "a \"Grade\"",
+    "width": 42,
+    "height": 21
+   },
+   {
+    "element": "a \"Grade\"",
+    "width": 42,
+    "height": 21
+   }
+  ],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 2,
+   "14.4px": 5,
+   "15.2px": 2,
+   "32px": 1,
+   "16px": 32,
+   "21.6px": 1
+  },
+  "radii": {
+   "50%": 1,
+   "10px": 1,
+   "14px": 1,
+   "6px": 1
+  },
+  "shadows": {}
+ },
+ "submissions-empty-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "12",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 5,
+   "13.6px": 1,
+   "16px": 9,
+   "14.4px": 5,
+   "32px": 1,
+   "21.6px": 1
+  },
+  "radii": {
+   "10px": 4,
+   "50%": 1,
+   "14px": 1
+  },
+  "shadows": {}
+ },
+ "submissions-empty-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "12",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 1,
+   "14.4px": 5,
+   "15.2px": 2,
+   "32px": 1,
+   "16px": 8,
+   "21.6px": 1
+  },
+  "radii": {
+   "50%": 1,
+   "10px": 1,
+   "14px": 1
+  },
+  "shadows": {}
+ },
+ "submissions-loading-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "1",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 5,
+   "13.6px": 1,
+   "16px": 8,
+   "14.4px": 1,
+   "32px": 1
+  },
+  "radii": {
+   "10px": 4,
+   "50%": 1,
+   "14px": 1,
+   "2px": 3
+  },
+  "shadows": {
+   "rgba(120, 60, 20, 0.06) 0px 2px 10px 0px": 1
+  }
+ },
+ "submissions-loading-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "1",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 1,
+   "14.4px": 1,
+   "15.2px": 2,
+   "32px": 1,
+   "16px": 7
+  },
+  "radii": {
+   "50%": 1,
+   "10px": 1,
+   "14px": 1,
+   "2px": 3
+  },
+  "shadows": {
+   "rgba(120, 60, 20, 0.06) 0px 2px 10px 0px": 1
+  }
+ },
+ "submissions-error-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "12",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 5,
+   "13.6px": 2,
+   "16px": 10,
+   "14.4px": 1,
+   "32px": 1,
+   "21.6px": 1
+  },
+  "radii": {
+   "10px": 5,
+   "50%": 1,
+   "14px": 1
+  },
+  "shadows": {}
+ },
+ "submissions-error-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "12",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 2,
+   "14.4px": 1,
+   "15.2px": 2,
+   "32px": 1,
+   "16px": 9,
+   "21.6px": 1
+  },
+  "radii": {
+   "50%": 1,
+   "10px": 2,
+   "14px": 1
+  },
+  "shadows": {}
+ },
+ "grading-below-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "122",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 5,
+   "13.6px": 1,
+   "16px": 15,
+   "14.4px": 2,
+   "32px": 1,
+   "21.6px": 2,
+   "38.4px": 1
+  },
+  "radii": {
+   "10px": 7,
+   "50%": 1,
+   "14px": 3
+  },
+  "shadows": {
+   "rgba(120, 60, 20, 0.06) 0px 2px 10px 0px": 1
+  }
+ },
+ "grading-below-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "122",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 1,
+   "14.4px": 2,
+   "15.2px": 2,
+   "32px": 1,
+   "16px": 14,
+   "21.6px": 2,
+   "38.4px": 1
+  },
+  "radii": {
+   "50%": 1,
+   "10px": 4,
+   "14px": 3
+  },
+  "shadows": {
+   "rgba(120, 60, 20, 0.06) 0px 2px 10px 0px": 1
+  }
+ },
+ "grading-typed-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "122",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 5,
+   "13.6px": 2,
+   "16px": 15,
+   "14.4px": 2,
+   "32px": 1,
+   "21.6px": 2,
+   "38.4px": 1
+  },
+  "radii": {
+   "10px": 7,
+   "50%": 1,
+   "14px": 3,
+   "6px": 1,
+   "2px": 1
+  },
+  "shadows": {
+   "rgba(120, 60, 20, 0.06) 0px 2px 10px 0px": 1
+  }
+ },
+ "grading-typed-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "122",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 2,
+   "14.4px": 2,
+   "15.2px": 2,
+   "32px": 1,
+   "16px": 14,
+   "21.6px": 2,
+   "38.4px": 1
+  },
+  "radii": {
+   "50%": 1,
+   "10px": 4,
+   "14px": 3,
+   "6px": 1,
+   "2px": 1
+  },
+  "shadows": {
+   "rgba(120, 60, 20, 0.06) 0px 2px 10px 0px": 1
+  }
+ },
+ "grading-refused-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "122",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 5,
+   "13.6px": 3,
+   "16px": 16,
+   "14.4px": 2,
+   "32px": 1,
+   "21.6px": 2,
+   "38.4px": 1
+  },
+  "radii": {
+   "10px": 8,
+   "50%": 1,
+   "14px": 3,
+   "6px": 1,
+   "2px": 1
+  },
+  "shadows": {
+   "rgba(120, 60, 20, 0.06) 0px 2px 10px 0px": 1
+  }
+ },
+ "grading-refused-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "122",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 3,
+   "14.4px": 2,
+   "15.2px": 2,
+   "32px": 1,
+   "16px": 15,
+   "21.6px": 2,
+   "38.4px": 1
+  },
+  "radii": {
+   "50%": 1,
+   "10px": 5,
+   "14px": 3,
+   "6px": 1,
+   "2px": 1
+  },
+  "shadows": {
+   "rgba(120, 60, 20, 0.06) 0px 2px 10px 0px": 1
+  }
+ },
+ "grading-loading-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 0,
+  "headings": "",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 3,
+   "13.6px": 1,
+   "16px": 1,
+   "14.4px": 1
+  },
+  "radii": {
+   "10px": 4,
+   "50%": 1,
+   "14px": 2,
+   "2px": 6
+  },
+  "shadows": {
+   "rgba(120, 60, 20, 0.06) 0px 2px 10px 0px": 2
+  }
+ },
+ "grading-loading-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 0,
+  "headings": "",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 1,
+   "14.4px": 1
+  },
+  "radii": {
+   "50%": 1,
+   "10px": 1,
+   "14px": 2,
+   "2px": 6
+  },
+  "shadows": {
+   "rgba(120, 60, 20, 0.06) 0px 2px 10px 0px": 2
+  }
+ },
+ "grading-error-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 0,
+  "headings": "2",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 3,
+   "13.6px": 2,
+   "16px": 3,
+   "14.4px": 1,
+   "21.6px": 1
+  },
+  "radii": {
+   "10px": 5,
+   "50%": 1,
+   "14px": 1
+  },
+  "shadows": {}
+ },
+ "grading-error-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 0,
+  "headings": "2",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 2,
+   "14.4px": 1,
+   "21.6px": 1,
+   "16px": 2
+  },
+  "radii": {
+   "50%": 1,
+   "10px": 2,
+   "14px": 1
+  },
+  "shadows": {}
+ },
+ "newassignment-empty-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "12",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [
+   {
+    "element": "input \"on\"",
+    "width": 220,
+    "height": 32
+   },
+   {
+    "element": "input \"on\"",
+    "width": 220,
+    "height": 32
+   },
+   {
+    "element": "input \"on\"",
+    "width": 220,
+    "height": 32
+   },
+   {
+    "element": "input \"on\"",
+    "width": 615,
+    "height": 32
+   },
+   {
+    "element": "input \"on\"",
+    "width": 615,
+    "height": 32
+   },
+   {
+    "element": "input \"on\"",
+    "width": 615,
+    "height": 32
+   },
+   {
+    "element": "input \"on\"",
+    "width": 615,
+    "height": 32
+   }
+  ],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 5,
+   "13.6px": 1,
+   "16px": 42,
+   "14.4px": 1,
+   "32px": 1,
+   "18.4px": 4,
+   "17.6px": 1,
+   "24px": 1
+  },
+  "radii": {
+   "10px": 17,
+   "50%": 1,
+   "14px": 7
+  },
+  "shadows": {}
+ },
+ "newassignment-empty-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "12",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [
+   {
+    "element": "input \"on\"",
+    "width": 324,
+    "height": 32
+   },
+   {
+    "element": "input \"on\"",
+    "width": 324,
+    "height": 32
+   },
+   {
+    "element": "input \"on\"",
+    "width": 324,
+    "height": 32
+   },
+   {
+    "element": "input \"on\"",
+    "width": 324,
+    "height": 32
+   },
+   {
+    "element": "input \"on\"",
+    "width": 324,
+    "height": 32
+   }
+  ],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 1,
+   "14.4px": 1,
+   "15.2px": 2,
+   "32px": 1,
+   "16px": 41,
+   "18.4px": 4,
+   "17.6px": 1,
+   "24px": 1
+  },
+  "radii": {
+   "50%": 1,
+   "10px": 14,
+   "14px": 7
+  },
+  "shadows": {}
+ },
+ "newassignment-refused-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "12",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [
+   {
+    "element": "input \"on\"",
+    "width": 220,
+    "height": 32
+   },
+   {
+    "element": "input \"on\"",
+    "width": 220,
+    "height": 32
+   },
+   {
+    "element": "input \"on\"",
+    "width": 220,
+    "height": 32
+   },
+   {
+    "element": "input \"on\"",
+    "width": 615,
+    "height": 32
+   },
+   {
+    "element": "input \"on\"",
+    "width": 615,
+    "height": 32
+   },
+   {
+    "element": "input \"on\"",
+    "width": 615,
+    "height": 32
+   },
+   {
+    "element": "input \"on\"",
+    "width": 615,
+    "height": 32
+   }
+  ],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 5,
+   "13.6px": 2,
+   "16px": 43,
+   "14.4px": 1,
+   "32px": 1,
+   "18.4px": 4,
+   "17.6px": 1,
+   "24px": 1
+  },
+  "radii": {
+   "10px": 18,
+   "50%": 1,
+   "14px": 7
+  },
+  "shadows": {}
+ },
+ "newassignment-refused-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "12",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [
+   {
+    "element": "input \"on\"",
+    "width": 324,
+    "height": 32
+   },
+   {
+    "element": "input \"on\"",
+    "width": 324,
+    "height": 32
+   },
+   {
+    "element": "input \"on\"",
+    "width": 324,
+    "height": 32
+   },
+   {
+    "element": "input \"on\"",
+    "width": 324,
+    "height": 32
+   },
+   {
+    "element": "input \"on\"",
+    "width": 324,
+    "height": 32
+   }
+  ],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 2,
+   "14.4px": 1,
+   "15.2px": 2,
+   "32px": 1,
+   "16px": 42,
+   "18.4px": 4,
+   "17.6px": 1,
+   "24px": 1
+  },
+  "radii": {
+   "50%": 1,
+   "10px": 15,
+   "14px": 7
+  },
+  "shadows": {}
+ },
+ "grades-student-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "1",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 5,
+   "13.6px": 2,
+   "16px": 2,
+   "14.4px": 3,
+   "32px": 2,
+   "72px": 1,
+   "18.4px": 1
+  },
+  "radii": {
+   "10px": 4,
+   "50%": 1,
+   "14px": 3,
+   "2px": 1
+  },
+  "shadows": {}
+ },
+ "grades-student-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "1",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 2,
+   "14.4px": 3,
+   "15.2px": 2,
+   "32px": 2,
+   "16px": 1,
+   "72px": 1,
+   "18.4px": 1
+  },
+  "radii": {
+   "50%": 1,
+   "10px": 1,
+   "14px": 3,
+   "2px": 1
+  },
+  "shadows": {}
+ },
+ "grades-student-below-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "1",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 5,
+   "13.6px": 2,
+   "16px": 2,
+   "14.4px": 3,
+   "32px": 2,
+   "72px": 1,
+   "18.4px": 1
+  },
+  "radii": {
+   "10px": 4,
+   "50%": 1,
+   "14px": 3,
+   "2px": 1
+  },
+  "shadows": {}
+ },
+ "grades-student-below-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "1",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 2,
+   "14.4px": 3,
+   "15.2px": 2,
+   "32px": 2,
+   "16px": 1,
+   "72px": 1,
+   "18.4px": 1
+  },
+  "radii": {
+   "50%": 1,
+   "10px": 1,
+   "14px": 3,
+   "2px": 1
+  },
+  "shadows": {}
+ },
+ "grades-student-empty-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "1",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 5,
+   "13.6px": 1,
+   "16px": 3,
+   "14.4px": 1,
+   "32px": 1,
+   "72px": 1
+  },
+  "radii": {
+   "10px": 4,
+   "50%": 1,
+   "14px": 2
+  },
+  "shadows": {}
+ },
+ "grades-student-empty-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "1",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 1,
+   "14.4px": 1,
+   "15.2px": 2,
+   "32px": 1,
+   "16px": 2,
+   "72px": 1
+  },
+  "radii": {
+   "50%": 1,
+   "10px": 1,
+   "14px": 2
+  },
+  "shadows": {}
+ },
+ "grades-loading-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 0,
+  "headings": "",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 3,
+   "13.6px": 1,
+   "16px": 1,
+   "14.4px": 1
+  },
+  "radii": {
+   "10px": 4,
+   "50%": 1,
+   "14px": 4,
+   "2px": 7
+  },
+  "shadows": {
+   "rgba(120, 60, 20, 0.06) 0px 2px 10px 0px": 3
+  }
+ },
+ "grades-loading-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 0,
+  "headings": "",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 1,
+   "14.4px": 1
+  },
+  "radii": {
+   "50%": 1,
+   "10px": 1,
+   "14px": 4,
+   "2px": 8
+  },
+  "shadows": {
+   "rgba(120, 60, 20, 0.06) 0px 2px 10px 0px": 3
+  }
+ },
+ "grades-error-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 0,
+  "headings": "2",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 3,
+   "13.6px": 2,
+   "16px": 3,
+   "14.4px": 1,
+   "21.6px": 1
+  },
+  "radii": {
+   "10px": 5,
+   "50%": 1,
+   "14px": 1
+  },
+  "shadows": {}
+ },
+ "grades-error-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 0,
+  "headings": "2",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 2,
+   "14.4px": 1,
+   "21.6px": 1,
+   "16px": 2
+  },
+  "radii": {
+   "50%": 1,
+   "10px": 2,
+   "14px": 1
+  },
+  "shadows": {}
+ },
+ "grader-filled-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "1",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 5,
+   "13.6px": 1,
+   "16px": 17,
+   "14.4px": 4,
+   "32px": 1
+  },
+  "radii": {
+   "10px": 4,
+   "50%": 1,
+   "14px": 1,
+   "6px": 1
+  },
+  "shadows": {}
+ },
+ "grader-filled-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "1",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 1,
+   "14.4px": 19,
+   "15.2px": 2,
+   "32px": 1,
+   "16px": 1
+  },
+  "radii": {
+   "50%": 1,
+   "10px": 1,
+   "14px": 1,
+   "6px": 1
+  },
+  "shadows": {}
+ },
+ "grader-empty-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "1",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 5,
+   "13.6px": 1,
+   "16px": 3,
+   "14.4px": 3,
+   "32px": 1
+  },
+  "radii": {
+   "10px": 4,
+   "50%": 1,
+   "14px": 2
+  },
+  "shadows": {}
+ },
+ "grader-empty-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "1",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 1,
+   "14.4px": 3,
+   "15.2px": 2,
+   "32px": 1,
+   "16px": 2
+  },
+  "radii": {
+   "50%": 1,
+   "10px": 1,
+   "14px": 2
+  },
+  "shadows": {}
+ },
+ "plan-filled-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "12222",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 3,
+   "13.6px": 11,
+   "16px": 20,
+   "14.4px": 1,
+   "32px": 1,
+   "21.6px": 4,
+   "18.4px": 10
+  },
+  "radii": {
+   "10px": 14,
+   "50%": 5,
+   "14px": 4,
+   "2px": 4
+  },
+  "shadows": {}
+ },
+ "plan-filled-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "12222",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 11,
+   "14.4px": 1,
+   "32px": 1,
+   "16px": 19,
+   "21.6px": 4,
+   "18.4px": 10
+  },
+  "radii": {
+   "50%": 5,
+   "10px": 11,
+   "14px": 4,
+   "2px": 4
+  },
+  "shadows": {}
+ },
+ "plan-warnings-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "122222",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 3,
+   "13.6px": 11,
+   "16px": 24,
+   "14.4px": 1,
+   "32px": 1,
+   "21.6px": 5,
+   "18.4px": 10
+  },
+  "radii": {
+   "10px": 16,
+   "50%": 5,
+   "14px": 4,
+   "2px": 4
+  },
+  "shadows": {}
+ },
+ "plan-warnings-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "122222",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 11,
+   "14.4px": 1,
+   "32px": 1,
+   "16px": 23,
+   "21.6px": 5,
+   "18.4px": 10
+  },
+  "radii": {
+   "50%": 5,
+   "10px": 13,
+   "14px": 4,
+   "2px": 4
+  },
+  "shadows": {}
+ },
+ "plan-empty-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "1",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 3,
+   "13.6px": 1,
+   "16px": 3,
+   "14.4px": 1,
+   "32px": 1
+  },
+  "radii": {
+   "10px": 4,
+   "50%": 1,
+   "14px": 1
+  },
+  "shadows": {}
+ },
+ "plan-empty-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "1",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 1,
+   "14.4px": 1,
+   "32px": 1,
+   "16px": 2
+  },
+  "radii": {
+   "50%": 1,
+   "10px": 1,
+   "14px": 1
+  },
+  "shadows": {}
+ },
+ "plan-loading-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 0,
+  "headings": "",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 3,
+   "13.6px": 1,
+   "16px": 1,
+   "14.4px": 1
+  },
+  "radii": {
+   "10px": 4,
+   "50%": 4,
+   "14px": 3,
+   "2px": 6
+  },
+  "shadows": {}
+ },
+ "plan-loading-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 0,
+  "headings": "",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 1,
+   "14.4px": 1
+  },
+  "radii": {
+   "50%": 4,
+   "10px": 1,
+   "14px": 3,
+   "2px": 6
+  },
+  "shadows": {}
+ },
+ "plan-error-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 0,
+  "headings": "2",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 3,
+   "13.6px": 2,
+   "16px": 3,
+   "14.4px": 1,
+   "21.6px": 1
+  },
+  "radii": {
+   "10px": 5,
+   "50%": 1,
+   "14px": 1
+  },
+  "shadows": {}
+ },
+ "plan-error-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 0,
+  "headings": "2",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 2,
+   "14.4px": 1,
+   "21.6px": 1,
+   "16px": 2
+  },
+  "radii": {
+   "50%": 1,
+   "10px": 2,
+   "14px": 1
+  },
+  "shadows": {}
+ },
+ "notfound-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 0,
+  "headings": "",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 3,
+   "13.6px": 1,
+   "16px": 2,
+   "14.4px": 1
+  },
+  "radii": {
+   "10px": 4,
+   "50%": 1
+  },
+  "shadows": {}
+ },
+ "notfound-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 0,
+  "headings": "",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 1,
+   "14.4px": 1,
+   "16px": 1
+  },
+  "radii": {
+   "50%": 1,
+   "10px": 1
+  },
+  "shadows": {}
+ },
+ "focus-keyboard-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "1",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 3,
+   "13.6px": 1,
+   "16px": 8,
+   "14.4px": 5,
+   "120px": 1,
+   "20px": 1,
+   "38.4px": 1,
+   "21.6px": 2,
+   "20.8px": 2,
+   "18.4px": 2
+  },
+  "radii": {
+   "10px": 6,
+   "50%": 1,
+   "14px": 2,
+   "2px": 34
+  },
+  "shadows": {
+   "rgba(120, 60, 20, 0.06) 0px 2px 10px 0px": 4
+  }
+ },
+ "focus-keyboard-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "1",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 1,
+   "14.4px": 5,
+   "88px": 1,
+   "20px": 1,
+   "16px": 7,
+   "38.4px": 1,
+   "21.6px": 2,
+   "20.8px": 2,
+   "18.4px": 2
+  },
+  "radii": {
+   "50%": 1,
+   "10px": 3,
+   "14px": 2,
+   "2px": 34
+  },
+  "shadows": {
+   "rgba(120, 60, 20, 0.06) 0px 2px 10px 0px": 4
+  }
+ },
+ "course-student-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "123333",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 5,
+   "13.6px": 2,
+   "16px": 9,
+   "14.4px": 5,
+   "41.6px": 1,
+   "18.4px": 1,
+   "21.6px": 2,
+   "32px": 1,
+   "17.6px": 3,
+   "12.8px": 2,
+   "24px": 3
+  },
+  "radii": {
+   "10px": 8,
+   "50%": 1,
+   "14px": 5,
+   "2px": 17,
+   "6px": 1
+  },
+  "shadows": {
+   "rgba(120, 60, 20, 0.06) 0px 2px 10px 0px": 2
+  }
+ },
+ "course-student-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "123333",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 2,
+   "14.4px": 5,
+   "15.2px": 2,
+   "33.6px": 1,
+   "16px": 8,
+   "18.4px": 1,
+   "21.6px": 2,
+   "32px": 1,
+   "17.6px": 3,
+   "12.8px": 2,
+   "24px": 3
+  },
+  "radii": {
+   "50%": 1,
+   "10px": 5,
+   "14px": 5,
+   "2px": 17,
+   "6px": 1
+  },
+  "shadows": {
+   "rgba(120, 60, 20, 0.06) 0px 2px 10px 0px": 2
+  }
+ },
+ "course-teacher-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "123333",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 5,
+   "13.6px": 2,
+   "16px": 10,
+   "14.4px": 5,
+   "41.6px": 1,
+   "18.4px": 1,
+   "21.6px": 2,
+   "32px": 1,
+   "17.6px": 3,
+   "12.8px": 2,
+   "24px": 3
+  },
+  "radii": {
+   "10px": 9,
+   "50%": 1,
+   "14px": 5,
+   "2px": 17,
+   "6px": 1
+  },
+  "shadows": {
+   "rgba(120, 60, 20, 0.06) 0px 2px 10px 0px": 2
+  }
+ },
+ "course-teacher-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "123333",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 2,
+   "14.4px": 5,
+   "15.2px": 2,
+   "33.6px": 1,
+   "16px": 9,
+   "18.4px": 1,
+   "21.6px": 2,
+   "32px": 1,
+   "17.6px": 3,
+   "12.8px": 2,
+   "24px": 3
+  },
+  "radii": {
+   "50%": 1,
+   "10px": 6,
+   "14px": 5,
+   "2px": 17,
+   "6px": 1
+  },
+  "shadows": {
+   "rgba(120, 60, 20, 0.06) 0px 2px 10px 0px": 2
+  }
+ },
+ "assignment-todo-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "12",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 5,
+   "13.6px": 1,
+   "16px": 18,
+   "14.4px": 7,
+   "32px": 1,
+   "44.8px": 1,
+   "21.6px": 1
+  },
+  "radii": {
+   "10px": 5,
+   "50%": 4,
+   "14px": 2
+  },
+  "shadows": {
+   "rgba(120, 60, 20, 0.06) 0px 2px 10px 0px": 1
+  }
+ },
+ "assignment-todo-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "12",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 1,
+   "14.4px": 1,
+   "15.2px": 2,
+   "32px": 1,
+   "16px": 17,
+   "12.8px": 6,
+   "28px": 1,
+   "21.6px": 1
+  },
+  "radii": {
+   "50%": 4,
+   "10px": 2,
+   "14px": 2
+  },
+  "shadows": {
+   "rgba(120, 60, 20, 0.06) 0px 2px 10px 0px": 1
+  }
+ },
+ "assignment-editing-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "12",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 5,
+   "13.6px": 1,
+   "16px": 25,
+   "14.4px": 8,
+   "32px": 1,
+   "44.8px": 1,
+   "21.6px": 1
+  },
+  "radii": {
+   "10px": 9,
+   "50%": 4,
+   "14px": 4
+  },
+  "shadows": {
+   "rgba(120, 60, 20, 0.06) 0px 2px 10px 0px": 2
+  }
+ },
+ "assignment-editing-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "12",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 1,
+   "14.4px": 2,
+   "15.2px": 2,
+   "32px": 1,
+   "16px": 24,
+   "12.8px": 6,
+   "28px": 1,
+   "21.6px": 1
+  },
+  "radii": {
+   "50%": 4,
+   "10px": 6,
+   "14px": 4
+  },
+  "shadows": {
+   "rgba(120, 60, 20, 0.06) 0px 2px 10px 0px": 2
+  }
+ },
+ "assignment-save-refused-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "12",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 5,
+   "13.6px": 2,
+   "16px": 26,
+   "14.4px": 8,
+   "32px": 1,
+   "44.8px": 1,
+   "21.6px": 1
+  },
+  "radii": {
+   "10px": 10,
+   "50%": 4,
+   "14px": 4
+  },
+  "shadows": {
+   "rgba(120, 60, 20, 0.06) 0px 2px 10px 0px": 2
+  }
+ },
+ "assignment-save-refused-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "12",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 2,
+   "14.4px": 2,
+   "15.2px": 2,
+   "32px": 1,
+   "16px": 25,
+   "12.8px": 6,
+   "28px": 1,
+   "21.6px": 1
+  },
+  "radii": {
+   "50%": 4,
+   "10px": 7,
+   "14px": 4
+  },
+  "shadows": {
+   "rgba(120, 60, 20, 0.06) 0px 2px 10px 0px": 2
+  }
+ },
+ "assignment-draft-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "132",
+  "skippedHeadings": 1,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 5,
+   "13.6px": 1,
+   "16px": 27,
+   "14.4px": 6,
+   "32px": 1,
+   "44.8px": 1,
+   "17.6px": 1,
+   "21.6px": 1
+  },
+  "radii": {
+   "10px": 7,
+   "50%": 4,
+   "14px": 3
+  },
+  "shadows": {
+   "rgba(120, 60, 20, 0.06) 0px 2px 10px 0px": 2
+  }
+ },
+ "assignment-draft-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "132",
+  "skippedHeadings": 1,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 1,
+   "14.4px": 1,
+   "15.2px": 2,
+   "32px": 1,
+   "16px": 26,
+   "12.8px": 5,
+   "28px": 1,
+   "17.6px": 1,
+   "21.6px": 1
+  },
+  "radii": {
+   "50%": 4,
+   "10px": 4,
+   "14px": 3
+  },
+  "shadows": {
+   "rgba(120, 60, 20, 0.06) 0px 2px 10px 0px": 2
+  }
+ },
+ "assignment-submitted-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "12",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 5,
+   "13.6px": 1,
+   "16px": 23,
+   "14.4px": 5,
+   "32px": 1,
+   "44.8px": 1,
+   "21.6px": 1
+  },
+  "radii": {
+   "10px": 4,
+   "50%": 4,
+   "14px": 2
+  },
+  "shadows": {
+   "rgba(120, 60, 20, 0.06) 0px 2px 10px 0px": 1
+  }
+ },
+ "assignment-submitted-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "12",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 1,
+   "14.4px": 1,
+   "15.2px": 2,
+   "32px": 1,
+   "16px": 22,
+   "12.8px": 4,
+   "28px": 1,
+   "21.6px": 1
+  },
+  "radii": {
+   "50%": 4,
+   "10px": 1,
+   "14px": 2
+  },
+  "shadows": {
+   "rgba(120, 60, 20, 0.06) 0px 2px 10px 0px": 1
+  }
+ },
+ "grading-saved-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "122",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 5,
+   "13.6px": 2,
+   "16px": 16,
+   "14.4px": 2,
+   "32px": 1,
+   "21.6px": 2,
+   "38.4px": 1
+  },
+  "radii": {
+   "10px": 8,
+   "50%": 1,
+   "14px": 3,
+   "6px": 1,
+   "2px": 1
+  },
+  "shadows": {
+   "rgba(120, 60, 20, 0.06) 0px 2px 10px 0px": 1
+  }
+ },
+ "grading-saved-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "122",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 2,
+   "14.4px": 2,
+   "15.2px": 2,
+   "32px": 1,
+   "16px": 15,
+   "21.6px": 2,
+   "38.4px": 1
+  },
+  "radii": {
+   "50%": 1,
+   "10px": 5,
+   "14px": 3,
+   "6px": 1,
+   "2px": 1
+  },
+  "shadows": {
+   "rgba(120, 60, 20, 0.06) 0px 2px 10px 0px": 1
+  }
+ },
+ "course-enrolled-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "12",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "15.2px": 5,
+   "13.6px": 1,
+   "16px": 7,
+   "14.4px": 2,
+   "41.6px": 1,
+   "18.4px": 1,
+   "21.6px": 1
+  },
+  "radii": {
+   "10px": 6,
+   "50%": 1,
+   "14px": 2,
+   "2px": 17
+  },
+  "shadows": {
+   "rgba(120, 60, 20, 0.06) 0px 2px 10px 0px": 1
+  }
+ },
+ "course-enrolled-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "12",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "12px": 3,
+   "13.6px": 1,
+   "14.4px": 2,
+   "15.2px": 2,
+   "33.6px": 1,
+   "16px": 6,
+   "18.4px": 1,
+   "21.6px": 1
+  },
+  "radii": {
+   "50%": 1,
+   "10px": 3,
+   "14px": 2,
+   "2px": 17
+  },
+  "shadows": {
+   "rgba(120, 60, 20, 0.06) 0px 2px 10px 0px": 1
+  }
+ }
+}

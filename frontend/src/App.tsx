@@ -2,6 +2,12 @@ import { Link, Navigate, NavLink, Route, Routes, useLocation, useNavigate } from
 import { SessionProvider, useSession } from './session';
 import { ErrorBox } from './ui';
 import { Logo } from './logo';
+import { EmptyShelfArt, NavIcon } from './art';
+import { AppearanceButton } from './components/appearance-sheet';
+import { TOAST_REGION } from './components/toast';
+import { ThemeProvider } from './theme/theme-context';
+import Appearance from './pages/Appearance';
+import ThemePreview from './pages/ThemePreview';
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
 import Categories from './pages/Categories';
@@ -14,9 +20,12 @@ import Plan from './pages/Plan';
 
 export default function App() {
   return (
-    <SessionProvider>
-      <Shell />
-    </SessionProvider>
+    <ThemeProvider>
+      <SessionProvider>
+        <Shell />
+      </SessionProvider>
+      <div id={TOAST_REGION} className="toasts" />
+    </ThemeProvider>
   );
 }
 
@@ -27,7 +36,7 @@ function Shell() {
   if (loading) {
     return (
       <div className="splash" role="status">
-        <Logo size={44} />
+        <Logo height={40} />
         <span className="muted">Loading…</span>
       </div>
     );
@@ -54,16 +63,23 @@ function Shell() {
         <div className="topbar-inner">
           <Link to="/" className="brand">
             <Logo />
-            <span>Fig LMS</span>
           </Link>
           <nav className="mainnav" aria-label="Main">
             <NavLink to="/" end>
-              My courses
+              <NavIcon name="courses" />
+              <span>My courses</span>
             </NavLink>
-            <NavLink to="/categories">Course categories</NavLink>
-            <NavLink to="/plan">My study plan</NavLink>
+            <NavLink to="/categories">
+              <NavIcon name="categories" />
+              <span>Course categories</span>
+            </NavLink>
+            <NavLink to="/plan">
+              <NavIcon name="plan" />
+              <span>My study plan</span>
+            </NavLink>
           </nav>
           <div className="usermenu">
+            <AppearanceButton />
             <span className="avatar" aria-hidden="true">
               {initials}
             </span>
@@ -71,7 +87,7 @@ function Shell() {
               {me.firstname} {me.lastname}
             </span>
             <button
-              className="secondary small"
+              className="quiet small"
               onClick={async () => {
                 // Straight to the login page: the next user should not land on this user's last page.
                 navigate('/login', { replace: true });
@@ -94,9 +110,20 @@ function Shell() {
           <Route path="/assignments/:id" element={<AssignmentPage />} />
           <Route path="/assignments/:id/submissions/:username" element={<SubmissionDetail />} />
           <Route path="/plan" element={<Plan />} />
-          <Route path="*" element={<p>Page not found.</p>} />
+          <Route path="/appearance" element={<Appearance />} />
+          <Route path="/theme-preview" element={<ThemePreview />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
     </>
+  );
+}
+
+function NotFound() {
+  return (
+    <section className="state">
+      <EmptyShelfArt />
+      <p className="not-found">Page not found.</p>
+    </section>
   );
 }
