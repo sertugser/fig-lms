@@ -48,71 +48,6 @@
 }
 
 :root,
-[data-style='soft'] {
-  --radius-card: 20px;
-  --radius-inner: 14px;
-  --radius-control: 12px;
-  --pad-card: var(--space-5);
-  --gap-stack: var(--space-4);
-  --gap-section: var(--space-8);
-  --pad-row: var(--space-4);
-  --control-height: 48px;
-  --shadow-1: 0 1px 2px color-mix(in srgb, var(--color-shadow) 6%, transparent), 0 4px 12px -2px color-mix(in srgb, var(--color-shadow) 7%, transparent),
-    0 14px 32px -10px color-mix(in srgb, var(--color-shadow) 10%, transparent);
-  --shadow-2: 0 2px 4px color-mix(in srgb, var(--color-shadow) 7%, transparent), 0 10px 22px -6px color-mix(in srgb, var(--color-shadow) 13%, transparent),
-    0 28px 52px -16px color-mix(in srgb, var(--color-shadow) 18%, transparent);
-  --shadow-3: 0 4px 8px color-mix(in srgb, var(--color-shadow) 10%, transparent), 0 18px 36px -10px color-mix(in srgb, var(--color-shadow) 20%, transparent),
-    0 48px 80px -24px color-mix(in srgb, var(--color-shadow) 30%, transparent);
-  --surface-card: var(--color-surface);
-  --surface-floating: var(--color-surface-raised);
-  --blur-floating: none;
-  --edge-fade: linear-gradient(transparent, transparent);
-  --edge-blur-near: none;
-  --edge-blur-far: none;
-  --page-wash: linear-gradient(transparent, transparent);
-  --dur-instant: 80ms;
-  --dur-fast: 140ms;
-  --dur-base: 200ms;
-  --dur-slow: 300ms;
-  --dur-theme: 220ms;
-  --motion-travel: 8px;
-  --motion-stagger: 45ms;
-  --press-scale: 0.97;
-}
-
-[data-style='plain'] {
-  --radius-card: 12px;
-  --radius-inner: 10px;
-  --radius-control: 8px;
-  --pad-card: var(--space-4);
-  --gap-stack: var(--space-3);
-  --gap-section: var(--space-6);
-  --pad-row: var(--space-3);
-  --control-height: 44px;
-  --shadow-1: 0 0 0 1px color-mix(in srgb, var(--color-border) 80%, transparent), 0 1px 2px color-mix(in srgb, var(--color-shadow) 6%, transparent);
-  --shadow-2: 0 0 0 1px var(--color-border), 0 4px 10px -4px color-mix(in srgb, var(--color-shadow) 14%, transparent);
-  --shadow-3: 0 0 0 1px var(--color-border), 0 14px 32px -10px color-mix(in srgb, var(--color-shadow) 28%, transparent);
-  --surface-card: var(--color-surface);
-  --surface-floating: var(--color-surface-raised);
-  --blur-floating: none;
-  --edge-fade: linear-gradient(transparent, transparent);
-  --edge-blur-near: none;
-  --edge-blur-far: none;
-  --page-wash: linear-gradient(transparent, transparent);
-  --dur-instant: 60ms;
-  --dur-fast: 100ms;
-  --dur-base: 140ms;
-  --dur-slow: 200ms;
-  --dur-theme: 160ms;
-  --motion-travel: 0px;
-  --motion-stagger: 0ms;
-  --press-scale: 0.99;
-  --dur-hero: 400ms;
-  --dur-hero-step: 40ms;
-  --hero-rise: 0px;
-  --hero-blur: 0px;
-}
-
 [data-style='glass'] {
   --radius-card: 24px;
   --radius-inner: 16px;
@@ -148,12 +83,8 @@
 
 @media (min-width: 720px) {
   :root,
-  [data-style='soft'],
   [data-style='glass'] {
     --pad-card: var(--space-6);
-  }
-  [data-style='plain'] {
-    --pad-card: var(--space-5);
   }
 }
 

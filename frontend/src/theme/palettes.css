@@ -92,7 +92,6 @@
   --color-shadow: var(--n-800);
   --color-scrim: #160e0c66;
   --color-glass: #ffffffdb;
-  --color-logo-plate: transparent;
   --course-0: #6a3fa8;
   --course-0-soft: #f1ebff;
   --course-0-on: #ffffff;
@@ -148,7 +147,6 @@
   --color-shadow: var(--n-950);
   --color-scrim: #160e0c99;
   --color-glass: #231916e3;
-  --color-logo-plate: var(--n-50);
   --course-0: #c8adff;
   --course-0-soft: #2d253d;
   --course-0-on: #160e0c;
@@ -231,7 +229,6 @@
   --color-shadow: var(--n-800);
   --color-scrim: #100f1666;
   --color-glass: #ffffffdb;
-  --color-logo-plate: transparent;
   --course-0: #6a3fa8;
   --course-0-soft: #f1ebff;
   --course-0-on: #ffffff;
@@ -287,7 +284,6 @@
   --color-shadow: var(--n-950);
   --color-scrim: #100f1699;
   --color-glass: #1b1b23e3;
-  --color-logo-plate: var(--n-50);
   --course-0: #c8adff;
   --course-0-soft: #2d253d;
   --course-0-on: #100f16;
@@ -370,7 +366,6 @@
   --color-shadow: var(--n-800);
   --color-scrim: #0d111766;
   --color-glass: #ffffffde;
-  --color-logo-plate: transparent;
   --course-0: #6a3fa8;
   --course-0-soft: #f1ebff;
   --course-0-on: #ffffff;
@@ -426,7 +421,6 @@
   --color-shadow: var(--n-950);
   --color-scrim: #0d111799;
   --color-glass: #171c23e3;
-  --color-logo-plate: var(--n-50);
   --course-0: #c8adff;
   --course-0-soft: #2d253d;
   --course-0-on: #0d1117;
@@ -509,7 +503,6 @@
   --color-shadow: var(--n-800);
   --color-scrim: #0d120f66;
   --color-glass: #ffffffde;
-  --color-logo-plate: transparent;
   --course-0: #6941a4;
   --course-0-soft: #f1ebfe;
   --course-0-on: #ffffff;
@@ -565,7 +558,6 @@
   --color-shadow: var(--n-950);
   --color-scrim: #0d120f99;
   --color-glass: #181d1ae3;
-  --color-logo-plate: var(--n-50);
   --course-0: #c7aefb;
   --course-0-soft: #2d253c;
   --course-0-on: #0d120f;
@@ -648,7 +640,6 @@
   --color-shadow: var(--n-800);
   --color-scrim: #160e1066;
   --color-glass: #ffffffdb;
-  --color-logo-plate: transparent;
   --course-0: #6a3fa8;
   --course-0-soft: #f1ebff;
   --course-0-on: #ffffff;
@@ -704,7 +695,6 @@
   --color-shadow: var(--n-950);
   --color-scrim: #160e1099;
   --color-glass: #23191be3;
-  --color-logo-plate: var(--n-50);
   --course-0: #c8adff;
   --course-0-soft: #2d253d;
   --course-0-on: #160e10;
@@ -787,7 +777,6 @@
   --color-shadow: var(--n-800);
   --color-scrim: #10101266;
   --color-glass: #ffffffde;
-  --color-logo-plate: transparent;
   --course-0: #674799;
   --course-0-soft: #f0ecfc;
   --course-0-on: #ffffff;
@@ -843,7 +832,6 @@
   --color-shadow: var(--n-950);
   --color-scrim: #10101299;
   --color-glass: #1b1c1ee3;
-  --color-logo-plate: var(--n-50);
   --course-0: #c6b1f2;
   --course-0-soft: #2c263a;
   --course-0-on: #101012;

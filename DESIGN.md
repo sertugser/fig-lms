@@ -37,9 +37,9 @@ typography:
     fontWeight: 700
     lineHeight: 1.3
 rounded:
-  control: "12px"
-  inner: "14px"
-  card: "20px"
+  control: "14px"
+  inner: "16px"
+  card: "24px"
   pill: "999px"
 spacing:
   "1": "4px"
@@ -64,7 +64,7 @@ components:
 
 # Design System: Fig LMS
 
-The default look is coral theme, glass style, light mode (the user's choice, 2026-12-01). Radius and spacing values in the front matter are those of the soft style. The source of truth is `frontend/src/theme/`.
+The default look is coral theme, glass style, light mode (the user's choice, 2026-12-01). Glass is the only design style; the user removed the choice the same day. The source of truth is `frontend/src/theme/`.
 
 ## Overview
 
@@ -73,7 +73,7 @@ The default look is coral theme, glass style, light mode (the user's choice, 202
 Warm, lively and student centred. Surfaces are rounded and soft and separate by tint and layered shadow instead of lines. A course keeps its colour everywhere. Progress is drawn in countable marks. Each screen leads with one answer.
 
 **Key Characteristics:**
-- Six colour themes plus the user's own colour, three design styles, light, dark and system modes, all independent.
+- Six colour themes plus the user's own colour, and light, dark and system modes, independent of each other.
 - Mobile first; on a phone the navigation floats at the bottom.
 - No component library; CSS files read semantic tokens only.
 
@@ -110,24 +110,24 @@ Nine sizes only: `--text-xs` 13, `-sm` 14, `-md` 16, `-lg` 18, `-xl` 22, `-2xl` 
 
 ## Layout
 
-One centred column up to 1120px. 4px spacing base. `--pad-card`, `--gap-stack`, `--gap-section` and `--control-height` change with the style. Course page: sticky course card beside the assignments from 900px. Assignment and grading: two columns from 980px. New assignment: form with a sticky summary from 1000px. Login: a narrow form column beside the wider video stage from 900px; on large screens (2200 by 1100) the form, its type and its inset grow through tokens on `.login`; at 700px of height or less the form and the stage tighten so the page does not scroll. Navigation moves to the top bar at 760px.
+One centred column up to 1120px. 4px spacing base. `--pad-card`, `--gap-stack`, `--gap-section` and `--control-height` come from `tokens.css`. Course page: sticky course card beside the assignments from 900px. Assignment and grading: two columns from 980px. New assignment: form with a sticky summary from 1000px. Login: a narrow form column beside the wider video stage from 900px; on large screens (2200 by 1100) the form, its type and its inset grow through tokens on `.login`; at 700px of height or less the form and the stage tighten so the page does not scroll. Navigation moves to the top bar at 760px.
 
 ## Elevation & Depth
 
-Three levels: `--shadow-1` resting, `--shadow-2` raised (featured card, hover), `--shadow-3` floating (bottom navigation, sheet, toast). Soft shadows are three layers tinted from `--color-shadow`. Plain uses a faint ring with one small shadow. Glass adds a top highlight, deeper shadows, translucent floating surfaces (`--surface-floating`), a soft page wash and a progressive blur under the top bar.
+Three levels: `--shadow-1` resting, `--shadow-2` raised (featured card, hover), `--shadow-3` floating (bottom navigation, sheet, toast). Shadows are layered and tinted from `--color-shadow`, with a top highlight, plus translucent floating surfaces (`--surface-floating`), a soft page wash and a progressive blur under the top bar.
 
 ### Named Rules
-**The Floating Glass Rule.** Translucency only on floating layers and only in the glass style, never behind reading content. Reduced transparency makes them solid.
+**The Floating Glass Rule.** Translucency only on floating layers, never behind reading content. Reduced transparency makes them solid.
 
 ## Shapes
 
-Soft: card 20px, inner 14px, control 12px; badges, avatars and progress fully round. Plain: 12, 10, 8. Glass: 24, 16, 14. Nested with padding smaller than the outer radius: inner = outer − padding. Borders only on inputs; tables use faint row rules.
+Card 24px, inner 16px, control 14px; badges, avatars and progress fully round. Nested with padding smaller than the outer radius: inner = outer − padding. Borders only on inputs; tables use faint row rules.
 
 ## Components
 
 - **Button:** primary, `secondary`, `quiet`, `small`, `icon-only`; press scales to `--press-scale`; `aria-busy` shows a spinner; at least 44px.
 - **Input, Select, Textarea:** control radius, strong border, shadow on hover, focus ring.
-- **Segmented (tabs, style and mode pickers):** a radio group on a sunken track.
+- **Segmented (tabs, mode picker):** a radio group on a sunken track.
 - **Card and hero:** surface card; a hero is a card on the course tint with the title in the course colour.
 - **Badge:** neutral, primary, success, warning, danger; always words.
 - **Table:** no frame lines; the submissions list becomes cards on a phone; the grader report scrolls with a fixed first column.
@@ -135,10 +135,11 @@ Soft: card 20px, inner 14px, control 12px; badges, avatars and progress fully ro
 - **Dialog / Sheet:** native `dialog`; bottom sheet on a phone, panel under the trigger from 760px.
 - **Toast:** success feedback, 6s, waits while hovered or focused, dismissible, `role="status"`.
 - **Skeleton, Empty, Error:** pulsing pills; a card with a drawing and words.
+- **Logo:** the Moodle logo straight on the page, no plate behind it. Dark mode shows `public/moodle-logo-dark.webp`, the same picture with the dark cap repainted light and the orange untouched.
 - **Login stage:** a full-height panel beside the form with the HTML slogan "Your campus, in your colour." (second line in `--stage-video-accent`) above the user's device-mockup video, one per colour theme (`public/showcase/<theme>.mp4`; a custom colour shows the nearest preset, `stage-video.ts`). The panel takes each video's own top and bottom colours (`[data-video]` blocks in `tokens.css`, fixed, not themed). 30s, muted, looping, with no way to stop it (the user's choice; the video ignores the pointer). A still picture under reduced motion, the only way to be without the movement; nothing loads under 900px. A new video is converted with `docs/design-audit/tools/web-video.js <source> <theme> 30 1440 29` and its edge colours re-measured.
 
 ### Motion
-`--dur-instant` 80, `-fast` 140, `-base` 200, `-slow` 300ms; `--ease-out`, `--ease-in-out`, `--ease-drawer`. Travel, stagger and press scale come from the style. Reduced motion removes travel, scale and the theme transition. Tables, lists and keyboard actions get no decorative motion. The login slogan is the one entrance moment: its words come in one after another once (`--dur-hero`, `--dur-hero-lead`, `--dur-hero-step`, `--hero-rise`, `--hero-blur`); Plain only fades them in turn, reduced motion fades them together.
+`--dur-instant` 80, `-fast` 150, `-base` 220, `-slow` 340ms; `--ease-out`, `--ease-in-out`, `--ease-drawer`. Travel, stagger and press scale are tokens too. Reduced motion removes travel, scale and the theme transition. Tables, lists and keyboard actions get no decorative motion. The login slogan is the one entrance moment: its words come in one after another once (`--dur-hero`, `--dur-hero-lead`, `--dur-hero-step`, `--hero-rise`, `--hero-blur`); Reduced motion fades them together.
 
 ## Do's and Don'ts
 

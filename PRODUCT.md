@@ -41,7 +41,7 @@ The same courses, users and grades as the Moodle site, with the same rules, in a
 ## Brand Commitments
 
 - Direction, binding: **"Campus" (Kampüs)** — student centred, warm and lively, one colour per course, progress made visible, mobile first, illustrations for empty states, a bold heading face with a very readable body face.
-- Logo: the Moodle logo supplied by the user (`frontend/public/moodle-logo.webp`), unchanged, with no separate wordmark. Moodle is a registered trademark; its rules must be checked before the interface is published or shipped.
+- Logo: the Moodle logo supplied by the user (`frontend/public/moodle-logo.webp`), with no separate wordmark; dark mode uses a copy with the cap repainted light, the orange unchanged. Moodle is a registered trademark; its rules must be checked before the interface is published or shipped.
 - Default theme: light, coral orange. Other colour themes and a dark mode are the user's choice inside the interface.
 - Current round (2026-12-01), binding: a refinement that **renews the look**. Structure, content, copy and behaviour stay; the angular, bordered, boxed look does not. The target is rounded, soft, layered with shadows, lively and memorable.
 - Ruled out by the user: purple-blue gradients, emoji as icons, stat-card dashboards, rows of identical cards, Inter, glass on reading content, a green default theme, anything from the design that existed before 2026-12-01, Three.js, WebGL, globes, dither, lasers, and agency, portfolio or landing-page style packs.
@@ -62,4 +62,4 @@ The same courses, users and grades as the Moodle site, with the same rules, in a
 
 ## Accessibility & Inclusion
 
-WCAG 2.2 AA for every theme, mode and style: text and UI contrast, visible focus, keyboard operation, touch targets of at least 44px, `prefers-reduced-motion`, and state never carried by colour alone.
+WCAG 2.2 AA for every theme and mode: text and UI contrast, visible focus, keyboard operation, touch targets of at least 44px, `prefers-reduced-motion`, and state never carried by colour alone.

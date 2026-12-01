@@ -1,11 +1,10 @@
 import { useId } from 'react';
 import { CheckIcon } from '../art';
-import { MODES, STYLES, resolveMode, type ModeChoice, type Style } from '../theme/appearance';
+import { MODES, resolveMode, type ModeChoice } from '../theme/appearance';
 import { PRESETS } from '../theme/color';
 import { useTheme } from '../theme/theme-context';
 import { Segmented } from './segmented';
 
-const STYLE_NAMES: Record<Style, string> = { soft: 'Soft', plain: 'Plain', glass: 'Glass' };
 const MODE_NAMES: Record<ModeChoice, string> = { light: 'Light', dark: 'Dark', system: 'System' };
 
 export function AppearanceControls() {
@@ -48,12 +47,6 @@ export function AppearanceControls() {
           Your own colour
         </label>
       </fieldset>
-      <Segmented
-        legend="Design style"
-        value={appearance.style}
-        options={STYLES.map((value) => ({ value, label: STYLE_NAMES[value] }))}
-        onChange={(style) => change({ style })}
-      />
       <Segmented
         legend="Light or dark"
         value={appearance.mode}

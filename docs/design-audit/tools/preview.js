@@ -17,7 +17,7 @@ fs.mkdirSync(out, { recursive: true });
     (value) => {
       if (!localStorage.getItem('fig-appearance')) localStorage.setItem('fig-appearance', value);
     },
-    JSON.stringify({ theme: 'coral', style: 'soft', mode: 'light', seed }),
+    JSON.stringify({ theme: 'coral', mode: 'light', seed }),
   );
   const page = await context.newPage();
   const problems = [];
@@ -63,9 +63,7 @@ fs.mkdirSync(out, { recursive: true });
   await page.getByRole('radio', { name: 'Dark' }).check();
   await page.waitForTimeout(500);
   console.log('layout moved by colour and mode change:', (await height()) - before);
-  await page.getByRole('radio', { name: 'Glass' }).check();
-  await page.waitForTimeout(700);
-  await page.screenshot({ path: `${out}/panel-desktop-violet-glass-dark.jpg`, type: 'jpeg', quality: 82 });
+  await page.screenshot({ path: `${out}/panel-desktop-violet-dark.jpg`, type: 'jpeg', quality: 82 });
   console.log('after choosing:', await attributes());
   await page.keyboard.press('Escape');
   await page.waitForTimeout(400);
@@ -91,7 +89,6 @@ fs.mkdirSync(out, { recursive: true });
   await page.screenshot({ path: `${out}/panel-mobile.jpg`, type: 'jpeg', quality: 82 });
   await page.getByRole('radio', { name: 'Coral' }).check();
   await page.getByRole('radio', { name: 'Light' }).check();
-  await page.getByRole('radio', { name: 'Soft' }).check();
   await page.getByLabel('Your own colour').evaluate((input) => {
     Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, '#00aa88');
     input.dispatchEvent(new Event('input', { bubbles: true }));

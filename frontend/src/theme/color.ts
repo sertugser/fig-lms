@@ -216,7 +216,6 @@ function semantic(mode: Mode, palette: Palette, courseChroma: number): Record<st
   set('shadow', ref(light ? '--n-800' : '--n-950'));
   set('scrim', palette['--n-950'] + (light ? '66' : '99'));
   set('glass', glass(value('surface'), [value('text'), value('muted')]));
-  set('logo-plate', light ? 'transparent' : ref('--n-50'));
   courses(mode, palette, t, courseChroma);
   return t;
 }

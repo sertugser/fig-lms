@@ -5,7 +5,7 @@ import { Badge } from '../components/badge';
 import { Segmented } from '../components/segmented';
 import { Meter } from '../grade-meter';
 import { gradeView } from '../grade-view';
-import { STYLES, applyAppearance, type Style } from '../theme/appearance';
+import { applyAppearance } from '../theme/appearance';
 import { PRESETS, type Mode } from '../theme/color';
 import { useTheme } from '../theme/theme-context';
 
@@ -16,34 +16,28 @@ export default function ThemePreview() {
   const { appearance } = useTheme();
   const wanted = <T extends string>(key: string, all: T[]) => all.filter((value) => !query.get(key) || query.get(key) === value);
   const themes = wanted('theme', [...PRESETS.map((p) => p.id), 'custom']);
-  const styles = wanted('style', [...STYLES]);
   const modes = wanted('mode', MODES);
   return (
     <>
       <h1>Theme preview</h1>
       <p className="muted">
-        Every colour theme in every design style, light and dark, with the same components. The custom theme uses your own
-        colour.
+        Every colour theme, light and dark, with the same components. The custom theme uses your own colour.
       </p>
       <div className="preview-grid">
-        {themes.flatMap((theme) =>
-          styles.flatMap((style) =>
-            modes.map((mode) => <Frame key={`${theme}-${style}-${mode}`} theme={theme} style={style} mode={mode} seed={appearance.seed} />),
-          ),
-        )}
+        {themes.flatMap((theme) => modes.map((mode) => <Frame key={`${theme}-${mode}`} theme={theme} mode={mode} seed={appearance.seed} />))}
       </div>
     </>
   );
 }
 
-function Frame({ theme, style, mode, seed }: { theme: string; style: Style; mode: Mode; seed: string }) {
+function Frame({ theme, mode, seed }: { theme: string; mode: Mode; seed: string }) {
   const [tab, setTab] = useState<'one' | 'two' | 'three'>('one');
   const paint = (element: HTMLElement | null) => {
-    if (element) applyAppearance(element, { theme, style, mode, seed }, false);
+    if (element) applyAppearance(element, { theme, mode, seed }, false);
   };
-  const title = `${theme} · ${style} · ${mode}`;
+  const title = `${theme} · ${mode}`;
   return (
-    <section className="preview-frame" ref={paint} data-theme={theme} data-style={style} data-mode={mode} aria-label={title}>
+    <section className="preview-frame" ref={paint} data-theme={theme} data-style="glass" data-mode={mode} aria-label={title}>
       <h2>{title}</h2>
       <div className="preview-floating">
         <div className="preview-stripes" aria-hidden="true">

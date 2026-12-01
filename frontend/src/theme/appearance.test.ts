@@ -41,23 +41,22 @@ const broken = {
   },
 };
 
-const custom: Appearance = { theme: 'custom', style: 'glass', mode: 'system', seed: '#ffee00' };
+const custom: Appearance = { theme: 'custom', mode: 'system', seed: '#ffee00' };
 
 describe('parse', () => {
-  it('starts with the light coral glass look', () => {
-    expect(parse(null)).toEqual({ theme: 'coral', style: 'glass', mode: 'light', seed: '#c2410c' });
+  it('starts with the light coral look', () => {
+    expect(parse(null)).toEqual({ theme: 'coral', mode: 'light', seed: '#c2410c' });
     expect(parse('not json')).toEqual(DEFAULT);
     expect(parse('7')).toEqual(DEFAULT);
   });
 
   it('keeps what is valid and replaces only what is not', () => {
-    expect(parse(JSON.stringify({ theme: 'blue', style: 'neon', mode: 'dark', seed: 'red' }))).toEqual({
-      theme: 'blue',
-      style: 'glass',
-      mode: 'dark',
-      seed: '#c2410c',
-    });
+    expect(parse(JSON.stringify({ theme: 'blue', mode: 'dark', seed: 'red' }))).toEqual({ theme: 'blue', mode: 'dark', seed: '#c2410c' });
     expect(parse(JSON.stringify(custom))).toEqual(custom);
+  });
+
+  it('forgets a design style saved before there was only one', () => {
+    expect(parse(JSON.stringify({ ...custom, style: 'soft' }))).toEqual(custom);
   });
 });
 
@@ -83,7 +82,7 @@ describe('load and save', () => {
 });
 
 describe('applyAppearance', () => {
-  it('marks the page with the theme, the style and the resolved mode', () => {
+  it('marks the page with the theme, the glass style and the resolved mode', () => {
     const root = fakeRoot();
     applyAppearance(root, { ...DEFAULT, theme: 'violet', mode: 'system' }, true);
     expect(root.attributes).toEqual({ 'data-theme': 'violet', 'data-style': 'glass', 'data-mode': 'dark' });
@@ -116,6 +115,11 @@ describe('theme-boot.js, which runs before the first paint', () => {
   it('shows the default look when nothing was saved or storage is blocked', () => {
     for (const storage of [fakeStorage(), fakeStorage('not json'), broken])
       expect(run(storage, true).attributes).toEqual({ 'data-theme': 'coral', 'data-style': 'glass', 'data-mode': 'light' });
+  });
+
+  it('shows glass to someone who had saved another style', () => {
+    const stored = fakeStorage(JSON.stringify({ theme: 'blue', style: 'plain', mode: 'light' }));
+    expect(run(stored, false).attributes['data-style']).toBe('glass');
   });
 
   it('shows the saved look, with the colours of a custom theme', () => {

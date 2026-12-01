@@ -341,6 +341,10 @@ Kullanıcı mevcut hâli yeterli buldu ("önceki kararlar iyi"), Aşama 5 planı
 
 **Sonner kurulmadı**; yerel bildirim bileşeni (`components/toast.tsx`) kullanılıyor.
 
+## Kapanıştan sonra: tek stil ve koyu modda logo (2026-12-01)
+
+Kullanıcı isteği: "Design style" düğmeleri kaldırıldı, görünüm her zaman Cam. Daha önce Soft ya da Plain seçmiş tarayıcılar da Cam görür; iki eski stilin token blokları silindi. Koyu modda logonun arkasındaki beyaz zemin kaldırıldı; koyu zeminde kaybolan kep için açık renkli kopya (`public/moodle-logo-dark.webp`, turuncu aynı). Görünüm panelindeki "Open the appearance page" bağlantısı 38 px yerine 44 px oldu. Önceki bölümlerdeki üç stilli ölçümler eski hâle aittir.
+
 ## Aşama 5 planı (uygulanmadı)
 
 Açık bulgular ele alınmak istenirse sıra: ortak (sekme adı, odak, yükleme ve hata durumu, tarih dili) → yeni ödev → öğrenci teslimi → not verme ve teslim listesi → derslerim ve ders → notlar → katalog ve plan → bulunamadı, açılış, giriş → telefon ve uç veri. Kaydetme sırasında düğme kilidi, hata kutusunun yeri, "Try again" düğmesi, odak taşıma ve `en-GB` tarih biçimi davranış değişikliğidir; yapılmadan önce onay alınmalı.

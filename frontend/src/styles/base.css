@@ -128,6 +128,13 @@ textarea {
   flex: none;
   display: block;
 }
+.logo.on-dark,
+[data-mode='dark'] .logo.on-light {
+  display: none;
+}
+[data-mode='dark'] .logo.on-dark {
+  display: block;
+}
 @media (min-width: 720px) {
   h1 {
     font-size: var(--text-3xl);

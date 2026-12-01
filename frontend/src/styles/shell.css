@@ -57,13 +57,6 @@
   align-items: center;
   min-height: var(--target);
 }
-.brand .logo,
-.login-brand .logo {
-  padding: var(--space-1) var(--space-2);
-  border-radius: var(--radius-control);
-  background: var(--color-logo-plate);
-  box-sizing: content-box;
-}
 .mainnav {
   position: fixed;
   z-index: 20;
@@ -273,8 +266,10 @@
   font-size: var(--text-sm);
 }
 .appearance-more a {
-  display: inline-block;
-  padding: var(--space-2) var(--space-3) var(--space-2) 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  padding-right: var(--space-3);
 }
 .appearance-page {
   display: grid;
