@@ -1,0 +1,420 @@
+{
+ "login-default-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "1",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "48px": 1,
+   "16px": 6,
+   "14px": 1
+  },
+  "radii": {
+   "24px": 2,
+   "14px": 4
+  },
+  "shadows": {
+   "color(srgb 1 1 1 / 0.8) 0px 1px 0px 0px inset, color(srgb 0.164706 0.196078 0.192157 / 0.1) 0px 6px 10px 0px, color(srgb 0.164706 0.196078 0.192157 / 0.28) 0px 22px 44px -12px, color(srgb 0.164706 0.196078 0.192157 / 0.34) 0px 52px 88px -32px": 1,
+   "color(srgb 1 1 1 / 0.8) 0px 1px 0px 0px inset, color(srgb 0.164706 0.196078 0.192157 / 0.08) 0px 2px 4px 0px, color(srgb 0.164706 0.196078 0.192157 / 0.2) 0px 14px 30px -10px, color(srgb 0.164706 0.196078 0.192157 / 0.26) 0px 34px 64px -28px": 1
+  }
+ },
+ "login-default-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "1",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "48px": 1,
+   "16px": 6,
+   "14px": 1
+  },
+  "radii": {
+   "24px": 1,
+   "14px": 4
+  },
+  "shadows": {
+   "color(srgb 1 1 1 / 0.8) 0px 1px 0px 0px inset, color(srgb 0.164706 0.196078 0.192157 / 0.1) 0px 6px 10px 0px, color(srgb 0.164706 0.196078 0.192157 / 0.28) 0px 22px 44px -12px, color(srgb 0.164706 0.196078 0.192157 / 0.34) 0px 52px 88px -32px": 1,
+   "color(srgb 1 1 1 / 0.8) 0px 1px 0px 0px inset, color(srgb 0.164706 0.196078 0.192157 / 0.08) 0px 2px 4px 0px, color(srgb 0.164706 0.196078 0.192157 / 0.2) 0px 14px 30px -10px, color(srgb 0.164706 0.196078 0.192157 / 0.26) 0px 34px 64px -28px": 1
+  }
+ },
+ "dashboard-student-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "1",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "14px": 12,
+   "16px": 7,
+   "88px": 1,
+   "18px": 3,
+   "36px": 1,
+   "28px": 2
+  },
+  "radii": {
+   "14px": 6,
+   "10px": 3,
+   "999px": 37,
+   "24px": 5,
+   "16px": 2
+  },
+  "shadows": {
+   "color(srgb 1 1 1 / 0.8) 0px 1px 0px 0px inset, color(srgb 0.164706 0.196078 0.192157 / 0.08) 0px 2px 4px 0px, color(srgb 0.164706 0.196078 0.192157 / 0.2) 0px 14px 30px -10px, color(srgb 0.164706 0.196078 0.192157 / 0.26) 0px 34px 64px -28px": 6
+  }
+ },
+ "dashboard-student-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "1",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "13px": 3,
+   "14px": 9,
+   "48px": 1,
+   "18px": 3,
+   "28px": 1,
+   "16px": 6,
+   "22px": 2
+  },
+  "radii": {
+   "14px": 5,
+   "24px": 6,
+   "20px": 3,
+   "999px": 37,
+   "16px": 2
+  },
+  "shadows": {
+   "color(srgb 1 1 1 / 0.8) 0px 1px 0px 0px inset, color(srgb 0.164706 0.196078 0.192157 / 0.08) 0px 2px 4px 0px, color(srgb 0.164706 0.196078 0.192157 / 0.2) 0px 14px 30px -10px, color(srgb 0.164706 0.196078 0.192157 / 0.26) 0px 34px 64px -28px": 5,
+   "color(srgb 1 1 1 / 0.8) 0px 1px 0px 0px inset, color(srgb 0.164706 0.196078 0.192157 / 0.14) 0px 10px 18px 0px, color(srgb 0.164706 0.196078 0.192157 / 0.4) 0px 36px 70px -16px": 1
+  }
+ },
+ "submissions-filled-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "12",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "14px": 22,
+   "16px": 17,
+   "36px": 1,
+   "22px": 1,
+   "13px": 6
+  },
+  "radii": {
+   "14px": 9,
+   "10px": 3,
+   "999px": 10,
+   "24px": 2
+  },
+  "shadows": {
+   "color(srgb 1 1 1 / 0.8) 0px 1px 0px 0px inset, color(srgb 0.164706 0.196078 0.192157 / 0.08) 0px 2px 4px 0px, color(srgb 0.164706 0.196078 0.192157 / 0.2) 0px 14px 30px -10px, color(srgb 0.164706 0.196078 0.192157 / 0.26) 0px 34px 64px -28px": 3
+  }
+ },
+ "submissions-filled-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "12",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "13px": 9,
+   "14px": 20,
+   "28px": 1,
+   "16px": 6,
+   "22px": 1,
+   "18px": 5
+  },
+  "radii": {
+   "14px": 8,
+   "24px": 8,
+   "20px": 3,
+   "999px": 10
+  },
+  "shadows": {
+   "color(srgb 1 1 1 / 0.8) 0px 1px 0px 0px inset, color(srgb 0.164706 0.196078 0.192157 / 0.08) 0px 2px 4px 0px, color(srgb 0.164706 0.196078 0.192157 / 0.2) 0px 14px 30px -10px, color(srgb 0.164706 0.196078 0.192157 / 0.26) 0px 34px 64px -28px": 7,
+   "color(srgb 1 1 1 / 0.8) 0px 1px 0px 0px inset, color(srgb 0.164706 0.196078 0.192157 / 0.14) 0px 10px 18px 0px, color(srgb 0.164706 0.196078 0.192157 / 0.4) 0px 36px 70px -16px": 1
+  }
+ },
+ "grading-typed-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "122",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "14px": 8,
+   "16px": 14,
+   "36px": 1,
+   "22px": 2,
+   "13px": 2,
+   "48px": 1
+  },
+  "radii": {
+   "14px": 7,
+   "10px": 3,
+   "999px": 5,
+   "24px": 3
+  },
+  "shadows": {
+   "color(srgb 1 1 1 / 0.8) 0px 1px 0px 0px inset, color(srgb 0.164706 0.196078 0.192157 / 0.08) 0px 2px 4px 0px, color(srgb 0.164706 0.196078 0.192157 / 0.2) 0px 14px 30px -10px, color(srgb 0.164706 0.196078 0.192157 / 0.26) 0px 34px 64px -28px": 4,
+   "color(srgb 1 1 1 / 0.8) 0px 1px 0px 0px inset, color(srgb 0.164706 0.196078 0.192157 / 0.1) 0px 6px 10px 0px, color(srgb 0.164706 0.196078 0.192157 / 0.28) 0px 22px 44px -12px, color(srgb 0.164706 0.196078 0.192157 / 0.34) 0px 52px 88px -32px": 1
+  }
+ },
+ "grading-typed-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "122",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "13px": 5,
+   "14px": 5,
+   "28px": 1,
+   "16px": 13,
+   "22px": 2,
+   "48px": 1
+  },
+  "radii": {
+   "14px": 6,
+   "24px": 4,
+   "20px": 3,
+   "999px": 5
+  },
+  "shadows": {
+   "color(srgb 1 1 1 / 0.8) 0px 1px 0px 0px inset, color(srgb 0.164706 0.196078 0.192157 / 0.08) 0px 2px 4px 0px, color(srgb 0.164706 0.196078 0.192157 / 0.2) 0px 14px 30px -10px, color(srgb 0.164706 0.196078 0.192157 / 0.26) 0px 34px 64px -28px": 4,
+   "color(srgb 1 1 1 / 0.8) 0px 1px 0px 0px inset, color(srgb 0.164706 0.196078 0.192157 / 0.14) 0px 10px 18px 0px, color(srgb 0.164706 0.196078 0.192157 / 0.4) 0px 36px 70px -16px": 1,
+   "color(srgb 1 1 1 / 0.8) 0px 1px 0px 0px inset, color(srgb 0.164706 0.196078 0.192157 / 0.1) 0px 6px 10px 0px, color(srgb 0.164706 0.196078 0.192157 / 0.28) 0px 22px 44px -12px, color(srgb 0.164706 0.196078 0.192157 / 0.34) 0px 52px 88px -32px": 1
+  }
+ },
+ "plan-warnings-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "122222",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "14px": 15,
+   "16px": 24,
+   "36px": 1,
+   "22px": 5,
+   "18px": 10
+  },
+  "radii": {
+   "14px": 4,
+   "10px": 3,
+   "999px": 9,
+   "16px": 12,
+   "24px": 4
+  },
+  "shadows": {
+   "color(srgb 1 1 1 / 0.8) 0px 1px 0px 0px inset, color(srgb 0.164706 0.196078 0.192157 / 0.08) 0px 2px 4px 0px, color(srgb 0.164706 0.196078 0.192157 / 0.2) 0px 14px 30px -10px, color(srgb 0.164706 0.196078 0.192157 / 0.26) 0px 34px 64px -28px": 6
+  }
+ },
+ "plan-warnings-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "122222",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "13px": 3,
+   "14px": 12,
+   "28px": 1,
+   "16px": 23,
+   "22px": 5,
+   "18px": 10
+  },
+  "radii": {
+   "14px": 3,
+   "24px": 5,
+   "20px": 3,
+   "999px": 9,
+   "16px": 12
+  },
+  "shadows": {
+   "color(srgb 1 1 1 / 0.8) 0px 1px 0px 0px inset, color(srgb 0.164706 0.196078 0.192157 / 0.08) 0px 2px 4px 0px, color(srgb 0.164706 0.196078 0.192157 / 0.2) 0px 14px 30px -10px, color(srgb 0.164706 0.196078 0.192157 / 0.26) 0px 34px 64px -28px": 5,
+   "color(srgb 1 1 1 / 0.8) 0px 1px 0px 0px inset, color(srgb 0.164706 0.196078 0.192157 / 0.14) 0px 10px 18px 0px, color(srgb 0.164706 0.196078 0.192157 / 0.4) 0px 36px 70px -16px": 1
+  }
+ },
+ "course-student-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "123333",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "14px": 11,
+   "16px": 9,
+   "36px": 2,
+   "18px": 4,
+   "22px": 5,
+   "13px": 3
+  },
+  "radii": {
+   "14px": 5,
+   "10px": 3,
+   "999px": 19,
+   "24px": 5,
+   "16px": 4
+  },
+  "shadows": {
+   "color(srgb 1 1 1 / 0.8) 0px 1px 0px 0px inset, color(srgb 0.164706 0.196078 0.192157 / 0.08) 0px 2px 4px 0px, color(srgb 0.164706 0.196078 0.192157 / 0.2) 0px 14px 30px -10px, color(srgb 0.164706 0.196078 0.192157 / 0.26) 0px 34px 64px -28px": 4,
+   "color(srgb 1 1 1 / 0.8) 0px 1px 0px 0px inset, color(srgb 0.164706 0.196078 0.192157 / 0.1) 0px 6px 10px 0px, color(srgb 0.164706 0.196078 0.192157 / 0.28) 0px 22px 44px -12px, color(srgb 0.164706 0.196078 0.192157 / 0.34) 0px 52px 88px -32px": 1
+  }
+ },
+ "course-student-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "123333",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "13px": 6,
+   "14px": 8,
+   "28px": 1,
+   "16px": 8,
+   "18px": 4,
+   "22px": 5,
+   "36px": 1
+  },
+  "radii": {
+   "14px": 4,
+   "24px": 6,
+   "20px": 3,
+   "999px": 19,
+   "16px": 4
+  },
+  "shadows": {
+   "color(srgb 1 1 1 / 0.8) 0px 1px 0px 0px inset, color(srgb 0.164706 0.196078 0.192157 / 0.08) 0px 2px 4px 0px, color(srgb 0.164706 0.196078 0.192157 / 0.2) 0px 14px 30px -10px, color(srgb 0.164706 0.196078 0.192157 / 0.26) 0px 34px 64px -28px": 4,
+   "color(srgb 1 1 1 / 0.8) 0px 1px 0px 0px inset, color(srgb 0.164706 0.196078 0.192157 / 0.14) 0px 10px 18px 0px, color(srgb 0.164706 0.196078 0.192157 / 0.4) 0px 36px 70px -16px": 1,
+   "color(srgb 1 1 1 / 0.8) 0px 1px 0px 0px inset, color(srgb 0.164706 0.196078 0.192157 / 0.1) 0px 6px 10px 0px, color(srgb 0.164706 0.196078 0.192157 / 0.28) 0px 22px 44px -12px, color(srgb 0.164706 0.196078 0.192157 / 0.34) 0px 52px 88px -32px": 1
+  }
+ },
+ "assignment-todo-desktop": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "12",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "14px": 17,
+   "16px": 12,
+   "36px": 1,
+   "48px": 1,
+   "22px": 1,
+   "13px": 2
+  },
+  "radii": {
+   "14px": 5,
+   "10px": 3,
+   "999px": 8,
+   "24px": 3,
+   "16px": 1
+  },
+  "shadows": {
+   "color(srgb 1 1 1 / 0.8) 0px 1px 0px 0px inset, color(srgb 0.164706 0.196078 0.192157 / 0.08) 0px 2px 4px 0px, color(srgb 0.164706 0.196078 0.192157 / 0.2) 0px 14px 30px -10px, color(srgb 0.164706 0.196078 0.192157 / 0.26) 0px 34px 64px -28px": 4,
+   "color(srgb 1 1 1 / 0.8) 0px 1px 0px 0px inset, color(srgb 0.164706 0.196078 0.192157 / 0.1) 0px 6px 10px 0px, color(srgb 0.164706 0.196078 0.192157 / 0.28) 0px 22px 44px -12px, color(srgb 0.164706 0.196078 0.192157 / 0.34) 0px 52px 88px -32px": 1
+  }
+ },
+ "assignment-todo-mobile": {
+  "title": "Fig LMS",
+  "lang": "en",
+  "overflow": 0,
+  "h1": 1,
+  "headings": "12",
+  "skippedHeadings": 0,
+  "mainLandmarks": 1,
+  "contrast": [],
+  "targets": [],
+  "unnamed": [],
+  "sizes": {
+   "13px": 11,
+   "14px": 8,
+   "28px": 1,
+   "16px": 11,
+   "36px": 1,
+   "22px": 1
+  },
+  "radii": {
+   "14px": 4,
+   "24px": 4,
+   "20px": 3,
+   "999px": 8,
+   "16px": 1
+  },
+  "shadows": {
+   "color(srgb 1 1 1 / 0.8) 0px 1px 0px 0px inset, color(srgb 0.164706 0.196078 0.192157 / 0.08) 0px 2px 4px 0px, color(srgb 0.164706 0.196078 0.192157 / 0.2) 0px 14px 30px -10px, color(srgb 0.164706 0.196078 0.192157 / 0.26) 0px 34px 64px -28px": 4,
+   "color(srgb 1 1 1 / 0.8) 0px 1px 0px 0px inset, color(srgb 0.164706 0.196078 0.192157 / 0.14) 0px 10px 18px 0px, color(srgb 0.164706 0.196078 0.192157 / 0.4) 0px 36px 70px -16px": 1,
+   "color(srgb 1 1 1 / 0.8) 0px 1px 0px 0px inset, color(srgb 0.164706 0.196078 0.192157 / 0.1) 0px 6px 10px 0px, color(srgb 0.164706 0.196078 0.192157 / 0.28) 0px 22px 44px -12px, color(srgb 0.164706 0.196078 0.192157 / 0.34) 0px 52px 88px -32px": 1
+  }
+ }
+}
