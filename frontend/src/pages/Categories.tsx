@@ -1,6 +1,11 @@
 import { Link } from 'react-router-dom';
 import { api, type CategoryView } from '../api';
-import { Loading, useLoad } from '../ui';
+import { ArrowIcon, EmptyShelfArt } from '../art';
+import { Badge } from '../components/badge';
+import { courseColor } from '../course-view';
+import { LoadFailed } from '../load-failed';
+import { plural } from '../term-progress';
+import { useLoad } from '../ui';
 
 /**
  * The category view (REQ-CRS-04, REQ-CRS-10). With "browse all courses" off, a user sees the categories of the courses
@@ -8,37 +13,84 @@ import { Loading, useLoad } from '../ui';
  */
 export default function Categories() {
   const { data, error } = useLoad(() => api.get<CategoryView[]>('/api/course/categories'), []);
-  if (!data) return <Loading error={error} />;
+  if (!data) {
+    return error ? <LoadFailed title="The course catalogue did not load" error={error} /> : <CatalogueSkeleton />;
+  }
   const byParent = new Map<number | null, CategoryView[]>();
   for (const c of data) {
     const key = data.some((p) => p.id === c.parentId) ? c.parentId : null;
     byParent.set(key, [...(byParent.get(key) ?? []), c]);
   }
-  const tree = (parent: number | null) => (
-    <ul className="tree">
-      {(byParent.get(parent) ?? []).map((c) => (
-        <li key={c.id} data-testid={`category-${c.name}`}>
-          <strong>{c.name}</strong>
-          {!c.visible && <span className="tag">hidden</span>}
-          {c.courses.length > 0 && (
-            <ul>
-              {c.courses.map((course) => (
-                <li key={course.shortname}>
-                  <Link to={`/courses/${course.shortname}`}>{course.fullname}</Link>{' '}
-                  <span className="muted">{course.shortname}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-          {byParent.has(c.id) && tree(c.id)}
+  const tree = (parent: number | null) => {
+    const Heading = parent === null ? 'h2' : 'h3';
+    return (
+      <ul className="catalogue">
+        {(byParent.get(parent) ?? []).map((c) => (
+          <li key={c.id} className="category" data-testid={`category-${c.name}`}>
+            <div className="category-head">
+              <Heading>{c.name}</Heading>
+              {!c.visible && <Badge tone="warning">hidden</Badge>}
+              {c.courses.length > 0 && <span className="muted">{plural(c.courses.length, 'course')}</span>}
+            </div>
+            {c.courses.length > 0 && <CourseTiles courses={c.courses} />}
+            {byParent.has(c.id) && tree(c.id)}
+          </li>
+        ))}
+      </ul>
+    );
+  };
+  return (
+    <>
+      <h1>Course categories</h1>
+      {data.length === 0 ? (
+        <section className="state">
+          <EmptyShelfArt />
+          <p>There are no courses you can see.</p>
+        </section>
+      ) : (
+        <>
+          <p className="muted">Open a course to see its work, or to enrol.</p>
+          {tree(null)}
+        </>
+      )}
+    </>
+  );
+}
+
+/** One tile per course, in the colour it has everywhere. */
+function CourseTiles({ courses }: { courses: CategoryView['courses'] }) {
+  return (
+    <ul className="course-tiles">
+      {courses.map((course) => (
+        <li key={course.shortname} className={`course-tile c${courseColor(course.shortname)}`}>
+          <span className="tile-code">{course.shortname}</span>
+          <Link to={`/courses/${course.shortname}`} className="stretched">
+            {course.fullname}
+          </Link>
+          <ArrowIcon />
         </li>
       ))}
     </ul>
   );
+}
+
+function CatalogueSkeleton() {
   return (
     <>
-      <h1>Course categories</h1>
-      {data.length === 0 ? <p>There are no courses you can see.</p> : tree(null)}
+      <p className="sr-only" role="status">
+        Loading…
+      </p>
+      <div aria-hidden="true">
+        <span className="bone" />
+        <ul className="course-tiles">
+          {[0, 1, 2].map((i) => (
+            <li key={i} className="course-tile blank">
+              <span className="bone" />
+              <span className="bone wide" />
+            </li>
+          ))}
+        </ul>
+      </div>
     </>
   );
 }

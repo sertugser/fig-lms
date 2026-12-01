@@ -1,9 +1,15 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { api, type Assignment, type Submission, type SubmissionRow } from '../api';
+import { EmptyTrayArt } from '../art';
 import { CAN, courseAccess, has } from '../capabilities';
-import { bytes, dateTime, grade, statusLabel, timeRemaining } from '../format';
-import { ErrorBox, Loading, Notice, useLoad } from '../ui';
+import { Badge } from '../components/badge';
+import { courseColor } from '../course-view';
+import { bytes, dateTime, duration, grade, statusLabel, timeRemaining } from '../format';
+import { handIn, type Stage, type Step } from '../handin';
+import { LoadFailed } from '../load-failed';
+import { statusTone } from '../status-tone';
+import { ErrorBox, Notice, useLoad } from '../ui';
 
 /** One assignment: the student's submission page, or the teacher's list of submissions (REQ-ASG-01..08). */
 export default function AssignmentPage() {
@@ -13,29 +19,37 @@ export default function AssignmentPage() {
     const access = await courseAccess(assignment.course);
     return { assignment, access };
   }, [id]);
-  if (!page.data) return <Loading error={page.error} />;
+  if (!page.data) {
+    return page.error ? <LoadFailed title="This assignment did not load" error={page.error} /> : <PageSkeleton />;
+  }
   const { assignment, access } = page.data;
   return (
-    <>
+    <div className={`c${courseColor(assignment.course)}`}>
       <p className="crumbs">
         <Link to={`/courses/${assignment.course}`}>{assignment.course}</Link> / {assignment.name}
       </p>
-      <h1>{assignment.name}</h1>
-      <dl className="facts">
-        <dt>Opened</dt>
-        <dd>{dateTime(assignment.allowSubmissionsFrom)}</dd>
-        <dt>Due</dt>
-        <dd>{dateTime(assignment.dueDate)}</dd>
-        {assignment.cutoffDate && new Date(assignment.cutoffDate).getTime() > 0 && (
-          <>
-            <dt>Cut-off</dt>
-            <dd>{dateTime(assignment.cutoffDate)}</dd>
-          </>
-        )}
-      </dl>
-      {assignment.intro && <p>{assignment.intro}</p>}
+      <header className="hero assignment-hero">
+        <h1>{assignment.name}</h1>
+        <dl className="facts">
+          <div>
+            <dt>Opened</dt>
+            <dd>{dateTime(assignment.allowSubmissionsFrom)}</dd>
+          </div>
+          <div>
+            <dt>Due</dt>
+            <dd>{dateTime(assignment.dueDate)}</dd>
+          </div>
+          {assignment.cutoffDate && new Date(assignment.cutoffDate).getTime() > 0 && (
+            <div>
+              <dt>Cut-off</dt>
+              <dd>{dateTime(assignment.cutoffDate)}</dd>
+            </div>
+          )}
+        </dl>
+        {assignment.intro && <p>{assignment.intro}</p>}
+      </header>
       {has(access, CAN.grade) ? <Submissions assignment={assignment} /> : <MySubmission assignment={assignment} />}
-    </>
+    </div>
   );
 }
 
@@ -43,37 +57,53 @@ function Submissions({ assignment }: { assignment: Assignment }) {
   const { data, error } = useLoad(() => api.get<SubmissionRow[]>(`/api/assignment/assignments/${assignment.id}/submissions`), [
     assignment.id,
   ]);
-  if (!data) return <Loading error={error} />;
+  if (!data) {
+    return error ? <LoadFailed title="The submissions did not load" error={error} /> : <PageSkeleton />;
+  }
   return (
     <>
       <h2>Submissions</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Student</th>
-            <th>Status</th>
-            <th>Last modified</th>
-            <th>Grade</th>
-            <th />
-          </tr>
-        </thead>
-        <tbody>
-          {data.map((s) => (
-            <tr key={s.username} data-testid={`submission-${s.username}`}>
-              <td>{s.fullName}</td>
-              <td>
-                {statusLabel(s.status)} {s.attemptNumber > 0 && <span className="muted">(attempt {s.attemptNumber + 1})</span>}
-                {s.late && <span className="tag late">Late</span>}
-              </td>
-              <td>{dateTime(s.timeModified)}</td>
-              <td>{grade(s.grade, assignment.maxGrade)}</td>
-              <td>
-                <Link to={`/assignments/${assignment.id}/submissions/${s.username}`}>Grade</Link>
-              </td>
+      {data.length === 0 && <p className="muted">No students to grade in this course yet.</p>}
+      {data.length > 0 && (
+        <table className="submissions" role="table">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th role="columnheader">Student</th>
+              <th role="columnheader">Status</th>
+              <th role="columnheader">Last modified</th>
+              <th role="columnheader">Grade</th>
+              <th role="columnheader" />
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody role="rowgroup">
+            {data.map((s) => (
+              <tr role="row" key={s.username} data-testid={`submission-${s.username}`}>
+                <td role="cell" className="col-student">
+                  {s.fullName}
+                </td>
+                <td role="cell" className="col-status">
+                  <span className="status-cell">
+                    <Badge tone={statusTone(s.status)}>{statusLabel(s.status)}</Badge>{' '}
+                    {s.attemptNumber > 0 && <span className="muted">(attempt {s.attemptNumber + 1})</span>}
+                    {s.late && <Badge tone="danger">Late</Badge>}
+                  </span>
+                </td>
+                <td role="cell" className="col-modified">
+                  {dateTime(s.timeModified)}
+                </td>
+                <td role="cell" className="col-grade">
+                  {grade(s.grade, assignment.maxGrade)}
+                </td>
+                <td role="cell" className="col-action">
+                  <Link className="button secondary small" to={`/assignments/${assignment.id}/submissions/${s.username}`}>
+                    Grade
+                  </Link>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
     </>
   );
 }
@@ -85,42 +115,102 @@ function MySubmission({ assignment }: { assignment: Assignment }) {
   );
   const [editing, setEditing] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
-  if (!s) return <Loading error={error} />;
+  if (!s) {
+    return error ? <LoadFailed title="Your submission did not load" error={error} /> : <PageSkeleton />;
+  }
+  const { stage, steps } = handIn(s, assignment.submissionDrafts);
+  return (
+    <div className="handin">
+      <div className="handin-main">
+        {notice && !editing && <Notice>{notice}</Notice>}
+        <section className={`now is-${stage}`}>
+          <Steps steps={steps} />
+          <Headline stage={stage} s={s} />
+          {!editing && (
+            <div className="actions">
+              {s.canEdit ? (
+                <button className={s.canSubmit ? 'secondary' : undefined} onClick={() => setEditing(true)}>
+                  {s.status === 'NEW' ? 'Add submission' : 'Edit submission'}
+                </button>
+              ) : (
+                s.editRefusal && <p className="muted">{s.editRefusal.message}</p>
+              )}
+            </div>
+          )}
+        </section>
+
+        {editing && (
+          <EditSubmission
+            assignment={assignment}
+            submission={s}
+            onDone={(message) => {
+              setEditing(false);
+              setNotice(message);
+              reload();
+            }}
+            onCancel={() => setEditing(false)}
+          />
+        )}
+        {!editing && s.canSubmit && <SubmitForGrading assignment={assignment} submission={s} onDone={reload} />}
+      </div>
+
+      <div className="handin-side">
+        <h2>Submission status</h2>
+        <StatusTable s={s} />
+        <AttemptHistory history={s.history} />
+      </div>
+    </div>
+  );
+}
+
+function Steps({ steps }: { steps: Step[] }) {
+  return (
+    <ol className="steps" aria-label="Progress">
+      {steps.map((step, i) => (
+        <li key={step.label} className={step.state} aria-current={step.state === 'current' ? 'step' : undefined}>
+          <span className="step-dot" aria-hidden="true">
+            {step.state === 'done' ? '' : i + 1}
+          </span>
+          {step.label}
+          {step.state === 'done' && <span className="sr-only"> (done)</span>}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** The short form for the headline; the status table keeps Moodle's wording. */
+function timeLeft(seconds: number | null): string {
+  if (seconds === null) return timeRemaining(seconds);
+  return seconds < 0 ? `${duration(-seconds)} overdue` : `${duration(seconds)} left`;
+}
+
+/** The answer at the top of the page: what stands now, and how long there is. */
+function Headline({ stage, s }: { stage: Stage; s: Submission }) {
+  if (stage === 'graded') {
+    return (
+      <>
+        <p className="now-label">Grade</p>
+        <p className="now-big">{grade(s.grade, s.maxGrade)}</p>
+      </>
+    );
+  }
+  // Nothing may be changed or submitted any more, though the work was never handed in.
+  const closed = stage !== 'submitted' && !s.canEdit && !s.canSubmit;
   return (
     <>
-      <h2>Submission status</h2>
-      {notice && <Notice>{notice}</Notice>}
-      <StatusTable s={s} />
-
+      {s.status === 'NEW' && <EmptyTrayArt />}
+      <p className="now-big">{stage === 'submitted' ? 'Handed in' : closed ? 'Closed' : timeLeft(s.timeRemaining)}</p>
+      <p>
+        {stage === 'submitted' && `On ${dateTime(s.timeModified)}. The grade is still to come.`}
+        {stage === 'draft' && 'Saved as a draft. It is not submitted yet.'}
+        {stage === 'todo' && (s.status === 'REOPENED' ? 'A new attempt is open.' : 'Nothing handed in yet.')}
+      </p>
       {s.grade !== null && (
         <p>
           Grade: <strong>{grade(s.grade, s.maxGrade)}</strong>
         </p>
       )}
-
-      <AttemptHistory history={s.history} />
-
-      {editing ? (
-        <EditSubmission
-          assignment={assignment}
-          submission={s}
-          onDone={(message) => {
-            setEditing(false);
-            setNotice(message);
-            reload();
-          }}
-          onCancel={() => setEditing(false)}
-        />
-      ) : (
-        <div className="actions">
-          {s.canEdit ? (
-            <button onClick={() => setEditing(true)}>{s.status === 'NEW' ? 'Add submission' : 'Edit submission'}</button>
-          ) : (
-            s.editRefusal && <p className="muted">{s.editRefusal.message}</p>
-          )}
-        </div>
-      )}
-      {!editing && s.canSubmit && <SubmitForGrading assignment={assignment} submission={s} onDone={reload} />}
     </>
   );
 }
@@ -141,11 +231,15 @@ function StatusTable({ s }: { s: Submission }) {
         )}
         <tr>
           <th>Submission status</th>
-          <td data-testid="status">{statusLabel(s.status)}</td>
+          <td data-testid="status">
+            <Badge tone={statusTone(s.status)}>{statusLabel(s.status)}</Badge>
+          </td>
         </tr>
         <tr>
           <th>Grading status</th>
-          <td>{s.grade === null ? 'Not graded' : 'Graded'}</td>
+          <td>
+            <Badge tone={s.grade === null ? 'neutral' : 'success'}>{s.grade === null ? 'Not graded' : 'Graded'}</Badge>
+          </td>
         </tr>
         <tr>
           <th>Time remaining</th>
@@ -156,9 +250,12 @@ function StatusTable({ s }: { s: Submission }) {
           <td>
             {dateTime(s.timeModified)}
             {s.late && (
-              <span className="tag late" data-testid="late">
-                Late
-              </span>
+              <>
+                {' '}
+                <Badge tone="danger" testId="late">
+                  Late
+                </Badge>
+              </>
             )}
           </td>
         </tr>
@@ -244,7 +341,7 @@ function EditSubmission({
   }
 
   return (
-    <form className="card" onSubmit={save}>
+    <form className="card edit" onSubmit={save}>
       <ErrorBox error={error} />
       {assignment.onlineTextEnabled && (
         <label>
@@ -269,7 +366,7 @@ function EditSubmission({
               ))}
             </fieldset>
           )}
-          <label>
+          <label className="drop">
             File submissions
             <input
               type="file"
@@ -282,6 +379,15 @@ function EditSubmission({
               {assignment.acceptedTypes.length > 0 && `, accepted file types: ${assignment.acceptedTypes.join(', ')}`}
             </span>
           </label>
+          {files.length > 0 && (
+            <ul className="picked" aria-label="Chosen files">
+              {files.map((f) => (
+                <li key={f.name}>
+                  <strong>{f.name}</strong> <span className="muted">{bytes(f.size)}</span>
+                </li>
+              ))}
+            </ul>
+          )}
         </>
       )}
       <div className="actions">
@@ -316,7 +422,7 @@ function SubmitForGrading({
     }
   }
   return (
-    <form className="card" onSubmit={submit}>
+    <form className="card submit-card" onSubmit={submit}>
       <h3>Submit for grading</h3>
       <ErrorBox error={error} />
       {submission.statement && (
@@ -327,5 +433,20 @@ function SubmitForGrading({
       <p className="muted">Once this assignment is submitted you will not be able to make any more changes.</p>
       <button type="submit">Submit assignment</button>
     </form>
+  );
+}
+
+function PageSkeleton() {
+  return (
+    <>
+      <p className="sr-only" role="status">
+        Loading…
+      </p>
+      <div className="now" aria-hidden="true">
+        <span className="bone wide" />
+        <span className="bone" />
+        <span className="bone wide" />
+      </div>
+    </>
   );
 }

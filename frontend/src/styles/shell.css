@@ -1,0 +1,289 @@
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--surface-floating);
+  backdrop-filter: var(--blur-floating);
+  box-shadow: var(--shadow-1);
+}
+.topbar::before,
+.topbar::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  height: var(--space-8);
+  pointer-events: none;
+}
+.topbar::before {
+  backdrop-filter: var(--edge-blur-far);
+  mask-image: linear-gradient(black 40%, transparent);
+}
+.topbar::after {
+  height: var(--space-4);
+  background: var(--edge-fade);
+  backdrop-filter: var(--edge-blur-near);
+  mask-image: linear-gradient(black, transparent);
+}
+[data-style='glass'] .topbar {
+  overflow-x: clip;
+  backdrop-filter: none;
+  background: transparent;
+}
+[data-style='glass'] .topbar-inner::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(50% - 50vw);
+  background: var(--surface-floating);
+  backdrop-filter: var(--blur-floating);
+}
+.topbar-inner {
+  position: relative;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-2) var(--space-4);
+}
+[data-style='glass'] .topbar-inner {
+  isolation: isolate;
+}
+.brand,
+.login-brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+}
+.brand .logo,
+.login-brand .logo {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-control);
+  background: var(--color-logo-plate);
+  box-sizing: content-box;
+}
+.mainnav {
+  position: fixed;
+  z-index: 20;
+  right: var(--space-3);
+  bottom: calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
+  left: var(--space-3);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-1);
+  height: var(--nav-height);
+  padding: var(--space-1);
+  border-radius: var(--radius-card);
+  background: var(--surface-floating);
+  backdrop-filter: var(--blur-floating);
+  box-shadow: var(--shadow-3);
+}
+.mainnav a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  border-radius: calc(var(--radius-card) - var(--space-1));
+  color: var(--color-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+  text-align: center;
+  text-decoration: none;
+}
+.mainnav a:hover {
+  color: var(--color-text);
+}
+.mainnav a.active {
+  background: var(--color-primary-soft);
+  color: var(--color-on-primary-soft);
+}
+.mainnav a:focus-visible {
+  outline-offset: calc(-1 * var(--line-3));
+}
+.usermenu {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+.user {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.page {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-4) calc(var(--nav-height) + var(--space-12));
+}
+@media (min-width: 760px) {
+  .topbar-inner {
+    gap: var(--space-4);
+    padding: var(--space-3) var(--space-4);
+  }
+  .mainnav {
+    position: static;
+    display: flex;
+    height: auto;
+    padding: var(--space-1);
+    border-radius: var(--radius-control);
+    background: var(--color-surface-sunken);
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+  .mainnav a {
+    flex-direction: row;
+    gap: var(--space-2);
+    min-height: var(--target);
+    padding: 0 var(--space-3);
+    border-radius: calc(var(--radius-control) - var(--space-1));
+    font-size: var(--text-sm);
+    white-space: nowrap;
+  }
+  .mainnav .icon {
+    display: none;
+  }
+  .mainnav a.active {
+    background: var(--surface-card);
+    color: var(--color-on-primary-soft);
+    box-shadow: var(--shadow-1);
+  }
+  .page {
+    padding: var(--space-8) var(--space-4) var(--space-16);
+  }
+}
+@media (min-width: 1040px) {
+  .mainnav .icon {
+    display: block;
+  }
+  .mainnav a {
+    padding: 0 var(--space-4);
+  }
+  .user {
+    position: static;
+    width: auto;
+    height: auto;
+    clip: auto;
+    font-weight: var(--weight-bold);
+  }
+}
+
+.splash {
+  min-height: 100dvh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-4);
+}
+
+.login {
+  min-height: 100dvh;
+  display: grid;
+  font-size: var(--text-md);
+}
+.login-panel {
+  display: grid;
+  place-items: center;
+  padding: var(--space-8) var(--space-4);
+}
+.login-form {
+  width: 100%;
+  max-width: var(--login-width, 420px);
+  padding: var(--space-8) var(--pad-card);
+  border-radius: var(--radius-card);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-2);
+}
+.login-brand {
+  margin-bottom: var(--space-8);
+}
+.login-brand .logo {
+  width: auto;
+  height: var(--login-logo, 44px);
+}
+.login-form h1 {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-4xl);
+}
+.login-form > .muted {
+  margin: 0 0 var(--space-6);
+}
+.login-foot {
+  margin: var(--space-6) 0 0;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+.login-side {
+  display: none;
+}
+.login-tools {
+  position: fixed;
+  top: var(--space-3);
+  right: var(--space-3);
+  z-index: 10;
+}
+@media (min-width: 900px) {
+  .login {
+    grid-template-columns: minmax(360px, 0.75fr) minmax(0, 1.5fr);
+    padding: var(--space-4) var(--space-4) var(--space-4) var(--login-inset, var(--space-16));
+    gap: var(--space-4);
+    min-height: 100dvh;
+  }
+  .login-side {
+    display: grid;
+    min-width: 0;
+  }
+}
+@media (min-width: 900px) and (max-height: 700px) {
+  .login-panel {
+    padding-block: 0;
+  }
+  .login-form {
+    padding-block: var(--space-4);
+  }
+  .login-brand,
+  .login-form > .muted {
+    margin-bottom: var(--space-4);
+  }
+  .login-form h1 {
+    font-size: var(--text-3xl);
+  }
+}
+
+.appearance {
+  display: grid;
+  gap: var(--space-5);
+}
+.appearance-block {
+  margin: 0;
+}
+.appearance-block legend {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-md);
+}
+.appearance-more {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+.appearance-more a {
+  display: inline-block;
+  padding: var(--space-2) var(--space-3) var(--space-2) 0;
+}
+.appearance-page {
+  display: grid;
+  gap: var(--gap-section);
+  max-width: 620px;
+}
+.appearance-page h1 {
+  margin-bottom: 0;
+}
+.appearance-page .card {
+  margin: 0;
+}

@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api, type Assignment, type ReopenMethod } from '../api';
+import { assignmentSummary, type AssignmentForm } from '../assignment-summary';
+import { courseColor } from '../course-view';
 import { fromLocalInput, toLocalInput } from '../format';
 import { ErrorBox } from '../ui';
 
@@ -90,108 +92,137 @@ export default function NewAssignment() {
   );
 
   return (
-    <form className="card" onSubmit={submit}>
+    <div className={`c${courseColor(shortname)}`}>
       <p className="crumbs">
         <Link to={`/courses/${shortname}`}>{shortname}</Link> / New assignment
       </p>
-      <h1>Add an assignment</h1>
-      <ErrorBox error={error} />
-      <label>
-        Assignment name
-        <input name="name" value={form.name} onChange={(e) => set('name', e.target.value)} required />
-      </label>
-      <label>
-        Description
-        <textarea name="intro" value={form.intro} onChange={(e) => set('intro', e.target.value)} rows={3} />
-      </label>
-
-      <fieldset>
-        <legend>Availability</legend>
-        {date('Allow submissions from', 'fromOn', 'from')}
-        {date('Due date', 'dueOn', 'due')}
-        {date('Cut-off date', 'cutoffOn', 'cutoff')}
-      </fieldset>
-
-      <fieldset>
-        <legend>Submission types</legend>
-        <label className="inline">
-          <input type="checkbox" checked={form.onlineText} onChange={(e) => set('onlineText', e.target.checked)} /> Online text
-        </label>
-        <label className="inline">
-          <input type="checkbox" checked={form.files} onChange={(e) => set('files', e.target.checked)} /> File submissions
-        </label>
-        {form.files && (
-          <div className="grid2">
+      <header className="hero form-hero">
+        <h1>Add an assignment</h1>
+        <p>For the students of {shortname}</p>
+      </header>
+      <div className="authoring">
+        <form className="assignment-form" onSubmit={submit}>
+          <ErrorBox error={error} />
+          <div className="panel">
             <label>
-              Maximum number of uploaded files
-              <input type="number" min={1} max={100} value={form.maxFiles} onChange={(e) => set('maxFiles', Number(e.target.value))} />
+              Assignment name
+              <input name="name" value={form.name} onChange={(e) => set('name', e.target.value)} required />
             </label>
             <label>
-              Maximum submission size
-              <select value={form.maxBytes} onChange={(e) => set('maxBytes', Number(e.target.value))}>
-                <option value={0}>Site upload limit</option>
-                <option value={1024 * 1024}>1 MB</option>
-                <option value={5 * 1024 * 1024}>5 MB</option>
-                <option value={10 * 1024 * 1024}>10 MB</option>
-              </select>
+              Description
+              <textarea name="intro" value={form.intro} onChange={(e) => set('intro', e.target.value)} rows={3} />
             </label>
           </div>
-        )}
-      </fieldset>
 
-      <fieldset>
-        <legend>Submission settings</legend>
-        <label className="inline">
-          <input type="checkbox" checked={form.drafts} onChange={(e) => set('drafts', e.target.checked)} /> Require students to
-          click the submit button
-        </label>
-        <label className="inline">
-          <input type="checkbox" checked={form.statement} onChange={(e) => set('statement', e.target.checked)} /> Require that
-          students accept the submission statement
-        </label>
-        <div className="grid2">
-          <label>
-            Additional attempts
-            <select value={form.reopen} onChange={(e) => set('reopen', e.target.value as ReopenMethod)}>
-              <option value="MANUAL">Manually</option>
-              <option value="AUTOMATIC">Automatically</option>
-              <option value="UNTIL_PASS">Automatically until pass</option>
-            </select>
-          </label>
-          <label>
-            Maximum attempts
-            <select value={form.maxAttempts} onChange={(e) => set('maxAttempts', Number(e.target.value))}>
-              <option value={-1}>Unlimited</option>
-              {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
-                <option key={n} value={n}>
-                  {n}
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
-      </fieldset>
+          <fieldset>
+            <legend>Availability</legend>
+            {date('Allow submissions from', 'fromOn', 'from')}
+            {date('Due date', 'dueOn', 'due')}
+            {date('Cut-off date', 'cutoffOn', 'cutoff')}
+          </fieldset>
 
-      <fieldset>
-        <legend>Grade</legend>
-        <div className="grid2">
-          <label>
-            Maximum grade
-            <input type="number" min={1} step="any" value={form.maxGrade} onChange={(e) => set('maxGrade', Number(e.target.value))} />
-          </label>
-          <label>
-            Grade to pass
-            <input type="number" min={0} step="any" value={form.gradePass} onChange={(e) => set('gradePass', e.target.value)} />
-          </label>
-        </div>
-      </fieldset>
+          <fieldset>
+            <legend>Submission types</legend>
+            <label className="inline">
+              <input type="checkbox" checked={form.onlineText} onChange={(e) => set('onlineText', e.target.checked)} /> Online text
+            </label>
+            <label className="inline">
+              <input type="checkbox" checked={form.files} onChange={(e) => set('files', e.target.checked)} /> File submissions
+            </label>
+            {form.files && (
+              <div className="grid2">
+                <label>
+                  Maximum number of uploaded files
+                  <input type="number" min={1} max={100} value={form.maxFiles} onChange={(e) => set('maxFiles', Number(e.target.value))} />
+                </label>
+                <label>
+                  Maximum submission size
+                  <select value={form.maxBytes} onChange={(e) => set('maxBytes', Number(e.target.value))}>
+                    <option value={0}>Site upload limit</option>
+                    <option value={1024 * 1024}>1 MB</option>
+                    <option value={5 * 1024 * 1024}>5 MB</option>
+                    <option value={10 * 1024 * 1024}>10 MB</option>
+                  </select>
+                </label>
+              </div>
+            )}
+          </fieldset>
 
-      <div className="actions">
-        <button type="submit">Save and display</button>
-        <Link className="button secondary" to={`/courses/${shortname}`}>
-          Cancel
-        </Link>
+          <fieldset>
+            <legend>Submission settings</legend>
+            <label className="inline">
+              <input type="checkbox" checked={form.drafts} onChange={(e) => set('drafts', e.target.checked)} /> Require students to
+              click the submit button
+            </label>
+            <label className="inline">
+              <input type="checkbox" checked={form.statement} onChange={(e) => set('statement', e.target.checked)} /> Require that
+              students accept the submission statement
+            </label>
+            <div className="grid2">
+              <label>
+                Additional attempts
+                <select value={form.reopen} onChange={(e) => set('reopen', e.target.value as ReopenMethod)}>
+                  <option value="MANUAL">Manually</option>
+                  <option value="AUTOMATIC">Automatically</option>
+                  <option value="UNTIL_PASS">Automatically until pass</option>
+                </select>
+              </label>
+              <label>
+                Maximum attempts
+                <select value={form.maxAttempts} onChange={(e) => set('maxAttempts', Number(e.target.value))}>
+                  <option value={-1}>Unlimited</option>
+                  {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
+                    <option key={n} value={n}>
+                      {n}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Grade</legend>
+            <div className="grid2">
+              <label>
+                Maximum grade
+                <input type="number" min={1} step="any" value={form.maxGrade} onChange={(e) => set('maxGrade', Number(e.target.value))} />
+              </label>
+              <label>
+                Grade to pass
+                <input type="number" min={0} step="any" value={form.gradePass} onChange={(e) => set('gradePass', e.target.value)} />
+              </label>
+            </div>
+          </fieldset>
+
+          <div className="actions">
+            <button type="submit">Save and display</button>
+            <Link className="button secondary" to={`/courses/${shortname}`}>
+              Cancel
+            </Link>
+          </div>
+        </form>
+        <Summary name={form.name} form={form} />
       </div>
-    </form>
+    </div>
+  );
+}
+
+/** The assignment as it will read, kept beside the form while it is filled in. */
+function Summary({ name, form }: { name: string; form: AssignmentForm }) {
+  return (
+    <aside className="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title">What students will see</h2>
+      {/* Not a heading: the only heading with the assignment's name is the one of its own page. */}
+      <p className="summary-name">{name || 'Name not written yet'}</p>
+      <dl>
+        {assignmentSummary(form).map((line) => (
+          <div key={line.label}>
+            <dt>{line.label}</dt>
+            <dd>{line.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </aside>
   );
 }
