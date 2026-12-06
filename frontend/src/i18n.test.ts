@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { ApiError } from './api';
 import { duration, statusLabel } from './format';
-import { applyLang, errorText, initialLang, locale, t } from './i18n';
+import { applyLang, backendText, errorText, initialLang, locale, t } from './i18n';
 import en from './locales/en';
 import tr from './locales/tr';
 import { termName } from './plan-view';
@@ -49,6 +49,10 @@ describe('the interface language', () => {
     expect(errorText('INVALID_LOGIN')).toBe('Geçersiz giriş, lütfen tekrar deneyin.');
     expect(errorText('SOMETHING_NEW')).toBeUndefined();
     expect(errorText(undefined)).toBeUndefined();
+    expect(backendText('SUBMISSIONS_CLOSED', 'Submissions closed')).toBe('Teslimler kapandı');
+    expect(backendText('SOMETHING_NEW', 'As the backend says')).toBe('As the backend says');
+    applyLang('en');
+    expect(backendText('SUBMISSIONS_CLOSED', 'Closed by the backend')).toBe('Closed by the backend');
     expect(new ApiError(500, 'HTTP_500', 'x', null).code).toBe('HTTP_500');
   });
 });

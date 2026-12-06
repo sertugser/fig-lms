@@ -397,6 +397,12 @@ const tr: Messages = {
   'error.MAX_ENROLLED': 'Ders dolu.',
   'error.WRONG_ENROLMENT_KEY': 'Kayıt anahtarı doğru değil.',
   'error.METHOD_DISABLED': 'Bu kayıt yöntemi kapalı.',
+  'error.NO_SUBMIT_PERMISSION': 'Bu ödeve teslim yapma izniniz yok.',
+  'error.SUBMISSION_LOCKED': 'Bu ödev teslim kabul etmiyor.',
+  'error.NOT_YET_OPEN': 'Bu ödev henüz teslim kabul etmiyor.',
+  'error.SUBMISSIONS_CLOSED': 'Teslimler kapandı',
+  'error.ALREADY_SUBMITTED': 'Bu teslim notlandırmaya gönderildi, artık değiştirilemez.',
+  'error.GRADE_LOCKED': 'Bu not, not defterinde kilitli ya da değiştirilmiş.',
   'error.server': 'Sunucu {status} yanıtını verdi',
 };
 

@@ -7,7 +7,7 @@ import { Badge } from '../components/badge';
 import { courseColor } from '../course-view';
 import { bytes, dateTime, duration, grade, statusLabel, timeRemaining } from '../format';
 import { handIn, type Stage, type Step } from '../handin';
-import { t } from '../i18n';
+import { backendText, t } from '../i18n';
 import { LoadFailed } from '../load-failed';
 import { statusTone } from '../status-tone';
 import { ErrorBox, Notice, useLoad } from '../ui';
@@ -134,7 +134,7 @@ function MySubmission({ assignment }: { assignment: Assignment }) {
                   {s.status === 'NEW' ? t('assignment.add') : t('assignment.edit')}
                 </button>
               ) : (
-                s.editRefusal && <p className="muted">{s.editRefusal.message}</p>
+                s.editRefusal && <p className="muted">{backendText(s.editRefusal.code, s.editRefusal.message)}</p>
               )}
             </div>
           )}

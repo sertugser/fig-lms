@@ -58,6 +58,11 @@ export function t(key: MessageKey, vars?: Record<string, string | number>): stri
 }
 
 /** The UI's own text for a backend error code, when it has one. */
+/** A backend answer with a code and an English message, in the interface language: English keeps the backend's words. */
+export function backendText(code: string | undefined, message: string): string {
+  return (current === 'en' ? undefined : errorText(code)) ?? message;
+}
+
 export function errorText(code: string | undefined): string | undefined {
   if (!code) return undefined;
   const key = `error.${code}` as MessageKey;

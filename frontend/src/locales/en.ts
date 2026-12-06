@@ -395,6 +395,12 @@ const en = {
   'error.MAX_ENROLLED': 'The course is full.',
   'error.WRONG_ENROLMENT_KEY': 'The enrolment key is not correct.',
   'error.METHOD_DISABLED': 'This way of enrolling is turned off.',
+  'error.NO_SUBMIT_PERMISSION': 'You do not have permission to submit work for this assignment.',
+  'error.SUBMISSION_LOCKED': 'This assignment is not accepting submissions',
+  'error.NOT_YET_OPEN': 'This assignment does not accept submissions yet.',
+  'error.SUBMISSIONS_CLOSED': 'Submissions closed',
+  'error.ALREADY_SUBMITTED': 'This submission has been submitted for grading and cannot be changed.',
+  'error.GRADE_LOCKED': 'This grade is locked or overridden in the gradebook.',
   'error.server': 'The server answered {status}',
 };
 
