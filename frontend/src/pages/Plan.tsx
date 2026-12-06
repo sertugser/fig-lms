@@ -5,7 +5,7 @@ import { courseColor } from '../course-view';
 import { grade } from '../format';
 import { t } from '../i18n';
 import { LoadFailed } from '../load-failed';
-import { loadShare, pastTerms, plannedTerms, rowState, termName, type RowState } from '../plan-view';
+import { loadShare, pastTerms, plannedTerms, rowState, termName, warningText, type RowState } from '../plan-view';
 import { useSession } from '../session';
 import type { Tone } from '../status-tone';
 import { useLoad } from '../ui';
@@ -34,7 +34,7 @@ export default function Plan() {
       <h2 className="plan-section">{t('plan.next')}</h2>
       {plan.warnings.map((w) => (
         <div className="alert warn" key={w}>
-          {w}
+          {warningText(w)}
         </div>
       ))}
       <Timeline plan={plan} />

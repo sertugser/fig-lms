@@ -305,6 +305,8 @@ const en = {
   'plan.state.UNPLANNED': 'Not in the plan',
   'plan.grade': 'grade {grade}',
   'plan.noPrerequisites': 'none',
+  'plan.warn.credits': '{term}: {n} credits, more than the preferred {max}.',
+  'plan.warn.hard': '{term}: {n} hard courses in one term.',
   'plan.plannedAgain': 'also planned for {term} until it is passed',
   'plan.SPRING': 'Spring',
   'plan.FALL': 'Fall',

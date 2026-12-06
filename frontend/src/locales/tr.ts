@@ -307,6 +307,8 @@ const tr: Messages = {
   'plan.state.UNPLANNED': 'Planda yok',
   'plan.grade': 'not {grade}',
   'plan.noPrerequisites': 'yok',
+  'plan.warn.credits': '{term}: {n} kredi, tercih ettiğiniz {max} kredinin üzerinde.',
+  'plan.warn.hard': '{term}: bir dönemde {n} zor ders var.',
   'plan.plannedAgain': 'geçilene kadar {term} için de planlandı',
   'plan.SPRING': 'Bahar',
   'plan.FALL': 'Güz',

@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import type { CurriculumCourse, StudyPlan } from './api';
-import { loadShare, pastTerms, plannedTerms, rowState, termName, termOrder } from './plan-view';
+import { loadShare, pastTerms, plannedTerms, rowState, termName, termOrder, warningText } from './plan-view';
 
 describe('termName', () => {
-  it('writes a term of the backend as a person reads it', () => {
-    expect(termName('2027-SPRING')).toBe('2027 Spring');
-    expect(termName('2028-FALL')).toBe('2028 Fall');
+  it('names a term by its academic year: autumn and the spring after it share one', () => {
+    expect(termName('2026-FALL')).toBe('2026-2027 Fall');
+    expect(termName('2027-SPRING')).toBe('2026-2027 Spring');
+    expect(termName('2028-FALL')).toBe('2028-2029 Fall');
   });
 });
 
@@ -69,5 +70,16 @@ describe('the curriculum around the plan', () => {
     });
     expect(rowState(course('CS210', 'NOT_TAKEN', null), planned)).toEqual({ kind: 'PLANNED', term: '2027-SPRING' });
     expect(rowState(course('CS301', 'NOT_TAKEN', null), planned)).toEqual({ kind: 'UNPLANNED' });
+  });
+});
+
+describe('warningText', () => {
+  it('names the term by its academic year and keeps the numbers', () => {
+    expect(warningText('2027-SPRING: 16 credits, more than the preferred 12.')).toBe('2026-2027 Spring: 16 credits, more than the preferred 12.');
+    expect(warningText('2027-FALL: 2 hard courses in one term.')).toBe('2027-2028 Fall: 2 hard courses in one term.');
+  });
+
+  it('leaves a warning it does not know as the backend sent it', () => {
+    expect(warningText('Something new.')).toBe('Something new.');
   });
 });

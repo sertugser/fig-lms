@@ -4,7 +4,7 @@ import { duration, statusLabel } from './format';
 import { applyLang, backendText, errorText, initialLang, locale, t } from './i18n';
 import en from './locales/en';
 import tr from './locales/tr';
-import { termName } from './plan-view';
+import { termName, warningText } from './plan-view';
 import { plural } from './plural';
 
 describe('the interface language', () => {
@@ -40,8 +40,9 @@ describe('the interface language', () => {
     expect(plural(3, 'day')).toBe('3 gün');
     expect(duration(2 * 86400 + 3 * 3600)).toBe('2 gün 3 saat');
     expect(statusLabel('SUBMITTED')).toBe('Notlandırmaya gönderildi');
-    expect(termName('2027-SPRING')).toBe('2027 Bahar');
-    expect(termName('2027-FALL')).toBe('2027 Güz');
+    expect(termName('2027-SPRING')).toBe('2026-2027 Bahar');
+    expect(termName('2027-FALL')).toBe('2027-2028 Güz');
+    expect(warningText('2027-SPRING: 16 credits, more than the preferred 12.')).toBe('2026-2027 Bahar: 16 kredi, tercih ettiğiniz 12 kredinin üzerinde.');
   });
 
   it('words known backend error codes itself, and leaves unknown ones to the backend', () => {
