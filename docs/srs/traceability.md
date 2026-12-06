@@ -9,7 +9,7 @@ Every requirement from [SRS.md](SRS.md) with the issue that defines it, the code
 
 Status on 2026-11-28: 61 requirements. Identity, course, advising, assignment, grading and files are implemented (core modules PR); advisor approval, the credit limit and the study planner are implemented (study planner PR).
 
-Golden master on 2026-11-28: each of the 44 preserved rules has four scenarios (normal, boundary, invalid, unauthorized) in `tests/golden-master/src/test/java/com/figlms/goldenmaster/rules/<Module>RulesGoldenMasterTest`, all 176 with the same result as Moodle 5.3.1; the two bug fixes (REQ-CRS-10, REQ-ASG-08) are checked by `BugFixGoldenMasterTest`. One command: `tests/golden-master/run-all.sh` ([README](../../tests/golden-master/README.md#5-every-preserved-rule-and-the-two-bug-fixes)).
+Golden master on 2026-11-28, and for REQ-CRS-12..15 on 2026-12-07: each of the 48 preserved rules has four scenarios (normal, boundary, invalid, unauthorized) in `tests/golden-master/src/test/java/com/figlms/goldenmaster/rules/<Module>RulesGoldenMasterTest`, all 192 with the same result as Moodle 5.3.1; the two bug fixes (REQ-CRS-10, REQ-ASG-08) are checked by `BugFixGoldenMasterTest`. One command: `tests/golden-master/run-all.sh` ([README](../../tests/golden-master/README.md#5-every-preserved-rule-and-the-two-bug-fixes)).
 
 ## Identity & access
 

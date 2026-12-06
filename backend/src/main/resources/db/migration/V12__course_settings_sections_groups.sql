@@ -59,7 +59,7 @@ CREATE TABLE crs_role_name (
 -- Moodle tags on a course (tag_instance with itemtype 'course').
 CREATE TABLE crs_course_tag (
     course_id BIGINT      NOT NULL REFERENCES crs_course (id),
-    tag       VARCHAR(50) NOT NULL,
+    tag       VARCHAR(255) NOT NULL,
     PRIMARY KEY (course_id, tag)
 );
 

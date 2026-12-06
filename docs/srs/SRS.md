@@ -148,7 +148,7 @@ Complete example to copy from: `REQ-ADV-01` in [advising.md](modules/advising.md
 | Files | [files.md](modules/files.md) | `REQ-FIL-01`…`07`, 6 preserved, 1 new |
 | Study planner | [planning.md](modules/planning.md) | `REQ-PLN-01`…`10`, 10 new |
 
-61 functional requirements in total: 44 preserved, 15 new, 2 bug fixes.
+67 functional requirements in total: 48 preserved, 17 new, 2 bug fixes.
 
 ### 3.4 External interface requirements
 | Interface | Requirement |

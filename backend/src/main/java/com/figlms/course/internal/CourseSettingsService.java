@@ -28,8 +28,8 @@ class CourseSettingsService {
 
     static final int SUMMARY_MAX = 20_000;
     static final int ROLE_NAME_MAX = 255;
-    static final int TAG_MAX = 50;
-    static final int TAGS_MAX = 20;
+    /** Moodle's {@code TAG_MAX_LENGTH}; a longer tag is cut, as {@code clean_param(PARAM_TAG)} does. */
+    static final int TAG_MAX = 255;
     static final Set<String> FORMATS = Set.of("TOPICS", "WEEKS");
     static final Set<String> LANGUAGES = Set.of("en", "tr");
 
@@ -179,20 +179,20 @@ class CourseSettingsService {
         return names;
     }
 
-    /** Trimmed, blank ones dropped, each once (Moodle compares tags without case). */
+    /**
+     * As Moodle's {@code core_tag_tag::normalize()}: trimmed, blank ones dropped, cut to {@link #TAG_MAX} characters,
+     * and each once without regard to case (the first spelling is kept).
+     */
     private static Set<String> tags(List<String> input) {
         Set<String> seen = new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
         for (String raw : input) {
             String tag = raw == null ? "" : raw.strip();
             if (tag.length() > TAG_MAX) {
-                throw ApiException.invalid("TAG_TOO_LONG", "A tag can have at most " + TAG_MAX + " characters.");
+                tag = tag.substring(0, TAG_MAX).strip();
             }
             if (!tag.isEmpty()) {
                 seen.add(tag);
             }
-        }
-        if (seen.size() > TAGS_MAX) {
-            throw ApiException.invalid("TOO_MANY_TAGS", "A course can have at most " + TAGS_MAX + " tags.");
         }
         return seen;
     }

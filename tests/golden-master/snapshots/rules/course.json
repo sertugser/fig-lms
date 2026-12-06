@@ -332,4 +332,169 @@
   },
   "req" : "REQ-CRS-08",
   "title" : "Someone who is not logged in (the guest) may not enrol"
+}, {
+  "id" : "REQ-CRS-12-normal",
+  "kind" : "normal",
+  "moodle" : {
+    "completion" : false,
+    "format" : "weeks",
+    "groupMode" : 1,
+    "lang" : "en",
+    "newsItems" : 3,
+    "sections" : 3,
+    "showActivityDates" : false
+  },
+  "req" : "REQ-CRS-12",
+  "title" : "Settings given when the course is added are kept"
+}, {
+  "id" : "REQ-CRS-12-boundary",
+  "kind" : "boundary",
+  "moodle" : {
+    "defaults" : {
+      "completion" : true,
+      "format" : "topics",
+      "groupMode" : 0,
+      "lang" : "",
+      "newsItems" : 5,
+      "sections" : 4,
+      "showActivityDates" : true
+    },
+    "none" : {
+      "completion" : true,
+      "format" : "topics",
+      "groupMode" : 0,
+      "lang" : "",
+      "newsItems" : 0,
+      "sections" : 0,
+      "showActivityDates" : true
+    }
+  },
+  "req" : "REQ-CRS-12",
+  "title" : "Without settings a course gets the form defaults; 0 announcements and 0 sections are allowed"
+}, {
+  "id" : "REQ-CRS-12-invalid",
+  "kind" : "invalid",
+  "moodle" : {
+    "endBeforeStart" : {
+      "error" : "enddatebeforestartdate",
+      "updated" : false
+    },
+    "takenShortname" : {
+      "error" : "shortnametaken",
+      "updated" : false
+    }
+  },
+  "req" : "REQ-CRS-12",
+  "title" : "Editing a course to a taken short name, or an end before its start, is refused"
+}, {
+  "id" : "REQ-CRS-12-unauthorized",
+  "kind" : "unauthorized",
+  "moodle" : {
+    "nonEditingTeacher" : false,
+    "student" : false
+  },
+  "req" : "REQ-CRS-12",
+  "title" : "A student and a non-editing teacher may not change the course settings"
+}, {
+  "id" : "REQ-CRS-13-normal",
+  "kind" : "normal",
+  "moodle" : {
+    "name" : "Week one",
+    "sections" : 3
+  },
+  "req" : "REQ-CRS-13",
+  "title" : "A course added with 2 sections has sections 0 to 2, and a section keeps its new name"
+}, {
+  "id" : "REQ-CRS-13-boundary",
+  "kind" : "boundary",
+  "moodle" : {
+    "studentSees" : false,
+    "teacherSees" : true
+  },
+  "req" : "REQ-CRS-13",
+  "title" : "A hidden section is invisible to a student and visible to the editing teacher"
+}, {
+  "id" : "REQ-CRS-13-invalid",
+  "kind" : "invalid",
+  "moodle" : {
+    "deleted" : false
+  },
+  "req" : "REQ-CRS-13",
+  "title" : "The last section is not deleted while an activity is in it"
+}, {
+  "id" : "REQ-CRS-13-unauthorized",
+  "kind" : "unauthorized",
+  "moodle" : {
+    "nonEditingTeacher" : false,
+    "student" : false
+  },
+  "req" : "REQ-CRS-13",
+  "title" : "A student and a non-editing teacher may not edit sections"
+}, {
+  "id" : "REQ-CRS-14-normal",
+  "kind" : "normal",
+  "moodle" : {
+    "members" : 2
+  },
+  "req" : "REQ-CRS-14",
+  "title" : "A group gets two enrolled members"
+}, {
+  "id" : "REQ-CRS-14-boundary",
+  "kind" : "boundary",
+  "moodle" : {
+    "editingTeacherSees" : 3,
+    "nonEditingTeacherSees" : 2
+  },
+  "req" : "REQ-CRS-14",
+  "title" : "Separate groups: a non-editing teacher sees their group, the editing teacher everyone"
+}, {
+  "id" : "REQ-CRS-14-invalid",
+  "kind" : "invalid",
+  "moodle" : {
+    "added" : false
+  },
+  "req" : "REQ-CRS-14",
+  "title" : "Someone who is not a participant cannot become a member"
+}, {
+  "id" : "REQ-CRS-14-unauthorized",
+  "kind" : "unauthorized",
+  "moodle" : {
+    "nonEditingTeacher" : false,
+    "student" : false
+  },
+  "req" : "REQ-CRS-14",
+  "title" : "A student and a non-editing teacher may not manage groups"
+}, {
+  "id" : "REQ-CRS-15-normal",
+  "kind" : "normal",
+  "moodle" : {
+    "contactRole" : "Instructor"
+  },
+  "req" : "REQ-CRS-15",
+  "title" : "A renamed editing teacher role is the role of the course contact"
+}, {
+  "id" : "REQ-CRS-15-boundary",
+  "kind" : "boundary",
+  "moodle" : {
+    "tags" : [ "ai", "data" ]
+  },
+  "req" : "REQ-CRS-15",
+  "title" : "Tags that differ only in case are one tag; blank ones are dropped"
+}, {
+  "id" : "REQ-CRS-15-invalid",
+  "kind" : "invalid",
+  "moodle" : {
+    "lengths" : [ 255 ]
+  },
+  "req" : "REQ-CRS-15",
+  "title" : "A tag longer than 255 characters is cut to 255"
+}, {
+  "id" : "REQ-CRS-15-unauthorized",
+  "kind" : "unauthorized",
+  "moodle" : {
+    "renameRoles" : false,
+    "tag" : false
+  },
+  "req" : "REQ-CRS-15",
+  "title" : "A student may not rename roles or tag the course"
 } ]

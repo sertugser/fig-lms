@@ -78,7 +78,7 @@ Each step lists what it needs, what is done, who does it, what it produces, and 
 | **Responsible** | Module owners; KPI owners for the baselines |
 | **Outputs** | Running legacy stack and sample data; one requirement file per module; bug reproductions; KPI baselines; data model notes |
 | **Exit criteria** | Every rule in scope has an ID, a type and acceptance criteria that can be tested; every rule has a legacy source (file and line, or a reproduced scenario); KPI baselines measured |
-| **Evidence** | [infra/](../../infra/README.md) (Docker Moodle, sample data), [srs/modules](../srs/modules/) (44 preserved rules, 2 bug fixes, 15 new), [bugs/](../bugs/), baselines in [kpi.md](../srs/kpi.md), [design/](../design/README.md) |
+| **Evidence** | [infra/](../../infra/README.md) (Docker Moodle, sample data), [srs/modules](../srs/modules/) (48 preserved rules, 2 bug fixes, 17 new), [bugs/](../bugs/), baselines in [kpi.md](../srs/kpi.md), [design/](../design/README.md) |
 
 ### S3. Target architecture
 
@@ -122,7 +122,7 @@ Each step lists what it needs, what is done, who does it, what it produces, and 
 | **Responsible** | Module owners; an independent reviewer checks that each scenario can fail |
 | **Outputs** | Golden master suite, legacy snapshots, a summary per run; acceptance tests of the new functions; end-to-end browser tests |
 | **Exit criteria** | Every preserved rule same as legacy in all four scenarios; every bug fix shows the fixed result; every new function meets its acceptance criteria; a scenario that cannot fail is treated as a defect |
-| **Evidence** | [tests/golden-master](../../tests/golden-master/README.md): 183 scenarios, 181 same as Moodle, 2 bugs fixed on purpose; `frontend/e2e` |
+| **Evidence** | [tests/golden-master](../../tests/golden-master/README.md): 199 scenarios, 197 same as Moodle, 2 bugs fixed on purpose; `frontend/e2e` |
 
 ### S7. Quality evaluation
 

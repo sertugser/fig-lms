@@ -113,8 +113,10 @@ class CourseSettingsTest {
                 .andExpect(jsonPath("$.error").value("INVALID_LANGUAGE"));
         as("admin", post("/api/course/courses"), base.formatted("4", cat, "{\"numSections\":53}"))
                 .andExpect(jsonPath("$.error").value("INVALID_SECTION_COUNT"));
-        as("admin", post("/api/course/courses"), base.formatted("5", cat, "{\"tags\":[\"" + "x".repeat(51) + "\"]}"))
-                .andExpect(jsonPath("$.error").value("TAG_TOO_LONG"));
+        // A tag longer than Moodle's TAG_MAX_LENGTH is cut, not refused.
+        as("admin", post("/api/course/courses"), base.formatted("5", cat, "{\"tags\":[\"" + "x".repeat(300) + "\"]}"))
+                .andExpect(status().isCreated());
+        as("admin", get("/api/course/courses/BAD5"), null).andExpect(jsonPath("$.options.tags[0]").value("x".repeat(255)));
     }
 
     // ---- editing a course after it was created

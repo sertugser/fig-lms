@@ -37,7 +37,7 @@ Requires Docker (Docker Desktop on macOS/Windows) and bash (on Windows: Git Bash
 Without the script: `cp infra/.env.example infra/.env`, `docker compose -f infra/docker-compose.yml up -d`, then `./infra/sample-data/load.sh`. Details, sample data contents, the REST token for the golden master tests and troubleshooting: [infra/README.md](infra/README.md).
 
 ## Results
-- **Golden master:** the 44 preserved rules give the same result in Moodle and the new system (181 scenarios), and the two bug fixes give the fixed result: `tests/golden-master/run-all.sh`, also in CI.
+- **Golden master:** the 48 preserved rules give the same result in Moodle and the new system (197 scenarios), and the two bug fixes give the fixed result: `tests/golden-master/run-all.sh`, also in CI.
 - **KPIs:** every KPI with the Moodle baseline, the target and the new system's value: [docs/srs/kpi.md](docs/srs/kpi.md); the measurements and how to repeat them are in [docs/kpi/](docs/kpi/).
 - **Data migration:** `./infra/migration/verify.sh` (or `./demo.sh migrate`) copies the Moodle data and compares every row: [infra/migration/README.md](infra/migration/README.md).
 - **Method and final report:** the modernization process model with checklists and templates, [docs/methodology/](docs/methodology/README.md), and the final project report, [docs/report/final-report.md](docs/report/final-report.md).

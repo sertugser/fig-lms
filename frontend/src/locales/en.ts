@@ -741,8 +741,6 @@ const en = {
   'error.INVALID_SECTION_COUNT': 'The number of sections must be from 0 to 52.',
   'error.SUMMARY_TOO_LONG': 'The course summary is too long.',
   'error.ROLE_NAME_TOO_LONG': 'A role name can have at most 255 characters.',
-  'error.TAG_TOO_LONG': 'A tag can have at most 50 characters.',
-  'error.TOO_MANY_TAGS': 'A course can have at most 20 tags.',
   'error.UNKNOWN_SECTION': 'There is no such section in this course.',
   'error.SECTION_NAME_TOO_LONG': 'A section name can have at most 255 characters.',
   'error.CANNOT_HIDE_GENERAL': 'The General section cannot be hidden.',

@@ -743,8 +743,6 @@ const tr: Messages = {
   'error.INVALID_SECTION_COUNT': 'Bölüm sayısı 0 ile 52 arasında olmalı.',
   'error.SUMMARY_TOO_LONG': 'Ders özeti çok uzun.',
   'error.ROLE_NAME_TOO_LONG': 'Rol adı en fazla 255 karakter olabilir.',
-  'error.TAG_TOO_LONG': 'Etiket en fazla 50 karakter olabilir.',
-  'error.TOO_MANY_TAGS': 'Bir dersin en fazla 20 etiketi olabilir.',
   'error.UNKNOWN_SECTION': 'Bu derste böyle bir bölüm yok.',
   'error.SECTION_NAME_TOO_LONG': 'Bölüm adı en fazla 255 karakter olabilir.',
   'error.CANNOT_HIDE_GENERAL': 'Genel bölüm gizlenemez.',
