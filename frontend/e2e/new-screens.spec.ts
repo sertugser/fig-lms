@@ -24,6 +24,9 @@ async function login(page: Page, username: string) {
   await expect(page.getByTestId('current-user')).toBeVisible();
 }
 
+/** The main menu: other links on a page may have the same name (an empty dashboard links to the categories too). */
+const menu = (page: Page) => page.getByRole('navigation', { name: 'Main' });
+
 async function asAdmin(request: APIRequestContext, path: string, data: object) {
   const response = await request.fetch(`${backend}${path}`, {
     method: 'PUT',
@@ -84,7 +87,7 @@ test('a course that needs approval: the student asks, the advisor approves, then
 
 test('the calendar, the profile and the settings open from the menu', async ({ page }) => {
   await login(page, 'student3');
-  await page.getByRole('link', { name: 'Calendar' }).click();
+  await menu(page).getByRole('link', { name: 'Calendar' }).click();
   await expect(page.getByRole('heading', { name: 'Calendar', level: 1 })).toBeVisible();
   await page.getByRole('button', { name: 'Next month' }).click();
   await page.getByRole('button', { name: 'Today' }).click();
@@ -97,7 +100,7 @@ test('the calendar, the profile and the settings open from the menu', async ({ p
 
 test('the study plan shows the completed terms and the whole curriculum', async ({ page }) => {
   await login(page, 'student1');
-  await page.getByRole('link', { name: 'My study plan' }).click();
+  await menu(page).getByRole('link', { name: 'My study plan' }).click();
   await expect(page.getByTestId('curriculum-progress')).toContainText('6 of 54 credits completed');
   await expect(page.getByTestId('past-2026-FALL')).toContainText('CS101');
   const cs101 = page.getByTestId('curriculum').getByRole('row', { name: /^CS101 / });
@@ -127,7 +130,7 @@ test('the interface switches to Turkish and back, and keeps the choice', async (
 test('the admin adds a course, assigns a teacher and a student, and sets its prerequisites and credits', async ({ page }) => {
   const code = `NEW${run}`.toUpperCase();
   await login(page, 'admin');
-  await page.getByRole('link', { name: 'Course categories' }).click();
+  await menu(page).getByRole('link', { name: 'Course categories' }).click();
   await page.getByRole('link', { name: 'Add a course' }).click();
   await page.getByLabel('Full name').fill(`New course ${run}`);
   await page.getByLabel('Short name').fill(code);
@@ -170,7 +173,7 @@ test('the admin adds a user and suspends them, and the user can no longer log in
   const username = `user${run}`;
   const newPassword = 'Fig-Users-2026!';
   await login(page, 'admin');
-  await page.getByRole('link', { name: 'Users' }).click();
+  await menu(page).getByRole('link', { name: 'Users' }).click();
   await page.getByLabel('Username').fill(username);
   await page.getByLabel('Password').fill(newPassword);
   await page.getByLabel('First name').fill('New');
@@ -277,7 +280,7 @@ test('course completion: the teacher sets self completion, the student completes
 test('the admin adds, moves and deletes a category; a student sees the prerequisites before enrolling', async ({ page }) => {
   const name = `Dept ${run}`;
   await login(page, 'admin');
-  await page.getByRole('link', { name: 'Course categories' }).click();
+  await menu(page).getByRole('link', { name: 'Course categories' }).click();
   await page.getByRole('link', { name: 'Manage categories' }).click();
   const add = page.getByRole('form', { name: 'Add a category' });
   await add.getByLabel('Category name').fill(name);
