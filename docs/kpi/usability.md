@@ -1,4 +1,4 @@
-# Usability KPIs: Moodle baseline
+# Usability KPIs: Moodle baseline and Fig LMS
 
 ## Objective
 
@@ -88,13 +88,61 @@ Targets are provisional design goals based on the recorded routes. The tuple ord
 | FLOW-04 | 5 / 6 / 3 / 1 | Replace the row menu with a direct Grade control and open the editor inline to avoid a document transition. Keep the grade entry. |
 | FLOW-05 | 3 / 4 / 3 / 1 | Put course catalogue search on the landing page and keep enrolment feedback unobscured. Keep the search field. |
 
+## Fig LMS results — assisted observations
+
+These are Playwright-assisted observations, made with the same method as the Moodle assisted rows: a script activated the visible controls and filled each field in one entry without a pointer click. They are not human-operated runs. A human-operated repeat on the new UI (owner @SercanFurkan) is still recommended for a like-for-like comparison with the human baseline.
+
+**Environment:** the new system of the Docker demo stack (`./demo.sh`, React UI behind nginx on port 8081) on 6 December 2026, after `./reset.sh`. The images were not rebuilt for the measurement, and the screens matched the frontend source on `main` at `d6d0be2`. Playwright 1.63.0 drove headless Chromium 153.0.8010.12 (Chrome Headless Shell) at 1440 × 1000 with locale `en-GB`, in a fresh browser context per flow, and logged in through the app's login page. The Moodle assisted runs used Playwright Core 1.65.1 and Chrome 157. The driver and how to rerun it are in [`tests/usability`](../../tests/usability/README.md).
+
+**Start and fixtures:** Each flow starts on **My courses** (`/`), the page shown after login and the new system's equivalent of Dashboard, once its course list has loaded. The new UI has no tours or first-use overlays, so no returning-user preparation was needed. The fixtures mirror `UX16-BASELINE` and were created through the REST API before counting. They are listed in the [interaction records](usability/measurements.md#fig-lms-assisted-observations).
+
+**Page loads:** The new UI is a single-page app. Opening a course, an assignment, a form or the grades changes the route within the same document, and the counting rule excludes same-document URL changes. Chromium reported no main-frame document commit over CDP in any measured action. After each finish, a reload counted as exactly one document, which confirms that the listener worked. The page-load figure therefore does not show how many screens a flow passes through. The five flows passed through 2, 2, 3, 3 and 2 same-document route changes.
+
+| Flow | Clicks | Steps | Page loads | Fields | Status | Evidence |
+| --- | ---: | ---: | ---: | ---: | --- | --- |
+| FLOW-01 — Submit an assignment | 5 | 6 | 0 | 1 | Complete | [Actions and capture](usability/measurements.md#fig-flow-01) |
+| FLOW-02 — View own assignment grade | 2 | 2 | 0 | 0 | Complete | [Actions and capture](usability/measurements.md#fig-flow-02) |
+| FLOW-03 — Create an assignment | 3 | 4 | 0 | 1 | Complete | [Actions and capture](usability/measurements.md#fig-flow-03) |
+| FLOW-04 — Grade a submission | 4 | 5 | 0 | 1 | Complete | [Actions and capture](usability/measurements.md#fig-flow-04) |
+| FLOW-05 — Self-enrol in a course | 3 | 3 | 0 | 0 | Complete, visible navigation | [Actions and capture](usability/measurements.md#fig-flow-05) |
+
+Each flow was run twice, each time from the demo start (`./reset.sh`) with new fixtures. Both runs gave the same four counts for every flow. In both runs, the trusted click events received by the page equalled the counted clicks, and the controls that received input equalled the counted fields. The raw output is in [`results-run-1.json`](usability/fig/results-run-1.json) and [`results-run-2.json`](usability/fig/results-run-2.json). Two earlier trial runs on separate fixture courses gave the same counts. They are not part of the record.
+
+### Comparison with Moodle and the targets
+
+The tuple order is clicks / steps / page loads / fields. A target is met when each count is at or below it.
+
+| Flow | Fig LMS — assisted | Moodle — assisted | Moodle — human | Proposed target | Against target |
+| --- | --- | --- | --- | --- | --- |
+| FLOW-01 | 5 / 6 / 0 / 1 | 6 / 7 / 6 / 1 | 6 / 7 / 6 / 1 | 6 / 7 / 5 / 1 | Met |
+| FLOW-02 | 2 / 2 / 0 / 0 | 3 / 3 / 2 / 0 | 2 / 2 / 2 / 0 | 2 / 2 / 2 / 0 | Met |
+| FLOW-03 | 3 / 4 / 0 / 1 | 8 / 9 / 3 / 1 | 8 / 9 / 4 / 1 | 6 / 7 / 2 / 1 | Met |
+| FLOW-04 | 4 / 5 / 0 / 1 | 6 / 7 / 4 / 1 | 7 / 8 / 4 / 1 | 5 / 6 / 3 / 1 | Met |
+| FLOW-05 | 3 / 3 / 0 / 0 | 4 / 6 / 4 / 1, URL-assisted | Pending, blocked at course discovery | 3 / 4 / 3 / 1 | Met, by browsing instead of search |
+
+- **Against the Moodle assisted runs** (same method): FLOW-01 needs one click and one step fewer, FLOW-02 one of each fewer, FLOW-03 five of each fewer, FLOW-04 two of each fewer, and FLOW-05 one click and three steps fewer. No flow loads a new document. The field counts are equal except for FLOW-05, which has no search field.
+- **Against the human baseline** the comparison is not like-for-like. The method differs, the human FLOW-01 and FLOW-02 runs used a narrow viewport, and the human FLOW-04 run included a click to focus the grade field, which the assisted method does not make. If a person clicks into each field before typing, FLOW-01, FLOW-03 and FLOW-04 each gain one click and one step: 6 / 7, 4 / 5 and 5 / 6. These are still at or below the targets, with FLOW-01 and FLOW-04 exactly at them.
+- **FLOW-05:** The target assumed a catalogue search on Dashboard. The new system has no course search. The learner opened **Course categories** in the main navigation and chose the course from the category's tiles, so no field was used. **Browse courses** on My courses opens the same page with one click. Browsing works with the four sample courses. With a large catalogue, a search would add at least one field and one step.
+
+### Fig LMS usability findings
+
+| Flow and step | Observation | Note |
+| --- | --- | --- |
+| FLOW-01, step 6 | **Submit assignment** hands the work in immediately. No confirmation follows. The card warns beforehand that no changes are possible after submitting. | This removes Moodle's confirmation page and its click. The proposed target kept a deliberate confirmation action, and here the inline warning replaces it. Whether an irreversible action needs a confirmation is a design decision for review. |
+| FLOW-01, finish | After submitting, the toast still showed **Your changes have been saved.** from step 5. Submitting raises no message of its own. The status table and the **Handed in** headline show the result. | A message for the submission itself would make the finish unambiguous. |
+| FLOW-03, steps 1–2 | **Add an assignment** is a button on the course page. There is no edit mode, tour or activity chooser. | One click replaces Moodle's five actions before the name form. |
+| FLOW-04, steps 2–3 | The teacher's assignment page opens on the submissions table, with a **Grade** button in every row. | This removes Moodle's **Submissions** tab and row menu. The finish shows the current grade 75 / 100 and a saved message. There is no separate **Graded** status label as in Moodle. |
+| FLOW-05, step 1 | **Course categories** is in the main navigation of every page, and **Browse courses** is on My courses. | This addresses the human Moodle blocker, where no visible catalogue route was found. There is no search box. |
+| FLOW-01, FLOW-04 and FLOW-05 finishes | Success messages are toasts in the lower right corner that close after 6 seconds. | Nothing covered them in the runs. A user who looks away may miss the enrolment message. The page then shows the course's assignments and **Grades** instead of the enrolment options. |
+| All flows | No tour, overlay or first-use dialog appeared. | No setup was needed to reach a returning-user state. |
+
 ## Handoff to Issue #3
 
-Figures are in FLOW-01 through FLOW-05 order. The Moodle baseline column uses the four human-operated observations with their reported layouts. FLOW-05 is pending because the human run was blocked at course discovery. Keep the desktop Playwright observations as a separate reference. The handoff describes a mixed-viewport baseline.
+Figures are in FLOW-01 through FLOW-05 order. The Moodle baseline column uses the four human-operated observations with their reported layouts. FLOW-05 is pending because the human run was blocked at course discovery. Keep the desktop Playwright observations as a separate reference. The handoff describes a mixed-viewport baseline. The Fig LMS column holds the [assisted observations](#fig-lms-results--assisted-observations) until a human-operated repeat is available.
 
-| KPI | Category | Unit | Moodle baseline — human-operated | Proposed Fig LMS target | How measured | Owner |
-| --- | --- | --- | --- | --- | --- | --- |
-| Click count | Usability | clicks per completed workflow | 6, 2, 8, 7, pending | 6, 2, 6, 5, 3 | Tester-confirmed deliberate pointer activations, including recorded field-focus clicks | @SercanFurkan |
-| Step count | Usability | actions per completed workflow | 7, 2, 9, 8, pending | 7, 2, 7, 6, 4 | Tester-confirmed purposeful actions, with one step per logical field entry | @SercanFurkan |
-| Page loads | Usability | documents per completed workflow | 6, 2, 4, 4, pending | 5, 2, 2, 3, 3 | Tester-confirmed successful main-document loads after Dashboard, excluding redirect responses | @SercanFurkan |
-| Form fields | Usability | unique controls per completed workflow | 1, 0, 1, 1, pending | 1, 0, 1, 1, 1 | Tester-confirmed count of distinct visible controls completed or changed | @SercanFurkan |
+| KPI | Category | Unit | Moodle baseline — human-operated | Proposed Fig LMS target | Fig LMS — assisted | How measured | Owner |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Click count | Usability | clicks per completed workflow | 6, 2, 8, 7, pending | 6, 2, 6, 5, 3 | 5, 2, 3, 4, 3 (met) | Tester-confirmed deliberate pointer activations, including recorded field-focus clicks | @SercanFurkan |
+| Step count | Usability | actions per completed workflow | 7, 2, 9, 8, pending | 7, 2, 7, 6, 4 | 6, 2, 4, 5, 3 (met) | Tester-confirmed purposeful actions, with one step per logical field entry | @SercanFurkan |
+| Page loads | Usability | documents per completed workflow | 6, 2, 4, 4, pending | 5, 2, 2, 3, 3 | 0, 0, 0, 0, 0 (met) | Tester-confirmed successful main-document loads after Dashboard, excluding redirect responses | @SercanFurkan |
+| Form fields | Usability | unique controls per completed workflow | 1, 0, 1, 1, pending | 1, 0, 1, 1, 1 | 1, 0, 1, 1, 0 (met) | Tester-confirmed count of distinct visible controls completed or changed | @SercanFurkan |

@@ -40,3 +40,6 @@ infra/.demo/
 tests/load/results/
 
 docs/design-audit/**/*.mp4
+
+# Raw output of the usability driver (tests/usability)
+tests/usability/results/

@@ -1,4 +1,6 @@
-# Moodle usability interaction records
+# Usability interaction records: Moodle and Fig LMS
+
+The Moodle records come first. The [Fig LMS assisted observations](#fig-lms-assisted-observations) follow the human-operated Moodle records.
 
 **Collection:** Five successful, separate headless Playwright-guided browser runs on Moodle 5.3.1, 22 November 2026. Actions were selected after inspecting the browser. The document column uses committed Chromium main-frame navigations. Authentication, Dashboard preparation, fixture work, and readiness checks are excluded. Each field ID is unique within its flow.
 
@@ -201,3 +203,114 @@ The four HTTP 200 page responses are consistent with the reported total. The 303
 | 1 | Click the **figmoodle** site logo | 1 | 1 | Unrecorded | Returned to Dashboard |
 
 **Status:** Blocked at course discovery. The learner found no visible catalogue route and did not enrol. Successful-workflow clicks, steps, document loads, and form fields remain pending. The table records only the unsuccessful attempt.
+
+## Fig LMS assisted observations
+
+**Collection:** Two runs of each flow on the new system with the driver [`tests/usability/flows.mjs`](../../../tests/usability/README.md), 6 December 2026. Before each run, `./reset.sh` restored the demo start and the driver created new fixtures. Headless Chromium 153.0.8010.12 (Playwright 1.63.0) at 1440 × 1000, locale `en-GB`, new browser context per flow. Both runs gave identical actions, states and totals. The tables show run 1, and the screenshots come from run 1. The document column counts main-frame document commits reported by Chromium over CDP, excluding back/forward cache restores. Same-document route changes of the single-page app are noted in the Observation column and are not counted, under the counting rule. Login, fixture work and loading **My courses** are excluded. Field entries use one `fill` with no pointer click, as in the Moodle assisted runs. Raw output: [run 1](fig/results-run-1.json), [run 2](fig/results-run-2.json).
+
+**Start:** **My courses** (`/`), the page shown after login, with the course list loaded. The new UI has no tours, so none was dismissed during setup or during the runs.
+
+### Fig LMS fixtures
+
+The driver created these through the REST API with HTTP Basic before each run. Fixture work is excluded from the counts.
+
+| Actor | Fixture |
+| --- | --- |
+| `admin` | Course **Issue 16 Usability Baseline** (`UX16-BASELINE`) in **Engineering**, visible, 28 September 2026 to 22 January 2027 (the sample term). The API enrols the creating admin as an editing teacher, so the course page lists **Teacher: Admin User** as a contact. |
+| `admin` | Manual enrolments: `teacher1` as editing teacher, `student5` and `student4` as students. |
+| `admin` | Self-enrolment on, with no key, no enrolment dates and no seat limit. `student2` is not enrolled. The course has no prerequisites. |
+| `teacher1` | **Issue 16 submit a response**: online text only, **Require students to click the submit button** on, no submission statement, opening, due and cut-off dates off, out of 100, one attempt. |
+| `teacher1` | **Issue 16 grade a response**: online text only, submit button not required, dates off, out of 100, no pass mark. The new system has no marking workflow or group submission. |
+| `student4` | Saved `Issue 16 submission awaiting grading.` in **Issue 16 grade a response**. The API then returned **Submitted for grading** with no grade. |
+| none, read only | `student1` has an unhidden grade of 85 / 100 for CS101 **Assignment 1** in the sample data. |
+
+The demo also turns on self-enrolment in CS201, but CS201 has a CS101 prerequisite. FLOW-05 therefore used the new course and `student2`, as in the Moodle assisted run.
+
+### Fig FLOW-01
+
+**Role and start:** `student5` (student), My courses.
+
+**Finish:** Submit through the assignment page. Stop when the status shows **Submitted for grading**.
+
+| Step | Visible action | Click + | Step + | Document + | Field ID | Resulting state | Observation |
+| ---: | --- | ---: | ---: | ---: | --- | --- | --- |
+| 1 | Issue 16 Usability Baseline | 1 | 1 | 0 | — | Course with its assignments (/courses/UX16-BASELINE) | Same-document route change. |
+| 2 | Issue 16 submit a response | 1 | 1 | 0 | — | Assignment with Add submission (/assignments/2) | Same-document route change. |
+| 3 | Add submission | 1 | 1 | 0 | — | Online text editor on the same page (/assignments/2) | — |
+| 4 | Enter sample response in Online text | 0 | 1 | 0 | online-text | Response entered | — |
+| 5 | Save changes | 1 | 1 | 0 | — | Draft (not submitted), with the Submit for grading card (/assignments/2) | Toast: Your changes have been saved. |
+| 6 | Submit assignment | 1 | 1 | 0 | — | Submitted for grading, headline Handed in (/assignments/2) | No confirmation step. The card warned that no changes are possible after submitting. |
+
+**Verified finish:** Submission status was Submitted for grading, and the submitted online text was shown. [Browser capture](fig/flow-01-submitted.png).
+
+**Totals:** 5 clicks, 6 steps, 0 document loads, 1 field.
+
+### Fig FLOW-02
+
+**Role and start:** `student1` (student), My courses.
+
+**Finish:** Open the student's grades through the course UI. Stop when their own grade for **Assignment 1** is visible.
+
+| Step | Visible action | Click + | Step + | Document + | Field ID | Resulting state | Observation |
+| ---: | --- | ---: | ---: | ---: | --- | --- | --- |
+| 1 | Introduction to Programming | 1 | 1 | 0 | — | Course with Grades (/courses/CS101) | Same-document route change. |
+| 2 | Grades | 1 | 1 | 0 | — | Own grades with Assignment 1 85, range 0–100, Passed (/courses/CS101/grades) | Same-document route change. |
+
+**Verified finish:** The student's grades showed Assignment 1 with 85, range 0–100, and a course total of 85. [Browser capture](fig/flow-02-grade.png).
+
+**Totals:** 2 clicks, 2 steps, 0 document loads, 0 fields.
+
+### Fig FLOW-03
+
+**Role and start:** `teacher1` (editing teacher), My courses. The new system has no edit mode.
+
+**Required fixture:** No assignment of the chosen name. The name is `Issue 16 assignment creation` with a new suffix in each run. Form defaults were kept: file submissions on, submissions from today, due in 7 days.
+
+**Finish:** Add an assignment through the visible course controls and save. Stop when the named assignment is visible.
+
+| Step | Visible action | Click + | Step + | Document + | Field ID | Resulting state | Observation |
+| ---: | --- | ---: | ---: | ---: | --- | --- | --- |
+| 1 | Issue 16 Usability Baseline | 1 | 1 | 0 | — | Course with Add an assignment (/courses/UX16-BASELINE) | Same-document route change. |
+| 2 | Add an assignment | 1 | 1 | 0 | — | Assignment form (/courses/UX16-BASELINE/assignments/new) | Same-document route change. No edit mode, activity chooser or tour. |
+| 3 | Enter Assignment name | 0 | 1 | 0 | assignment-name | Name entered | — |
+| 4 | Save and display | 1 | 1 | 0 | — | Saved assignment page with the name as its heading (/assignments/4) | Same-document route change. |
+
+**Verified finish:** The saved assignment opened with the new name as its heading and an empty submissions table. [Browser capture](fig/flow-03-created.png).
+
+**Totals:** 3 clicks, 4 steps, 0 document loads, 1 field.
+
+### Fig FLOW-04
+
+**Role and start:** `teacher1` (editing teacher), My courses.
+
+**Finish:** Through the teacher's course and assignment UI, save 75 for `student4`. Stop when the saved grade is shown.
+
+| Step | Visible action | Click + | Step + | Document + | Field ID | Resulting state | Observation |
+| ---: | --- | ---: | ---: | ---: | --- | --- | --- |
+| 1 | Issue 16 Usability Baseline | 1 | 1 | 0 | — | Course (/courses/UX16-BASELINE) | Same-document route change. |
+| 2 | Issue 16 grade a response | 1 | 1 | 0 | — | Submissions table: Elif Arslan (`student4`) Submitted for grading, no grade (/assignments/3) | Same-document route change. The assignment opens on the submissions table, with no separate Submissions tab. |
+| 3 | Grade in the Elif Arslan row | 1 | 1 | 0 | — | Grading page of `student4`, current grade not set (/assignments/3/submissions/student4) | Same-document route change. Each row has a direct Grade button and no menu. |
+| 4 | Enter 75 in Grade out of 100 | 0 | 1 | 0 | grade | Grade entered, with a preview bar | — |
+| 5 | Save changes | 1 | 1 | 0 | — | Toast: The grade changes were saved. Current grade 75 / 100 (/assignments/3/submissions/student4) | — |
+
+**Verified finish:** The page showed the saved message and Current grade 75 / 100. [Browser capture](fig/flow-04-graded.png).
+
+**Totals:** 4 clicks, 5 steps, 0 document loads, 1 field.
+
+### Fig FLOW-05
+
+**Route variant:** Visible navigation, with no address-bar entry.
+
+**Role and start:** `student2` (student), My courses.
+
+**Finish:** Find the course through the browser interface and self-enrol. Stop at the first visible sign of successful membership.
+
+| Step | Visible action | Click + | Step + | Document + | Field ID | Resulting state | Observation |
+| ---: | --- | ---: | ---: | ---: | --- | --- | --- |
+| 1 | Course categories in the main navigation | 1 | 1 | 0 | — | Course categories: Engineering with four course tiles (/categories) | Same-document route change. Browse courses on My courses opens the same page. There is no course search. |
+| 2 | Issue 16 Usability Baseline | 1 | 1 | 0 | — | Enrolment options: You are not enrolled in this course, with Enrol me (/courses/UX16-BASELINE) | Same-document route change. |
+| 3 | Enrol me | 1 | 1 | 0 | — | Toast: You are enrolled in UX16-BASELINE. The page shows the course's assignments and Grades (/courses/UX16-BASELINE) | The toast closes after 6 seconds. Nothing covered it. |
+
+**Verified finish:** The enrolment message was visible, and the course page showed the assignments in place of the enrolment options. [Browser capture](fig/flow-05-enrolled.png).
+
+**Totals:** 3 clicks, 3 steps, 0 document loads, 0 fields.

@@ -1,0 +1,477 @@
+{
+  "base": "http://localhost:8081",
+  "at": "2026-12-06T11:59:03.568Z",
+  "browser": "Chromium 153.0.8010.12",
+  "viewport": "1440x1000",
+  "locale": "en-GB",
+  "fixtures": {
+    "course": {
+      "shortname": "UX16-BASELINE",
+      "fullname": "Issue 16 Usability Baseline"
+    },
+    "submitId": 2,
+    "gradeId": 3,
+    "log": [
+      "admin created course UX16-BASELINE \"Issue 16 Usability Baseline\" in Engineering (visible, term of the sample courses)",
+      "admin enrolled teacher1 as EDITING_TEACHER (manual)",
+      "admin enrolled student5 as STUDENT (manual)",
+      "admin enrolled student4 as STUDENT (manual)",
+      "admin enabled self enrolment (no key, no dates, no seat limit); student2 is not enrolled",
+      "teacher1 created \"Issue 16 submit a response\" (id 2): online text only, submit button required, no statement, no dates, out of 100",
+      "teacher1 created \"Issue 16 grade a response\" (id 3): online text only, no submit button, no dates, out of 100, no pass mark",
+      "student4 saved \"Issue 16 submission awaiting grading.\" in \"Issue 16 grade a response\": SUBMITTED, no grade",
+      "checked (read only): student1 has an unhidden grade of 85 / 100 for CS101 Assignment 1"
+    ]
+  },
+  "results": [
+    {
+      "flow": "FLOW-01",
+      "user": "student5",
+      "start": "/",
+      "rows": [
+        {
+          "step": 1,
+          "action": "Issue 16 Usability Baseline",
+          "click": 1,
+          "stepInc": 1,
+          "document": 0,
+          "field": null,
+          "fieldInc": 0,
+          "state": "Course with its assignments",
+          "path": "/courses/UX16-BASELINE",
+          "documents": [],
+          "sameDocumentRoutes": [
+            "/courses/UX16-BASELINE"
+          ],
+          "trustedClicks": [
+            "span \"Week 10 of 1760% of the term has passed \""
+          ]
+        },
+        {
+          "step": 2,
+          "action": "Issue 16 submit a response",
+          "click": 1,
+          "stepInc": 1,
+          "document": 0,
+          "field": null,
+          "fieldInc": 0,
+          "state": "Assignment with Add submission",
+          "path": "/assignments/2",
+          "documents": [],
+          "sameDocumentRoutes": [
+            "/assignments/2"
+          ],
+          "trustedClicks": [
+            "a \"Issue 16 submit a response\""
+          ]
+        },
+        {
+          "step": 3,
+          "action": "Add submission",
+          "click": 1,
+          "stepInc": 1,
+          "document": 0,
+          "field": null,
+          "fieldInc": 0,
+          "state": "Online text editor on the same page",
+          "path": "/assignments/2",
+          "documents": [],
+          "sameDocumentRoutes": [],
+          "trustedClicks": [
+            "button \"Add submission\""
+          ]
+        },
+        {
+          "step": 4,
+          "action": "Enter sample response in Online text",
+          "click": 0,
+          "stepInc": 1,
+          "document": 0,
+          "field": "online-text",
+          "fieldInc": 1,
+          "state": "Response entered",
+          "path": "/assignments/2",
+          "documents": [],
+          "sameDocumentRoutes": [],
+          "trustedClicks": []
+        },
+        {
+          "step": 5,
+          "action": "Save changes",
+          "click": 1,
+          "stepInc": 1,
+          "document": 0,
+          "field": null,
+          "fieldInc": 0,
+          "state": "Draft (not submitted), with Submit assignment",
+          "path": "/assignments/2",
+          "documents": [],
+          "sameDocumentRoutes": [],
+          "trustedClicks": [
+            "button \"Save changes\""
+          ]
+        },
+        {
+          "step": 6,
+          "action": "Submit assignment",
+          "click": 1,
+          "stepInc": 1,
+          "document": 0,
+          "field": null,
+          "fieldInc": 0,
+          "state": "Submitted for grading",
+          "path": "/assignments/2",
+          "documents": [],
+          "sameDocumentRoutes": [],
+          "trustedClicks": [
+            "button \"Submit assignment\""
+          ]
+        }
+      ],
+      "totals": {
+        "clicks": 5,
+        "steps": 6,
+        "pageLoads": 0,
+        "fields": 1
+      },
+      "check": {
+        "trustedClickEvents": 5,
+        "changedControls": [
+          "textarea[name=onlineText] \"Online text\""
+        ],
+        "reloadCountedAsOneDocument": true,
+        "clicksMatch": true,
+        "fieldsMatch": true
+      },
+      "screenshot": "flow-01-submitted.png"
+    },
+    {
+      "flow": "FLOW-02",
+      "user": "student1",
+      "start": "/",
+      "rows": [
+        {
+          "step": 1,
+          "action": "Introduction to Programming",
+          "click": 1,
+          "stepInc": 1,
+          "document": 0,
+          "field": null,
+          "fieldInc": 0,
+          "state": "Course with Grades",
+          "path": "/courses/CS101",
+          "documents": [],
+          "sameDocumentRoutes": [
+            "/courses/CS101"
+          ],
+          "trustedClicks": [
+            "span \"Week 10 of 1760% of the term has passed \""
+          ]
+        },
+        {
+          "step": 2,
+          "action": "Grades",
+          "click": 1,
+          "stepInc": 1,
+          "document": 0,
+          "field": null,
+          "fieldInc": 0,
+          "state": "Own user report with Assignment 1 85.00",
+          "path": "/courses/CS101/grades",
+          "documents": [],
+          "sameDocumentRoutes": [
+            "/courses/CS101/grades"
+          ],
+          "trustedClicks": [
+            "a \"Grades\""
+          ]
+        }
+      ],
+      "totals": {
+        "clicks": 2,
+        "steps": 2,
+        "pageLoads": 0,
+        "fields": 0
+      },
+      "check": {
+        "trustedClickEvents": 2,
+        "changedControls": [],
+        "reloadCountedAsOneDocument": true,
+        "clicksMatch": true,
+        "fieldsMatch": true
+      },
+      "screenshot": "flow-02-grade.png"
+    },
+    {
+      "flow": "FLOW-03",
+      "user": "teacher1",
+      "start": "/",
+      "rows": [
+        {
+          "step": 1,
+          "action": "Issue 16 Usability Baseline",
+          "click": 1,
+          "stepInc": 1,
+          "document": 0,
+          "field": null,
+          "fieldInc": 0,
+          "state": "Course with Add an assignment",
+          "path": "/courses/UX16-BASELINE",
+          "documents": [],
+          "sameDocumentRoutes": [
+            "/courses/UX16-BASELINE"
+          ],
+          "trustedClicks": [
+            "span \"Week 10 of 1760% of the term has passed \""
+          ]
+        },
+        {
+          "step": 2,
+          "action": "Add an assignment",
+          "click": 1,
+          "stepInc": 1,
+          "document": 0,
+          "field": null,
+          "fieldInc": 0,
+          "state": "Assignment form",
+          "path": "/courses/UX16-BASELINE/assignments/new",
+          "documents": [],
+          "sameDocumentRoutes": [
+            "/courses/UX16-BASELINE/assignments/new"
+          ],
+          "trustedClicks": [
+            "a \"Add an assignment\""
+          ]
+        },
+        {
+          "step": 3,
+          "action": "Enter Assignment name",
+          "click": 0,
+          "stepInc": 1,
+          "document": 0,
+          "field": "assignment-name",
+          "fieldInc": 1,
+          "state": "Name entered",
+          "path": "/courses/UX16-BASELINE/assignments/new",
+          "documents": [],
+          "sameDocumentRoutes": [],
+          "trustedClicks": []
+        },
+        {
+          "step": 4,
+          "action": "Save and display",
+          "click": 1,
+          "stepInc": 1,
+          "document": 0,
+          "field": null,
+          "fieldInc": 0,
+          "state": "Saved assignment page",
+          "path": "/assignments/4",
+          "documents": [],
+          "sameDocumentRoutes": [
+            "/assignments/4"
+          ],
+          "trustedClicks": [
+            "button \"Save and display\""
+          ]
+        }
+      ],
+      "totals": {
+        "clicks": 3,
+        "steps": 4,
+        "pageLoads": 0,
+        "fields": 1
+      },
+      "check": {
+        "trustedClickEvents": 3,
+        "changedControls": [
+          "input[name=name] \"Assignment name\""
+        ],
+        "reloadCountedAsOneDocument": true,
+        "clicksMatch": true,
+        "fieldsMatch": true
+      },
+      "screenshot": "flow-03-created.png"
+    },
+    {
+      "flow": "FLOW-04",
+      "user": "teacher1",
+      "start": "/",
+      "rows": [
+        {
+          "step": 1,
+          "action": "Issue 16 Usability Baseline",
+          "click": 1,
+          "stepInc": 1,
+          "document": 0,
+          "field": null,
+          "fieldInc": 0,
+          "state": "Course",
+          "path": "/courses/UX16-BASELINE",
+          "documents": [],
+          "sameDocumentRoutes": [
+            "/courses/UX16-BASELINE"
+          ],
+          "trustedClicks": [
+            "span \"Week 10 of 1760% of the term has passed \""
+          ]
+        },
+        {
+          "step": 2,
+          "action": "Issue 16 grade a response",
+          "click": 1,
+          "stepInc": 1,
+          "document": 0,
+          "field": null,
+          "fieldInc": 0,
+          "state": "Assignment with the submissions table, student4 Submitted for grading, no grade",
+          "path": "/assignments/3",
+          "documents": [],
+          "sameDocumentRoutes": [
+            "/assignments/3"
+          ],
+          "trustedClicks": [
+            "a \"Issue 16 grade a response\""
+          ]
+        },
+        {
+          "step": 3,
+          "action": "Grade in the student4 row",
+          "click": 1,
+          "stepInc": 1,
+          "document": 0,
+          "field": null,
+          "fieldInc": 0,
+          "state": "Grading page of student4, current grade not set",
+          "path": "/assignments/3/submissions/student4",
+          "documents": [],
+          "sameDocumentRoutes": [
+            "/assignments/3/submissions/student4"
+          ],
+          "trustedClicks": [
+            "a \"Grade\""
+          ]
+        },
+        {
+          "step": 4,
+          "action": "Enter 75 in Grade out of 100",
+          "click": 0,
+          "stepInc": 1,
+          "document": 0,
+          "field": "grade",
+          "fieldInc": 1,
+          "state": "Grade entered",
+          "path": "/assignments/3/submissions/student4",
+          "documents": [],
+          "sameDocumentRoutes": [],
+          "trustedClicks": []
+        },
+        {
+          "step": 5,
+          "action": "Save changes",
+          "click": 1,
+          "stepInc": 1,
+          "document": 0,
+          "field": null,
+          "fieldInc": 0,
+          "state": "Saved notice, current grade 75.00 / 100",
+          "path": "/assignments/3/submissions/student4",
+          "documents": [],
+          "sameDocumentRoutes": [],
+          "trustedClicks": [
+            "button \"Save changes\""
+          ]
+        }
+      ],
+      "totals": {
+        "clicks": 4,
+        "steps": 5,
+        "pageLoads": 0,
+        "fields": 1
+      },
+      "check": {
+        "trustedClickEvents": 4,
+        "changedControls": [
+          "input[name=grade] \"Grade out of  100\""
+        ],
+        "reloadCountedAsOneDocument": true,
+        "clicksMatch": true,
+        "fieldsMatch": true
+      },
+      "screenshot": "flow-04-graded.png"
+    },
+    {
+      "flow": "FLOW-05",
+      "user": "student2",
+      "start": "/",
+      "rows": [
+        {
+          "step": 1,
+          "action": "Course categories",
+          "click": 1,
+          "stepInc": 1,
+          "document": 0,
+          "field": null,
+          "fieldInc": 0,
+          "state": "Course catalogue: categories with course tiles",
+          "path": "/categories",
+          "documents": [],
+          "sameDocumentRoutes": [
+            "/categories"
+          ],
+          "trustedClicks": [
+            "span \"Course categories\""
+          ]
+        },
+        {
+          "step": 2,
+          "action": "Issue 16 Usability Baseline",
+          "click": 1,
+          "stepInc": 1,
+          "document": 0,
+          "field": null,
+          "fieldInc": 0,
+          "state": "Course page with Enrolment options and Enrol me",
+          "path": "/courses/UX16-BASELINE",
+          "documents": [],
+          "sameDocumentRoutes": [
+            "/courses/UX16-BASELINE"
+          ],
+          "trustedClicks": [
+            "a \"Issue 16 Usability Baseline\""
+          ]
+        },
+        {
+          "step": 3,
+          "action": "Enrol me",
+          "click": 1,
+          "stepInc": 1,
+          "document": 0,
+          "field": null,
+          "fieldInc": 0,
+          "state": "Course page with \"You are enrolled in UX16-BASELINE.\" and its assignments",
+          "path": "/courses/UX16-BASELINE",
+          "documents": [],
+          "sameDocumentRoutes": [],
+          "trustedClicks": [
+            "button \"Enrol me\""
+          ]
+        }
+      ],
+      "totals": {
+        "clicks": 3,
+        "steps": 3,
+        "pageLoads": 0,
+        "fields": 0
+      },
+      "check": {
+        "trustedClickEvents": 3,
+        "changedControls": [],
+        "reloadCountedAsOneDocument": true,
+        "clicksMatch": true,
+        "fieldsMatch": true
+      },
+      "screenshot": "flow-05-enrolled.png"
+    }
+  ]
+}
