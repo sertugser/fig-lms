@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -17,7 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
  *
  * <pre>
  * GET  /courses/{shortname}/users/{username}       user report (own grades, or anyone's for staff)
- * GET  /courses/{shortname}/report                 grader report, all students       moodle/grade:viewall
+ * GET  /courses/{shortname}/report?group=id        grader report (group filter)      moodle/grade:viewall
  * GET  /courses/{shortname}/categories             grade categories                  moodle/grade:viewall
  * GET  /courses/{shortname}/items                  grade items with their category   moodle/grade:viewall
  * POST /courses/{shortname}/categories             {fullname, parentId, aggregation} moodle/grade:manage
@@ -44,8 +45,9 @@ class GradingController {
     }
 
     @GetMapping("/courses/{shortname}/report")
-    GradeReports.GraderReport graderReport(@PathVariable String shortname, Authentication caller) {
-        return reports.graderReport(caller.getName(), shortname);
+    GradeReports.GraderReport graderReport(@PathVariable String shortname, @RequestParam(required = false) Long group,
+            Authentication caller) {
+        return reports.graderReport(caller.getName(), shortname, group);
     }
 
     @GetMapping("/courses/{shortname}/categories")

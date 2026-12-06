@@ -28,12 +28,14 @@ class CourseService {
     static final int SHORTNAME_MAX = 255;
     static final int IDNUMBER_MAX = 100;
 
+    /** {@code showGrades} and {@code options} may be left out; the course then gets Moodle's defaults. */
     record NewCourse(String fullname, String shortname, String idnumber, Long categoryId, Instant startdate,
-            Instant enddate, Boolean visible) {
+            Instant enddate, Boolean visible, Boolean showGrades, CourseSettingsService.OptionsInput options) {
     }
 
     /** The course page header: what anyone who may see the course is shown (Moodle course summary box). */
-    record CourseDetails(CourseSummary course, List<String> contacts, boolean selfEnrolmentOpen) {
+    record CourseDetails(CourseSummary course, List<String> contacts, boolean selfEnrolmentOpen,
+            CourseSettingsService.CourseOptions options) {
     }
 
     record CourseDefaults(Instant startdate, Instant enddate) {
@@ -45,10 +47,13 @@ class CourseService {
     private final AccessControl access;
     private final UserDirectory users;
     private final CourseProperties properties;
+    private final CourseSettingsService settings;
     private final Clock clock;
 
     CourseService(CourseRepository repository, CategoryService categories, EnrolmentService enrolments,
-            AccessControl access, UserDirectory users, CourseProperties properties, Clock clock) {
+            AccessControl access, UserDirectory users, CourseProperties properties, CourseSettingsService settings,
+            Clock clock) {
+        this.settings = settings;
         this.repository = repository;
         this.categories = categories;
         this.enrolments = enrolments;
@@ -79,6 +84,7 @@ class CourseService {
         if (idnumber != null && repository.courseIdnumberTaken(idnumber)) {
             throw ApiException.conflict("COURSE_IDNUMBER_TAKEN", "ID number is already used for another course (" + idnumber + ")");
         }
+        settings.check(input.options());
         boolean visible = input.visible() != null ? input.visible() : category.visible();
         Instant now = clock.instant();
         long id = repository.insertCourse(category.id(), fullname, shortname, idnumber, input.startdate(), input.enddate(),
@@ -86,6 +92,10 @@ class CourseService {
         repository.insertMethod(id, EnrolmentMethod.MANUAL, true);
         repository.insertMethod(id, EnrolmentMethod.GUEST, false);
         repository.insertMethod(id, EnrolmentMethod.SELF, false);
+        if (input.showGrades() != null) {
+            repository.setShowGrades(id, input.showGrades());
+        }
+        settings.applyToNewCourse(id, input.options());
         if (properties.enrolAdminInNewCourse()) {
             enrolments.enrolInternal(id, creator, Role.EDITING_TEACHER, null, null, creator.id());
         }
@@ -93,7 +103,7 @@ class CourseService {
     }
 
     /** Moodle's course form checks on the names, in its order: required first, then the field lengths. */
-    private static void validateNames(String fullname, String shortname, String idnumber) {
+    static void validateNames(String fullname, String shortname, String idnumber) {
         if (fullname.isEmpty()) {
             throw ApiException.invalid("FULLNAME_REQUIRED", "Missing full name");
         }
@@ -128,10 +138,12 @@ class CourseService {
         if (!course.visible() && !access.has(caller, course.id(), Capability.COURSE_VIEW_HIDDEN)) {
             throw new UnknownCourseException(shortname);
         }
+        // The course's own name for the role, if it renamed it (REQ-CRS-15); Moodle's course contacts do the same.
+        String role = java.util.Objects.requireNonNullElse(settings.roleName(course.id(), Role.EDITING_TEACHER), "Teacher");
         List<String> contacts = access.usersWithRole(course.id(), Role.EDITING_TEACHER, true).stream()
                 .map(users::findById).flatMap(java.util.Optional::stream)
-                .map(u -> "Teacher: " + u.fullName()).toList();
-        return new CourseDetails(course, contacts, enrolments.selfEnrolmentOpen(course.id()));
+                .map(u -> role + ": " + u.fullName()).toList();
+        return new CourseDetails(course, contacts, enrolments.selfEnrolmentOpen(course.id()), settings.options(course.id()));
     }
 
     /** Form proposal for a new course (REQ-CRS-02): start tomorrow 00:00 (UTC), end one course duration later. */

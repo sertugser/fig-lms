@@ -34,7 +34,7 @@ import org.springframework.web.multipart.MultipartFile;
  * POST /assignments/{id}/submission                     multipart: onlineText, removeFileIds, files   save
  * POST /assignments/{id}/submission/submit              {acceptStatement}   submit a draft for grading
  *
- * GET  /assignments/{id}/submissions                    grading table                            grader
+ * GET  /assignments/{id}/submissions?group=id           grading table (group filter, REQ-CRS-14)  grader
  * GET  /assignments/{id}/submissions/{username}         a student's status                       grader
  * PUT  /assignments/{id}/submissions/{username}/grade   {grade, attemptNumber, addAttempt}       grader
  * POST /assignments/{id}/submissions/{username}/attempts        allow another attempt            grader
@@ -135,8 +135,9 @@ class AssignmentController {
     }
 
     @GetMapping("/assignments/{id}/submissions")
-    List<AssignmentGrading.GradingRow> table(@PathVariable long id, Authentication caller) {
-        return grading.table(caller.getName(), id);
+    List<AssignmentGrading.GradingRow> table(@PathVariable long id, @RequestParam(required = false) Long group,
+            Authentication caller) {
+        return grading.table(caller.getName(), id, group);
     }
 
     @GetMapping("/assignments/{id}/submissions/{username}")

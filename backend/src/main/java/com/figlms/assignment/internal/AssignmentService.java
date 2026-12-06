@@ -6,6 +6,7 @@ import com.figlms.advising.api.AvailabilityService;
 import com.figlms.advising.api.CompletionService;
 import com.figlms.course.api.AccessControl;
 import com.figlms.course.api.CourseCatalog;
+import com.figlms.course.api.CourseStructure;
 import com.figlms.course.api.CourseSummary;
 import com.figlms.grading.api.GradebookService;
 import com.figlms.identity.api.Capability;
@@ -36,7 +37,7 @@ class AssignmentService {
             Boolean submissionDrafts, Boolean requireStatement, Double maxGrade, Double gradePass,
             ReopenMethod reopenMethod, Integer maxAttempts, Boolean onlineTextEnabled, Boolean fileEnabled,
             Integer maxFiles, Long maxBytes, List<String> acceptedTypes, CompletionRule completion,
-            String availability) {
+            String availability, Integer section) {
     }
 
     record AssignmentView(long id, String course, String name, String intro, Instant allowSubmissionsFrom,
@@ -44,7 +45,7 @@ class AssignmentService {
             Double gradePass, ReopenMethod reopenMethod, int maxAttempts, boolean onlineTextEnabled,
             boolean fileEnabled, int maxFiles, long maxUploadBytes, List<String> acceptedTypes,
             CompletionRule completion, String availability, Long gradeItemId, boolean available,
-            String availabilityInfo) {
+            String availabilityInfo, int section) {
     }
 
     record DateOverride(Instant allowSubmissionsFrom, Instant dueDate, Instant cutoffDate) {
@@ -61,11 +62,14 @@ class AssignmentService {
     private final CompletionService completion;
     private final AvailabilityService availability;
     private final com.figlms.files.api.FileStore files;
+    private final CourseStructure structure;
     private final Clock clock;
 
     AssignmentService(AssignmentRepository repository, CourseCatalog courses, AccessControl access,
             UserDirectory users, GradebookService gradebook, CompletionService completion,
-            AvailabilityService availability, com.figlms.files.api.FileStore files, Clock clock) {
+            AvailabilityService availability, com.figlms.files.api.FileStore files, CourseStructure structure,
+            Clock clock) {
+        this.structure = structure;
         this.repository = repository;
         this.courses = courses;
         this.access = access;
@@ -91,6 +95,7 @@ class AssignmentService {
         long itemId = gradebook.createActivityItem(course.id(), key, row.name(), 0, row.maxGrade(), row.gradePass());
         repository.setGradeItem(id, itemId);
         completion.registerActivity(course.id(), key, row.name());
+        place(course.id(), key, in.section() == null ? 0 : in.section());
         return view(caller, require(id));
     }
 
@@ -104,6 +109,9 @@ class AssignmentService {
             gradebook.updateActivityItem(row.gradeItemId(), row.name(), row.maxGrade(), row.gradePass());
         }
         completion.registerActivity(row.courseId(), row.activityKey(), row.name());
+        if (in.section() != null) {
+            place(row.courseId(), row.activityKey(), in.section());
+        }
         return view(caller, require(id));
     }
 
@@ -115,7 +123,8 @@ class AssignmentService {
         List<AssignmentView> result = new ArrayList<>();
         for (AssignmentRepository.AssignmentRow row : repository.inCourse(course.id())) {
             Availability a = availability.evaluate(row.availability(), row.courseId(), caller);
-            if (a.available() || a.shownOnCoursePage()) {
+            boolean inShownSection = structure.sectionVisibleTo(caller, course.id(), structure.sectionOf(row.activityKey()));
+            if (inShownSection && (a.available() || a.shownOnCoursePage())) {
                 result.add(view(row, course, a));
             }
         }
@@ -206,6 +215,9 @@ class AssignmentService {
     void requireView(String caller, AssignmentRepository.AssignmentRow row) {
         access.requireCourseAccess(caller, row.courseId());
         access.require(caller, row.courseId(), Capability.ASSIGN_VIEW);
+        if (!structure.sectionVisibleTo(caller, row.courseId(), structure.sectionOf(row.activityKey()))) {
+            throw ApiException.forbidden("NOT_AVAILABLE", "This activity is in a hidden section.");
+        }
         Availability a = availability.evaluate(row.availability(), row.courseId(), caller);
         if (!a.available()) {
             throw ApiException.forbidden("NOT_AVAILABLE", a.information());
@@ -237,7 +249,15 @@ class AssignmentService {
                 row.dueDate(), row.cutoffDate(), row.submissionDrafts(), row.requireStatement(), row.maxGrade(),
                 row.gradePass(), row.reopenMethod(), row.maxAttempts(), row.onlineTextEnabled(), row.fileEnabled(),
                 row.maxFiles(), maxUploadBytes(row), row.acceptedTypes(), row.completion(), row.availability(),
-                row.gradeItemId(), a.available(), a.information());
+                row.gradeItemId(), a.available(), a.information(), structure.sectionOf(row.activityKey()));
+    }
+
+    /** REQ-CRS-13: the course decides which sections exist; the assignment is put into one of them. */
+    private void place(long courseId, String activityKey, int section) {
+        if (!structure.sectionExists(courseId, section)) {
+            throw ApiException.invalid("UNKNOWN_SECTION", "There is no section " + section + " in this course.");
+        }
+        structure.place(courseId, activityKey, section);
     }
 
     private AssignmentRepository.AssignmentRow merge(AssignmentRepository.AssignmentRow old, AssignmentInput in) {

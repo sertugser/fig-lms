@@ -36,7 +36,7 @@ import org.springframework.web.bind.annotation.RestController;
  *                                             else 403 NOT_ENROLLED
  * PUT    /courses/{shortname}/show-grades     {showGrades}
  * GET    /my-courses                          courses with an active enrolment
- * GET    /courses/{shortname}/participants
+ * GET    /courses/{shortname}/participants?group=id   with the group filter of REQ-CRS-14
  * GET    /courses/{shortname}/assignable-roles
  * POST   /courses/{shortname}/enrolments      {username, role, timeStart, timeEnd}   manual enrolment
  * PUT    /courses/{shortname}/enrolments/{username}/suspended   {suspended}
@@ -143,8 +143,9 @@ class CourseController {
     }
 
     @GetMapping("/courses/{shortname}/participants")
-    List<EnrolmentService.Participant> participants(@PathVariable String shortname, Authentication caller) {
-        return enrolments.participants(caller.getName(), shortname);
+    List<EnrolmentService.Participant> participants(@PathVariable String shortname, @RequestParam(required = false) Long group,
+            Authentication caller) {
+        return enrolments.participants(caller.getName(), shortname, group);
     }
 
     @GetMapping("/courses/{shortname}/assignable-roles")
