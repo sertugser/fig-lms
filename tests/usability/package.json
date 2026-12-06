@@ -1,0 +1,15 @@
+{
+  "name": "fig-lms-usability",
+  "private": true,
+  "description": "Usability KPI driver for the new system (FLOW-01..05, docs/kpi/usability.md)",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "flows": "node flows.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}
