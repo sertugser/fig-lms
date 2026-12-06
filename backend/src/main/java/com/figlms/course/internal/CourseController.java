@@ -41,6 +41,7 @@ import org.springframework.web.bind.annotation.RestController;
  * POST   /courses/{shortname}/enrolments      {username, role, timeStart, timeEnd}   manual enrolment
  * PUT    /courses/{shortname}/enrolments/{username}/suspended   {suspended}
  * POST   /courses/{shortname}/self-enrolment  {key}                                  enrol yourself
+ * GET    /courses/{shortname}/self-enrolment  the self enrolment settings, with the key           enrol/self:config
  * PUT    /courses/{shortname}/self-enrolment  {enabled, enrolmentKey, maxEnrolled, enrolStart, enrolEnd, enrolPeriodSeconds, allowNew}
  * </pre>
  */
@@ -174,6 +175,11 @@ class CourseController {
     EnrolmentService.EnrolmentView enrolSelf(@PathVariable String shortname, @RequestBody(required = false) SelfEnrolKey body,
             Authentication caller) {
         return enrolments.enrolSelf(caller.getName(), shortname, body == null ? null : body.key());
+    }
+
+    @GetMapping("/courses/{shortname}/self-enrolment")
+    CourseRepository.MethodRow selfSettings(@PathVariable String shortname, Authentication caller) {
+        return enrolments.selfSettings(caller.getName(), shortname);
     }
 
     @PutMapping("/courses/{shortname}/self-enrolment")

@@ -5,7 +5,7 @@
 | Project | Fig LMS: Moodle 5.3.1 sub-functions rebuilt in Java 21 / Spring Boot 3 / React, with AI assistance |
 | Team | @sertugser, @efekanegeli2, @HasanBasriEngin, @ogithup, @SercanFurkan |
 | Period | 2026-11-15 to 2026-12-06 |
-| Status | **Draft for team review**, 2026-12-06. Numbers are those on `main` at `d6d0be2` unless a pull request is named. |
+| Status | **Draft for team review**, 2026-12-06. Numbers are those on `main` on 2026-12-06, after pull requests #58, #59 and #60. |
 | Method | [docs/methodology](../methodology/README.md) |
 
 ## 1. Summary
@@ -44,7 +44,7 @@ Requirements were written before code, as rows with an ID, type (preserved, bug 
 | 2 | Data and interface design | Per module | [design/](../design/README.md) |
 | 2 | AI usage approach and expert checkpoints | Rules in CONTRIBUTING and the PR template; **no document of its own** (§9) | [CONTRIBUTING](../../CONTRIBUTING.md#ai-usage) |
 | 2 | Methodology draft | Written after the pilot | [methodology](../methodology/README.md) |
-| 3 | Rebuilt sub-functions with unit and integration tests | 6 modules; 196 backend test methods; line coverage 86.4–94.4 % per module, enforced in CI | `backend/`, [ci.yml](../../.github/workflows/ci.yml) |
+| 3 | Rebuilt sub-functions with unit and integration tests | 6 modules; 208 backend tests; line coverage 86.4–94.4 % per module when measured (MAINT-05), at least 80 % enforced in CI | `backend/`, [ci.yml](../../.github/workflows/ci.yml) |
 | 3 | Authorization and data integrity | Capability checks copied from Moodle's role archetypes and tested against them; unique keys and date checks in the database (REQ-CRS-09) | `CapabilityDefaultsTest`, V4 migration |
 | 3 | Record of the AI contribution | 31 AI log entries | [ai-log](../ai-log/) |
 | 3 | AI against manual development (effort, defects, rework) | **Not done** (§9) | |
@@ -68,7 +68,7 @@ Each preserved rule has four scenarios (normal, boundary, invalid input, unautho
 
 Moodle's snapshots are committed, so the suite also runs in CI without Moodle. The golden master found two defects in the new system before release: a grade report that failed with HTTP 500 for a course without a gradebook, and a capability that non-editing teachers should not have had. A review of the suite itself found 12 defects in the tests, 11 fixed, among them refusals that were matched by "any non-2xx", so that a crash could pass as a refusal ([AI log](../ai-log/2026-11-28-golden-master-rules.md)).
 
-New functions are checked against their own acceptance criteria (for example `StudyPlannerTest`, `ApprovalAndCreditTest`), and nine browser tests walk the demo flows end to end (`frontend/e2e/demo.spec.ts`).
+New functions are checked against their own acceptance criteria (for example `StudyPlannerTest`, `ApprovalAndCreditTest`), and twenty browser tests walk the demo flows and the other screens end to end (`frontend/e2e/`).
 
 ## 6. Quality evaluation
 
@@ -79,7 +79,7 @@ Baselines were measured on Moodle before development; the new system was measure
 | Performance | PERF-01…06 | 6 / 6 | p95 2.4 (login) to 13 times lower than Moodle on the same machine; under 20 concurrent users 21.5 ms against 150.8 ms, 0 % errors |
 | Security | SEC-01…11 | 11 / 11 | Cross-course access, grading and enrolment rights match the role matrix; failed-login lockout and a 12-character password policy added (both off or weaker in Moodle by default) |
 | Maintainability | MAINT-01…05 | 3 / 5 | Mean complexity 1.6–2.6 (Moodle 3.3–4.8), max 14 (Moodle 31–107), coverage 86–94 % (Moodle 24–60 %); **missed:** complex-function share 2.5–2.9 % in three modules (target ≤ 2 %), test/code ratio 0.28–0.61 (target ≥ 0.8) |
-| Usability | USAB-01…04 | 5 flows within target, assisted runs | Measured in [PR #59](https://github.com/sertugser/fig-lms/pull/59), not yet on `main`: clicks 5, 2, 3, 4, 3 against targets 6, 2, 6, 5, 3 |
+| Usability | USAB-01…04 | 5 flows within target, assisted runs | Assisted runs ([usability.md](../kpi/usability.md)): clicks 5, 2, 3, 4, 3 against targets 6, 2, 6, 5, 3 |
 
 ### Findings linked to changes
 
@@ -98,11 +98,11 @@ Baselines were measured on Moodle before development; the new system was measure
 | Function | Requirements | Check |
 |---|---|---|
 | Course prerequisites before enrolment (Moodle gap MDL-22648) | REQ-ADV-09 | golden master, `PrerequisiteGoldenMasterTest` |
-| Advisor approval for chosen courses | REQ-ADV-10 | `ApprovalAndCreditTest`; screens in [PR #58](https://github.com/sertugser/fig-lms/pull/58) |
+| Advisor approval for chosen courses | REQ-ADV-10 | `ApprovalAndCreditTest`, `e2e/new-screens.spec.ts`; screen `frontend/src/pages/Approvals.tsx` |
 | Term credit limit, used by enrolment and the planner | REQ-ADV-11, REQ-PLN-03 | `ApprovalAndCreditTest`, `StudyPlannerTest` |
 | Automatic study plan: prerequisites first, credit limit, offered term (hard); as few courses left out as possible (medium); preferred credits, spread hard courses, finish early (soft); same input gives the same plan | REQ-PLN-01..10 | `StudyPlannerTest`, `StudyPlannerCreditLimitTest` |
 
-In review in [PR #58](https://github.com/sertugser/fig-lms/pull/58): course announcements (REQ-CRS-11), the curriculum and past terms next to the plan (REQ-PLN-11), calendar, profile and settings pages, and a Turkish interface.
+Added at the end of the project ([PR #58](https://github.com/sertugser/fig-lms/pull/58)): course announcements (REQ-CRS-11), the curriculum and past terms next to the plan (REQ-PLN-11), calendar, profile and settings pages, a Turkish interface, and screens for every function that had only an API (participants and teacher assignment, course settings with prerequisites and credits, gradebook setup, course completion, user and category management).
 
 ## 8. AI contribution
 

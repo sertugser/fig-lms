@@ -1,4 +1,7 @@
-// Formatting shared by the pages. Times are shown in the browser's time zone.
+// Formatting shared by the pages. Times are shown in the browser's time zone, in the interface language.
+
+import { locale, t } from './i18n';
+import { plural } from './plural';
 
 /** "No date" in the new system is null or the Unix epoch (Moodle's 0). */
 export function isSet(iso: string | null | undefined): iso is string {
@@ -9,16 +12,16 @@ export function dateTime(iso: string | null | undefined): string {
   if (!isSet(iso)) {
     return '–';
   }
-  return new Date(iso).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+  return new Date(iso).toLocaleString(locale(), { dateStyle: 'medium', timeStyle: 'short' });
 }
 
 /** Moodle's "Time remaining" wording: "2 days 3 hours", or "Assignment is overdue by: ..." when negative. */
 export function timeRemaining(seconds: number | null): string {
   if (seconds === null) {
-    return 'No due date';
+    return t('format.noDue');
   }
   const text = duration(Math.abs(seconds));
-  return seconds < 0 ? `Assignment is overdue by: ${text}` : text;
+  return seconds < 0 ? t('format.overdueBy', { time: text }) : text;
 }
 
 export function duration(seconds: number): string {
@@ -26,29 +29,26 @@ export function duration(seconds: number): string {
   const hours = Math.floor((seconds % 86400) / 3600);
   const minutes = Math.floor((seconds % 3600) / 60);
   const parts: string[] = [];
-  if (days) parts.push(`${days} day${days === 1 ? '' : 's'}`);
-  if (hours) parts.push(`${hours} hour${hours === 1 ? '' : 's'}`);
-  if (!days && minutes) parts.push(`${minutes} min${minutes === 1 ? '' : 's'}`);
-  return parts.length ? parts.join(' ') : 'less than a minute';
+  if (days) parts.push(plural(days, 'day'));
+  if (hours) parts.push(plural(hours, 'hour'));
+  if (!days && minutes) parts.push(plural(minutes, 'min'));
+  return parts.length ? parts.join(' ') : t('format.lessThanMinute');
 }
 
 export function bytes(n: number): string {
   if (n >= 1024 * 1024) return `${+(n / (1024 * 1024)).toFixed(1)} MB`;
   if (n >= 1024) return `${+(n / 1024).toFixed(1)} KB`;
-  return `${n} bytes`;
+  return t('format.bytes', { n });
 }
 
 /** Moodle's status labels for a submission. */
 export function statusLabel(status: string): string {
   switch (status) {
     case 'NEW':
-      return 'No submissions have been made yet';
     case 'DRAFT':
-      return 'Draft (not submitted)';
     case 'SUBMITTED':
-      return 'Submitted for grading';
     case 'REOPENED':
-      return 'Reopened';
+      return t(`status.${status}`);
     default:
       return status;
   }

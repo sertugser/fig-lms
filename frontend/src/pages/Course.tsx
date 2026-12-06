@@ -1,32 +1,37 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { api, type Assignment, type CourseDetails } from '../api';
+import {
+  api,
+  type ApprovalRequest,
+  type Assignment,
+  type CourseAccess,
+  type CourseApprovalSettings,
+  type CourseDetails,
+} from '../api';
 import { EmptyCalendarArt, EnrolArt } from '../art';
 import { CAN, courseAccess, has } from '../capabilities';
+import { CourseAnnouncements } from '../components/announcements';
+import { MyCompletion } from '../components/completion';
+import { PrerequisiteInfo } from '../components/prerequisite-info';
 import { Badge } from '../components/badge';
 import { courseColor, courseTime } from '../course-view';
 import { dueState, groupByDue } from '../due';
 import { dateTime, duration, isSet } from '../format';
+import { locale, t } from '../i18n';
 import { LoadFailed } from '../load-failed';
+import { useSession } from '../session';
 import { TermProgress, termMonths } from '../term-progress';
 import { ErrorBox, Notice, useLoad } from '../ui';
 
-/** A course: its assignments when the user may enter it, otherwise the enrolment options (REQ-CRS-03, REQ-ADV-09). */
+/**
+ * A course: its assignments and announcements when the user may enter it, otherwise the enrolment options, with the
+ * advisor approval when the course asks for one (REQ-CRS-03, REQ-CRS-11, REQ-ADV-09, REQ-ADV-10).
+ */
 export default function Course() {
   const { shortname = '' } = useParams();
-  const course = useLoad(
-    async () => {
-      const [details, access] = await Promise.all([
-        api.get<CourseDetails>(`/api/course/courses/${encodeURIComponent(shortname)}`),
-        courseAccess(shortname),
-      ]);
-      const assignments = access
-        ? await api.get<Assignment[]>(`/api/assignment/courses/${encodeURIComponent(shortname)}/assignments`)
-        : [];
-      return { details, access, assignments };
-    },
-    [shortname],
-  );
+  const { me } = useSession();
+  const username = me?.username ?? '';
+  const course = useLoad(() => loadCourse(shortname, username), [shortname, username]);
   const [enrolError, setEnrolError] = useState<unknown>(null);
   const [enrolled, setEnrolled] = useState(false);
   useEffect(() => {
@@ -34,8 +39,8 @@ export default function Course() {
     setEnrolled(false);
   }, [shortname]);
 
-  if (!course.data) return course.error ? <LoadFailed title="This course did not load" error={course.error} /> : <CourseSkeleton />;
-  const { details, access, assignments } = course.data;
+  if (!course.data) return course.error ? <LoadFailed title={t('course.loadFailed')} error={course.error} /> : <CourseSkeleton />;
+  const { details, access, settings, assignments, request } = course.data;
 
   async function enrolMe() {
     setEnrolError(null);
@@ -53,49 +58,161 @@ export default function Course() {
   return (
     <div className={`c${courseColor(details.course.shortname)}`}>
       <p className="crumbs">
-        <Link to="/categories">Course categories</Link> / {details.course.shortname}
+        <Link to="/categories">{t('common.courseCategories')}</Link> / {details.course.shortname}
       </p>
       <div className="course-layout">
         <header className="hero course-hero">
           <div>
             <h1>{details.course.fullname}</h1>
-            {details.contacts.length > 0 && <p>{details.contacts.join(' · ')}</p>}
+            {details.contacts.length > 0 && <p>{details.contacts.map(contact).join(' · ')}</p>}
             {months && <p className="muted">{months}</p>}
           </div>
           <TermProgress time={courseTime(startdate, enddate, new Date())} />
-          {access && (
-            <div className="actions">
-              {(has(access, CAN.viewOwnGrades) || has(access, CAN.viewAllGrades)) && (
-                <Link className="button secondary" to={`/courses/${shortname}/grades`}>
-                  Grades
-                </Link>
-              )}
-              {has(access, CAN.manageActivities) && (
-                <Link className="button" to={`/courses/${shortname}/assignments/new`}>
-                  Add an assignment
-                </Link>
-              )}
-            </div>
-          )}
+          {access && <CourseActions access={access} shortname={shortname} />}
         </header>
         <div>
-          {enrolled && <Notice>You are enrolled in {details.course.shortname}.</Notice>}
+          {enrolled && <Notice>{t('course.enrolled', { course: details.course.shortname })}</Notice>}
           {!access ? (
-            <section className="state enrol">
-              <EnrolArt />
-              <div>
-                <h2>Enrolment options</h2>
-                <p>You are not enrolled in this course.</p>
-                <ErrorBox error={enrolError} />
-                <button onClick={enrolMe}>Enrol me</button>
-              </div>
-            </section>
+            <EnrolOptions error={enrolError}>
+              <PrerequisiteInfo course={shortname} username={username} />
+              {settings.approvalRequired ? (
+                <ApprovalStep course={shortname} request={request} onEnrol={enrolMe} onRequested={course.reload} />
+              ) : (
+                <button onClick={enrolMe}>{t('course.enrolMe')}</button>
+              )}
+            </EnrolOptions>
           ) : (
-            <Assignments assignments={assignments} />
+            <>
+              {!has(access, CAN.viewCompletion) && <MyCompletion course={shortname} username={username} />}
+              <Assignments assignments={assignments} />
+              <CourseAnnouncements course={shortname} canPost={has(access, CAN.addNews)} />
+            </>
           )}
         </div>
       </div>
     </div>
+  );
+}
+
+function CourseActions({ access, shortname }: { access: CourseAccess; shortname: string }) {
+  return (
+    <div className="actions">
+      {(has(access, CAN.viewOwnGrades) || has(access, CAN.viewAllGrades)) && (
+        <Link className="button secondary" to={`/courses/${shortname}/grades`}>
+          {t('common.grades')}
+        </Link>
+      )}
+      {has(access, CAN.viewParticipants) && (
+        <Link className="button secondary" to={`/courses/${shortname}/participants`}>
+          {t('course.participants')}
+        </Link>
+      )}
+      {has(access, CAN.updateCourse) && (
+        <Link className="button secondary" to={`/courses/${shortname}/settings`}>
+          {t('course.settings')}
+        </Link>
+      )}
+      {has(access, CAN.viewCompletion) && (
+        <Link className="button secondary" to={`/courses/${shortname}/completion`}>
+          {t('completion.report')}
+        </Link>
+      )}
+      {has(access, CAN.manageActivities) && (
+        <Link className="button" to={`/courses/${shortname}/assignments/new`}>
+          {t('course.addAssignment')}
+        </Link>
+      )}
+    </div>
+  );
+}
+
+function EnrolOptions({ error, children }: { error: unknown; children: ReactNode }) {
+  return (
+    <section className="state enrol">
+      <EnrolArt />
+      <div>
+        <h2>{t('course.enrolOptions')}</h2>
+        <p>{t('course.notEnrolled')}</p>
+        <ErrorBox error={error} />
+        {children}
+      </div>
+    </section>
+  );
+}
+
+/** The backend words a course contact as "Teacher: <name>"; in another language the UI words it. */
+const contact = (text: string) => (text.startsWith('Teacher: ') ? t('course.teacher', { name: text.slice('Teacher: '.length) }) : text);
+
+/** The course, what the caller may do there, its assignments, and the caller's approval request when it needs one. */
+async function loadCourse(shortname: string, username: string) {
+  const c = encodeURIComponent(shortname);
+  const [details, access, settings] = await Promise.all([
+    api.get<CourseDetails>(`/api/course/courses/${c}`),
+    courseAccess(shortname),
+    api.get<CourseApprovalSettings>(`/api/advising/courses/${c}/settings`),
+  ]);
+  const assignments = access ? await api.get<Assignment[]>(`/api/assignment/courses/${c}/assignments`) : [];
+  const request = !access && settings.approvalRequired ? await myRequest(username, shortname) : null;
+  return { details, access, settings, assignments, request };
+}
+
+/** The caller's newest approval request for the course, if any. */
+async function myRequest(username: string, course: string): Promise<ApprovalRequest | null> {
+  const all = await api.get<ApprovalRequest[]>('/api/advising/approvals');
+  return all.filter((r) => r.student === username && r.course === course).sort((a, b) => b.id - a.id)[0] ?? null;
+}
+
+/** REQ-ADV-10: ask the advisor first; once approved, enrol as usual. */
+function ApprovalStep({
+  course,
+  request,
+  onEnrol,
+  onRequested,
+}: {
+  course: string;
+  request: ApprovalRequest | null;
+  onEnrol: () => void;
+  onRequested: () => void;
+}) {
+  const [error, setError] = useState<unknown>(null);
+  const [sent, setSent] = useState(false);
+  async function ask() {
+    setError(null);
+    try {
+      await api.post('/api/advising/approvals', { course });
+      setSent(true);
+      onRequested();
+    } catch (e) {
+      setError(e);
+    }
+  }
+  if (request?.status === 'APPROVED') {
+    return (
+      <>
+        <p data-testid="approval-state">{t('course.requestApproved')}</p>
+        <button onClick={onEnrol}>{t('course.enrolMe')}</button>
+      </>
+    );
+  }
+  return (
+    <>
+      {sent && <Notice>{t('course.requestSent')}</Notice>}
+      <p className="alert warn">{t('course.approvalNeeded')}</p>
+      <ErrorBox error={error} />
+      {request?.status === 'PENDING' ? (
+        <p data-testid="approval-state">{t('course.requestPending')}</p>
+      ) : (
+        <>
+          {request?.status === 'REJECTED' && (
+            <p data-testid="approval-state">
+              {t('course.requestRejected')}
+              {request.note && ` “${request.note}”`}
+            </p>
+          )}
+          <button onClick={ask}>{t('course.askAdvisor')}</button>
+        </>
+      )}
+    </>
   );
 }
 
@@ -105,18 +222,18 @@ function Assignments({ assignments }: { assignments: Assignment[] }) {
   const groups = groupByDue(assignments, now);
   return (
     <>
-      <h2>Assignments</h2>
+      <h2>{t('course.assignments')}</h2>
       {assignments.length === 0 ? (
         <section className="state">
           <EmptyCalendarArt />
-          <p className="muted">No assignments yet.</p>
+          <p className="muted">{t('course.noAssignments')}</p>
         </section>
       ) : (
         <>
-          {groups.next ? <NextUp assignment={groups.next} now={now} /> : <p className="muted">Nothing is due ahead.</p>}
-          <DueList title="Coming up" assignments={groups.upcoming} now={now} />
-          <DueList title="No due date" assignments={groups.undated} now={now} />
-          <DueList title="Past due" assignments={groups.past} now={now} />
+          {groups.next ? <NextUp assignment={groups.next} now={now} /> : <p className="muted">{t('course.nothingAhead')}</p>}
+          <DueList title={t('course.comingUp')} assignments={groups.upcoming} now={now} />
+          <DueList title={t('course.noDueDate')} assignments={groups.undated} now={now} />
+          <DueList title={t('course.pastDue')} assignments={groups.past} now={now} />
         </>
       )}
     </>
@@ -125,15 +242,15 @@ function Assignments({ assignments }: { assignments: Assignment[] }) {
 
 const dates = (a: Assignment) =>
   [
-    isSet(a.dueDate) ? `Due ${dateTime(a.dueDate)}` : 'No due date',
-    isSet(a.cutoffDate) ? `Cut-off ${dateTime(a.cutoffDate)}` : 'No cut-off',
+    isSet(a.dueDate) ? t('course.dueOn', { date: dateTime(a.dueDate) }) : t('course.noDueDate'),
+    isSet(a.cutoffDate) ? t('course.cutoffOn', { date: dateTime(a.cutoffDate) }) : t('course.noCutoff'),
   ].join(' · ');
 
 function NextUp({ assignment: a, now }: { assignment: Assignment; now: Date }) {
   const seconds = (new Date(a.dueDate ?? now).getTime() - now.getTime()) / 1000;
   return (
     <article className="next-up">
-      <p className="next-up-when">Due in {duration(seconds)}</p>
+      <p className="next-up-when">{t('course.dueIn', { time: duration(seconds) })}</p>
       <h3>
         <Link to={`/assignments/${a.id}`} className="stretched">
           {a.name}
@@ -171,11 +288,11 @@ function DueRow({ assignment: a, now }: { assignment: Assignment; now: Date }) {
         ) : (
           <span className="due-name">{a.name}</span>
         )}
-        {!a.available && <span className="muted">Not available: {a.availabilityInfo}</span>}
+        {!a.available && <span className="muted">{t('course.notAvailable', { info: a.availabilityInfo })}</span>}
         <span className="muted">{dates(a)}</span>
       </div>
-      {state === 'closed' && <Badge>Cut-off passed</Badge>}
-      {state === 'past' && <Badge tone="danger">Past due</Badge>}
+      {state === 'closed' && <Badge>{t('course.cutoffPassed')}</Badge>}
+      {state === 'past' && <Badge tone="danger">{t('course.pastDue')}</Badge>}
     </li>
   );
 }
@@ -185,7 +302,7 @@ function DateLeaf({ iso }: { iso: string | null }) {
   const date = isSet(iso) ? new Date(iso) : null;
   return (
     <span className="date-leaf" aria-hidden="true">
-      {date && <span>{date.toLocaleDateString(undefined, { month: 'short' })}</span>}
+      {date && <span>{date.toLocaleDateString(locale(), { month: 'short' })}</span>}
       <b>{date ? date.getDate() : '–'}</b>
     </span>
   );
@@ -195,7 +312,7 @@ function CourseSkeleton() {
   return (
     <>
       <p className="sr-only" role="status">
-        Loading…
+        {t('common.loading')}
       </p>
       <div aria-hidden="true">
         <div className="hero">

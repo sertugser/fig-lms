@@ -33,6 +33,7 @@ import org.springframework.web.bind.annotation.RestController;
  * GET  /prerequisites                       anyone who may see the course
  * PUT  /prerequisites   {prerequisites:[]}   moodle/course:update; no cycles
  * GET  /completion-criteria                 moodle/course:update
+ * GET  /completion-settings                 the same as PUT completion-criteria takes, with the activities to choose from
  * PUT  /completion-criteria {overall, methods, criteria:[{type, activityKey, otherCourse, role, gradePass, timeEnd}]}
  * GET  /completion/{username}               own, or report/completion:view
  * POST /completion/{username}/mark          moodle/course:markcomplete: ROLE criteria of the caller's roles
@@ -52,6 +53,14 @@ class AdvisingController {
     }
 
     record CriteriaInput(String overall, Map<CriterionType, String> methods, List<CriterionInput> criteria) {
+    }
+
+    record Activity(String key, String name) {
+    }
+
+    /** The completion settings in the shape {@code PUT /completion-criteria} takes, plus the activities to choose from. */
+    record CompletionSettings(String overall, Map<CriterionType, String> methods, List<CriterionInput> criteria,
+            List<Activity> activities) {
     }
 
     private final AdvisingRepository repository;
@@ -102,6 +111,25 @@ class AdvisingController {
         CourseSummary course = courses.require(shortname);
         access.require(caller.getName(), course.id(), Capability.COURSE_UPDATE);
         return repository.criteria(course.id());
+    }
+
+    @GetMapping("/completion-settings")
+    CompletionSettings completionSettings(@PathVariable String shortname, Authentication caller) {
+        CourseSummary course = courses.require(shortname);
+        access.require(caller.getName(), course.id(), Capability.COURSE_UPDATE);
+        List<CriterionInput> criteria = repository.criteria(course.id()).stream()
+                .map(c -> new CriterionInput(c.type(), c.activityKey(),
+                        c.otherCourseId() == null ? null : courses.findById(c.otherCourseId()).map(CourseSummary::shortname).orElse(null),
+                        c.role() == null ? null : Role.valueOf(c.role()), c.gradePass(), c.timeEnd()))
+                .toList();
+        Map<CriterionType, String> methods = new java.util.EnumMap<>(CriterionType.class);
+        for (CriterionType type : CriterionType.values()) {
+            if (type.aggregatedWithinType()) {
+                methods.put(type, repository.aggregation(course.id(), type.name()));
+            }
+        }
+        List<Activity> activities = repository.activitiesOf(course.id()).stream().map(a -> new Activity(a.key(), a.name())).toList();
+        return new CompletionSettings(repository.aggregation(course.id(), "OVERALL"), methods, criteria, activities);
     }
 
     @PutMapping("/completion-criteria")

@@ -196,6 +196,14 @@ class GradeReports {
         return repository.category(categoryId).orElseThrow();
     }
 
+    /** Every grade item of the course with its category, for the gradebook setup page (moodle/grade:viewall). */
+    @Transactional(readOnly = true)
+    List<GradeItemInfoView> items(String caller, String shortname) {
+        CourseSummary course = courses.require(shortname);
+        access.require(caller, course.id(), Capability.GRADE_VIEW_ALL);
+        return repository.items(course.id()).stream().map(GradeItemInfoView::of).toList();
+    }
+
     List<GradingRepository.CategoryRow> categories(String caller, String shortname) {
         CourseSummary course = courses.require(shortname);
         access.require(caller, course.id(), Capability.GRADE_VIEW_ALL);

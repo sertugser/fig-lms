@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
  *
  * <pre>
  * GET /students/{username}/plan?terms=4     plan for the next 1..8 terms     the student, their advisor, site admin
+ * GET /students/{username}/curriculum       every course with its state       the same
  * GET /students/{username}/preferences      {maxCreditsPerTerm}               the same
  * PUT /students/{username}/preferences      {maxCreditsPerTerm} (null clears)  the student, site admin
  * </pre>
@@ -23,15 +24,22 @@ import org.springframework.web.bind.annotation.RestController;
 class PlanningController {
 
     private final StudyPlanner planner;
+    private final StudentCurriculum curriculum;
 
-    PlanningController(StudyPlanner planner) {
+    PlanningController(StudyPlanner planner, StudentCurriculum curriculum) {
         this.planner = planner;
+        this.curriculum = curriculum;
     }
 
     @GetMapping("/students/{username}/plan")
     StudyPlanner.PlanView plan(@PathVariable String username, @RequestParam(required = false) Integer terms,
             Authentication caller) {
         return planner.plan(caller.getName(), username, terms);
+    }
+
+    @GetMapping("/students/{username}/curriculum")
+    StudentCurriculum.CurriculumView curriculum(@PathVariable String username, Authentication caller) {
+        return curriculum.of(caller.getName(), username);
     }
 
     @GetMapping("/students/{username}/preferences")

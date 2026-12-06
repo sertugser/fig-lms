@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { stageMedia, type StageMedia } from '../stage-media';
 import { stageVideo } from '../stage-video';
 import { useTheme } from '../theme/theme-context';
+import { t } from '../i18n';
 import { StageSlogan } from './stage-slogan';
 
-const NAME = 'The new Moodle on a laptop and a phone';
+const stageName = () => t('login.stageName');
 const WIDE = '(min-width: 900px)';
 const CALM = '(prefers-reduced-motion: reduce)';
 
@@ -31,7 +32,7 @@ export function DeviceStage() {
       {media === 'video' && <Film key={video} name={video} />}
       {media === 'still' && (
         <div className="stage-media">
-          <img src={`/showcase/${video}.webp`} alt={NAME} width="1440" height="810" />
+          <img src={`/showcase/${video}.webp`} alt={stageName()} width="1440" height="810" />
         </div>
       )}
     </section>
@@ -58,7 +59,7 @@ export function Film({ name }: { name: string }) {
         playsInline
         preload="auto"
         disablePictureInPicture
-        aria-label={NAME}
+        aria-label={stageName()}
       />
     </div>
   );

@@ -35,6 +35,8 @@ const NAV_PATHS = {
   courses: 'M4 5h6.500c.800 0 1.500.700 1.500 1.500V20c0-1.100-.900-2-2-2H4zM20 5h-6.500c-.800 0-1.500.700-1.500 1.500V20c0-1.100.900-2 2-2h6z',
   categories: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
   plan: 'M5 6h14v14H5zM5 10h14M9 3v5M15 3v5M9 14.500l2 2 4-4',
+  calendar: 'M5 6h14v14H5zM5 10h14M9 3v5M15 3v5M8.500 14h1M11.500 14h1M14.500 14h1M8.500 17h1M11.500 17h1',
+  users: 'M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM3 20c0-3.300 2.700-6 6-6s6 2.700 6 6M16 4.500a3.500 3.500 0 0 1 0 6.500M18 14.500c1.800.700 3 2.500 3 4.500',
 } as const;
 
 export function NavIcon({ name }: { name: keyof typeof NAV_PATHS }) {

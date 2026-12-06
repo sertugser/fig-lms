@@ -1,4 +1,5 @@
 import type { Submission } from './api';
+import { t } from './i18n';
 
 export type Stage = 'todo' | 'draft' | 'submitted' | 'graded';
 
@@ -19,7 +20,7 @@ export function handIn(
   drafts: boolean,
 ): { stage: Stage; steps: Step[] } {
   const stage = stageOf(submission);
-  const labels = drafts ? ['Add your work', 'Submit', 'Grade'] : ['Hand in', 'Grade'];
+  const labels = drafts ? [t('steps.addWork'), t('steps.submit'), t('steps.grade')] : [t('steps.handIn'), t('steps.grade')];
   const current = {
     todo: 0,
     draft: drafts ? 1 : 0,

@@ -1,9 +1,11 @@
 import type { CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
-import { api, type CourseSummary } from '../api';
+import { api, type Announcement, type ApprovalRequest, type CourseSummary } from '../api';
 import { ArrowIcon, EmptyShelfArt } from '../art';
+import { AnnouncementList } from '../components/announcements';
 import { Badge } from '../components/badge';
 import { courseColor, courseTime, sortForToday, type CourseTime } from '../course-view';
+import { locale, t } from '../i18n';
 import { LoadFailed } from '../load-failed';
 import { useSession } from '../session';
 import { TermProgress, termMonths } from '../term-progress';
@@ -19,21 +21,22 @@ export default function Dashboard() {
       <section className="today">
         <DateStamp now={now} />
         <div className="today-words">
-          <h1>My courses</h1>
-          <p className="greeting">Welcome back, {me?.firstname}</p>
+          <h1>{t('nav.courses')}</h1>
+          <p className="greeting">{t('dashboard.welcome', { name: me?.firstname ?? '' })}</p>
           {data && <Summary courses={data} now={now} />}
         </div>
         <div className="quicklinks">
           <Link to="/categories" className="button secondary">
-            Browse courses
+            {t('dashboard.browse')}
           </Link>
           <Link to="/plan" className="button">
-            Plan my terms
+            {t('dashboard.planTerms')}
           </Link>
         </div>
       </section>
+      <WaitingApprovals username={me?.username ?? ''} />
       {!data ? (
-        error ? <LoadFailed title="Your courses did not load" error={error} /> : <CoursesSkeleton />
+        error ? <LoadFailed title={t('dashboard.loadFailed')} error={error} /> : <CoursesSkeleton />
       ) : data.length === 0 ? (
         <NoCourses />
       ) : (
@@ -43,13 +46,14 @@ export default function Dashboard() {
           ))}
         </ul>
       )}
-      {me?.siteAdmin && <p className="muted">You are the site administrator: every course is open to you.</p>}
+      {data && data.length > 0 && <LatestAnnouncements />}
+      {me?.siteAdmin && <p className="muted">{t('dashboard.admin')}</p>}
     </>
   );
 }
 
 function DateStamp({ now }: { now: Date }) {
-  const part = (options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('en-GB', options).format(now);
+  const part = (options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale(), options).format(now);
   return (
     <time className="datestamp" dateTime={now.toISOString().slice(0, 10)}>
       <span className="datestamp-day">{part({ day: 'numeric' })}</span>
@@ -65,8 +69,8 @@ function Summary({ courses, now }: { courses: CourseSummary[]; now: Date }) {
   const running = courses.filter((c) => courseTime(c.startdate, c.enddate, now).phase === 'running').length;
   return (
     <p className="lead">
-      {courses.length === 1 ? 'You are enrolled in 1 course.' : `You are enrolled in ${courses.length} courses.`}
-      {running > 0 && ` ${running === 1 ? '1 is' : `${running} are`} running this week: open one to see what is due.`}
+      {courses.length === 1 ? t('dashboard.enrolledOne') : t('dashboard.enrolledMany', { n: courses.length })}
+      {running > 0 && (running === 1 ? t('dashboard.runningOne') : t('dashboard.runningMany', { n: running }))}
     </p>
   );
 }
@@ -79,7 +83,7 @@ function CourseRow({ course: c, time, order }: { course: CourseSummary; time: Co
         <span className="course-main">
           <strong className="course-title">{c.fullname}</strong>
           {termMonths(c) && <span className="course-term">{termMonths(c)}</span>}
-          {!c.visible && <Badge tone="warning">Hidden from students</Badge>}
+          {!c.visible && <Badge tone="warning">{t('dashboard.hidden')}</Badge>}
         </span>
         <TermProgress time={time} />
         <ArrowIcon />
@@ -92,7 +96,7 @@ function CoursesSkeleton() {
   return (
     <>
       <p className="sr-only" role="status">
-        Loading…
+        {t('common.loading')}
       </p>
       <ul className="course-list" aria-hidden="true">
         {[0, 1, 2].map((i) => (
@@ -120,11 +124,36 @@ function NoCourses() {
     <section className="state">
       <EmptyShelfArt />
       <div>
-        <h2>No courses yet</h2>
+        <h2>{t('dashboard.noCourses')}</h2>
         <p>
-          You are not enrolled in any course. Find one in the <Link to="/categories">course categories</Link>.
+          {t('dashboard.noCoursesText')} <Link to="/categories">{t('dashboard.noCoursesLink')}</Link>.
         </p>
       </div>
     </section>
+  );
+}
+
+/** The newest announcements of the user's courses (REQ-CRS-11). Nothing is shown when there are none. */
+function LatestAnnouncements() {
+  const { data } = useLoad(() => api.get<Announcement[]>('/api/course/announcements?limit=3'), []);
+  if (!data || data.length === 0) return null;
+  return (
+    <section className="announcements" aria-labelledby="latest-announcements">
+      <h2 id="latest-announcements">{t('dashboard.announcements')}</h2>
+      <AnnouncementList items={data} showCourse />
+    </section>
+  );
+}
+
+/** For an advisor: how many approval requests wait for them (REQ-ADV-10). Nothing is shown when none do. */
+function WaitingApprovals({ username }: { username: string }) {
+  const { data } = useLoad(() => api.get<ApprovalRequest[]>('/api/advising/approvals'), [username]);
+  const waiting = (data ?? []).filter((r) => r.status === 'PENDING' && r.student !== username).length;
+  if (waiting === 0) return null;
+  return (
+    <div className="alert info waiting-approvals">
+      <span>{waiting === 1 ? t('dashboard.approvalsWaitingOne') : t('dashboard.approvalsWaitingMany', { n: waiting })}</span>{' '}
+      <Link to="/approvals">{t('dashboard.openApprovals')}</Link>
+    </div>
   );
 }

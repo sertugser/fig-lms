@@ -1,11 +1,14 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { api, type Assignment, type Submission } from '../api';
+import { CAN, courseAccess, has } from '../capabilities';
 import { Badge } from '../components/badge';
+import { StudentSettings } from '../components/student-settings';
 import { courseColor } from '../course-view';
 import { dateTime, grade, statusLabel } from '../format';
 import { Meter } from '../grade-meter';
 import { gradeView, type GradeLook } from '../grade-view';
+import { t } from '../i18n';
 import { LoadFailed } from '../load-failed';
 import { statusTone } from '../status-tone';
 import { ErrorBox, Notice, useLoad } from '../ui';
@@ -19,14 +22,15 @@ export default function SubmissionDetail() {
       api.get<Assignment>(`/api/assignment/assignments/${id}`),
       api.get<Submission>(`/api/assignment/assignments/${id}/submissions/${encodeURIComponent(username)}`),
     ]);
-    return { assignment, submission };
+    const access = await courseAccess(assignment.course);
+    return { assignment, submission, access };
   }, [id, username]);
   const [value, setValue] = useState('');
   const [addAttempt, setAddAttempt] = useState(false);
   const [actionError, setActionError] = useState<unknown>(null);
   const [notice, setNotice] = useState<string | null>(null);
-  if (!data) return error ? <LoadFailed title="This submission did not load" error={error} /> : <GradingSkeleton />;
-  const { assignment, submission: s } = data;
+  if (!data) return error ? <LoadFailed title={t('grading.loadFailed')} error={error} /> : <GradingSkeleton />;
+  const { assignment, submission: s, access } = data;
   const base = `/api/assignment/assignments/${id}/submissions/${encodeURIComponent(username)}`;
 
   async function act(what: () => Promise<unknown>, message: string) {
@@ -43,7 +47,7 @@ export default function SubmissionDetail() {
 
   function saveGrade(e: FormEvent) {
     e.preventDefault();
-    act(() => api.put(`${base}/grade`, { grade: Number(value), addAttempt }), 'The grade changes were saved.');
+    act(() => api.put(`${base}/grade`, { grade: Number(value), addAttempt }), t('grading.saved'));
   }
 
   // What the number being typed would look like to the student.
@@ -56,59 +60,59 @@ export default function SubmissionDetail() {
       <header className="hero grading-hero">
         <h1>{username}</h1>
         <p>
-          Submission for {assignment.name} · Due {dateTime(assignment.dueDate)}
+          {t('grading.for', { name: assignment.name, date: dateTime(assignment.dueDate) })}
         </p>
       </header>
       {notice && <Notice>{notice}</Notice>}
       <ErrorBox error={actionError} />
       <div className="grading">
         <section className="work">
-          <h2>Submission</h2>
+          <h2>{t('grading.submission')}</h2>
           <table className="status" data-testid="submission-status">
             <tbody>
               <tr>
-                <th>Attempt</th>
+                <th>{t('grading.attempt')}</th>
                 <td data-testid="attempt">{s.attemptNumber + 1}</td>
               </tr>
               <tr>
-                <th>Submission status</th>
+                <th>{t('common.submissionStatus')}</th>
                 <td data-testid="status">
                   <Badge tone={statusTone(s.status)}>{statusLabel(s.status)}</Badge>
                 </td>
               </tr>
               <tr>
-                <th>Last modified</th>
+                <th>{t('common.lastModified')}</th>
                 <td>
                   {dateTime(s.timeModified)}
                   {s.late && (
                     <>
                       {' '}
-                      <Badge tone="danger">Late</Badge>
+                      <Badge tone="danger">{t('common.late')}</Badge>
                     </>
                   )}
                 </td>
               </tr>
               <tr>
-                <th>Files</th>
-                <td data-testid="files">{s.files.length ? <FileList files={s.files} /> : 'No files'}</td>
+                <th>{t('assignment.files')}</th>
+                <td data-testid="files">{s.files.length ? <FileList files={s.files} /> : t('grading.noFiles')}</td>
               </tr>
               {s.onlineText && (
                 <tr>
-                  <th>Online text</th>
+                  <th>{t('common.onlineText')}</th>
                   <td className="pre">{s.onlineText}</td>
                 </tr>
               )}
               <tr>
-                <th>Current grade</th>
+                <th>{t('grading.current')}</th>
                 <td data-testid="grade">{grade(s.grade, s.maxGrade)}</td>
               </tr>
               {s.history.length > 0 && (
                 <tr>
-                  <th>Previous attempts</th>
+                  <th>{t('common.previousAttempts')}</th>
                   <td data-testid="history">
                     {s.history.map((h) => (
                       <div key={h.attemptNumber}>
-                        Attempt {h.attemptNumber + 1}: {statusLabel(h.status)}, grade {grade(h.grade, s.maxGrade)}
+                        {t('common.attemptLine', { n: h.attemptNumber + 1, status: statusLabel(h.status), grade: grade(h.grade, s.maxGrade) })}
                       </div>
                     ))}
                   </td>
@@ -119,17 +123,17 @@ export default function SubmissionDetail() {
 
           {s.status === 'SUBMITTED' && (
             <div className="actions">
-              <button className="secondary" onClick={() => act(() => api.post(`${base}/revert-to-draft`), 'The submission is a draft again.')}>
-                Revert the submission to draft
+              <button className="secondary" onClick={() => act(() => api.post(`${base}/revert-to-draft`), t('grading.reverted'))}>
+                {t('grading.revert')}
               </button>
             </div>
           )}
         </section>
 
         <form className="card grade-form" onSubmit={saveGrade}>
-          <h2>Grade</h2>
+          <h2>{t('common.grade')}</h2>
           <label className="grade-input">
-            Grade out of {assignment.maxGrade}
+            {t('grading.outOf', { max: assignment.maxGrade })}
             <input name="grade" type="number" step="any" value={value} onChange={(e) => setValue(e.target.value)} required />
           </label>
           <div className={preview.verdict ? `preview ${preview.verdict}` : 'preview'}>
@@ -138,28 +142,29 @@ export default function SubmissionDetail() {
           </div>
           {assignment.reopenMethod === 'MANUAL' && (
             <label className="inline">
-              <input type="checkbox" checked={addAttempt} onChange={(e) => setAddAttempt(e.target.checked)} /> Allow another attempt
+              <input type="checkbox" checked={addAttempt} onChange={(e) => setAddAttempt(e.target.checked)} /> {t('grading.another')}
             </label>
           )}
-          <button type="submit">Save changes</button>
+          <button type="submit">{t('common.save')}</button>
         </form>
       </div>
+      <StudentSettings assignment={assignment} submission={s} mayOverride={has(access, CAN.manageActivities)} onChange={reload} />
     </div>
   );
 }
 
 /** The pass mark, and where the number being typed stands against it. */
 function passLine(verdict: GradeLook['verdict'], pass: number | null): string {
-  if (!pass) return 'No pass mark';
-  if (verdict === 'below') return `Below the pass mark of ${grade(pass)}`;
-  return verdict === 'passed' ? `Passes · pass mark ${grade(pass)}` : `Pass mark ${grade(pass)}`;
+  if (!pass) return t('grading.noPass');
+  if (verdict === 'below') return t('grading.below', { n: grade(pass) });
+  return verdict === 'passed' ? t('grading.passes', { n: grade(pass) }) : t('grading.passMark', { n: grade(pass) });
 }
 
 function GradingSkeleton() {
   return (
     <>
       <p className="sr-only" role="status">
-        Loading…
+        {t('common.loading')}
       </p>
       <div className="grading" aria-hidden="true">
         {[0, 1].map((i) => (

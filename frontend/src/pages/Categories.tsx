@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom';
+import { useSession } from '../session';
 import { api, type CategoryView } from '../api';
 import { ArrowIcon, EmptyShelfArt } from '../art';
 import { Badge } from '../components/badge';
 import { courseColor } from '../course-view';
 import { LoadFailed } from '../load-failed';
-import { plural } from '../term-progress';
+import { t } from '../i18n';
+import { plural } from '../plural';
 import { useLoad } from '../ui';
 
 /**
@@ -12,9 +14,10 @@ import { useLoad } from '../ui';
  * they are enrolled in and only those courses; Moodle 5.3.1 shows nothing there (MDL-85503).
  */
 export default function Categories() {
+  const { me } = useSession();
   const { data, error } = useLoad(() => api.get<CategoryView[]>('/api/course/categories'), []);
   if (!data) {
-    return error ? <LoadFailed title="The course catalogue did not load" error={error} /> : <CatalogueSkeleton />;
+    return error ? <LoadFailed title={t('categories.loadFailed')} error={error} /> : <CatalogueSkeleton />;
   }
   const byParent = new Map<number | null, CategoryView[]>();
   for (const c of data) {
@@ -29,7 +32,7 @@ export default function Categories() {
           <li key={c.id} className="category" data-testid={`category-${c.name}`}>
             <div className="category-head">
               <Heading>{c.name}</Heading>
-              {!c.visible && <Badge tone="warning">hidden</Badge>}
+              {!c.visible && <Badge tone="warning">{t('categories.hidden')}</Badge>}
               {c.courses.length > 0 && <span className="muted">{plural(c.courses.length, 'course')}</span>}
             </div>
             {c.courses.length > 0 && <CourseTiles courses={c.courses} />}
@@ -41,15 +44,27 @@ export default function Categories() {
   };
   return (
     <>
-      <h1>Course categories</h1>
+      <div className="page-head">
+        <h1>{t('common.courseCategories')}</h1>
+        {me?.siteAdmin && (
+          <div className="actions">
+            <Link className="button secondary" to="/admin/categories">
+              {t('manageCategories.title')}
+            </Link>
+            <Link className="button" to="/admin/courses/new">
+              {t('newCourse.title')}
+            </Link>
+          </div>
+        )}
+      </div>
       {data.length === 0 ? (
         <section className="state">
           <EmptyShelfArt />
-          <p>There are no courses you can see.</p>
+          <p>{t('categories.none')}</p>
         </section>
       ) : (
         <>
-          <p className="muted">Open a course to see its work, or to enrol.</p>
+          <p className="muted">{t('categories.hint')}</p>
           {tree(null)}
         </>
       )}
@@ -78,7 +93,7 @@ function CatalogueSkeleton() {
   return (
     <>
       <p className="sr-only" role="status">
-        Loading…
+        {t('common.loading')}
       </p>
       <div aria-hidden="true">
         <span className="bone" />

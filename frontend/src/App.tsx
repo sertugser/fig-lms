@@ -6,23 +6,37 @@ import { EmptyShelfArt, NavIcon } from './art';
 import { AppearanceButton } from './components/appearance-sheet';
 import { TOAST_REGION } from './components/toast';
 import { ThemeProvider } from './theme/theme-context';
+import { LanguageProvider, t } from './i18n';
 import Appearance from './pages/Appearance';
 import ThemePreview from './pages/ThemePreview';
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
 import Categories from './pages/Categories';
 import Course from './pages/Course';
-import NewAssignment from './pages/NewAssignment';
+import NewAssignment, { EditAssignment } from './pages/NewAssignment';
 import AssignmentPage from './pages/AssignmentPage';
 import SubmissionDetail from './pages/SubmissionDetail';
 import Grades from './pages/Grades';
 import Plan from './pages/Plan';
+import Calendar from './pages/Calendar';
+import Approvals from './pages/Approvals';
+import Profile from './pages/Profile';
+import Participants from './pages/Participants';
+import CourseSettings from './pages/CourseSettings';
+import NewCourse from './pages/NewCourse';
+import Users from './pages/Users';
+import Gradebook from './pages/Gradebook';
+import CompletionReport from './pages/CompletionReport';
+import ManageCategories from './pages/ManageCategories';
+import Settings from './pages/Settings';
 
 export default function App() {
   return (
     <ThemeProvider>
       <SessionProvider>
-        <Shell />
+        <LanguageProvider>
+          <Shell />
+        </LanguageProvider>
       </SessionProvider>
       <div id={TOAST_REGION} className="toasts" />
     </ThemeProvider>
@@ -37,7 +51,7 @@ function Shell() {
     return (
       <div className="splash" role="status">
         <Logo height={40} />
-        <span className="muted">Loading…</span>
+        <span className="muted">{t('common.loading')}</span>
       </div>
     );
   }
@@ -60,32 +74,44 @@ function Shell() {
   return (
     <>
       <header className="topbar">
-        <div className="topbar-inner">
+        <div className={me?.siteAdmin ? 'topbar-inner has-admin-nav' : 'topbar-inner'}>
           <Link to="/" className="brand">
             <Logo />
           </Link>
-          <nav className="mainnav" aria-label="Main">
+          <nav className="mainnav" aria-label={t('nav.main')}>
             <NavLink to="/" end>
               <NavIcon name="courses" />
-              <span>My courses</span>
+              <span>{t('nav.courses')}</span>
             </NavLink>
             <NavLink to="/categories">
               <NavIcon name="categories" />
-              <span>Course categories</span>
+              <span>{t('nav.categories')}</span>
+            </NavLink>
+            <NavLink to="/calendar">
+              <NavIcon name="calendar" />
+              <span>{t('nav.calendar')}</span>
             </NavLink>
             <NavLink to="/plan">
               <NavIcon name="plan" />
-              <span>My study plan</span>
+              <span>{t('nav.plan')}</span>
             </NavLink>
+            {me?.siteAdmin && (
+              <NavLink to="/admin/users">
+                <NavIcon name="users" />
+                <span>{t('nav.users')}</span>
+              </NavLink>
+            )}
           </nav>
           <div className="usermenu">
             <AppearanceButton />
-            <span className="avatar" aria-hidden="true">
-              {initials}
-            </span>
-            <span className="user" data-testid="current-user">
-              {me.firstname} {me.lastname}
-            </span>
+            <Link to="/profile" className="userlink" title={t('shell.profile')}>
+              <span className="avatar" aria-hidden="true">
+                {initials}
+              </span>
+              <span className="user" data-testid="current-user">
+                {me.firstname} {me.lastname}
+              </span>
+            </Link>
             <button
               className="quiet small"
               onClick={async () => {
@@ -94,7 +120,7 @@ function Shell() {
                 await logout();
               }}
             >
-              Log out
+              {t('shell.logout')}
             </button>
           </div>
         </div>
@@ -107,9 +133,21 @@ function Shell() {
           <Route path="/courses/:shortname" element={<Course />} />
           <Route path="/courses/:shortname/assignments/new" element={<NewAssignment />} />
           <Route path="/courses/:shortname/grades" element={<Grades />} />
+          <Route path="/courses/:shortname/participants" element={<Participants />} />
+          <Route path="/courses/:shortname/settings" element={<CourseSettings />} />
+          <Route path="/admin/courses/new" element={<NewCourse />} />
+          <Route path="/admin/users" element={<Users />} />
+          <Route path="/admin/categories" element={<ManageCategories />} />
+          <Route path="/courses/:shortname/gradebook" element={<Gradebook />} />
+          <Route path="/courses/:shortname/completion" element={<CompletionReport />} />
           <Route path="/assignments/:id" element={<AssignmentPage />} />
           <Route path="/assignments/:id/submissions/:username" element={<SubmissionDetail />} />
+          <Route path="/assignments/:id/edit" element={<EditAssignment />} />
           <Route path="/plan" element={<Plan />} />
+          <Route path="/calendar" element={<Calendar />} />
+          <Route path="/approvals" element={<Approvals />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/settings" element={<Settings />} />
           <Route path="/appearance" element={<Appearance />} />
           <Route path="/theme-preview" element={<ThemePreview />} />
           <Route path="*" element={<NotFound />} />
@@ -123,7 +161,7 @@ function NotFound() {
   return (
     <section className="state">
       <EmptyShelfArt />
-      <p className="not-found">Page not found.</p>
+      <p className="not-found">{t('common.notFound')}</p>
     </section>
   );
 }

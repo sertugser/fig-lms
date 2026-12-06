@@ -1,6 +1,8 @@
 // The backend's REST API (backend/src/main/java/com/figlms/*/internal/*Controller.java). Every call goes to the same
 // origin under /api: in development Vite forwards it, in Docker nginx does.
 
+import { t } from './i18n';
+
 export class ApiError extends Error {
   constructor(
     readonly status: number,
@@ -29,7 +31,7 @@ export function toApiError(status: number, body: unknown): ApiError {
     const b = body as { error: unknown; message?: unknown };
     return new ApiError(status, String(b.error), String(b.message ?? b.error), body);
   }
-  return new ApiError(status, `HTTP_${status}`, `The server answered ${status}`, body);
+  return new ApiError(status, `HTTP_${status}`, t('error.server', { status }), body);
 }
 
 let onUnauthenticated: (() => void) | null = null;
@@ -76,6 +78,7 @@ async function request<T>(method: string, path: string, body?: BodyInit | object
 
 export const api = {
   get: <T>(path: string) => request<T>('GET', path),
+  delete: <T>(path: string) => request<T>('DELETE', path),
   post: <T>(path: string, body?: BodyInit | object) => request<T>('POST', path, body ?? {}),
   put: <T>(path: string, body?: object) => request<T>('PUT', path, body ?? {}),
 };
@@ -87,7 +90,91 @@ export interface Me {
   username: string;
   firstname: string;
   lastname: string;
+  email: string | null;
   siteAdmin: boolean;
+}
+
+/** An account as the site administrator's user list shows it (GET /api/identity/users). */
+export type UserAccount = Me & { suspended: boolean };
+
+export type Role = 'STUDENT' | 'TEACHER' | 'EDITING_TEACHER' | 'MANAGER';
+export type EnrolmentMethod = 'MANUAL' | 'SELF' | 'GUEST';
+
+export interface Participant {
+  username: string;
+  fullName: string;
+  roles: Role[];
+  enrolments: { method: EnrolmentMethod; status: 'ACTIVE' | 'SUSPENDED'; timeStart: string | null; timeEnd: string | null; active: boolean }[];
+  active: boolean;
+}
+
+/** The self enrolment method of a course as its settings form reads and writes it. */
+export interface SelfEnrolmentSettings {
+  enabled: boolean;
+  enrolmentKey: string | null;
+  maxEnrolled: number;
+  enrolStart: string | null;
+  enrolEnd: string | null;
+  enrolPeriodSeconds: number | null;
+  allowNew: boolean;
+}
+
+export type CriterionType = 'SELF' | 'DATE' | 'ACTIVITY' | 'GRADE' | 'ROLE' | 'COURSE';
+
+/** One course completion criterion, as PUT completion-criteria takes it and GET completion-settings returns it. */
+export interface CriterionInput {
+  type: CriterionType;
+  activityKey?: string | null;
+  otherCourse?: string | null;
+  role?: Role | null;
+  gradePass?: number | null;
+  timeEnd?: string | null;
+}
+
+export interface CompletionSettings {
+  overall: 'ALL' | 'ANY';
+  methods: Partial<Record<CriterionType, 'ALL' | 'ANY'>>;
+  criteria: CriterionInput[];
+  activities: { key: string; name: string }[];
+}
+
+/** A user's course completion (GET /api/advising/courses/{c}/completion/{username}). */
+export interface CompletionStatus {
+  tracked: boolean;
+  complete: boolean;
+  timeCompleted: string | null;
+  overall: string;
+  criteria: { id: number; type: CriterionType; description: string; met: boolean }[];
+}
+
+export interface GradeCategory {
+  id: number;
+  parentId: number | null;
+  fullname: string;
+  aggregation: string;
+  aggregateOnlyGraded: boolean;
+  dropLow: number;
+  keepHigh: number;
+}
+
+/** A grade item with its category (GET /api/grading/courses/{c}/items). */
+export interface GradeItemInfo {
+  id: number;
+  name: string;
+  type: 'COURSE' | 'CATEGORY' | 'ACTIVITY' | 'MANUAL';
+  gradeMin: number;
+  gradeMax: number;
+  gradePass: number | null;
+  weight: number;
+  hidden: boolean;
+  locked: boolean;
+  categoryId: number;
+}
+
+export interface EnrolmentMethodView {
+  method: EnrolmentMethod;
+  enabled: boolean;
+  defaultRole: Role;
 }
 
 export interface CourseSummary {
@@ -234,4 +321,68 @@ export interface StudyPlan {
   terms: { term: string; credits: number; courses: { code: string; title: string; credits: number }[] }[];
   unplanned: { code: string; title: string; credits: number; reason: string; message: string }[];
   warnings: string[];
+}
+
+export type CurriculumState = 'COMPLETED' | 'IN_PROGRESS' | 'NOT_TAKEN';
+
+/** One course of the curriculum seen from the student (GET /api/planning/students/{u}/curriculum). */
+export interface CurriculumCourse {
+  code: string;
+  title: string;
+  credits: number;
+  offered: 'FALL' | 'SPRING' | 'BOTH';
+  difficulty: number;
+  prerequisites: string[];
+  state: CurriculumState;
+  term: string | null;
+  grade: number | null;
+}
+
+export interface Curriculum {
+  student: string;
+  totalCredits: number;
+  completedCredits: number;
+  inProgressCredits: number;
+  courses: CurriculumCourse[];
+}
+
+export interface Announcement {
+  id: number;
+  course: string;
+  courseName: string;
+  subject: string;
+  message: string;
+  author: string;
+  postedAt: string;
+}
+
+export type ApprovalStatus = 'PENDING' | 'APPROVED' | 'REJECTED';
+
+export interface ApprovalRequest {
+  id: number;
+  student: string;
+  course: string;
+  status: ApprovalStatus;
+  requestedAt: string;
+  decidedAt: string | null;
+  decidedBy: string | null;
+  note: string | null;
+}
+
+export interface CourseApprovalSettings {
+  course: string;
+  credits: number | null;
+  approvalRequired: boolean;
+}
+
+export interface PasswordPolicy {
+  minLength: number;
+  minDigits: number;
+  minLower: number;
+  minUpper: number;
+  minNonAlphanumeric: number;
+}
+
+export interface PlanPreferences {
+  maxCreditsPerTerm: number | null;
 }

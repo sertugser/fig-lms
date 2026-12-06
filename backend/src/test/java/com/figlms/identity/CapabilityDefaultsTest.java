@@ -33,6 +33,7 @@ class CapabilityDefaultsTest {
             Map.entry("moodle/course:ignoreavailabilityrestrictions", STAFF),
             Map.entry("report/completion:view", STAFF),
             Map.entry("moodle/course:markcomplete", STAFF),
+            Map.entry("mod/forum:addnews", STAFF),
             Map.entry("mod/assign:view", EnumSet.allOf(Role.class)),
             Map.entry("mod/assign:submit", EnumSet.of(Role.STUDENT)),
             Map.entry("mod/assign:grade", STAFF),

@@ -4,6 +4,7 @@ import { useSession } from '../session';
 import { ErrorBox } from '../ui';
 import { Logo } from '../logo';
 import { DeviceStage } from '../components/device-stage';
+import { t } from '../i18n';
 
 /** REQ-IDN-01 and REQ-IDN-06: a wrong password and a locked account both get Moodle's "Invalid login". */
 export default function Login() {
@@ -37,23 +38,23 @@ export default function Login() {
           <div className="login-brand">
             <Logo height={44} />
           </div>
-          <h1>Log in</h1>
-          <p className="muted">Welcome back. Log in to see your courses.</p>
+          <h1>{t('login.title')}</h1>
+          <p className="muted">{t('login.welcome')}</p>
           <ErrorBox error={error} />
           <label>
-            Username
+            {t('login.username')}
             <input
               name="username"
               autoComplete="username"
               autoFocus
-              placeholder="e.g. student1"
+              placeholder={t('login.usernameExample')}
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               required
             />
           </label>
           <label>
-            Password
+            {t('login.password')}
             <input
               name="password"
               type="password"
@@ -64,9 +65,9 @@ export default function Login() {
             />
           </label>
           <button type="submit" className="block" disabled={busy} aria-busy={busy}>
-            Log in
+            {t('login.title')}
           </button>
-          <p className="login-foot">The same courses, users and grades as your Moodle site.</p>
+          <p className="login-foot">{t('login.foot')}</p>
         </form>
       </section>
       <div className="login-side">

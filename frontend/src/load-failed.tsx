@@ -1,4 +1,5 @@
 import { UnpluggedArt } from './art';
+import { t } from './i18n';
 import { ErrorBox } from './ui';
 
 export function LoadFailed({ title, error }: { title: string; error: unknown }) {
@@ -8,7 +9,7 @@ export function LoadFailed({ title, error }: { title: string; error: unknown }) 
       <div>
         <h2>{title}</h2>
         <ErrorBox error={error} />
-        <p>Reload the page to try again.</p>
+        <p>{t('common.reloadHint')}</p>
       </div>
     </section>
   );

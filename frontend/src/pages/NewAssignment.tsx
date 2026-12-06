@@ -1,23 +1,12 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api, type Assignment, type ReopenMethod } from '../api';
+import { bodyOf, formOf, newForm, type AssignmentFormState } from '../assignment-form';
 import { assignmentSummary, type AssignmentForm } from '../assignment-summary';
 import { courseColor } from '../course-view';
-import { fromLocalInput, toLocalInput } from '../format';
-import { ErrorBox } from '../ui';
-
-function startOfToday(): Date {
-  const d = new Date();
-  d.setHours(0, 0, 0, 0);
-  return d;
-}
-
-/** Midnight {@code days} calendar days from today (not days × 24 h, which is off by an hour across a DST change). */
-function daysFromToday(days: number): Date {
-  const d = startOfToday();
-  d.setDate(d.getDate() + days);
-  return d;
-}
+import { t } from '../i18n';
+import { LoadFailed } from '../load-failed';
+import { ErrorBox, useLoad } from '../ui';
 
 /**
  * Teacher: add an assignment (REQ-ASG-01, REQ-ASG-05..07; FLOW-03). The fields are Moodle's, with its defaults:
@@ -25,52 +14,57 @@ function daysFromToday(days: number): Date {
  */
 export default function NewAssignment() {
   const { shortname = '' } = useParams();
+  return (
+    <AssignmentEditor
+      course={shortname}
+      initial={newForm()}
+      title={t('newAssignment.title')}
+      crumb={t('newAssignment.crumb')}
+      save={(body) => api.post<Assignment>(`/api/assignment/courses/${encodeURIComponent(shortname)}/assignments`, body)}
+    />
+  );
+}
+
+/** Teacher: change the settings of an assignment (moodle/course:manageactivities), with the same form. */
+export function EditAssignment() {
+  const { id = '' } = useParams();
+  const { data, error } = useLoad(() => api.get<Assignment>(`/api/assignment/assignments/${id}`), [id]);
+  if (!data) return error ? <LoadFailed title={t('assignment.loadFailed')} error={error} /> : <p className="muted">{t('common.loading')}</p>;
+  return (
+    <AssignmentEditor
+      course={data.course}
+      initial={formOf(data)}
+      title={t('editAssignment.title', { name: data.name })}
+      crumb={t('editAssignment.crumb')}
+      save={(body) => api.put<Assignment>(`/api/assignment/assignments/${data.id}`, body)}
+    />
+  );
+}
+
+function AssignmentEditor({
+  course: shortname,
+  initial,
+  title,
+  crumb,
+  save,
+}: {
+  course: string;
+  initial: AssignmentFormState;
+  title: string;
+  crumb: string;
+  save: (body: ReturnType<typeof bodyOf>) => Promise<Assignment>;
+}) {
   const navigate = useNavigate();
-  const [form, setForm] = useState({
-    name: '',
-    intro: '',
-    fromOn: true,
-    from: toLocalInput(startOfToday().toISOString()),
-    dueOn: true,
-    due: toLocalInput(daysFromToday(7).toISOString()),
-    cutoffOn: false,
-    cutoff: toLocalInput(daysFromToday(8).toISOString()),
-    onlineText: false,
-    files: true,
-    maxFiles: 20,
-    maxBytes: 0,
-    drafts: false,
-    statement: false,
-    maxGrade: 100,
-    gradePass: '',
-    reopen: 'UNTIL_PASS' as ReopenMethod,
-    maxAttempts: 1,
-  });
+  const [form, setForm] = useState(initial);
   const [error, setError] = useState<unknown>(null);
-  const set = <K extends keyof typeof form>(key: K, value: (typeof form)[K]) => setForm((f) => ({ ...f, [key]: value }));
+  const set = <K extends keyof AssignmentFormState>(key: K, value: AssignmentFormState[K]) => setForm((f) => ({ ...f, [key]: value }));
 
   async function submit(e: FormEvent) {
     e.preventDefault();
     setError(null);
     try {
-      const created = await api.post<Assignment>(`/api/assignment/courses/${encodeURIComponent(shortname)}/assignments`, {
-        name: form.name,
-        intro: form.intro,
-        allowSubmissionsFrom: fromLocalInput(form.fromOn ? form.from : ''),
-        dueDate: fromLocalInput(form.dueOn ? form.due : ''),
-        cutoffDate: fromLocalInput(form.cutoffOn ? form.cutoff : ''),
-        onlineTextEnabled: form.onlineText,
-        fileEnabled: form.files,
-        maxFiles: form.maxFiles,
-        maxBytes: form.maxBytes,
-        submissionDrafts: form.drafts,
-        requireStatement: form.statement,
-        maxGrade: form.maxGrade,
-        gradePass: form.gradePass === '' ? null : Number(form.gradePass),
-        reopenMethod: form.reopen,
-        maxAttempts: form.maxAttempts,
-      });
-      navigate(`/assignments/${created.id}`);
+      const saved = await save(bodyOf(form));
+      navigate(`/assignments/${saved.id}`);
     } catch (err) {
       setError(err);
     }
@@ -94,51 +88,51 @@ export default function NewAssignment() {
   return (
     <div className={`c${courseColor(shortname)}`}>
       <p className="crumbs">
-        <Link to={`/courses/${shortname}`}>{shortname}</Link> / New assignment
+        <Link to={`/courses/${shortname}`}>{shortname}</Link> / {crumb}
       </p>
       <header className="hero form-hero">
-        <h1>Add an assignment</h1>
-        <p>For the students of {shortname}</p>
+        <h1>{title}</h1>
+        <p>{t('newAssignment.for', { course: shortname })}</p>
       </header>
       <div className="authoring">
         <form className="assignment-form" onSubmit={submit}>
           <ErrorBox error={error} />
           <div className="panel">
             <label>
-              Assignment name
+              {t('newAssignment.name')}
               <input name="name" value={form.name} onChange={(e) => set('name', e.target.value)} required />
             </label>
             <label>
-              Description
+              {t('newAssignment.description')}
               <textarea name="intro" value={form.intro} onChange={(e) => set('intro', e.target.value)} rows={3} />
             </label>
           </div>
 
           <fieldset>
-            <legend>Availability</legend>
-            {date('Allow submissions from', 'fromOn', 'from')}
-            {date('Due date', 'dueOn', 'due')}
-            {date('Cut-off date', 'cutoffOn', 'cutoff')}
+            <legend>{t('newAssignment.availability')}</legend>
+            {date(t('newAssignment.from'), 'fromOn', 'from')}
+            {date(t('newAssignment.due'), 'dueOn', 'due')}
+            {date(t('newAssignment.cutoff'), 'cutoffOn', 'cutoff')}
           </fieldset>
 
           <fieldset>
-            <legend>Submission types</legend>
+            <legend>{t('newAssignment.types')}</legend>
             <label className="inline">
-              <input type="checkbox" checked={form.onlineText} onChange={(e) => set('onlineText', e.target.checked)} /> Online text
+              <input type="checkbox" checked={form.onlineText} onChange={(e) => set('onlineText', e.target.checked)} /> {t('common.onlineText')}
             </label>
             <label className="inline">
-              <input type="checkbox" checked={form.files} onChange={(e) => set('files', e.target.checked)} /> File submissions
+              <input type="checkbox" checked={form.files} onChange={(e) => set('files', e.target.checked)} /> {t('common.fileSubmissions')}
             </label>
             {form.files && (
               <div className="grid2">
                 <label>
-                  Maximum number of uploaded files
+                  {t('newAssignment.maxFiles')}
                   <input type="number" min={1} max={100} value={form.maxFiles} onChange={(e) => set('maxFiles', Number(e.target.value))} />
                 </label>
                 <label>
-                  Maximum submission size
+                  {t('newAssignment.maxSize')}
                   <select value={form.maxBytes} onChange={(e) => set('maxBytes', Number(e.target.value))}>
-                    <option value={0}>Site upload limit</option>
+                    <option value={0}>{t('newAssignment.siteLimit')}</option>
                     <option value={1024 * 1024}>1 MB</option>
                     <option value={5 * 1024 * 1024}>5 MB</option>
                     <option value={10 * 1024 * 1024}>10 MB</option>
@@ -149,28 +143,28 @@ export default function NewAssignment() {
           </fieldset>
 
           <fieldset>
-            <legend>Submission settings</legend>
+            <legend>{t('newAssignment.settings')}</legend>
             <label className="inline">
-              <input type="checkbox" checked={form.drafts} onChange={(e) => set('drafts', e.target.checked)} /> Require students to
-              click the submit button
+              <input type="checkbox" checked={form.drafts} onChange={(e) => set('drafts', e.target.checked)} />{' '}
+              {t('newAssignment.drafts')}
             </label>
             <label className="inline">
-              <input type="checkbox" checked={form.statement} onChange={(e) => set('statement', e.target.checked)} /> Require that
-              students accept the submission statement
+              <input type="checkbox" checked={form.statement} onChange={(e) => set('statement', e.target.checked)} />{' '}
+              {t('newAssignment.statement')}
             </label>
             <div className="grid2">
               <label>
-                Additional attempts
+                {t('newAssignment.reopen')}
                 <select value={form.reopen} onChange={(e) => set('reopen', e.target.value as ReopenMethod)}>
-                  <option value="MANUAL">Manually</option>
-                  <option value="AUTOMATIC">Automatically</option>
-                  <option value="UNTIL_PASS">Automatically until pass</option>
+                  <option value="MANUAL">{t('newAssignment.manual')}</option>
+                  <option value="AUTOMATIC">{t('newAssignment.automatic')}</option>
+                  <option value="UNTIL_PASS">{t('newAssignment.untilPass')}</option>
                 </select>
               </label>
               <label>
-                Maximum attempts
+                {t('newAssignment.maxAttempts')}
                 <select value={form.maxAttempts} onChange={(e) => set('maxAttempts', Number(e.target.value))}>
-                  <option value={-1}>Unlimited</option>
+                  <option value={-1}>{t('newAssignment.unlimited')}</option>
                   {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
                     <option key={n} value={n}>
                       {n}
@@ -182,23 +176,23 @@ export default function NewAssignment() {
           </fieldset>
 
           <fieldset>
-            <legend>Grade</legend>
+            <legend>{t('newAssignment.grade')}</legend>
             <div className="grid2">
               <label>
-                Maximum grade
+                {t('newAssignment.maxGrade')}
                 <input type="number" min={1} step="any" value={form.maxGrade} onChange={(e) => set('maxGrade', Number(e.target.value))} />
               </label>
               <label>
-                Grade to pass
+                {t('newAssignment.gradePass')}
                 <input type="number" min={0} step="any" value={form.gradePass} onChange={(e) => set('gradePass', e.target.value)} />
               </label>
             </div>
           </fieldset>
 
           <div className="actions">
-            <button type="submit">Save and display</button>
+            <button type="submit">{t('newAssignment.save')}</button>
             <Link className="button secondary" to={`/courses/${shortname}`}>
-              Cancel
+              {t('common.cancel')}
             </Link>
           </div>
         </form>
@@ -212,9 +206,9 @@ export default function NewAssignment() {
 function Summary({ name, form }: { name: string; form: AssignmentForm }) {
   return (
     <aside className="summary" aria-labelledby="summary-title">
-      <h2 id="summary-title">What students will see</h2>
+      <h2 id="summary-title">{t('newAssignment.preview')}</h2>
       {/* Not a heading: the only heading with the assignment's name is the one of its own page. */}
-      <p className="summary-name">{name || 'Name not written yet'}</p>
+      <p className="summary-name">{name || t('newAssignment.noName')}</p>
       <dl>
         {assignmentSummary(form).map((line) => (
           <div key={line.label}>

@@ -1,21 +1,22 @@
 import { useId } from 'react';
 import { CheckIcon } from '../art';
+import { LANGUAGES, t, useLanguage } from '../i18n';
 import { MODES, resolveMode, type ModeChoice } from '../theme/appearance';
 import { PRESETS } from '../theme/color';
 import { useTheme } from '../theme/theme-context';
 import { Segmented } from './segmented';
 
-const MODE_NAMES: Record<ModeChoice, string> = { light: 'Light', dark: 'Dark', system: 'System' };
+const modeName = (mode: ModeChoice) => t(`appearance.${mode}`);
 
 export function AppearanceControls() {
   const { appearance, change } = useTheme();
   const name = useId();
   const mode = resolveMode(appearance.mode, window.matchMedia('(prefers-color-scheme: dark)').matches);
-  const themes = [...PRESETS.map((p) => ({ id: p.id, name: p.name })), { id: 'custom', name: 'Custom' }];
+  const themes = [...PRESETS.map((p) => ({ id: p.id, name: p.name })), { id: 'custom', name: t('appearance.custom') }];
   return (
     <div className="appearance">
       <fieldset className="appearance-block">
-        <legend>Colour theme</legend>
+        <legend>{t('appearance.colourTheme')}</legend>
         <div className="swatches">
           {themes.map((theme) => (
             <label key={theme.id} className="swatch">
@@ -44,15 +45,21 @@ export function AppearanceControls() {
             onClick={() => change({ theme: 'custom' })}
             onChange={(e) => change({ theme: 'custom', seed: e.target.value })}
           />
-          Your own colour
+          {t('appearance.ownColour')}
         </label>
       </fieldset>
       <Segmented
-        legend="Light or dark"
+        legend={t('appearance.lightDark')}
         value={appearance.mode}
-        options={MODES.map((value) => ({ value, label: MODE_NAMES[value] }))}
+        options={MODES.map((value) => ({ value, label: modeName(value) }))}
         onChange={(value) => change({ mode: value })}
       />
     </div>
   );
+}
+
+/** The interface language (English or Turkish), saved in this browser. */
+export function LanguageControl() {
+  const { lang, setLang } = useLanguage();
+  return <Segmented legend={t('settings.language')} value={lang} options={LANGUAGES} onChange={setLang} />;
 }

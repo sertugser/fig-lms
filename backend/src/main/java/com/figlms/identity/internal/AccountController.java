@@ -4,6 +4,7 @@ import com.figlms.ApiException;
 import com.figlms.identity.api.UnknownUserException;
 import com.figlms.identity.api.UserAccount;
 import jakarta.servlet.http.HttpServletRequest;
+import java.util.List;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.http.HttpStatus;
@@ -33,7 +34,8 @@ import org.springframework.web.bind.annotation.RestController;
  *       usernames exist. Moodle shows "Invalid login, please try again" in the same cases.</li>
  *   <li>{@code POST /logout}, {@code GET /me}, {@code PUT /me/password}.</li>
  *   <li>{@code GET /password-policy}: the rules, for the sign-up form (no login needed).</li>
- *   <li>Site administrator only: {@code POST /users}, {@code GET /users/{username}}, {@code PUT /users/{username}/suspended}.</li>
+ *   <li>Site administrator only: {@code GET /users} (every account), {@code POST /users}, {@code GET /users/{username}},
+ *       {@code PUT /users/{username}/suspended}.</li>
  * </ul>
  */
 @RestController
@@ -123,6 +125,12 @@ class AccountController {
     UserAccount create(@RequestBody CreateUserRequest body, Authentication caller) {
         requireSiteAdmin(caller);
         return service.create(body.username(), body.password(), body.firstname(), body.lastname(), body.email());
+    }
+
+    @GetMapping("/users")
+    List<UserAccount> users(Authentication caller) {
+        requireSiteAdmin(caller);
+        return accounts.findAll();
     }
 
     @GetMapping("/users/{username}")

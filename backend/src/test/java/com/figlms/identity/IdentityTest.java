@@ -142,6 +142,22 @@ class IdentityTest {
     }
 
     @Test
+    void normal_theAdminListsEveryAccountByUsername() throws Exception {
+        mvc.perform(get("/api/identity/users").with(httpBasic("admin", PASSWORD)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].username").value("admin"))
+                .andExpect(jsonPath("$[?(@.username == 'student5')].suspended").value(false))
+                .andExpect(jsonPath("$[?(@.username == 'teacher1')].email").exists());
+    }
+
+    @Test
+    void unauthorized_onlyTheAdminListsAccounts() throws Exception {
+        mvc.perform(get("/api/identity/users").with(httpBasic("teacher1", PASSWORD)))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.error").value("FORBIDDEN"));
+    }
+
+    @Test
     void invalid_onlyTheAdminCreatesUsers() throws Exception {
         mvc.perform(post("/api/identity/users").with(httpBasic("teacher1", PASSWORD)).contentType(MediaType.APPLICATION_JSON)
                         .content("{\"username\":\"x\",\"password\":\"Str0ng!Password\",\"firstname\":\"A\",\"lastname\":\"B\",\"email\":\"x@example.com\"}"))

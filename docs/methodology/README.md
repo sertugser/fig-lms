@@ -133,7 +133,7 @@ Each step lists what it needs, what is done, who does it, what it produces, and 
 | **Responsible** | KPI owners |
 | **Outputs** | Measurement scripts and raw results; KPI table with legacy, target and new values; discussion of causes and limits |
 | **Exit criteria** | Every KPI measured, or the reason it is not; every miss has a cause and a decision (fix, accept, re-scope) |
-| **Evidence** | [kpi.md](../srs/kpi.md), [docs/kpi](../kpi/): performance and security met; maintainability 3 of 5 met (MAINT-03, MAINT-04 missed); usability measured with assisted runs (PR #59) |
+| **Evidence** | [kpi.md](../srs/kpi.md), [docs/kpi](../kpi/): performance and security met; maintainability 3 of 5 met (MAINT-03, MAINT-04 missed); usability measured with assisted runs ([usability.md](../kpi/usability.md)) |
 
 ### S8. Transition to the new system
 

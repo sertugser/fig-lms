@@ -134,6 +134,14 @@ class EnrolmentService {
     }
 
     /** Self enrolment settings ({@code enrol/self:config}). The method is created disabled with every new course. */
+    /** The self enrolment settings as the configuration form shows them, key included ({@code enrol/self:config}). */
+    @Transactional(readOnly = true)
+    CourseRepository.MethodRow selfSettings(String caller, String shortname) {
+        CourseSummary course = requireCourse(shortname);
+        access.require(caller, course.id(), Capability.ENROL_SELF_CONFIG);
+        return repository.method(course.id(), EnrolmentMethod.SELF).orElseThrow();
+    }
+
     CourseRepository.MethodRow configureSelf(String caller, String shortname, SelfSettings settings) {
         CourseSummary course = requireCourse(shortname);
         access.require(caller, course.id(), Capability.ENROL_SELF_CONFIG);

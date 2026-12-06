@@ -43,6 +43,8 @@ public enum Capability {
     COMPLETION_VIEW_REPORT("report/completion:view", EnumSet.of(TEACHER, EDITING_TEACHER, MANAGER)),
     /** {@code moodle/course:markcomplete}: mark a student complete (course completion criterion "role"). */
     MARK_COMPLETE("moodle/course:markcomplete", EnumSet.of(TEACHER, EDITING_TEACHER, MANAGER)),
+    /** {@code mod/forum:addnews}: post a course announcement (REQ-CRS-11; Moodle's "Announcements" forum). */
+    FORUM_ADD_NEWS("mod/forum:addnews", EnumSet.of(TEACHER, EDITING_TEACHER, MANAGER)),
     /** {@code mod/assign:view}. */
     ASSIGN_VIEW("mod/assign:view", EnumSet.of(STUDENT, TEACHER, EDITING_TEACHER, MANAGER)),
     /** {@code mod/assign:submit}. */

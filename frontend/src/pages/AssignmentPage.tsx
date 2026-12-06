@@ -7,6 +7,7 @@ import { Badge } from '../components/badge';
 import { courseColor } from '../course-view';
 import { bytes, dateTime, duration, grade, statusLabel, timeRemaining } from '../format';
 import { handIn, type Stage, type Step } from '../handin';
+import { backendText, t } from '../i18n';
 import { LoadFailed } from '../load-failed';
 import { statusTone } from '../status-tone';
 import { ErrorBox, Notice, useLoad } from '../ui';
@@ -20,7 +21,7 @@ export default function AssignmentPage() {
     return { assignment, access };
   }, [id]);
   if (!page.data) {
-    return page.error ? <LoadFailed title="This assignment did not load" error={page.error} /> : <PageSkeleton />;
+    return page.error ? <LoadFailed title={t('assignment.loadFailed')} error={page.error} /> : <PageSkeleton />;
   }
   const { assignment, access } = page.data;
   return (
@@ -32,21 +33,28 @@ export default function AssignmentPage() {
         <h1>{assignment.name}</h1>
         <dl className="facts">
           <div>
-            <dt>Opened</dt>
+            <dt>{t('assignment.opened')}</dt>
             <dd>{dateTime(assignment.allowSubmissionsFrom)}</dd>
           </div>
           <div>
-            <dt>Due</dt>
+            <dt>{t('common.due')}</dt>
             <dd>{dateTime(assignment.dueDate)}</dd>
           </div>
           {assignment.cutoffDate && new Date(assignment.cutoffDate).getTime() > 0 && (
             <div>
-              <dt>Cut-off</dt>
+              <dt>{t('common.cutoff')}</dt>
               <dd>{dateTime(assignment.cutoffDate)}</dd>
             </div>
           )}
         </dl>
         {assignment.intro && <p>{assignment.intro}</p>}
+        {has(access, CAN.manageActivities) && (
+          <div className="actions">
+            <Link className="button secondary" to={`/assignments/${assignment.id}/edit`}>
+              {t('editAssignment.link')}
+            </Link>
+          </div>
+        )}
       </header>
       {has(access, CAN.grade) ? <Submissions assignment={assignment} /> : <MySubmission assignment={assignment} />}
     </div>
@@ -58,20 +66,20 @@ function Submissions({ assignment }: { assignment: Assignment }) {
     assignment.id,
   ]);
   if (!data) {
-    return error ? <LoadFailed title="The submissions did not load" error={error} /> : <PageSkeleton />;
+    return error ? <LoadFailed title={t('assignment.submissionsFailed')} error={error} /> : <PageSkeleton />;
   }
   return (
     <>
-      <h2>Submissions</h2>
-      {data.length === 0 && <p className="muted">No students to grade in this course yet.</p>}
+      <h2>{t('assignment.submissions')}</h2>
+      {data.length === 0 && <p className="muted">{t('assignment.noStudents')}</p>}
       {data.length > 0 && (
         <table className="submissions" role="table">
           <thead role="rowgroup">
             <tr role="row">
-              <th role="columnheader">Student</th>
-              <th role="columnheader">Status</th>
-              <th role="columnheader">Last modified</th>
-              <th role="columnheader">Grade</th>
+              <th role="columnheader">{t('common.student')}</th>
+              <th role="columnheader">{t('common.status')}</th>
+              <th role="columnheader">{t('common.lastModified')}</th>
+              <th role="columnheader">{t('common.grade')}</th>
               <th role="columnheader" />
             </tr>
           </thead>
@@ -84,8 +92,8 @@ function Submissions({ assignment }: { assignment: Assignment }) {
                 <td role="cell" className="col-status">
                   <span className="status-cell">
                     <Badge tone={statusTone(s.status)}>{statusLabel(s.status)}</Badge>{' '}
-                    {s.attemptNumber > 0 && <span className="muted">(attempt {s.attemptNumber + 1})</span>}
-                    {s.late && <Badge tone="danger">Late</Badge>}
+                    {s.attemptNumber > 0 && <span className="muted">{t('assignment.attempt', { n: s.attemptNumber + 1 })}</span>}
+                    {s.late && <Badge tone="danger">{t('common.late')}</Badge>}
                   </span>
                 </td>
                 <td role="cell" className="col-modified">
@@ -96,7 +104,7 @@ function Submissions({ assignment }: { assignment: Assignment }) {
                 </td>
                 <td role="cell" className="col-action">
                   <Link className="button secondary small" to={`/assignments/${assignment.id}/submissions/${s.username}`}>
-                    Grade
+                    {t('common.grade')}
                   </Link>
                 </td>
               </tr>
@@ -116,7 +124,7 @@ function MySubmission({ assignment }: { assignment: Assignment }) {
   const [editing, setEditing] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   if (!s) {
-    return error ? <LoadFailed title="Your submission did not load" error={error} /> : <PageSkeleton />;
+    return error ? <LoadFailed title={t('assignment.mineFailed')} error={error} /> : <PageSkeleton />;
   }
   const { stage, steps } = handIn(s, assignment.submissionDrafts);
   return (
@@ -130,10 +138,10 @@ function MySubmission({ assignment }: { assignment: Assignment }) {
             <div className="actions">
               {s.canEdit ? (
                 <button className={s.canSubmit ? 'secondary' : undefined} onClick={() => setEditing(true)}>
-                  {s.status === 'NEW' ? 'Add submission' : 'Edit submission'}
+                  {s.status === 'NEW' ? t('assignment.add') : t('assignment.edit')}
                 </button>
               ) : (
-                s.editRefusal && <p className="muted">{s.editRefusal.message}</p>
+                s.editRefusal && <p className="muted">{backendText(s.editRefusal.code, s.editRefusal.message)}</p>
               )}
             </div>
           )}
@@ -155,7 +163,7 @@ function MySubmission({ assignment }: { assignment: Assignment }) {
       </div>
 
       <div className="handin-side">
-        <h2>Submission status</h2>
+        <h2>{t('common.submissionStatus')}</h2>
         <StatusTable s={s} />
         <AttemptHistory history={s.history} />
       </div>
@@ -165,14 +173,14 @@ function MySubmission({ assignment }: { assignment: Assignment }) {
 
 function Steps({ steps }: { steps: Step[] }) {
   return (
-    <ol className="steps" aria-label="Progress">
+    <ol className="steps" aria-label={t('assignment.progress')}>
       {steps.map((step, i) => (
         <li key={step.label} className={step.state} aria-current={step.state === 'current' ? 'step' : undefined}>
           <span className="step-dot" aria-hidden="true">
             {step.state === 'done' ? '' : i + 1}
           </span>
           {step.label}
-          {step.state === 'done' && <span className="sr-only"> (done)</span>}
+          {step.state === 'done' && <span className="sr-only"> {t('common.done')}</span>}
         </li>
       ))}
     </ol>
@@ -182,7 +190,7 @@ function Steps({ steps }: { steps: Step[] }) {
 /** The short form for the headline; the status table keeps Moodle's wording. */
 function timeLeft(seconds: number | null): string {
   if (seconds === null) return timeRemaining(seconds);
-  return seconds < 0 ? `${duration(-seconds)} overdue` : `${duration(seconds)} left`;
+  return seconds < 0 ? t('assignment.overdue', { time: duration(-seconds) }) : t('assignment.left', { time: duration(seconds) });
 }
 
 /** The answer at the top of the page: what stands now, and how long there is. */
@@ -190,7 +198,7 @@ function Headline({ stage, s }: { stage: Stage; s: Submission }) {
   if (stage === 'graded') {
     return (
       <>
-        <p className="now-label">Grade</p>
+        <p className="now-label">{t('common.grade')}</p>
         <p className="now-big">{grade(s.grade, s.maxGrade)}</p>
       </>
     );
@@ -200,15 +208,16 @@ function Headline({ stage, s }: { stage: Stage; s: Submission }) {
   return (
     <>
       {s.status === 'NEW' && <EmptyTrayArt />}
-      <p className="now-big">{stage === 'submitted' ? 'Handed in' : closed ? 'Closed' : timeLeft(s.timeRemaining)}</p>
+      <p className="now-big">{stage === 'submitted' ? t('assignment.handedIn') : closed ? t('assignment.closed') : timeLeft(s.timeRemaining)}</p>
       <p>
-        {stage === 'submitted' && `On ${dateTime(s.timeModified)}. The grade is still to come.`}
-        {stage === 'draft' && 'Saved as a draft. It is not submitted yet.'}
-        {stage === 'todo' && (s.status === 'REOPENED' ? 'A new attempt is open.' : 'Nothing handed in yet.')}
+        {stage === 'submitted' && t('assignment.handedInOn', { date: dateTime(s.timeModified) })}
+        {stage === 'draft' && t('assignment.draftSaved')}
+        {stage === 'todo' && (s.status === 'REOPENED' ? t('assignment.newAttempt') : t('assignment.nothingYet'))}
       </p>
       {s.grade !== null && (
         <p>
-          Grade: <strong>{grade(s.grade, s.maxGrade)}</strong>
+          {t('assignment.gradeLine')}
+          <strong>{grade(s.grade, s.maxGrade)}</strong>
         </p>
       )}
     </>
@@ -222,38 +231,38 @@ function StatusTable({ s }: { s: Submission }) {
       <tbody>
         {s.maxAttempts !== 1 && (
           <tr>
-            <th>Attempt number</th>
+            <th>{t('assignment.attemptNumber')}</th>
             <td>
-              This is attempt {s.attemptNumber + 1}
-              {s.maxAttempts > 0 && ` (${s.maxAttempts} attempts allowed)`}.
+              {t('assignment.thisAttempt', { n: s.attemptNumber + 1 })}
+              {s.maxAttempts > 0 && t('assignment.attemptsAllowed', { n: s.maxAttempts })}.
             </td>
           </tr>
         )}
         <tr>
-          <th>Submission status</th>
+          <th>{t('common.submissionStatus')}</th>
           <td data-testid="status">
             <Badge tone={statusTone(s.status)}>{statusLabel(s.status)}</Badge>
           </td>
         </tr>
         <tr>
-          <th>Grading status</th>
+          <th>{t('assignment.gradingStatus')}</th>
           <td>
-            <Badge tone={s.grade === null ? 'neutral' : 'success'}>{s.grade === null ? 'Not graded' : 'Graded'}</Badge>
+            <Badge tone={s.grade === null ? 'neutral' : 'success'}>{s.grade === null ? t('assignment.notGraded') : t('assignment.graded')}</Badge>
           </td>
         </tr>
         <tr>
-          <th>Time remaining</th>
-          <td>{s.status === 'SUBMITTED' ? 'Assignment was submitted' : timeRemaining(s.timeRemaining)}</td>
+          <th>{t('assignment.timeRemaining')}</th>
+          <td>{s.status === 'SUBMITTED' ? t('assignment.wasSubmitted') : timeRemaining(s.timeRemaining)}</td>
         </tr>
         <tr>
-          <th>Last modified</th>
+          <th>{t('common.lastModified')}</th>
           <td>
             {dateTime(s.timeModified)}
             {s.late && (
               <>
                 {' '}
                 <Badge tone="danger" testId="late">
-                  Late
+                  {t('common.late')}
                 </Badge>
               </>
             )}
@@ -261,7 +270,7 @@ function StatusTable({ s }: { s: Submission }) {
         </tr>
         {s.files.length > 0 && (
           <tr>
-            <th>File submissions</th>
+            <th>{t('common.fileSubmissions')}</th>
             <td>
               <FileList files={s.files} />
             </td>
@@ -269,7 +278,7 @@ function StatusTable({ s }: { s: Submission }) {
         )}
         {s.onlineText && (
           <tr>
-            <th>Online text</th>
+            <th>{t('common.onlineText')}</th>
             <td className="pre">{s.onlineText}</td>
           </tr>
         )}
@@ -282,11 +291,11 @@ function AttemptHistory({ history }: { history: Submission['history'] }) {
   if (history.length === 0) return null;
   return (
     <details>
-      <summary>Previous attempts</summary>
+      <summary>{t('common.previousAttempts')}</summary>
       <ul>
         {history.map((h) => (
           <li key={h.attemptNumber}>
-            Attempt {h.attemptNumber + 1}: {statusLabel(h.status)}, grade {grade(h.grade)}
+            {t('common.attemptLine', { n: h.attemptNumber + 1, status: statusLabel(h.status), grade: grade(h.grade) })}
           </li>
         ))}
       </ul>
@@ -334,7 +343,7 @@ function EditSubmission({
     for (const f of files) body.append('files', f, f.name);
     try {
       await api.post(`/api/assignment/assignments/${assignment.id}/submission`, body);
-      onDone('Your changes have been saved.');
+      onDone(t('assignment.saved'));
     } catch (err) {
       setError(err);
     }
@@ -345,7 +354,7 @@ function EditSubmission({
       <ErrorBox error={error} />
       {assignment.onlineTextEnabled && (
         <label>
-          Online text
+          {t('common.onlineText')}
           <textarea name="onlineText" rows={6} value={text} onChange={(e) => setText(e.target.value)} />
         </label>
       )}
@@ -353,7 +362,7 @@ function EditSubmission({
         <>
           {submission.files.length > 0 && (
             <fieldset>
-              <legend>Files</legend>
+              <legend>{t('assignment.files')}</legend>
               {submission.files.map((f) => (
                 <label className="inline" key={f.id}>
                   <input
@@ -361,13 +370,13 @@ function EditSubmission({
                     checked={remove.includes(f.id)}
                     onChange={(e) => setRemove((r) => (e.target.checked ? [...r, f.id] : r.filter((x) => x !== f.id)))}
                   />{' '}
-                  Remove {f.filename}
+                  {t('assignment.remove', { name: f.filename })}
                 </label>
               ))}
             </fieldset>
           )}
           <label className="drop">
-            File submissions
+            {t('common.fileSubmissions')}
             <input
               type="file"
               name="files"
@@ -375,12 +384,12 @@ function EditSubmission({
               onChange={(e) => setFiles(Array.from(e.target.files ?? []))}
             />
             <span className="muted">
-              Maximum file size: {bytes(assignment.maxUploadBytes)}, maximum number of files: {assignment.maxFiles}
-              {assignment.acceptedTypes.length > 0 && `, accepted file types: ${assignment.acceptedTypes.join(', ')}`}
+              {t('assignment.limits', { size: bytes(assignment.maxUploadBytes), n: assignment.maxFiles })}
+              {assignment.acceptedTypes.length > 0 && t('assignment.types', { types: assignment.acceptedTypes.join(', ') })}
             </span>
           </label>
           {files.length > 0 && (
-            <ul className="picked" aria-label="Chosen files">
+            <ul className="picked" aria-label={t('assignment.chosen')}>
               {files.map((f) => (
                 <li key={f.name}>
                   <strong>{f.name}</strong> <span className="muted">{bytes(f.size)}</span>
@@ -391,9 +400,9 @@ function EditSubmission({
         </>
       )}
       <div className="actions">
-        <button type="submit">Save changes</button>
+        <button type="submit">{t('common.save')}</button>
         <button type="button" className="secondary" onClick={onCancel}>
-          Cancel
+          {t('common.cancel')}
         </button>
       </div>
     </form>
@@ -423,15 +432,15 @@ function SubmitForGrading({
   }
   return (
     <form className="card submit-card" onSubmit={submit}>
-      <h3>Submit for grading</h3>
+      <h3>{t('assignment.submitTitle')}</h3>
       <ErrorBox error={error} />
       {submission.statement && (
         <label className="inline">
           <input type="checkbox" checked={accept} onChange={(e) => setAccept(e.target.checked)} /> {submission.statement}
         </label>
       )}
-      <p className="muted">Once this assignment is submitted you will not be able to make any more changes.</p>
-      <button type="submit">Submit assignment</button>
+      <p className="muted">{t('assignment.submitWarning')}</p>
+      <button type="submit">{t('assignment.submit')}</button>
     </form>
   );
 }
@@ -440,7 +449,7 @@ function PageSkeleton() {
   return (
     <>
       <p className="sr-only" role="status">
-        Loading…
+        {t('common.loading')}
       </p>
       <div className="now" aria-hidden="true">
         <span className="bone wide" />
