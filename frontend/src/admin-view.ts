@@ -1,4 +1,5 @@
-import type { CategoryView, Participant } from './api';
+import type { CategoryView, Participant, Role } from './api';
+import { t } from './i18n';
 
 /** Every course the categories list, once, by short name: the choices of a prerequisite. */
 export function coursesOf(categories: CategoryView[]): { shortname: string; fullname: string }[] {
@@ -36,4 +37,9 @@ export function startOfDay(value: string): string | null {
 /** The list with the item added, or removed when it was there. */
 export function toggled<T>(list: T[], item: T): T[] {
   return list.includes(item) ? list.filter((x) => x !== item) : [...list, item];
+}
+
+/** A role as the course names it (REQ-CRS-15), else its standard name. */
+export function roleLabel(role: Role, names: Partial<Record<Role, string>> | undefined): string {
+  return names?.[role] || t(`role.${role}`);
 }

@@ -70,11 +70,16 @@ export function errorText(code: string | undefined): string | undefined {
 }
 
 interface LanguageState {
+  /** The language shown: a course's forced language inside that course, else the user's choice. */
   lang: Lang;
+  /** The user's own choice (Settings), kept while a course forces another language. */
+  chosen: Lang;
   setLang: (lang: Lang) => void;
+  /** A course's forced language (REQ-CRS-12), or null outside such a course. */
+  setForced: (lang: Lang | null) => void;
 }
 
-const LanguageContext = createContext<LanguageState>({ lang: 'en', setLang: () => {} });
+const LanguageContext = createContext<LanguageState>({ lang: 'en', chosen: 'en', setLang: () => {}, setForced: () => {} });
 
 applyLang(initialLang());
 
@@ -83,18 +88,22 @@ applyLang(initialLang());
  * outside React, gives the new language.
  */
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setState] = useState<Lang>(current);
+  const [chosen, setChosen] = useState<Lang>(current);
+  const [forced, setForcedState] = useState<Lang | null>(null);
+  const lang = forced ?? chosen;
+  // t() reads the module's language, so it must be the shown one before the children render.
+  if (current !== lang) applyLang(lang);
   const setLang = useCallback((next: Lang) => {
-    applyLang(next);
     try {
       localStorage.setItem(STORAGE_KEY, next);
     } catch {
       // Private mode: the choice holds until the page is closed.
     }
-    setState(next);
+    setChosen(next);
   }, []);
+  const setForced = useCallback((next: Lang | null) => setForcedState(next), []);
   return (
-    <LanguageContext.Provider value={{ lang, setLang }}>
+    <LanguageContext.Provider value={{ lang, chosen, setLang, setForced }}>
       <Fragment key={lang}>{children}</Fragment>
     </LanguageContext.Provider>
   );

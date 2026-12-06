@@ -18,8 +18,10 @@ e2e/new-screens.spec.ts  announcements, advisor approval, calendar, profile, set
 | My courses (latest announcements, waiting approvals) | `/` | | REQ-CRS-05, -11, REQ-ADV-10 |
 | Course categories (admin: add a course) | `/categories` | 8 (browsing off) | REQ-CRS-04, -10 |
 | Participants: enrol users, assign teachers, suspend | `/courses/{c}/participants` | | REQ-CRS-05, -07, REQ-IDN-05 |
-| Course settings: prerequisites, credits, advisor approval, self enrolment, grades shown | `/courses/{c}/settings` | | REQ-ADV-09..11, REQ-CRS-08 |
-| Add a course (site administrator) | `/admin/courses/new` | | REQ-CRS-01..03 |
+| Course settings: every course setting, prerequisites, credits, advisor approval, self enrolment | `/courses/{c}/settings` | | REQ-ADV-09..11, REQ-CRS-08, -12..15 |
+| Add a course (site administrator): Moodle's course settings form | `/admin/courses/new` | | REQ-CRS-01..03, -12..15 |
+| Course sections on the course page; edit, hide, add, delete | `/courses/{c}` | | REQ-CRS-13 |
+| Groups and their members | `/courses/{c}/groups` | | REQ-CRS-14 |
 | Users: list, add, suspend (site administrator) | `/admin/users` | | REQ-IDN-01, -07 |
 | Manage categories: add, move, delete (site administrator) | `/admin/categories` | | REQ-CRS-04 |
 | Edit an assignment | `/assignments/{id}/edit` | | REQ-ASG-01, -05..07 |

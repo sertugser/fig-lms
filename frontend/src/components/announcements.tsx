@@ -7,12 +7,14 @@ import { t } from '../i18n';
 import { ErrorBox, Notice, useLoad } from '../ui';
 
 /** A course's announcements (REQ-CRS-11), newest first; staff with mod/forum:addnews also get the form to post one. */
-export function CourseAnnouncements({ course, canPost }: { course: string; canPost: boolean }) {
+/** The course's announcements; {@code limit} is the course setting "number of announcements" (0 hides them). */
+export function CourseAnnouncements({ course, canPost, limit = 5 }: { course: string; canPost: boolean; limit?: number }) {
   const { data, error, reload } = useLoad(
-    () => api.get<Announcement[]>(`/api/course/courses/${encodeURIComponent(course)}/announcements`),
-    [course],
+    () => (limit > 0 ? api.get<Announcement[]>(`/api/course/courses/${encodeURIComponent(course)}/announcements?limit=${limit}`) : Promise.resolve([])),
+    [course, limit],
   );
   const [posted, setPosted] = useState(false);
+  if (limit === 0 && !canPost) return null;
   return (
     <section className="announcements" aria-labelledby="announcements-title">
       <h2 id="announcements-title">{t('announcements.title')}</h2>

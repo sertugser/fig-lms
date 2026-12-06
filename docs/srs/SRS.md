@@ -128,7 +128,7 @@ Descriptions are normative: each states behaviour the system must show. *Must* /
 | Should | Important and planned for this release, but the flow still works without it (for example DB-level uniqueness, advisor approval). |
 | Could | Improves quality of the result; dropped first if time runs out (for example the planner's soft preferences). |
 
-Priorities are proposed by the module owner and agreed in review. Current totals: 52 Must, 7 Should, 2 Could.
+Priorities are proposed by the module owner and agreed in review. Current totals: 52 Must, 11 Should, 4 Could.
 
 #### 3.2.2 Example
 Complete example to copy from: `REQ-ADV-01` in [advising.md](modules/advising.md):

@@ -1,9 +1,10 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { api, type Participant, type Role, type UserAccount } from '../api';
-import { manualStatus, participantState } from '../admin-view';
+import { api, type CourseDetails, type Participant, type Role, type UserAccount } from '../api';
+import { manualStatus, participantState, roleLabel } from '../admin-view';
 import { CAN, courseAccess, has } from '../capabilities';
 import { Badge } from '../components/badge';
+import { GroupFilter, groupQuery } from '../components/group-filter';
 import { courseColor } from '../course-view';
 import { t } from '../i18n';
 import { LoadFailed } from '../load-failed';
@@ -20,20 +21,22 @@ export default function Participants() {
   const { shortname = '' } = useParams();
   const { me } = useSession();
   const c = encodeURIComponent(shortname);
+  const [group, setGroup] = useState<number | null>(null);
   const page = useLoad(async () => {
-    const [participants, roles, access] = await Promise.all([
-      api.get<Participant[]>(`/api/course/courses/${c}/participants`),
+    const [participants, roles, access, details] = await Promise.all([
+      api.get<Participant[]>(`/api/course/courses/${c}/participants${groupQuery(group)}`),
       api.get<Role[]>(`/api/course/courses/${c}/assignable-roles`),
       courseAccess(shortname),
+      api.get<CourseDetails>(`/api/course/courses/${c}`),
     ]);
     const users = me?.siteAdmin ? await api.get<UserAccount[]>('/api/identity/users') : [];
-    return { participants, roles: ROLE_ORDER.filter((r) => roles.includes(r)), access, users };
-  }, [shortname, me?.siteAdmin]);
+    return { participants, roles: ROLE_ORDER.filter((r) => roles.includes(r)), access, users, roleNames: details.options.roleNames };
+  }, [shortname, me?.siteAdmin, group]);
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<unknown>(null);
 
   if (!page.data) return page.error ? <LoadFailed title={t('participants.loadFailed')} error={page.error} /> : <p className="muted">{t('common.loading')}</p>;
-  const { participants, roles, access, users } = page.data;
+  const { participants, roles, access, users, roleNames } = page.data;
   const mayEnrol = has(access, CAN.enrolManual);
 
   async function suspend(p: Participant, suspended: boolean) {
@@ -66,7 +69,8 @@ export default function Participants() {
           }}
         />
       )}
-      <ParticipantTable participants={participants} mayEnrol={mayEnrol} onSuspend={suspend} />
+      <GroupFilter course={shortname} value={group} onChange={setGroup} />
+      <ParticipantTable participants={participants} mayEnrol={mayEnrol} onSuspend={suspend} roleNames={roleNames} />
     </div>
   );
 }
@@ -127,10 +131,12 @@ function ParticipantTable({
   participants,
   mayEnrol,
   onSuspend,
+  roleNames,
 }: {
   participants: Participant[];
   mayEnrol: boolean;
   onSuspend: (p: Participant, suspended: boolean) => void;
+  roleNames: Partial<Record<Role, string>>;
 }) {
   if (participants.length === 0) return <p className="muted">{t('participants.none')}</p>;
   return (
@@ -144,6 +150,7 @@ function ParticipantTable({
             <th scope="col">{t('participants.name')}</th>
             <th scope="col">{t('participants.roles')}</th>
             <th scope="col">{t('participants.enrolments')}</th>
+            <th scope="col">{t('groups.title')}</th>
             <th scope="col">{t('common.status')}</th>
             {mayEnrol && <th scope="col" aria-label={t('common.status')} />}
           </tr>
@@ -152,7 +159,7 @@ function ParticipantTable({
           {[...participants]
             .sort((a, b) => a.username.localeCompare(b.username))
             .map((p) => (
-              <ParticipantRow key={p.username} participant={p} mayEnrol={mayEnrol} onSuspend={onSuspend} />
+              <ParticipantRow key={p.username} participant={p} mayEnrol={mayEnrol} onSuspend={onSuspend} roleNames={roleNames} />
             ))}
         </tbody>
       </table>
@@ -166,10 +173,12 @@ function ParticipantRow({
   participant: p,
   mayEnrol,
   onSuspend,
+  roleNames,
 }: {
   participant: Participant;
   mayEnrol: boolean;
   onSuspend: (p: Participant, suspended: boolean) => void;
+  roleNames: Partial<Record<Role, string>>;
 }) {
   const state = participantState(p);
   const manual = manualStatus(p);
@@ -178,8 +187,9 @@ function ParticipantRow({
       <th scope="row">
         {p.fullName} <span className="muted">{p.username}</span>
       </th>
-      <td>{p.roles.map((r) => t(`role.${r}`)).join(', ')}</td>
+      <td>{p.roles.map((r) => roleLabel(r, roleNames)).join(', ')}</td>
       <td>{[...new Set(p.enrolments.map((e) => t(`method.${e.method}`)))].join(', ')}</td>
+      <td>{p.groups.join(', ')}</td>
       <td>
         <Badge tone={STATE_TONE[state]}>{t(`participants.${state}`)}</Badge>
       </td>

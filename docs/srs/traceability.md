@@ -38,6 +38,10 @@ Golden master on 2026-11-28: each of the 44 preserved rules has four scenarios (
 | REQ-CRS-09 | new | #9 | V4 migration (unique constraints, period check), `EnrolmentService` | `CourseEnrolmentTest` |
 | REQ-CRS-10 | bug fix (MDL-85503) | #9 | `course.internal.CategoryService.view` (`fig.course.browse-all-courses`) | `BrowseOwnCoursesTest` |
 | REQ-CRS-11 | new | | `course.internal.AnnouncementService`, `AnnouncementController`, V11 migration; UI `frontend/src/components/announcements.tsx` | `AnnouncementTest`, `e2e/new-screens.spec.ts` |
+| REQ-CRS-12 | preserved | | `course.internal.CourseSettingsService`, `CourseStructureController` (`PUT /courses/{c}`), V12 migration; `advising.internal.CompletionTracker`, `DefaultPrerequisiteService` (tracking off); UI `components/course-form.tsx`, `pages/NewCourse.tsx`, `pages/CourseSettings.tsx`, `course-language.tsx` | `CourseSettingsTest`, `course-form.test.ts`, `course-language.test.ts`, `e2e/new-screens.spec.ts` |
+| REQ-CRS-13 | preserved | | `course.internal.SectionService`, `DefaultCourseStructure`, `course.api.CourseStructure`; `assignment.internal.AssignmentService` (placing, hidden sections); UI `components/course-sections.tsx`, `section-view.ts` | `CourseSettingsTest`, `section-view.test.ts`, `e2e/new-screens.spec.ts` |
+| REQ-CRS-14 | preserved | | `course.internal.GroupService`, `EnrolmentService.participants`; `assignment.internal.AssignmentGrading.table`, `grading.internal.GradeReports.graderReport`; UI `pages/Groups.tsx`, `components/group-filter.tsx` | `CourseSettingsTest`, `e2e/new-screens.spec.ts` |
+| REQ-CRS-15 | preserved | | `course.internal.CourseSettingsService` (role names, tags), `CourseService.details`, `CategoryService.view`; UI `admin-view.ts` `roleLabel`, `pages/Categories.tsx` | `CourseSettingsTest`, `e2e/new-screens.spec.ts` |
 
 ## Advising
 

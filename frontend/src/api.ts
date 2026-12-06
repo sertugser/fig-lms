@@ -106,6 +106,7 @@ export interface Participant {
   roles: Role[];
   enrolments: { method: EnrolmentMethod; status: 'ACTIVE' | 'SUSPENDED'; timeStart: string | null; timeEnd: string | null; active: boolean }[];
   active: boolean;
+  groups: string[];
 }
 
 /** The self enrolment method of a course as its settings form reads and writes it. */
@@ -180,16 +181,52 @@ export interface EnrolmentMethodView {
 export interface CourseSummary {
   shortname: string;
   fullname: string;
+  idnumber?: string | null;
+  categoryId?: number;
   visible: boolean;
   showGrades: boolean;
   startdate: string;
   enddate: string | null;
 }
 
+export type CourseFormat = 'TOPICS' | 'WEEKS';
+export type GroupMode = 'NONE' | 'SEPARATE' | 'VISIBLE';
+
+/** The course settings beyond names and dates (REQ-CRS-12, REQ-CRS-15). */
+export interface CourseOptions {
+  summary: string;
+  format: CourseFormat;
+  lang: 'en' | 'tr' | null;
+  newsItems: number;
+  showActivityDates: boolean;
+  enableCompletion: boolean;
+  groupMode: GroupMode;
+  roleNames: Partial<Record<Role, string>>;
+  tags: string[];
+}
+
 export interface CourseDetails {
   course: CourseSummary;
   contacts: string[];
   selfEnrolmentOpen: boolean;
+  options: CourseOptions;
+}
+
+/** A course section (REQ-CRS-13); {@code name} is null for the format's own name. */
+export interface Section {
+  section: number;
+  name: string | null;
+  weekStart: string | null;
+  weekEnd: string | null;
+  summary: string;
+  visible: boolean;
+}
+
+export interface Group {
+  id: number;
+  name: string;
+  description: string;
+  members: { username: string; fullName: string }[];
 }
 
 export interface CourseAccess {
@@ -204,7 +241,7 @@ export interface CategoryView {
   parentId: number | null;
   depth: number;
   visible: boolean;
-  courses: { shortname: string; fullname: string; visible: boolean }[];
+  courses: { shortname: string; fullname: string; visible: boolean; tags: string[] }[];
 }
 
 export type ReopenMethod = 'MANUAL' | 'AUTOMATIC' | 'UNTIL_PASS';
@@ -230,6 +267,7 @@ export interface Assignment {
   acceptedTypes: string[];
   available: boolean;
   availabilityInfo: string;
+  section: number;
 }
 
 export interface FileView {

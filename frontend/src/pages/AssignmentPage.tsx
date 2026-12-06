@@ -4,6 +4,7 @@ import { api, type Assignment, type Submission, type SubmissionRow } from '../ap
 import { EmptyTrayArt } from '../art';
 import { CAN, courseAccess, has } from '../capabilities';
 import { Badge } from '../components/badge';
+import { GroupFilter, groupQuery } from '../components/group-filter';
 import { courseColor } from '../course-view';
 import { bytes, dateTime, duration, grade, statusLabel, timeRemaining } from '../format';
 import { handIn, type Stage, type Step } from '../handin';
@@ -62,15 +63,18 @@ export default function AssignmentPage() {
 }
 
 function Submissions({ assignment }: { assignment: Assignment }) {
-  const { data, error } = useLoad(() => api.get<SubmissionRow[]>(`/api/assignment/assignments/${assignment.id}/submissions`), [
-    assignment.id,
-  ]);
+  const [group, setGroup] = useState<number | null>(null);
+  const { data, error } = useLoad(
+    () => api.get<SubmissionRow[]>(`/api/assignment/assignments/${assignment.id}/submissions${groupQuery(group)}`),
+    [assignment.id, group],
+  );
   if (!data) {
     return error ? <LoadFailed title={t('assignment.submissionsFailed')} error={error} /> : <PageSkeleton />;
   }
   return (
     <>
       <h2>{t('assignment.submissions')}</h2>
+      <GroupFilter course={assignment.course} value={group} onChange={setGroup} />
       {data.length === 0 && <p className="muted">{t('assignment.noStudents')}</p>}
       {data.length > 0 && (
         <table className="submissions" role="table">

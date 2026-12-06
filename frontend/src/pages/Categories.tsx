@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useSession } from '../session';
 import { api, type CategoryView } from '../api';
@@ -15,6 +16,7 @@ import { useLoad } from '../ui';
  */
 export default function Categories() {
   const { me } = useSession();
+  const [tag, setTag] = useState<string | null>(null);
   const { data, error } = useLoad(() => api.get<CategoryView[]>('/api/course/categories'), []);
   if (!data) {
     return error ? <LoadFailed title={t('categories.loadFailed')} error={error} /> : <CatalogueSkeleton />;
@@ -35,7 +37,7 @@ export default function Categories() {
               {!c.visible && <Badge tone="warning">{t('categories.hidden')}</Badge>}
               {c.courses.length > 0 && <span className="muted">{plural(c.courses.length, 'course')}</span>}
             </div>
-            {c.courses.length > 0 && <CourseTiles courses={c.courses} />}
+            {c.courses.length > 0 && <CourseTiles courses={tag ? c.courses.filter((x) => x.tags.includes(tag)) : c.courses} />}
             {byParent.has(c.id) && tree(c.id)}
           </li>
         ))}
@@ -65,6 +67,7 @@ export default function Categories() {
       ) : (
         <>
           <p className="muted">{t('categories.hint')}</p>
+          <TagFilter tags={[...new Set(data.flatMap((c) => c.courses.flatMap((x) => x.tags)))].sort()} value={tag} onChange={setTag} />
           {tree(null)}
         </>
       )}
@@ -82,6 +85,7 @@ function CourseTiles({ courses }: { courses: CategoryView['courses'] }) {
           <Link to={`/courses/${course.shortname}`} className="stretched">
             {course.fullname}
           </Link>
+          {course.tags.length > 0 && <span className="tile-tags">{course.tags.join(' · ')}</span>}
           <ArrowIcon />
         </li>
       ))}
@@ -107,5 +111,19 @@ function CatalogueSkeleton() {
         </ul>
       </div>
     </>
+  );
+}
+
+/** Course tags (REQ-CRS-15): choosing one shows only the courses that have it. */
+function TagFilter({ tags, value, onChange }: { tags: string[]; value: string | null; onChange: (tag: string | null) => void }) {
+  if (tags.length === 0) return null;
+  return (
+    <div className="tag-filter" role="group" aria-label={t('courseForm.tags')}>
+      {tags.map((tag) => (
+        <button key={tag} type="button" className={value === tag ? 'chip-button is-on' : 'chip-button'} aria-pressed={value === tag} onClick={() => onChange(value === tag ? null : tag)}>
+          {tag}
+        </button>
+      ))}
+    </div>
   );
 }

@@ -21,6 +21,7 @@ export interface AssignmentFormState {
   gradePass: string;
   reopen: ReopenMethod;
   maxAttempts: number;
+  section: number;
 }
 
 /** Midnight {@code days} calendar days from {@code today} (not days × 24 h, which is off by an hour across a DST change). */
@@ -52,6 +53,7 @@ export function newForm(today: Date = new Date()): AssignmentFormState {
     gradePass: '',
     reopen: 'UNTIL_PASS',
     maxAttempts: 1,
+    section: 0,
   };
 }
 
@@ -78,6 +80,7 @@ export function formOf(a: Assignment, today: Date = new Date()): AssignmentFormS
     gradePass: a.gradePass === null ? '' : String(a.gradePass),
     reopen: a.reopenMethod,
     maxAttempts: a.maxAttempts,
+    section: a.section,
   };
 }
 
@@ -99,5 +102,6 @@ export function bodyOf(f: AssignmentFormState) {
     gradePass: f.gradePass === '' ? 0 : Number(f.gradePass),
     reopenMethod: f.reopen,
     maxAttempts: f.maxAttempts,
+    section: f.section,
   };
 }

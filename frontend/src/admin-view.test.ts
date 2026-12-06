@@ -8,7 +8,7 @@ const category = (id: number, courses: string[]): CategoryView => ({
   parentId: null,
   depth: 1,
   visible: true,
-  courses: courses.map((shortname) => ({ shortname, fullname: `${shortname} full`, visible: true })),
+  courses: courses.map((shortname) => ({ shortname, fullname: `${shortname} full`, visible: true, tags: [] })),
 });
 
 const participant = (active: boolean, enrolments: Participant['enrolments']): Participant => ({
@@ -17,6 +17,7 @@ const participant = (active: boolean, enrolments: Participant['enrolments']): Pa
   roles: ['STUDENT'],
   enrolments,
   active,
+  groups: [],
 });
 
 describe('the course management helpers', () => {
