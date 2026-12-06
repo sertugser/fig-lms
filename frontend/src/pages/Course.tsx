@@ -7,17 +7,16 @@ import {
   type CourseAccess,
   type CourseApprovalSettings,
   type CourseDetails,
+  type Section,
 } from '../api';
-import { EmptyCalendarArt, EnrolArt } from '../art';
+import { EnrolArt } from '../art';
 import { CAN, courseAccess, has } from '../capabilities';
 import { CourseAnnouncements } from '../components/announcements';
 import { MyCompletion } from '../components/completion';
 import { PrerequisiteInfo } from '../components/prerequisite-info';
-import { Badge } from '../components/badge';
+import { CourseSections } from '../components/course-sections';
 import { courseColor, courseTime } from '../course-view';
-import { dueState, groupByDue } from '../due';
-import { dateTime, duration, isSet } from '../format';
-import { locale, t } from '../i18n';
+import { t } from '../i18n';
 import { LoadFailed } from '../load-failed';
 import { useSession } from '../session';
 import { TermProgress, termMonths } from '../term-progress';
@@ -40,7 +39,8 @@ export default function Course() {
   }, [shortname]);
 
   if (!course.data) return course.error ? <LoadFailed title={t('course.loadFailed')} error={course.error} /> : <CourseSkeleton />;
-  const { details, access, settings, assignments, request } = course.data;
+  const { details, access, settings, assignments, request, sections } = course.data;
+  const options = details.options;
 
   async function enrolMe() {
     setEnrolError(null);
@@ -66,6 +66,14 @@ export default function Course() {
             <h1>{details.course.fullname}</h1>
             {details.contacts.length > 0 && <p>{details.contacts.map(contact).join(' · ')}</p>}
             {months && <p className="muted">{months}</p>}
+            {options.summary && <p className="course-summary">{options.summary}</p>}
+            {options.tags.length > 0 && (
+              <ul className="tag-list" aria-label={t('courseForm.tags')}>
+                {options.tags.map((tag) => (
+                  <li key={tag}>{tag}</li>
+                ))}
+              </ul>
+            )}
           </div>
           <TermProgress time={courseTime(startdate, enddate, new Date())} />
           {access && <CourseActions access={access} shortname={shortname} />}
@@ -84,8 +92,16 @@ export default function Course() {
           ) : (
             <>
               {!has(access, CAN.viewCompletion) && <MyCompletion course={shortname} username={username} />}
-              <Assignments assignments={assignments} />
-              <CourseAnnouncements course={shortname} canPost={has(access, CAN.addNews)} />
+              <CourseSections
+                course={shortname}
+                format={options.format}
+                sections={sections}
+                assignments={assignments}
+                showDates={options.showActivityDates}
+                canEdit={has(access, CAN.updateCourse)}
+                onChange={course.reload}
+              />
+              <CourseAnnouncements course={shortname} canPost={has(access, CAN.addNews)} limit={options.newsItems} />
             </>
           )}
         </div>
@@ -110,6 +126,11 @@ function CourseActions({ access, shortname }: { access: CourseAccess; shortname:
       {has(access, CAN.updateCourse) && (
         <Link className="button secondary" to={`/courses/${shortname}/settings`}>
           {t('course.settings')}
+        </Link>
+      )}
+      {has(access, CAN.manageGroups) && (
+        <Link className="button secondary" to={`/courses/${shortname}/groups`}>
+          {t('groups.title')}
         </Link>
       )}
       {has(access, CAN.viewCompletion) && (
@@ -151,9 +172,11 @@ async function loadCourse(shortname: string, username: string) {
     courseAccess(shortname),
     api.get<CourseApprovalSettings>(`/api/advising/courses/${c}/settings`),
   ]);
-  const assignments = access ? await api.get<Assignment[]>(`/api/assignment/courses/${c}/assignments`) : [];
+  const [assignments, sections] = access
+    ? await Promise.all([api.get<Assignment[]>(`/api/assignment/courses/${c}/assignments`), api.get<Section[]>(`/api/course/courses/${c}/sections`)])
+    : [[], []];
   const request = !access && settings.approvalRequired ? await myRequest(username, shortname) : null;
-  return { details, access, settings, assignments, request };
+  return { details, access, settings, assignments, sections, request };
 }
 
 /** The caller's newest approval request for the course, if any. */
@@ -213,98 +236,6 @@ function ApprovalStep({
         </>
       )}
     </>
-  );
-}
-
-/** What is due in this course: the next one first and large, then the others by date. Each appears once. */
-function Assignments({ assignments }: { assignments: Assignment[] }) {
-  const now = new Date();
-  const groups = groupByDue(assignments, now);
-  return (
-    <>
-      <h2>{t('course.assignments')}</h2>
-      {assignments.length === 0 ? (
-        <section className="state">
-          <EmptyCalendarArt />
-          <p className="muted">{t('course.noAssignments')}</p>
-        </section>
-      ) : (
-        <>
-          {groups.next ? <NextUp assignment={groups.next} now={now} /> : <p className="muted">{t('course.nothingAhead')}</p>}
-          <DueList title={t('course.comingUp')} assignments={groups.upcoming} now={now} />
-          <DueList title={t('course.noDueDate')} assignments={groups.undated} now={now} />
-          <DueList title={t('course.pastDue')} assignments={groups.past} now={now} />
-        </>
-      )}
-    </>
-  );
-}
-
-const dates = (a: Assignment) =>
-  [
-    isSet(a.dueDate) ? t('course.dueOn', { date: dateTime(a.dueDate) }) : t('course.noDueDate'),
-    isSet(a.cutoffDate) ? t('course.cutoffOn', { date: dateTime(a.cutoffDate) }) : t('course.noCutoff'),
-  ].join(' · ');
-
-function NextUp({ assignment: a, now }: { assignment: Assignment; now: Date }) {
-  const seconds = (new Date(a.dueDate ?? now).getTime() - now.getTime()) / 1000;
-  return (
-    <article className="next-up">
-      <p className="next-up-when">{t('course.dueIn', { time: duration(seconds) })}</p>
-      <h3>
-        <Link to={`/assignments/${a.id}`} className="stretched">
-          {a.name}
-        </Link>
-      </h3>
-      <p className="muted">{dates(a)}</p>
-    </article>
-  );
-}
-
-function DueList({ title, assignments, now }: { title: string; assignments: Assignment[]; now: Date }) {
-  if (assignments.length === 0) return null;
-  return (
-    <>
-      <h3 className="due-title">{title}</h3>
-      <ul className="due-list">
-        {assignments.map((a) => (
-          <DueRow key={a.id} assignment={a} now={now} />
-        ))}
-      </ul>
-    </>
-  );
-}
-
-function DueRow({ assignment: a, now }: { assignment: Assignment; now: Date }) {
-  const state = dueState(a, now);
-  return (
-    <li className={`due-row is-${state}`}>
-      <DateLeaf iso={a.dueDate} />
-      <div className="due-words">
-        {a.available ? (
-          <Link to={`/assignments/${a.id}`} className="stretched">
-            {a.name}
-          </Link>
-        ) : (
-          <span className="due-name">{a.name}</span>
-        )}
-        {!a.available && <span className="muted">{t('course.notAvailable', { info: a.availabilityInfo })}</span>}
-        <span className="muted">{dates(a)}</span>
-      </div>
-      {state === 'closed' && <Badge>{t('course.cutoffPassed')}</Badge>}
-      {state === 'past' && <Badge tone="danger">{t('course.pastDue')}</Badge>}
-    </li>
-  );
-}
-
-/** The due day as a calendar leaf; the full date is written next to it, so this is decoration. */
-function DateLeaf({ iso }: { iso: string | null }) {
-  const date = isSet(iso) ? new Date(iso) : null;
-  return (
-    <span className="date-leaf" aria-hidden="true">
-      {date && <span>{date.toLocaleDateString(locale(), { month: 'short' })}</span>}
-      <b>{date ? date.getDate() : '–'}</b>
-    </span>
   );
 }
 

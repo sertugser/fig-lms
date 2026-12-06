@@ -60,6 +60,6 @@ export function AppearanceControls() {
 
 /** The interface language (English or Turkish), saved in this browser. */
 export function LanguageControl() {
-  const { lang, setLang } = useLanguage();
-  return <Segmented legend={t('settings.language')} value={lang} options={LANGUAGES} onChange={setLang} />;
+  const { chosen, setLang } = useLanguage();
+  return <Segmented legend={t('settings.language')} value={chosen} options={LANGUAGES} onChange={setLang} />;
 }

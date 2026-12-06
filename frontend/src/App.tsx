@@ -25,6 +25,8 @@ import Participants from './pages/Participants';
 import CourseSettings from './pages/CourseSettings';
 import NewCourse from './pages/NewCourse';
 import Users from './pages/Users';
+import Groups from './pages/Groups';
+import { CourseLanguage } from './course-language';
 import Gradebook from './pages/Gradebook';
 import CompletionReport from './pages/CompletionReport';
 import ManageCategories from './pages/ManageCategories';
@@ -126,6 +128,7 @@ function Shell() {
         </div>
       </header>
       <main className="page">
+        <CourseLanguage />
         <Routes>
           <Route path="/login" element={<Navigate to="/" replace />} />
           <Route path="/" element={<Dashboard />} />
@@ -140,6 +143,7 @@ function Shell() {
           <Route path="/admin/categories" element={<ManageCategories />} />
           <Route path="/courses/:shortname/gradebook" element={<Gradebook />} />
           <Route path="/courses/:shortname/completion" element={<CompletionReport />} />
+          <Route path="/courses/:shortname/groups" element={<Groups />} />
           <Route path="/assignments/:id" element={<AssignmentPage />} />
           <Route path="/assignments/:id/submissions/:username" element={<SubmissionDetail />} />
           <Route path="/assignments/:id/edit" element={<EditAssignment />} />

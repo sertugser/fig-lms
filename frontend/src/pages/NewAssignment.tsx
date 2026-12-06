@@ -1,9 +1,10 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { api, type Assignment, type ReopenMethod } from '../api';
+import { api, type Assignment, type CourseDetails, type ReopenMethod, type Section } from '../api';
 import { bodyOf, formOf, newForm, type AssignmentFormState } from '../assignment-form';
 import { assignmentSummary, type AssignmentForm } from '../assignment-summary';
 import { courseColor } from '../course-view';
+import { sectionTitle } from '../section-view';
 import { t } from '../i18n';
 import { LoadFailed } from '../load-failed';
 import { ErrorBox, useLoad } from '../ui';
@@ -56,6 +57,11 @@ function AssignmentEditor({
 }) {
   const navigate = useNavigate();
   const [form, setForm] = useState(initial);
+  const sections = useLoad(async () => {
+    const c = encodeURIComponent(shortname);
+    const [list, details] = await Promise.all([api.get<Section[]>(`/api/course/courses/${c}/sections`), api.get<CourseDetails>(`/api/course/courses/${c}`)]);
+    return list.map((s) => ({ section: s.section, title: sectionTitle(s, details.options.format) }));
+  }, [shortname]);
   const [error, setError] = useState<unknown>(null);
   const set = <K extends keyof AssignmentFormState>(key: K, value: AssignmentFormState[K]) => setForm((f) => ({ ...f, [key]: value }));
 
@@ -106,6 +112,18 @@ function AssignmentEditor({
               {t('newAssignment.description')}
               <textarea name="intro" value={form.intro} onChange={(e) => set('intro', e.target.value)} rows={3} />
             </label>
+            {sections.data && (
+              <label>
+                {t('newAssignment.section')}
+                <select value={form.section} onChange={(e) => set('section', Number(e.target.value))}>
+                  {sections.data.map((s) => (
+                    <option key={s.section} value={s.section}>
+                      {s.title}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
           </div>
 
           <fieldset>

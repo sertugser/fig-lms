@@ -19,11 +19,14 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional(readOnly = true)
 class DefaultPrerequisiteService implements PrerequisiteService {
 
+    private final com.figlms.course.api.CourseStructure structure;
     private final AdvisingRepository repository;
     private final UserDirectory users;
     private final CourseCatalog courses;
 
-    DefaultPrerequisiteService(AdvisingRepository repository, UserDirectory users, CourseCatalog courses) {
+    DefaultPrerequisiteService(AdvisingRepository repository, UserDirectory users, CourseCatalog courses,
+            com.figlms.course.api.CourseStructure structure) {
+        this.structure = structure;
         this.repository = repository;
         this.users = users;
         this.courses = courses;
@@ -38,7 +41,9 @@ class DefaultPrerequisiteService implements PrerequisiteService {
         if (prerequisites.isEmpty()) {
             return new PrerequisiteCheck(student, course, true, Reason.NO_PREREQUISITES, List.of());
         }
-        Set<Long> completed = repository.completedCourses(user.id());
+        // A course counts as completed only while its completion tracking is on (REQ-CRS-12, as Moodle).
+        Set<Long> completed = new java.util.HashSet<>(repository.completedCourses(user.id()));
+        completed.removeIf(id -> !structure.completionEnabled(id));
         List<String> missing = prerequisites.stream()
                 .filter(p -> courses.findByShortname(p).map(c -> !completed.contains(c.id())).orElse(true))
                 .toList();

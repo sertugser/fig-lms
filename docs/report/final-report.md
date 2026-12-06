@@ -10,7 +10,7 @@
 
 ## 1. Summary
 
-Six sub-functions of Moodle 5.3.1 (identity and access, courses and enrolment, advising, assignments, grading, files) were rebuilt as a modular monolith in Java 21 with Spring Boot 3, PostgreSQL and a React interface. A new study planner module was added. The 44 preserved business rules give the same result as the running Moodle in 181 golden master scenarios, and two Moodle bugs (MDL-85503, MDL-87490) are fixed on purpose. All six performance and all eleven security KPIs meet their targets; three of five maintainability KPIs do. The Moodle data of the six modules migrates with a row-level check that finds every entity identical. Two parts of the brief are not done yet: the comparison of AI-assisted with manual development, and the collection of user needs (§9).
+Six sub-functions of Moodle 5.3.1 (identity and access, courses and enrolment, advising, assignments, grading, files) were rebuilt as a modular monolith in Java 21 with Spring Boot 3, PostgreSQL and a React interface. A new study planner module was added. The 48 preserved business rules give the same result as the running Moodle in 197 golden master scenarios, and two Moodle bugs (MDL-85503, MDL-87490) are fixed on purpose. All six performance and all eleven security KPIs meet their targets; three of five maintainability KPIs do. The Moodle data of the six modules migrates with a row-level check that finds every entity identical. Two parts of the brief are not done yet: the comparison of AI-assisted with manual development, and the collection of user needs (§9).
 
 From the pilot, an eight-step modernization method with exit criteria, checklists and templates was written down ([methodology](../methodology/README.md)). Its central idea is that the running legacy system is the specification: every rule gets an ID before it is rebuilt and is accepted only when the old and new system give the same answer to the same input.
 
@@ -62,9 +62,9 @@ Each preserved rule has four scenarios (normal, boundary, invalid input, unautho
 
 | | Scenarios | Result |
 |---|---|---|
-| Preserved rules (44) and the prerequisite check | 181 | same as Moodle |
+| Preserved rules (48) and the prerequisite check | 197 | same as Moodle |
 | Bug fixes (MDL-85503, MDL-87490) | 2 | bug shown in Moodle, fixed result in the new system |
-| **Total** | **183** | |
+| **Total** | **199** | |
 
 Moodle's snapshots are committed, so the suite also runs in CI without Moodle. The golden master found two defects in the new system before release: a grade report that failed with HTTP 500 for a course without a gradebook, and a capability that non-editing teachers should not have had. A review of the suite itself found 12 defects in the tests, 11 fixed, among them refusals that were matched by "any non-2xx", so that a crash could pass as a refusal ([AI log](../ai-log/2026-11-28-golden-master-rules.md)).
 
@@ -131,7 +131,7 @@ Claude Opus 5.5 and Claude Sonnet 5.5 (through Claude Code) did most of the logg
 
 ## 10. Conclusion
 
-The pilot shows that sub-functions of a large PHP system can be rebuilt in another language and architecture with AI assistance while keeping their rules, and that the keeping can be shown: 181 of 181 comparisons agree with the running Moodle, and the two intended differences are the bug fixes. The new system is faster, simpler by the complexity measures and better tested, but it misses two maintainability targets and its usability is measured only by assisted runs. The main question of the brief that remains open is how much the AI assistance saved compared with manual work. It can only be answered by the planned manual comparison.
+The pilot shows that sub-functions of a large PHP system can be rebuilt in another language and architecture with AI assistance while keeping their rules, and that the keeping can be shown: 197 of 197 comparisons agree with the running Moodle, and the two intended differences are the bug fixes. The new system is faster, simpler by the complexity measures and better tested, but it misses two maintainability targets and its usability is measured only by assisted runs. The main question of the brief that remains open is how much the AI assistance saved compared with manual work. It can only be answered by the planned manual comparison.
 
 ## Appendix: deliverables
 

@@ -1,8 +1,11 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
-import { Link, useParams } from 'react-router-dom';
-import { api, type CategoryView, type CourseAccess, type CourseApprovalSettings, type CourseDetails, type EnrolmentMethodView, type SelfEnrolmentSettings } from '../api';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { api, type CategoryView, type CourseApprovalSettings, type CourseDetails, type EnrolmentMethodView, type SelfEnrolmentSettings } from '../api';
 import { coursesOf, toggled } from '../admin-view';
 import { CompletionCriteriaCard } from '../components/completion';
+import { CourseForm } from '../components/course-form';
+import { courseFormOf } from '../course-form';
+import { forgetCourseLanguage } from '../course-language';
 import { CAN, courseAccess, has } from '../capabilities';
 import { courseColor } from '../course-view';
 import { t } from '../i18n';
@@ -26,7 +29,7 @@ export default function CourseSettings() {
       api.get<CategoryView[]>('/api/course/categories'),
       has(access, CAN.configureSelf) ? api.get<SelfEnrolmentSettings>(`/api/course/courses/${c}/self-enrolment`) : null,
     ]);
-    return { access, editable: { details, settings, prerequisites: prerequisites.prerequisites, courses: coursesOf(categories), self } };
+    return { access, editable: { details, settings, prerequisites: prerequisites.prerequisites, categories, courses: coursesOf(categories), self } };
   }, [shortname]);
 
   if (!page.data) return page.error ? <LoadFailed title={t('courseSettings.loadFailed')} error={page.error} /> : <p className="muted">{t('common.loading')}</p>;
@@ -41,11 +44,11 @@ export default function CourseSettings() {
         <p className="alert warn">{t('courseSettings.noRight')}</p>
       ) : (
         <>
+          <GeneralSettings key={shortname} details={editable.details} categories={editable.categories} />
           <Prerequisites course={shortname} current={editable.prerequisites} courses={editable.courses.filter((x) => x.shortname !== shortname)} />
           <Credits course={shortname} current={editable.settings.credits} />
           <Approval settings={editable.settings} onChange={page.reload} />
           {editable.self && <SelfEnrolment course={shortname} current={editable.self} />}
-          <ShowGrades course={shortname} current={editable.details.course.showGrades} access={page.data.access} />
           <CompletionCriteriaCard course={shortname} courses={editable.courses.map((x) => x.shortname)} />
           <EnrolmentMethods course={shortname} />
         </>
@@ -180,24 +183,6 @@ function SelfEnrolment({ course, current }: { course: string; current: SelfEnrol
   );
 }
 
-function ShowGrades({ course, current, access }: { course: string; current: boolean; access: CourseAccess | null }) {
-  const [shown, setShown] = useState(current);
-  const { save, status } = useSaver();
-  if (!has(access, CAN.updateCourse)) return null;
-  function change(value: boolean) {
-    setShown(value);
-    save(() => api.put(`/api/course/courses/${encodeURIComponent(course)}/show-grades`, { showGrades: value }), value ? t('courseSettings.gradesOn') : t('courseSettings.gradesOff'));
-  }
-  return (
-    <section className="card" aria-labelledby="grades-title">
-      <h2 id="grades-title">{t('courseSettings.grades')}</h2>
-      {status}
-      <label className="inline">
-        <input type="checkbox" checked={shown} onChange={(e) => change(e.target.checked)} /> {t('courseSettings.showGrades')}
-      </label>
-    </section>
-  );
-}
 
 /** The course's enrolment methods and whether each is on (REQ-CRS-03), as Moodle's "Enrolment methods" page lists them. */
 function EnrolmentMethods({ course }: { course: string }) {
@@ -217,5 +202,33 @@ function EnrolmentMethods({ course }: { course: string }) {
         </ul>
       )}
     </section>
+  );
+}
+
+/** Moodle's "Edit course settings": everything set when the course was added, changed later (REQ-CRS-01, -02, -12..15). */
+function GeneralSettings({ details, categories }: { details: CourseDetails; categories: CategoryView[] }) {
+  const navigate = useNavigate();
+  const [saved, setSaved] = useState(false);
+  const categoryId = String(details.course.categoryId ?? categories.find((c) => c.courses.some((x) => x.shortname === details.course.shortname))?.id ?? '');
+  return (
+    <details className="card general-settings" open>
+      <summary>
+        <h2>{t('courseForm.edit')}</h2>
+      </summary>
+      {saved && <Notice>{t('courseForm.saved')}</Notice>}
+      <CourseForm
+        initial={courseFormOf(details, categoryId)}
+        categories={categories}
+        isNew={false}
+        submitLabel={t('courseForm.save')}
+        onSubmit={async (body) => {
+          setSaved(false);
+          const course = await api.put<{ shortname: string }>(`/api/course/courses/${encodeURIComponent(details.course.shortname)}`, body);
+          setSaved(true);
+          forgetCourseLanguage(details.course.shortname);
+          if (course.shortname !== details.course.shortname) navigate(`/courses/${encodeURIComponent(course.shortname)}/settings`, { replace: true });
+        }}
+      />
+    </details>
   );
 }

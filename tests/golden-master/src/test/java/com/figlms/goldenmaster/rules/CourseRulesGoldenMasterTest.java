@@ -19,7 +19,7 @@ import static com.figlms.goldenmaster.rules.Fig.result;
 import static com.figlms.goldenmaster.rules.Fig.accepted;
 import static com.figlms.goldenmaster.rules.Fig.time;
 
-/** Course and enrolment (REQ-CRS-01..08, docs/srs/modules/course.md). The Moodle side is moodle/course.php. */
+/** Course and enrolment (REQ-CRS-01..08, -12..15, docs/srs/modules/course.md). The Moodle side is moodle/course.php. */
 @DisplayName("Golden master: course and enrolment rules, Moodle vs new system")
 class CourseRulesGoldenMasterTest extends RuleGoldenMasterTest {
 
@@ -32,7 +32,7 @@ class CourseRulesGoldenMasterTest extends RuleGoldenMasterTest {
 
     @Override
     String title() {
-        return "Course and enrolment (REQ-CRS-01..08)";
+        return "Course and enrolment (REQ-CRS-01..08, -12..15)";
     }
 
     @Override
@@ -271,6 +271,189 @@ class CourseRulesGoldenMasterTest extends RuleGoldenMasterTest {
             return outcome("enrolled", permitted(fig.api.send("POST", "/api/course/courses/" + c + "/self-enrolment",
                     body, null, null)));
         });
+
+        // REQ-CRS-12 the rest of the course settings form
+        s.put("REQ-CRS-12-normal", fig -> settings(fig, fig.course("GMSET1", Map.of("options", Map.of("format", "WEEKS",
+                "numSections", 3, "newsItems", 3, "lang", "en", "showActivityDates", false, "enableCompletion", false,
+                "groupMode", "SEPARATE")))));
+        s.put("REQ-CRS-12-boundary", fig -> outcome(
+                "defaults", settings(fig, fig.course("GMSET2")),
+                "none", settings(fig, fig.course("GMSET2B", Map.of("options", Map.of("newsItems", 0, "numSections", 0))))));
+        s.put("REQ-CRS-12-invalid", fig -> {
+            String taken = fig.course("GMSET3TAKEN");
+            String c = fig.course("GMSET3");
+            Instant today = Instant.now().truncatedTo(ChronoUnit.DAYS);
+            return outcome(
+                    "takenShortname", result("updated", fig.admin("PUT", "/api/course/courses/" + c, Map.of("shortname", taken))),
+                    "endBeforeStart", result("updated", fig.admin("PUT", "/api/course/courses/" + c,
+                            Map.of("startdate", time(today), "enddate", time(today.minus(DAY))))));
+        });
+        s.put("REQ-CRS-12-unauthorized", fig -> {
+            String c = fig.course("GMSET4");
+            String student = fig.user("gmstudent");
+            String teacher = fig.user("gmteacher");
+            fig.enrol(student, c);
+            fig.enrol(teacher, c, "teacher");
+            Map<String, Object> change = Map.of("fullname", "Changed");
+            return outcome(
+                    "student", permitted(fig.as(student, "PUT", "/api/course/courses/" + c, change)),
+                    "nonEditingTeacher", permitted(fig.as(teacher, "PUT", "/api/course/courses/" + c, change)));
+        });
+
+        // REQ-CRS-13 course sections
+        s.put("REQ-CRS-13-normal", fig -> {
+            String c = fig.course("GMSEC1", Map.of("options", Map.of("numSections", 2)));
+            fig.ok(fig.admin("PUT", "/api/course/courses/" + c + "/sections/1", Map.of("name", "Week one")), "Renaming a section");
+            JsonNode sections = fig.ok(fig.admin("GET", "/api/course/courses/" + c + "/sections", null), "Sections");
+            return outcome("sections", sections.size(), "name", sections.get(1).path("name").asText());
+        });
+        s.put("REQ-CRS-13-boundary", fig -> {
+            String c = fig.course("GMSEC2", Map.of("options", Map.of("numSections", 2)));
+            String student = fig.user("gmstudent");
+            String teacher = fig.user("gmteacher");
+            fig.enrol(student, c);
+            fig.enrol(teacher, c, "editingteacher");
+            fig.ok(fig.admin("PUT", "/api/course/courses/" + c + "/sections/1", Map.of("visible", false)), "Hiding a section");
+            return outcome("studentSees", seesSection(fig, student, c, 1), "teacherSees", seesSection(fig, teacher, c, 1));
+        });
+        s.put("REQ-CRS-13-invalid", fig -> {
+            String c = fig.course("GMSEC3", Map.of("options", Map.of("numSections", 2)));
+            fig.assignment(c, Map.of("section", 2));
+            return outcome("deleted", accepted(fig.admin("DELETE", "/api/course/courses/" + c + "/sections/2", null)));
+        });
+        s.put("REQ-CRS-13-unauthorized", fig -> {
+            String c = fig.course("GMSEC4");
+            String student = fig.user("gmstudent");
+            String teacher = fig.user("gmteacher");
+            fig.enrol(student, c);
+            fig.enrol(teacher, c, "teacher");
+            Map<String, Object> change = Map.of("name", "Mine");
+            return outcome(
+                    "student", permitted(fig.as(student, "PUT", "/api/course/courses/" + c + "/sections/1", change)),
+                    "nonEditingTeacher", permitted(fig.as(teacher, "PUT", "/api/course/courses/" + c + "/sections/1", change)));
+        });
+
+        // REQ-CRS-14 groups
+        s.put("REQ-CRS-14-normal", fig -> {
+            String c = fig.course("GMGRP1");
+            long group = group(fig, c, "GM Team");
+            List<String> members = new ArrayList<>();
+            for (String base : List.of("gmfirst", "gmsecond")) {
+                String user = fig.user(base);
+                fig.enrol(user, c);
+                members.add(user);
+            }
+            return outcome("members", members(fig, c, group, members).path("members").size());
+        });
+        s.put("REQ-CRS-14-boundary", fig -> {
+            String c = fig.course("GMGRP2", Map.of("options", Map.of("groupMode", "SEPARATE")));
+            long a = group(fig, c, "GM A");
+            long b = group(fig, c, "GM B");
+            List<String> inA = new ArrayList<>();
+            for (String base : List.of("gmone", "gmtwo")) {
+                String student = fig.user(base);
+                fig.enrol(student, c);
+                inA.add(student);
+            }
+            String three = fig.user("gmthree");
+            fig.enrol(three, c);
+            members(fig, c, b, List.of(three));
+            String teacher = fig.user("gmteacher");
+            fig.enrol(teacher, c, "teacher");
+            inA.add(teacher);
+            members(fig, c, a, inA);
+            String editing = fig.user("gmediting");
+            fig.enrol(editing, c, "editingteacher");
+            long assignment = fig.assignment(c, Map.of());
+            String table = "/api/assignment/assignments/" + assignment + "/submissions";
+            return outcome(
+                    "nonEditingTeacherSees", fig.ok(fig.as(teacher, "GET", table, null), "Grading table").size(),
+                    "editingTeacherSees", fig.ok(fig.as(editing, "GET", table, null), "Grading table").size());
+        });
+        s.put("REQ-CRS-14-invalid", fig -> {
+            String c = fig.course("GMGRP3");
+            long group = group(fig, c, "GM Team");
+            String outsider = fig.user("gmoutsider");
+            return outcome("added", accepted(fig.admin("PUT", "/api/course/courses/" + c + "/groups/" + group + "/members",
+                    Map.of("usernames", List.of(outsider)))));
+        });
+        s.put("REQ-CRS-14-unauthorized", fig -> {
+            String c = fig.course("GMGRP4");
+            String student = fig.user("gmstudent");
+            String teacher = fig.user("gmteacher");
+            fig.enrol(student, c);
+            fig.enrol(teacher, c, "teacher");
+            Map<String, Object> group = Map.of("name", "GM Mine");
+            return outcome(
+                    "student", permitted(fig.as(student, "POST", "/api/course/courses/" + c + "/groups", group)),
+                    "nonEditingTeacher", permitted(fig.as(teacher, "POST", "/api/course/courses/" + c + "/groups", group)));
+        });
+
+        // REQ-CRS-15 role names and tags
+        s.put("REQ-CRS-15-normal", fig -> {
+            String c = fig.course("GMROLE1", Map.of("options", Map.of("roleNames", Map.of("EDITING_TEACHER", "Instructor"))));
+            fig.enrol(fig.user("gmteacher"), c, "editingteacher");
+            String contact = fig.ok(fig.admin("GET", "/api/course/courses/" + c, null), "Course").path("contacts").get(0).asText();
+            return outcome("contactRole", contact.substring(0, contact.indexOf(':')));
+        });
+        s.put("REQ-CRS-15-boundary", fig -> outcome("tags",
+                tags(fig, fig.course("GMTAG2", Map.of("options", Map.of("tags", List.of("ai", "AI", " data ", " ")))))));
+        s.put("REQ-CRS-15-invalid", fig -> outcome("lengths",
+                tags(fig, fig.course("GMTAG3", Map.of("options", Map.of("tags", List.of("x".repeat(300))))))
+                        .stream().map(String::length).toList()));
+        s.put("REQ-CRS-15-unauthorized", fig -> {
+            String c = fig.course("GMTAG4");
+            String student = fig.user("gmstudent");
+            fig.enrol(student, c);
+            return outcome(
+                    "renameRoles", permitted(fig.as(student, "PUT", "/api/course/courses/" + c,
+                            Map.of("options", Map.of("roleNames", Map.of("STUDENT", "Learner"))))),
+                    "tag", permitted(fig.as(student, "PUT", "/api/course/courses/" + c,
+                            Map.of("options", Map.of("tags", List.of("mine"))))));
+        });
+    }
+
+    /** The settings of REQ-CRS-12 as Moodle's side reports them (format in lower case, group mode as Moodle's number). */
+    private static Map<String, Object> settings(Fig fig, String course) {
+        JsonNode o = fig.ok(fig.admin("GET", "/api/course/courses/" + course, null), "Course").path("options");
+        int sections = fig.ok(fig.admin("GET", "/api/course/courses/" + course + "/sections", null), "Sections").size();
+        Map<String, Object> out = new TreeMap<>();
+        out.put("format", o.path("format").asText().toLowerCase(java.util.Locale.ROOT));
+        out.put("sections", sections - 1);
+        out.put("newsItems", o.path("newsItems").asInt());
+        out.put("lang", o.path("lang").isNull() ? "" : o.path("lang").asText());
+        out.put("showActivityDates", o.path("showActivityDates").asBoolean());
+        out.put("completion", o.path("enableCompletion").asBoolean());
+        out.put("groupMode", List.of("NONE", "SEPARATE", "VISIBLE").indexOf(o.path("groupMode").asText()));
+        return out;
+    }
+
+    private static boolean seesSection(Fig fig, String user, String course, int section) {
+        for (JsonNode s : fig.ok(fig.as(user, "GET", "/api/course/courses/" + course + "/sections", null), "Sections")) {
+            if (s.path("section").asInt() == section) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static long group(Fig fig, String course, String name) {
+        return fig.ok(fig.admin("POST", "/api/course/courses/" + course + "/groups", Map.of("name", name)), "Creating a group")
+                .path("id").asLong();
+    }
+
+    private static JsonNode members(Fig fig, String course, long group, List<String> usernames) {
+        return fig.ok(fig.admin("PUT", "/api/course/courses/" + course + "/groups/" + group + "/members",
+                Map.of("usernames", usernames)), "Setting group members");
+    }
+
+    /** The course's tags in lower case, sorted, as Moodle's side reports them. */
+    private static List<String> tags(Fig fig, String course) {
+        List<String> tags = new ArrayList<>();
+        fig.ok(fig.admin("GET", "/api/course/courses/" + course, null), "Course").path("options").path("tags")
+                .forEach(t -> tags.add(t.asText().toLowerCase(java.util.Locale.ROOT)));
+        tags.sort(null);
+        return tags;
     }
 
     private static Response createCourseAs(Fig fig, String user, String base) {

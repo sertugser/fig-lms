@@ -34,15 +34,18 @@ class CategoryService {
             List<CourseRef> courses) {
     }
 
-    record CourseRef(String shortname, String fullname, boolean visible) {
+    record CourseRef(String shortname, String fullname, boolean visible, List<String> tags) {
     }
 
     private final CourseRepository repository;
+    private final CourseStructureRepository structure;
     private final UserDirectory users;
     private final AccessControl access;
     private final CourseProperties properties;
 
-    CategoryService(CourseRepository repository, UserDirectory users, AccessControl access, CourseProperties properties) {
+    CategoryService(CourseRepository repository, UserDirectory users, AccessControl access, CourseProperties properties,
+            CourseStructureRepository structure) {
+        this.structure = structure;
         this.repository = repository;
         this.users = users;
         this.access = access;
@@ -147,10 +150,12 @@ class CategoryService {
         categories.forEach(c -> byId.put(c.id(), c));
 
         boolean onlyOwnCourses = !user.siteAdmin() && !properties.browseAllCourses();
+        Map<Long, java.util.Set<String>> tags = structure.tagsOf(courses.stream().map(CourseSummary::id).toList());
         for (CourseSummary course : courses) {
             if (shownTo(user, caller, course)) {
                 visibleCourses.computeIfAbsent(course.categoryId(), k -> new ArrayList<>())
-                        .add(new CourseRef(course.shortname(), course.fullname(), course.visible()));
+                        .add(new CourseRef(course.shortname(), course.fullname(), course.visible(),
+                                List.copyOf(tags.getOrDefault(course.id(), java.util.Set.of()))));
                 if (onlyOwnCourses) {
                     addWithParents(byId, course.categoryId(), shownCategories);
                 }

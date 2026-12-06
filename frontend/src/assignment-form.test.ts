@@ -23,6 +23,7 @@ const assignment: Assignment = {
   acceptedTypes: [],
   available: true,
   availabilityInfo: '',
+  section: 2,
 };
 
 describe('the assignment form', () => {
@@ -49,6 +50,7 @@ describe('the assignment form', () => {
     expect(body.dueDate).toBe('2026-10-08T21:00:00.000Z');
     expect(body.cutoffDate).toBe('1970-01-01T00:00:00.000Z');
     expect(body.gradePass).toBe(25);
+    expect(body.section).toBe(2);
     expect(bodyOf({ ...formOf(assignment), gradePass: '' }).gradePass).toBe(0);
   });
 });

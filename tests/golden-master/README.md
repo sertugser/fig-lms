@@ -128,14 +128,15 @@ Limits:
 - Intentional difference (REQ-ADV-08): Moodle still lets student3 enrol in CS201; the new system says no.
 
 ## 5. Every preserved rule and the two bug fixes
-`./run-all.sh` runs everything above and, for each of the 44 preserved rules of the SRS (identity, course and enrolment,
+`./run-all.sh` runs everything above and, for each of the 48 preserved rules of the SRS (identity, course and enrolment,
 grading, advising, assignment, files), four scenarios: **normal**, **boundary**, **invalid** and **unauthorized**. The same
-scenario runs in Moodle 5.3.1 and in the new system, and the outcomes must be equal. Result on 2026-11-28:
+scenario runs in Moodle 5.3.1 and in the new system, and the outcomes must be equal. Result on 2026-11-28 (course
+REQ-CRS-12..15 added on 2026-12-07):
 
 | Module | Scenarios | Same as Moodle |
 |---|---:|---:|
 | Identity (REQ-IDN-01..07) | 28 | 28 |
-| Course and enrolment (REQ-CRS-01..08) | 32 | 32 |
+| Course and enrolment (REQ-CRS-01..08, -12..15) | 48 | 48 |
 | Grading (REQ-GRD-01..08) | 32 | 32 |
 | Advising (REQ-ADV-01..08) | 32 | 32 |
 | Assignment (REQ-ASG-01..07) | 28 | 28 |

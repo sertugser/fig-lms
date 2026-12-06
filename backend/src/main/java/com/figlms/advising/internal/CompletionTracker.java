@@ -3,6 +3,7 @@ package com.figlms.advising.internal;
 import com.figlms.ApiException;
 import com.figlms.advising.api.CompletionService;
 import com.figlms.advising.api.CompletionState;
+import com.figlms.course.api.CourseStructure;
 import com.figlms.grading.api.GradebookService;
 import com.figlms.identity.api.Role;
 import java.time.Clock;
@@ -37,9 +38,11 @@ class CompletionTracker implements CompletionService {
 
     private final AdvisingRepository repository;
     private final GradebookService gradebook;
+    private final CourseStructure structure;
     private final Clock clock;
 
-    CompletionTracker(AdvisingRepository repository, GradebookService gradebook, Clock clock) {
+    CompletionTracker(AdvisingRepository repository, GradebookService gradebook, CourseStructure structure, Clock clock) {
+        this.structure = structure;
         this.repository = repository;
         this.gradebook = gradebook;
         this.clock = clock;
@@ -74,7 +77,8 @@ class CompletionTracker implements CompletionService {
     @Override
     @Transactional(readOnly = true)
     public boolean isCourseComplete(long courseId, long userId) {
-        return repository.courseCompletedAt(courseId, userId).isPresent();
+        // Moodle completion_info::is_course_complete(): false while completion tracking is off (REQ-CRS-12).
+        return structure.completionEnabled(courseId) && repository.courseCompletedAt(courseId, userId).isPresent();
     }
 
     /**
@@ -102,6 +106,9 @@ class CompletionTracker implements CompletionService {
         List<AdvisingRepository.CriterionRow> criteria = repository.criteria(courseId);
         Instant done = repository.courseCompletedAt(courseId, userId).orElse(null);
         String overall = repository.aggregation(courseId, "OVERALL");
+        if (!structure.completionEnabled(courseId)) {
+            return new CourseStatus(false, false, null, overall, List.of());
+        }
         if (criteria.isEmpty()) {
             return new CourseStatus(false, done != null, done, overall, List.of());
         }

@@ -17,6 +17,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
@@ -39,7 +40,7 @@ class EnrolmentService {
     }
 
     record Participant(String username, String fullName, Set<Role> roles, List<EnrolmentView> enrolments,
-            boolean active) {
+            boolean active, List<String> groups) {
     }
 
     record EnrolmentView(EnrolmentMethod method, String status, Instant timeStart, Instant timeEnd, boolean active) {
@@ -53,10 +54,12 @@ class EnrolmentService {
     private final AccessControl access;
     private final UserDirectory users;
     private final List<EnrolmentRule> rules;
+    private final GroupService groups;
     private final Clock clock;
 
     EnrolmentService(CourseRepository repository, AccessControl access, UserDirectory users, List<EnrolmentRule> rules,
-            Clock clock) {
+            GroupService groups, Clock clock) {
+        this.groups = groups;
         this.repository = repository;
         this.access = access;
         this.users = users;
@@ -173,13 +176,17 @@ class EnrolmentService {
     }
 
     @Transactional(readOnly = true)
-    List<Participant> participants(String caller, String shortname) {
+    List<Participant> participants(String caller, String shortname, Long groupId) {
         CourseSummary course = requireCourse(shortname);
         access.require(caller, course.id(), Capability.COURSE_VIEW_PARTICIPANTS);
+        // REQ-CRS-14: one group, or with separate groups only the caller's own groups.
+        Optional<Set<Long>> visible = groups.visibleUsers(caller, course.id(), groupId);
+        Map<Long, List<String>> groupNames = groups.groupNames(course.id());
         Instant now = clock.instant();
         List<Participant> result = new ArrayList<>();
         List<CourseRepository.EnrolmentRow> rows = repository.enrolmentsOfCourse(course.id());
-        rows.stream().map(CourseRepository.EnrolmentRow::userId).distinct().forEach(userId -> {
+        rows.stream().map(CourseRepository.EnrolmentRow::userId).distinct()
+                .filter(userId -> visible.map(v -> v.contains(userId)).orElse(true)).forEach(userId -> {
             Optional<UserAccount> user = users.findById(userId);
             if (user.isEmpty()) {
                 return;
@@ -187,7 +194,8 @@ class EnrolmentService {
             List<EnrolmentView> views = rows.stream().filter(r -> r.userId() == userId).map(this::view).toList();
             result.add(new Participant(user.get().username(), user.get().fullName(),
                     repository.roles(course.id(), userId), views,
-                    rows.stream().anyMatch(r -> r.userId() == userId && r.isActive(now))));
+                    rows.stream().anyMatch(r -> r.userId() == userId && r.isActive(now)),
+                    groupNames.getOrDefault(userId, List.of())));
         });
         return result;
     }

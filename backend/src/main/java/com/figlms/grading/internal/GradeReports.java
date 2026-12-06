@@ -60,6 +60,7 @@ class GradeReports {
     record GradeFlags(boolean hidden, boolean locked) {
     }
 
+    private final com.figlms.course.api.CourseStructure structure;
     private final GradingRepository repository;
     private final Gradebook gradebook;
     private final CourseCatalog courses;
@@ -68,7 +69,8 @@ class GradeReports {
     private final java.time.Clock clock;
 
     GradeReports(GradingRepository repository, Gradebook gradebook, CourseCatalog courses, AccessControl access,
-            UserDirectory users, java.time.Clock clock) {
+            UserDirectory users, com.figlms.course.api.CourseStructure structure, java.time.Clock clock) {
+        this.structure = structure;
         this.clock = clock;
         this.repository = repository;
         this.gradebook = gradebook;
@@ -101,16 +103,20 @@ class GradeReports {
     }
 
     /** All students' grades: {@code moodle/grade:viewall} only (REQ-GRD-08). */
-    GraderReport graderReport(String caller, String shortname) {
+    GraderReport graderReport(String caller, String shortname, Long groupId) {
         CourseSummary course = courses.require(shortname);
         if (!access.has(caller, course.id(), Capability.GRADE_VIEW_ALL)) {
             throw ApiException.forbidden("NO_PERMISSIONS", "Sorry, but you do not currently have permissions to do that ("
                     + Capability.GRADE_VIEW_ALL.moodleName() + ").");
         }
         gradebook.ensureRoot(course.id());
+        // REQ-CRS-14: one group, or with separate groups only the teacher's own groups.
+        java.util.Optional<java.util.Set<Long>> visible = structure.visibleUsers(caller, course.id(), groupId);
         List<UserReport> students = new ArrayList<>();
         for (Long userId : access.usersWithRole(course.id(), Role.STUDENT, true)) {
-            users.findById(userId).ifPresent(u -> students.add(report(course, u, true)));
+            if (visible.map(v -> v.contains(userId)).orElse(true)) {
+                users.findById(userId).ifPresent(u -> students.add(report(course, u, true)));
+            }
         }
         List<ItemView> items = repository.items(course.id()).stream().filter(i -> !i.isTotal())
                 .map(i -> view(i, null)).toList();

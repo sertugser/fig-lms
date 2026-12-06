@@ -16,6 +16,9 @@ export const CAN = {
   editGrades: 'moodle/grade:edit',
   viewCompletion: 'report/completion:view',
   markComplete: 'moodle/course:markcomplete',
+  manageGroups: 'moodle/course:managegroups',
+  accessAllGroups: 'moodle/site:accessallgroups',
+  viewHiddenSections: 'moodle/course:viewhiddensections',
 } as const;
 
 /** The caller's access to a course: null when they may not enter it (not enrolled, 403). */

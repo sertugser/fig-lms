@@ -299,3 +299,64 @@ test('the admin adds, moves and deletes a category; a student sees the prerequis
   await expect(page.getByTestId('prerequisite-info')).toContainText('CS101');
   await expect(page.getByTestId('prerequisite-info')).toContainText('not completed yet');
 });
+
+test('the admin adds a course with Moodle’s settings; a forced language shows its pages in Turkish', async ({ page }) => {
+  const code = `OPT${run}`.toUpperCase();
+  await login(page, 'admin');
+  await page.goto('/admin/courses/new');
+  await page.getByLabel('Full name').fill(`Options ${run}`);
+  await page.getByLabel('Short name').fill(code);
+  await page.getByLabel('Course summary').fill('A course with every setting.');
+  await page.getByRole('combobox', { name: /^Format/ }).selectOption('WEEKS');
+  await page.getByLabel('Number of sections').fill('2');
+  await page.getByLabel('Force language').selectOption('tr');
+  await page.getByLabel('Your word for "Teacher"').fill('Instructor');
+  await page.getByLabel('Tags', { exact: false }).fill('ai, data');
+  await page.getByRole('button', { name: 'Create course' }).click();
+
+  // The course forces Turkish: its pages are in Turkish although the admin uses English.
+  await expect(page.getByRole('heading', { name: 'Katılımcılar', level: 1 })).toBeVisible();
+  await page.goto(`/courses/${code}`);
+  await expect(page.getByText('A course with every setting.')).toBeVisible();
+  await expect(page.getByRole('list', { name: 'Etiketler' })).toContainText('ai');
+  await expect(page.getByText('Instructor: Admin User')).toBeVisible();
+  await expect(page.getByTestId('section-0')).toContainText('Genel');
+  await expect(page.locator('[data-testid^="section-"]')).toHaveCount(3);
+  // Leaving the course gives the admin's own language back.
+  await page.getByRole('banner').getByRole('link', { name: 'Ders planım' }).click();
+  await expect(page.getByRole('heading', { name: 'My study plan' })).toBeVisible();
+});
+
+test('the teacher names, hides and adds sections, and makes a group that filters the participants', async ({ page }) => {
+  const code = newCourse();
+  await login(page, 'teacher2');
+  await page.goto(`/courses/${code}`);
+  await page.getByRole('button', { name: 'Add a section' }).click();
+  await expect(page.getByText('A section is added.')).toBeVisible();
+  const first = page.getByTestId('section-1');
+  await first.getByText('Edit Section 1').click();
+  await first.getByLabel('Section name').fill('Week one');
+  await first.getByRole('button', { name: 'Save section' }).click();
+  await expect(page.getByTestId('section-1')).toContainText('Week one');
+  await page.getByTestId('section-1').getByRole('button', { name: 'Hide' }).click();
+  await expect(page.getByTestId('section-1')).toContainText('Hidden from students');
+
+  await page.getByRole('link', { name: 'Groups' }).click();
+  const add = page.getByRole('form', { name: 'Add a group' });
+  await add.getByLabel('Group name').fill('Team A');
+  await add.getByRole('button', { name: 'Add a group' }).click();
+  const team = page.getByTestId('group-Team A');
+  await team.getByRole('checkbox', { name: /student3/ }).check();
+  await team.getByRole('button', { name: 'Save members' }).click();
+  await expect(page.getByText('The members of Team A are saved.')).toBeVisible();
+
+  await page.goto(`/courses/${code}/participants`);
+  await page.getByLabel('Group').selectOption({ label: 'Team A' });
+  await expect(page.getByTestId('participants').getByRole('row')).toHaveCount(2);
+  await expect(page.getByTestId('participant-student3')).toContainText('Team A');
+
+  await login(page, 'student3');
+  await page.goto(`/courses/${code}`);
+  await expect(page.getByTestId('section-0')).toBeVisible();
+  await expect(page.getByTestId('section-1')).toHaveCount(0);
+});

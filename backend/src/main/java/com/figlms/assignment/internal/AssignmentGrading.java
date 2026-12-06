@@ -4,6 +4,7 @@ import com.figlms.ApiException;
 import com.figlms.advising.api.CompletionService;
 import com.figlms.advising.api.CompletionState;
 import com.figlms.course.api.AccessControl;
+import com.figlms.course.api.CourseStructure;
 import com.figlms.grading.api.GradebookService;
 import com.figlms.identity.api.Capability;
 import com.figlms.identity.api.Role;
@@ -14,6 +15,7 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -44,10 +46,13 @@ class AssignmentGrading {
     private final UserDirectory users;
     private final GradebookService gradebook;
     private final CompletionService completion;
+    private final CourseStructure structure;
     private final Clock clock;
 
     AssignmentGrading(AssignmentService assignments, AssignmentRepository repository, AccessControl access,
-            UserDirectory users, GradebookService gradebook, CompletionService completion, Clock clock) {
+            UserDirectory users, GradebookService gradebook, CompletionService completion, CourseStructure structure,
+            Clock clock) {
+        this.structure = structure;
         this.assignments = assignments;
         this.repository = repository;
         this.access = access;
@@ -59,11 +64,16 @@ class AssignmentGrading {
 
     /** Every student of the course with the state of their latest attempt (Moodle grading table). */
     @Transactional(readOnly = true)
-    List<GradingRow> table(String caller, long assignmentId) {
+    List<GradingRow> table(String caller, long assignmentId, Long groupId) {
         AssignmentRepository.AssignmentRow row = assignments.require(assignmentId);
         access.require(caller, row.courseId(), Capability.ASSIGN_GRADE);
+        // REQ-CRS-14: one group, or with separate groups only the grader's own groups.
+        Optional<Set<Long>> visible = structure.visibleUsers(caller, row.courseId(), groupId);
         List<GradingRow> rows = new ArrayList<>();
         for (long userId : access.usersWithRole(row.courseId(), Role.STUDENT, true)) {
+            if (visible.isPresent() && !visible.get().contains(userId)) {
+                continue;
+            }
             UserAccount user = users.findById(userId).orElseThrow();
             Window window = assignments.window(row, userId);
             Optional<AssignmentRepository.SubmissionRow> s = repository.latestSubmission(row.id(), userId);

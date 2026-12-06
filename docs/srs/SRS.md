@@ -128,7 +128,7 @@ Descriptions are normative: each states behaviour the system must show. *Must* /
 | Should | Important and planned for this release, but the flow still works without it (for example DB-level uniqueness, advisor approval). |
 | Could | Improves quality of the result; dropped first if time runs out (for example the planner's soft preferences). |
 
-Priorities are proposed by the module owner and agreed in review. Current totals: 52 Must, 7 Should, 2 Could.
+Priorities are proposed by the module owner and agreed in review. Current totals: 52 Must, 11 Should, 4 Could.
 
 #### 3.2.2 Example
 Complete example to copy from: `REQ-ADV-01` in [advising.md](modules/advising.md):
@@ -148,7 +148,7 @@ Complete example to copy from: `REQ-ADV-01` in [advising.md](modules/advising.md
 | Files | [files.md](modules/files.md) | `REQ-FIL-01`…`07`, 6 preserved, 1 new |
 | Study planner | [planning.md](modules/planning.md) | `REQ-PLN-01`…`10`, 10 new |
 
-61 functional requirements in total: 44 preserved, 15 new, 2 bug fixes.
+67 functional requirements in total: 48 preserved, 17 new, 2 bug fixes.
 
 ### 3.4 External interface requirements
 | Interface | Requirement |

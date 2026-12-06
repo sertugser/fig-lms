@@ -1,8 +1,10 @@
+import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { api, type GradeItem, type GraderReport, type UserReport } from '../api';
 import { EmptyTrayArt } from '../art';
 import { CAN, courseAccess, has } from '../capabilities';
 import { Badge } from '../components/badge';
+import { GroupFilter, groupQuery } from '../components/group-filter';
 import { courseColor } from '../course-view';
 import { grade } from '../format';
 import { Meter } from '../grade-meter';
@@ -17,14 +19,15 @@ import { useLoad } from '../ui';
 export default function Grades() {
   const { shortname = '' } = useParams();
   const { me } = useSession();
+  const [group, setGroup] = useState<number | null>(null);
   const { data, error } = useLoad(async () => {
     const access = await courseAccess(shortname);
     const c = encodeURIComponent(shortname);
     if (has(access, CAN.viewAllGrades)) {
-      return { grader: await api.get<GraderReport>(`/api/grading/courses/${c}/report`) };
+      return { grader: await api.get<GraderReport>(`/api/grading/courses/${c}/report${groupQuery(group)}`) };
     }
     return { user: await api.get<UserReport>(`/api/grading/courses/${c}/users/${encodeURIComponent(me!.username)}`) };
-  }, [shortname, me?.username]);
+  }, [shortname, me?.username, group]);
   if (!data) return error ? <LoadFailed title={t('grades.loadFailed')} error={error} /> : <GradesSkeleton />;
   return (
     <div className={`c${courseColor(shortname)}`}>
@@ -38,6 +41,7 @@ export default function Grades() {
             <Link className="button secondary" to={`/courses/${shortname}/gradebook`}>
               {t('gradebook.title')}
             </Link>
+            <GroupFilter course={shortname} value={group} onChange={setGroup} />
           </div>
           <GraderGrades report={data.grader} />
         </>

@@ -492,3 +492,152 @@ button.danger {
 .admin-table button {
   white-space: nowrap;
 }
+
+.course-form-page {
+  max-width: 760px;
+}
+.course-form {
+  display: grid;
+  gap: var(--gap-stack);
+}
+.course-form-group {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+.course-form-group legend {
+  padding: 0 var(--space-2);
+  font-weight: var(--weight-heavy);
+  font-size: var(--text-lg);
+}
+.course-form-group label {
+  margin: 0;
+}
+.course-form-group > .muted {
+  margin: 0;
+}
+.required {
+  color: var(--color-danger);
+}
+.general-settings summary {
+  cursor: pointer;
+}
+.general-settings summary h2 {
+  display: inline;
+  margin: 0;
+}
+.general-settings .course-form {
+  margin-top: var(--space-4);
+}
+.course-summary {
+  max-width: var(--measure);
+  white-space: pre-line;
+}
+.tag-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+}
+.tag-list li,
+.chip-button {
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-sunken);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+}
+.chip-button {
+  min-height: auto;
+  border: 0;
+  cursor: pointer;
+  font-weight: var(--weight-regular);
+}
+.chip-button.is-on {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+.tag-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: var(--space-3) 0;
+}
+.tile-tags {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+.course-sections {
+  list-style: none;
+  display: grid;
+  gap: var(--space-4);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+}
+.course-section {
+  padding: var(--space-4) var(--pad-card);
+  border-radius: var(--radius-card);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-1);
+}
+.course-section.is-hidden {
+  opacity: 0.75;
+}
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.section-head h3 {
+  margin: 0;
+}
+.section-summary {
+  margin: var(--space-2) 0 0;
+  white-space: pre-line;
+}
+.course-section .due-list {
+  margin-top: var(--space-3);
+}
+.section-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+.section-tools details form {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+.section-tools summary {
+  cursor: pointer;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+.group-filter {
+  display: inline-grid;
+  gap: var(--space-1);
+  margin: 0 0 var(--space-3);
+}
+.group-list {
+  list-style: none;
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+}
+.group-card {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+.group-card h2 {
+  margin: 0;
+}
+.member-list {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+}

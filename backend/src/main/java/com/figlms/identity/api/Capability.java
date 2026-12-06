@@ -25,6 +25,12 @@ public enum Capability {
     COURSE_UPDATE("moodle/course:update", EnumSet.of(EDITING_TEACHER, MANAGER)),
     /** {@code moodle/course:viewhiddencourses}. */
     COURSE_VIEW_HIDDEN("moodle/course:viewhiddencourses", EnumSet.of(TEACHER, EDITING_TEACHER, MANAGER)),
+    /** {@code moodle/course:viewhiddensections}: see hidden course sections and what is in them (REQ-CRS-13). */
+    VIEW_HIDDEN_SECTIONS("moodle/course:viewhiddensections", EnumSet.of(EDITING_TEACHER, MANAGER)),
+    /** {@code moodle/course:managegroups}: create groups and choose their members (REQ-CRS-14). */
+    MANAGE_GROUPS("moodle/course:managegroups", EnumSet.of(EDITING_TEACHER, MANAGER)),
+    /** {@code moodle/site:accessallgroups}: see every group, also in separate groups mode (REQ-CRS-14). */
+    ACCESS_ALL_GROUPS("moodle/site:accessallgroups", EnumSet.of(EDITING_TEACHER, MANAGER)),
     /** {@code moodle/course:viewparticipants}. */
     COURSE_VIEW_PARTICIPANTS("moodle/course:viewparticipants", EnumSet.of(STUDENT, TEACHER, EDITING_TEACHER, MANAGER)),
     /** {@code enrol/manual:enrol} (REQ-IDN-05). */

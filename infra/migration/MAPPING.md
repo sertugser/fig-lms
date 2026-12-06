@@ -26,6 +26,7 @@ What `MoodleImport` copies, table by table, and what it leaves out on purpose. "
 | `enrol` | `crs_enrol_method` | `manual`, `self`, `guest` → `MANUAL`, `SELF`, `GUEST`; `status = 0` → `enabled`; `roleid` → `default_role`; `enrolperiod`, `enrolstartdate`, `enrolenddate`; `password` → `enrolment_key` (self, guest); self only: `customint3` → `max_enrolled`, `customint6` → `allow_new`. Other plugins (cohort, meta, …) are left out, and so is a second instance of the same method in one course (Moodle allows several, the new system has one per method). |
 | `user_enrolments` | `crs_user_enrolment` | `status` 0/1 → `ACTIVE`/`SUSPENDED`, `timestart`, `timeend`, `timecreated`, `modifierid` → `modified_by`. |
 | `role_assignments` + `context` | `crs_role_assignment` | Course context (`contextlevel = 50`) only; roles `student`, `teacher`, `editingteacher`, `manager`. Site, category and activity roles are left out. |
+| `course.summary`, `format`, `lang`, `newsitems`, `showactivitydates`, `enablecompletion`, `groupmode`; `course_sections`, `groups`, `groups_members`, `role_names`, `tag_instance` | – | **Not migrated yet** (REQ-CRS-12..15 came after the migration): migrated courses get the defaults of V12, and their sections 0..4 are created on first use. |
 
 ## Grading
 | Moodle | New system | Mapping |
