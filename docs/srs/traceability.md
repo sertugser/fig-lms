@@ -37,6 +37,7 @@ Golden master on 2026-11-28: each of the 44 preserved rules has four scenarios (
 | REQ-CRS-08 | preserved | #9 | `course.internal.EnrolmentService.enrolSelf` | `CourseEnrolmentTest` |
 | REQ-CRS-09 | new | #9 | V4 migration (unique constraints, period check), `EnrolmentService` | `CourseEnrolmentTest` |
 | REQ-CRS-10 | bug fix (MDL-85503) | #9 | `course.internal.CategoryService.view` (`fig.course.browse-all-courses`) | `BrowseOwnCoursesTest` |
+| REQ-CRS-11 | new | | `course.internal.AnnouncementService`, `AnnouncementController`, V11 migration; UI `frontend/src/components/announcements.tsx` | `AnnouncementTest`, `e2e/new-screens.spec.ts` |
 
 ## Advising
 
@@ -51,7 +52,7 @@ Golden master on 2026-11-28: each of the 44 preserved rules has four scenarios (
 | REQ-ADV-07 | preserved | #4 | `advising.internal.AvailabilityEvaluator` (`moodle/course:ignoreavailabilityrestrictions`) | `AvailabilityAndCompletionTest`, `AssignmentFlowTest` |
 | REQ-ADV-08 | preserved | #4 | `advising.internal.CompletionTracker` (course criterion); the new enrolment check is `PrerequisiteEnrolmentRule` (REQ-ADV-09) | `AvailabilityAndCompletionTest`, `CourseEnrolmentTest` |
 | REQ-ADV-09 | new | #4, #6 | `advising.api.PrerequisiteService`, `advising.internal.PrerequisiteController` | `PrerequisiteServiceTest`, `PrerequisiteControllerTest`, `AssignmentFlowTest`; golden master `PrerequisiteGoldenMasterTest` (#13) |
-| REQ-ADV-10 | new | | `advising.internal.ApprovalService`, `ApprovalController`, `ApprovalEnrolmentRule` | `ApprovalAndCreditTest` |
+| REQ-ADV-10 | new | | `advising.internal.ApprovalService`, `ApprovalController`, `ApprovalEnrolmentRule`; UI `frontend/src/pages/Approvals.tsx`, the approval step on `pages/Course.tsx` | `ApprovalAndCreditTest`, `e2e/new-screens.spec.ts` |
 | REQ-ADV-11 | new | | `advising.api.CreditPolicy`, `advising.internal.CreditLimitEnrolmentRule` | `ApprovalAndCreditTest`, `StudyPlannerCreditLimitTest` |
 
 ## Assignments

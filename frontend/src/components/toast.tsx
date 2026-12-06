@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { CheckIcon, CloseIcon } from '../art';
+import { t } from '../i18n';
 
 const SHOWN_FOR = 6000;
 
@@ -28,7 +29,7 @@ export function Toast({ children }: { children: ReactNode }) {
         <CheckIcon />
       </span>
       <span className="toast-text">{children}</span>
-      <button type="button" className="quiet icon-only" aria-label="Dismiss" onClick={() => setOpen(false)}>
+      <button type="button" className="quiet icon-only" aria-label={t('common.dismiss')} onClick={() => setOpen(false)}>
         <CloseIcon />
       </button>
     </div>,

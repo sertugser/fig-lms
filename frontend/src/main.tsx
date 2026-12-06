@@ -13,6 +13,7 @@ import './styles/shell.css';
 import './styles/screens.css';
 import './styles/stage.css';
 import './styles/preview.css';
+import './styles/features.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

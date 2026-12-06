@@ -1,6 +1,8 @@
 // The backend's REST API (backend/src/main/java/com/figlms/*/internal/*Controller.java). Every call goes to the same
 // origin under /api: in development Vite forwards it, in Docker nginx does.
 
+import { t } from './i18n';
+
 export class ApiError extends Error {
   constructor(
     readonly status: number,
@@ -29,7 +31,7 @@ export function toApiError(status: number, body: unknown): ApiError {
     const b = body as { error: unknown; message?: unknown };
     return new ApiError(status, String(b.error), String(b.message ?? b.error), body);
   }
-  return new ApiError(status, `HTTP_${status}`, `The server answered ${status}`, body);
+  return new ApiError(status, `HTTP_${status}`, t('error.server', { status }), body);
 }
 
 let onUnauthenticated: (() => void) | null = null;
@@ -76,6 +78,7 @@ async function request<T>(method: string, path: string, body?: BodyInit | object
 
 export const api = {
   get: <T>(path: string) => request<T>('GET', path),
+  delete: <T>(path: string) => request<T>('DELETE', path),
   post: <T>(path: string, body?: BodyInit | object) => request<T>('POST', path, body ?? {}),
   put: <T>(path: string, body?: object) => request<T>('PUT', path, body ?? {}),
 };
@@ -87,6 +90,7 @@ export interface Me {
   username: string;
   firstname: string;
   lastname: string;
+  email: string | null;
   siteAdmin: boolean;
 }
 
@@ -234,4 +238,45 @@ export interface StudyPlan {
   terms: { term: string; credits: number; courses: { code: string; title: string; credits: number }[] }[];
   unplanned: { code: string; title: string; credits: number; reason: string; message: string }[];
   warnings: string[];
+}
+
+export interface Announcement {
+  id: number;
+  course: string;
+  courseName: string;
+  subject: string;
+  message: string;
+  author: string;
+  postedAt: string;
+}
+
+export type ApprovalStatus = 'PENDING' | 'APPROVED' | 'REJECTED';
+
+export interface ApprovalRequest {
+  id: number;
+  student: string;
+  course: string;
+  status: ApprovalStatus;
+  requestedAt: string;
+  decidedAt: string | null;
+  decidedBy: string | null;
+  note: string | null;
+}
+
+export interface CourseApprovalSettings {
+  course: string;
+  credits: number | null;
+  approvalRequired: boolean;
+}
+
+export interface PasswordPolicy {
+  minLength: number;
+  minDigits: number;
+  minLower: number;
+  minUpper: number;
+  minNonAlphanumeric: number;
+}
+
+export interface PlanPreferences {
+  maxCreditsPerTerm: number | null;
 }

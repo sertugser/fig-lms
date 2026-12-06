@@ -6,6 +6,7 @@ import { EmptyShelfArt, NavIcon } from './art';
 import { AppearanceButton } from './components/appearance-sheet';
 import { TOAST_REGION } from './components/toast';
 import { ThemeProvider } from './theme/theme-context';
+import { LanguageProvider, t } from './i18n';
 import Appearance from './pages/Appearance';
 import ThemePreview from './pages/ThemePreview';
 import Login from './pages/Login';
@@ -17,12 +18,18 @@ import AssignmentPage from './pages/AssignmentPage';
 import SubmissionDetail from './pages/SubmissionDetail';
 import Grades from './pages/Grades';
 import Plan from './pages/Plan';
+import Calendar from './pages/Calendar';
+import Approvals from './pages/Approvals';
+import Profile from './pages/Profile';
+import Settings from './pages/Settings';
 
 export default function App() {
   return (
     <ThemeProvider>
       <SessionProvider>
-        <Shell />
+        <LanguageProvider>
+          <Shell />
+        </LanguageProvider>
       </SessionProvider>
       <div id={TOAST_REGION} className="toasts" />
     </ThemeProvider>
@@ -37,7 +44,7 @@ function Shell() {
     return (
       <div className="splash" role="status">
         <Logo height={40} />
-        <span className="muted">Loading…</span>
+        <span className="muted">{t('common.loading')}</span>
       </div>
     );
   }
@@ -64,28 +71,34 @@ function Shell() {
           <Link to="/" className="brand">
             <Logo />
           </Link>
-          <nav className="mainnav" aria-label="Main">
+          <nav className="mainnav" aria-label={t('nav.main')}>
             <NavLink to="/" end>
               <NavIcon name="courses" />
-              <span>My courses</span>
+              <span>{t('nav.courses')}</span>
             </NavLink>
             <NavLink to="/categories">
               <NavIcon name="categories" />
-              <span>Course categories</span>
+              <span>{t('nav.categories')}</span>
+            </NavLink>
+            <NavLink to="/calendar">
+              <NavIcon name="calendar" />
+              <span>{t('nav.calendar')}</span>
             </NavLink>
             <NavLink to="/plan">
               <NavIcon name="plan" />
-              <span>My study plan</span>
+              <span>{t('nav.plan')}</span>
             </NavLink>
           </nav>
           <div className="usermenu">
             <AppearanceButton />
-            <span className="avatar" aria-hidden="true">
-              {initials}
-            </span>
-            <span className="user" data-testid="current-user">
-              {me.firstname} {me.lastname}
-            </span>
+            <Link to="/profile" className="userlink" title={t('shell.profile')}>
+              <span className="avatar" aria-hidden="true">
+                {initials}
+              </span>
+              <span className="user" data-testid="current-user">
+                {me.firstname} {me.lastname}
+              </span>
+            </Link>
             <button
               className="quiet small"
               onClick={async () => {
@@ -94,7 +107,7 @@ function Shell() {
                 await logout();
               }}
             >
-              Log out
+              {t('shell.logout')}
             </button>
           </div>
         </div>
@@ -110,6 +123,10 @@ function Shell() {
           <Route path="/assignments/:id" element={<AssignmentPage />} />
           <Route path="/assignments/:id/submissions/:username" element={<SubmissionDetail />} />
           <Route path="/plan" element={<Plan />} />
+          <Route path="/calendar" element={<Calendar />} />
+          <Route path="/approvals" element={<Approvals />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/settings" element={<Settings />} />
           <Route path="/appearance" element={<Appearance />} />
           <Route path="/theme-preview" element={<ThemePreview />} />
           <Route path="*" element={<NotFound />} />
@@ -123,7 +140,7 @@ function NotFound() {
   return (
     <section className="state">
       <EmptyShelfArt />
-      <p className="not-found">Page not found.</p>
+      <p className="not-found">{t('common.notFound')}</p>
     </section>
   );
 }

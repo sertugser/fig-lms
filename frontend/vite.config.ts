@@ -14,5 +14,5 @@ export default defineConfig({
     port: 4173,
     proxy: { '/api': process.env.FIG_BACKEND_URL ?? 'http://localhost:8080' },
   },
-  test: { include: ['src/**/*.test.ts'] },
+  test: { include: ['src/**/*.test.ts'], setupFiles: ['src/test-setup.ts'] },
 });

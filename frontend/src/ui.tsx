@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { ApiError } from './api';
 import { Toast } from './components/toast';
+import { errorText, getLang, t } from './i18n';
 
 /**
  * Loads data with {@code load}; reload() runs it again (after a change). When the deps change (another course, another
@@ -33,11 +34,15 @@ export function useLoad<T>(load: () => Promise<T>, deps: unknown[]) {
   return { data, error, reload: () => setVersion((v) => v + 1) };
 }
 
-/** An error from the backend, with its code, as the user sees it. */
+/**
+ * An error from the backend, with its code, as the user sees it. The backend's messages are English; in another
+ * language the UI's own text for the code is shown when it has one.
+ */
 export function ErrorBox({ error }: { error: unknown }) {
   if (!error) return null;
   const code = error instanceof ApiError ? error.code : undefined;
-  const message = error instanceof Error ? error.message : String(error);
+  const own = getLang() === 'en' ? undefined : errorText(code);
+  const message = own ?? (error instanceof Error ? error.message : String(error));
   return (
     <div className="alert error" role="alert">
       {message}
@@ -51,5 +56,5 @@ export function Notice({ children }: { children: ReactNode }) {
 }
 
 export function Loading({ error }: { error?: unknown }) {
-  return error ? <ErrorBox error={error} /> : <p className="muted">Loading…</p>;
+  return error ? <ErrorBox error={error} /> : <p className="muted">{t('common.loading')}</p>;
 }

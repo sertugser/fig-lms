@@ -4,6 +4,7 @@ import { courseColor } from '../course-view';
 import { LoadFailed } from '../load-failed';
 import { loadShare, termName } from '../plan-view';
 import { useSession } from '../session';
+import { t } from '../i18n';
 import { useLoad } from '../ui';
 
 /** The study plan (REQ-PLN-01..08): a feature Moodle does not have. "What do I take, and when?" */
@@ -13,13 +14,13 @@ export default function Plan() {
     () => api.get<StudyPlan>(`/api/planning/students/${encodeURIComponent(me!.username)}/plan`),
     [me?.username],
   );
-  if (!data) return error ? <LoadFailed title="Your study plan did not load" error={error} /> : <PlanSkeleton />;
+  if (!data) return error ? <LoadFailed title={t('plan.loadFailed')} error={error} /> : <PlanSkeleton />;
   return (
     <>
-      <h1>My study plan</h1>
+      <h1>{t('plan.title')}</h1>
       <p className="muted">
-        Credit limit {data.creditLimit} per term · {data.valid ? 'every rule is met' : 'the plan breaks a rule'}
-        {data.completed.length > 0 && ` · completed: ${data.completed.join(', ')}`}
+        {t('plan.limit', { n: data.creditLimit })} · {data.valid ? t('plan.valid') : t('plan.invalid')}
+        {data.completed.length > 0 && ` · ${t('plan.completed', { list: data.completed.join(', ') })}`}
       </p>
       {data.warnings.map((w) => (
         <div className="alert warn" key={w}>
@@ -29,27 +30,27 @@ export default function Plan() {
       {data.terms.length === 0 ? (
         <section className="state">
           <EmptyCalendarArt />
-          <p className="muted">No terms to plan.</p>
+          <p className="muted">{t('plan.noTerms')}</p>
         </section>
       ) : (
         <ol className="timeline">
-          {data.terms.map((t, i) => (
-            <li key={t.term}>
+          {data.terms.map((term, i) => (
+            <li key={term.term}>
               <span className="stop" aria-hidden="true">
                 {i + 1}
               </span>
-              <section className="term" data-testid={`term-${t.term}`}>
+              <section className="term" data-testid={`term-${term.term}`}>
                 <div className="term-head">
-                  <h2>{termName(t.term)}</h2>
-                  <p>{t.credits} credits</p>
+                  <h2>{termName(term.term)}</h2>
+                  <p>{t('plan.credits', { n: term.credits })}</p>
                   <span className="load" aria-hidden="true">
-                    <span style={{ transform: `scaleX(${loadShare(t.credits, data.creditLimit)})` }} />
+                    <span style={{ transform: `scaleX(${loadShare(term.credits, data.creditLimit)})` }} />
                   </span>
                 </div>
                 <ul className="term-courses">
-                  {t.courses.map((c) => (
+                  {term.courses.map((c) => (
                     <li key={c.code} className={`c${courseColor(c.code)}`}>
-                      <strong>{c.code}</strong> <span>{c.title}</span> <small>{c.credits} cr</small>
+                      <strong>{c.code}</strong> <span>{c.title}</span> <small>{t('plan.cr', { n: c.credits })}</small>
                     </li>
                   ))}
                 </ul>
@@ -67,7 +68,7 @@ export default function Plan() {
 function Unplanned({ courses }: { courses: StudyPlan['unplanned'] }) {
   return (
     <>
-      <h2>Not in the plan</h2>
+      <h2>{t('plan.unplanned')}</h2>
       <ul className="unplanned">
         {courses.map((u) => (
           <li key={u.code} className={`c${courseColor(u.code)}`}>
@@ -83,7 +84,7 @@ function PlanSkeleton() {
   return (
     <>
       <p className="sr-only" role="status">
-        Loading…
+        {t('common.loading')}
       </p>
       <ol className="timeline" aria-hidden="true">
         {[0, 1, 2].map((i) => (

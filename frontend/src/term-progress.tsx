@@ -1,34 +1,36 @@
 import type { CourseSummary } from './api';
 import type { CourseTime } from './course-view';
 import { isSet } from './format';
+import { locale, t } from './i18n';
+import { plural } from './plural';
+
+export { plural };
 
 const MAX_TICKS = 30;
 
-export const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
-
 export function termMonths(c: CourseSummary): string {
-  const month = (iso: string) => new Date(iso).toLocaleDateString(undefined, { month: 'short', year: 'numeric' });
+  const month = (iso: string) => new Date(iso).toLocaleDateString(locale(), { month: 'short', year: 'numeric' });
   if (!isSet(c.startdate)) return '';
-  return isSet(c.enddate) ? `${month(c.startdate)} – ${month(c.enddate)}` : `From ${month(c.startdate)}`;
+  return isSet(c.enddate) ? `${month(c.startdate)} – ${month(c.enddate)}` : t('term.from', { month: month(c.startdate) });
 }
 
 export function TermProgress({ time }: { time: CourseTime }) {
-  if (time.phase === 'undated') return <span className="progress quiet">No term dates</span>;
+  if (time.phase === 'undated') return <span className="progress quiet">{t('term.noDates')}</span>;
   if (time.phase === 'upcoming') {
-    return <span className="progress quiet">Starts in {plural(time.daysUntilStart, 'day')}</span>;
+    return <span className="progress quiet">{t('term.startsIn', { days: plural(time.daysUntilStart, 'day') })}</span>;
   }
-  if (time.phase === 'ended') return <span className="progress quiet">Ended</span>;
+  if (time.phase === 'ended') return <span className="progress quiet">{t('term.ended')}</span>;
   return (
     <span className="progress">
       <span className="progress-week">
-        <b>Week {time.week}</b>
-        {time.weeks !== null && ` of ${time.weeks}`}
+        <b>{t('term.week', { n: time.week })}</b>
+        {time.weeks !== null && t('term.of', { n: time.weeks })}
       </span>
       {time.weeks !== null && <Ruler week={time.week} weeks={time.weeks} />}
       <span className="progress-note">
         {time.percent === null || time.daysLeft === null
-          ? 'No end date'
-          : `${time.percent}% of the term has passed · ${plural(time.daysLeft, 'day')} left`}
+          ? t('term.noEnd')
+          : t('term.passed', { percent: time.percent, days: plural(time.daysLeft, 'day') })}
       </span>
     </span>
   );

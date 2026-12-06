@@ -5,21 +5,30 @@ The new system's user interface: React 18, Vite and TypeScript, no UI library ([
 ```
 src/api.ts            fetch wrapper (CSRF, error body {"error", "message"}) and the shapes of the answers
 src/capabilities.ts   what the user may do in a course (GET /api/course/courses/{c}/access), to show or hide buttons
+src/i18n.tsx          the interface language (English or Turkish), t() and the backend error codes in Turkish
+src/locales/          en.ts and tr.ts: every text of the interface, with the same keys
 src/pages/            one file per page
 e2e/demo.spec.ts      the final demo, step by step, in Chromium
+e2e/new-screens.spec.ts  announcements, advisor approval, calendar, profile, settings and the Turkish interface
 ```
 
 | Page | Path | Demo step / flow | Requirements |
 |---|---|---|---|
 | Log in | `/login` | 1 (lockout) | REQ-IDN-01, -06 |
-| My courses | `/` | | REQ-CRS-05 |
+| My courses (latest announcements, waiting approvals) | `/` | | REQ-CRS-05, -11, REQ-ADV-10 |
 | Course categories | `/categories` | 8 (browsing off) | REQ-CRS-04, -10 |
-| Course, enrolment options | `/courses/{c}` | 6, FLOW-05 | REQ-CRS-03, -08, REQ-ADV-09 |
+| Course, enrolment options, approval request, announcements | `/courses/{c}` | 6, FLOW-05 | REQ-CRS-03, -08, -11, REQ-ADV-09, -10 |
 | Add an assignment | `/courses/{c}/assignments/new` | 2, FLOW-03 | REQ-ASG-01, -05..07 |
 | Assignment (student) | `/assignments/{id}` | 3, FLOW-01 | REQ-ASG-01..05, REQ-FIL |
 | Assignment (teacher) and one submission | `/assignments/{id}`, `/assignments/{id}/submissions/{user}` | 4, 5, 7, FLOW-04 | REQ-ASG-06..08, REQ-FIL-05 |
 | Grades | `/courses/{c}/grades` | 5, FLOW-02 | REQ-GRD-06..08 |
 | My study plan | `/plan` | 9 | REQ-PLN |
+| Calendar (due dates and cut-offs by month) | `/calendar` | | REQ-ASG-02 |
+| Advisor approvals (to decide, own requests, decided) | `/approvals` | | REQ-ADV-10 |
+| Profile | `/profile` | | REQ-IDN-01, -02 |
+| Settings (language, appearance, credits per term, password) | `/settings` | | REQ-IDN-07, REQ-PLN-06 |
+
+**Language.** The interface is in English or Turkish (Settings or the appearance panel; saved in the browser, and a Turkish browser starts in Turkish). Backend error codes the UI knows are shown in Turkish; other backend messages stay in English. The unit tests run in English (`src/test-setup.ts`).
 
 The UI has no rules of its own: it shows what the API answers, including its error code (for example `PREREQUISITES_MISSING`), and the backend checks every call.
 

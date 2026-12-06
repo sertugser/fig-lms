@@ -1,12 +1,9 @@
 import { Fragment } from 'react';
-
-const LINES = [
-  ['Your', 'campus,'],
-  ['in', 'your', 'colour.'],
-];
-const WORDS = LINES.flat();
+import { t } from '../i18n';
 
 export function StageSlogan() {
+  const LINES = [t('login.slogan1').split(' '), t('login.slogan2').split(' ')];
+  const WORDS = LINES.flat();
   return (
     <h2 id="stage-title" className="stage-slogan">
       {LINES.map((line, row) => (

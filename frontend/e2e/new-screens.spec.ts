@@ -1,0 +1,114 @@
+import { expect, test, type APIRequestContext, type Page } from '@playwright/test';
+
+// The screens added after the demo: course announcements (REQ-CRS-11), advisor approval (REQ-ADV-10), the calendar,
+// the profile and settings pages, and the Turkish interface. Runs after demo.spec.ts and leaves CS101, CS201 and the
+// students of the demo alone: the approval flow uses MATH101 and student2.
+
+const backend = process.env.FIG_BACKEND_URL ?? 'http://localhost:8080';
+const password = process.env.SAMPLE_USER_PASSWORD ?? '';
+const run = Date.now().toString(36);
+
+test.describe.configure({ mode: 'serial' });
+
+async function login(page: Page, username: string) {
+  // Log out whoever is logged in: the login page sends a logged-in user to their dashboard.
+  const logout = page.getByRole('button', { name: 'Log out' });
+  if (await logout.isVisible().catch(() => false)) {
+    await logout.click();
+    await expect(page.getByRole('heading', { name: 'Log in' })).toBeVisible();
+  }
+  await page.goto('/login');
+  await page.getByLabel('Username').fill(username);
+  await page.getByLabel('Password').fill(password);
+  await page.getByRole('button', { name: 'Log in' }).click();
+  await expect(page.getByTestId('current-user')).toBeVisible();
+}
+
+async function asAdmin(request: APIRequestContext, path: string, data: object) {
+  const response = await request.fetch(`${backend}${path}`, {
+    method: 'PUT',
+    data,
+    headers: { Authorization: 'Basic ' + Buffer.from(`admin:${password}`).toString('base64') },
+  });
+  expect(response.ok(), `PUT ${path}: ${response.status()}`).toBeTruthy();
+}
+
+test.beforeAll(() => {
+  expect(password, 'SAMPLE_USER_PASSWORD must be set').not.toBe('');
+});
+
+test('the teacher posts an announcement; the student reads it on the course page and the dashboard', async ({ page }) => {
+  const subject = `Room change ${run}`;
+  await login(page, 'teacher1');
+  await page.goto('/courses/CS101');
+  await page.getByText('New announcement').click();
+  await page.getByLabel('Subject').fill(subject);
+  await page.getByLabel('Message').fill('The lab is in room C3 this week.');
+  await page.getByRole('button', { name: 'Post announcement' }).click();
+  await expect(page.getByRole('status')).toContainText('The announcement was posted.');
+
+  await login(page, 'student1');
+  await expect(page.getByRole('heading', { name: 'Latest announcements' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: subject })).toBeVisible();
+  await page.goto('/courses/CS101');
+  await expect(page.getByRole('heading', { name: subject })).toBeVisible();
+  await expect(page.getByText('New announcement')).toHaveCount(0);
+});
+
+test('a course that needs approval: the student asks, the advisor approves, then the student enrols', async ({ page, request }) => {
+  await asAdmin(request, '/api/course/courses/MATH101/self-enrolment', { enabled: true });
+  await asAdmin(request, '/api/advising/courses/MATH101/approval', { required: true });
+
+  await login(page, 'student2');
+  await page.goto('/courses/MATH101');
+  await expect(page.getByText('needs your advisor’s approval')).toBeVisible();
+  await page.getByRole('button', { name: 'Ask my advisor' }).click();
+  await expect(page.getByTestId('approval-state')).toHaveText('Your request is waiting for your advisor.');
+
+  await login(page, 'teacher1');
+  await expect(page.getByText(/approval requests? (is|are) waiting for your decision/)).toBeVisible();
+  await page.getByRole('link', { name: 'Open approvals' }).click();
+  const request2 = page.locator('article', { hasText: 'student2 asks to enrol in MATH101' });
+  await request2.getByLabel('Note for the student (optional)').fill('Approved for this term.');
+  await request2.getByRole('button', { name: 'Approve' }).click();
+  await expect(page.getByRole('status')).toContainText('The request was approved.');
+
+  await login(page, 'student2');
+  await page.goto('/courses/MATH101');
+  await expect(page.getByTestId('approval-state')).toContainText('approved');
+  await page.getByRole('button', { name: 'Enrol me' }).click();
+  await expect(page.getByRole('status')).toContainText('You are enrolled in MATH101');
+
+  await asAdmin(request, '/api/advising/courses/MATH101/approval', { required: false });
+});
+
+test('the calendar, the profile and the settings open from the menu', async ({ page }) => {
+  await login(page, 'student3');
+  await page.getByRole('link', { name: 'Calendar' }).click();
+  await expect(page.getByRole('heading', { name: 'Calendar', level: 1 })).toBeVisible();
+  await page.getByRole('button', { name: 'Next month' }).click();
+  await page.getByRole('button', { name: 'Today' }).click();
+
+  await page.getByTestId('current-user').click();
+  await expect(page.getByTestId('profile-username')).toHaveText('student3');
+  await page.getByRole('link', { name: /^Settings/ }).click();
+  await expect(page.getByRole('heading', { name: 'Settings', level: 1 })).toBeVisible();
+});
+
+test('the interface switches to Turkish and back, and keeps the choice', async ({ page }) => {
+  await login(page, 'student3');
+  await page.goto('/settings');
+  await page.getByText('Türkçe', { exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Ayarlar', level: 1 })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Derslerim' })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.lang)).toBe('tr');
+
+  await page.reload();
+  await expect(page.getByRole('link', { name: 'Ders planım' })).toBeVisible();
+  await page.getByRole('link', { name: 'Ders planım' }).click();
+  await expect(page.getByRole('heading', { name: 'Ders planım' })).toBeVisible();
+
+  await page.goto('/settings');
+  await page.getByText('English', { exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Settings', level: 1 })).toBeVisible();
+});
