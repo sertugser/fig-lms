@@ -13,7 +13,7 @@ import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
 import Categories from './pages/Categories';
 import Course from './pages/Course';
-import NewAssignment from './pages/NewAssignment';
+import NewAssignment, { EditAssignment } from './pages/NewAssignment';
 import AssignmentPage from './pages/AssignmentPage';
 import SubmissionDetail from './pages/SubmissionDetail';
 import Grades from './pages/Grades';
@@ -25,6 +25,9 @@ import Participants from './pages/Participants';
 import CourseSettings from './pages/CourseSettings';
 import NewCourse from './pages/NewCourse';
 import Users from './pages/Users';
+import Gradebook from './pages/Gradebook';
+import CompletionReport from './pages/CompletionReport';
+import ManageCategories from './pages/ManageCategories';
 import Settings from './pages/Settings';
 
 export default function App() {
@@ -134,8 +137,12 @@ function Shell() {
           <Route path="/courses/:shortname/settings" element={<CourseSettings />} />
           <Route path="/admin/courses/new" element={<NewCourse />} />
           <Route path="/admin/users" element={<Users />} />
+          <Route path="/admin/categories" element={<ManageCategories />} />
+          <Route path="/courses/:shortname/gradebook" element={<Gradebook />} />
+          <Route path="/courses/:shortname/completion" element={<CompletionReport />} />
           <Route path="/assignments/:id" element={<AssignmentPage />} />
           <Route path="/assignments/:id/submissions/:username" element={<SubmissionDetail />} />
+          <Route path="/assignments/:id/edit" element={<EditAssignment />} />
           <Route path="/plan" element={<Plan />} />
           <Route path="/calendar" element={<Calendar />} />
           <Route path="/approvals" element={<Approvals />} />

@@ -109,6 +109,25 @@ class CompletionCriteriaTest {
     }
 
     @Test
+    void normal_theSettingsFormReadsTheCriteriaInTheShapeItSends() throws Exception {
+        criteria("teacher1", "CS201", """
+                {"overall":"ANY","methods":{"ROLE":"ANY"},"criteria":[
+                  {"type":"COURSE","otherCourse":"CS101"},
+                  {"type":"ROLE","role":"EDITING_TEACHER"}]}""")
+                .andExpect(status().isOk());
+        as("teacher1", get("/api/advising/courses/CS201/completion-settings"), null)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.overall").value("ANY"))
+                .andExpect(jsonPath("$.methods.ROLE").value("ANY"))
+                .andExpect(jsonPath("$.methods.ACTIVITY").value("ALL"))
+                .andExpect(jsonPath("$.criteria[0].type").value("COURSE"))
+                .andExpect(jsonPath("$.criteria[0].otherCourse").value("CS101"))
+                .andExpect(jsonPath("$.criteria[1].role").value("EDITING_TEACHER"))
+                .andExpect(jsonPath("$.activities").isArray());
+        as("student1", get("/api/advising/courses/CS201/completion-settings"), null).andExpect(status().isForbidden());
+    }
+
+    @Test
     void normal_theTeacherMarksAStudentCompleteThroughARoleCriterion() throws Exception {
         criteria("teacher1", "CS101", "{\"criteria\":[{\"type\":\"ROLE\",\"role\":\"EDITING_TEACHER\"}]}")
                 .andExpect(status().isOk());

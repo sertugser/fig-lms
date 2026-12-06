@@ -48,6 +48,13 @@ export default function AssignmentPage() {
           )}
         </dl>
         {assignment.intro && <p>{assignment.intro}</p>}
+        {has(access, CAN.manageActivities) && (
+          <div className="actions">
+            <Link className="button secondary" to={`/assignments/${assignment.id}/edit`}>
+              {t('editAssignment.link')}
+            </Link>
+          </div>
+        )}
       </header>
       {has(access, CAN.grade) ? <Submissions assignment={assignment} /> : <MySubmission assignment={assignment} />}
     </div>

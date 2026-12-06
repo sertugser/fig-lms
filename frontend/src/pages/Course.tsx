@@ -11,6 +11,8 @@ import {
 import { EmptyCalendarArt, EnrolArt } from '../art';
 import { CAN, courseAccess, has } from '../capabilities';
 import { CourseAnnouncements } from '../components/announcements';
+import { MyCompletion } from '../components/completion';
+import { PrerequisiteInfo } from '../components/prerequisite-info';
 import { Badge } from '../components/badge';
 import { courseColor, courseTime } from '../course-view';
 import { dueState, groupByDue } from '../due';
@@ -72,6 +74,7 @@ export default function Course() {
           {enrolled && <Notice>{t('course.enrolled', { course: details.course.shortname })}</Notice>}
           {!access ? (
             <EnrolOptions error={enrolError}>
+              <PrerequisiteInfo course={shortname} username={username} />
               {settings.approvalRequired ? (
                 <ApprovalStep course={shortname} request={request} onEnrol={enrolMe} onRequested={course.reload} />
               ) : (
@@ -80,6 +83,7 @@ export default function Course() {
             </EnrolOptions>
           ) : (
             <>
+              {!has(access, CAN.viewCompletion) && <MyCompletion course={shortname} username={username} />}
               <Assignments assignments={assignments} />
               <CourseAnnouncements course={shortname} canPost={has(access, CAN.addNews)} />
             </>
@@ -106,6 +110,11 @@ function CourseActions({ access, shortname }: { access: CourseAccess; shortname:
       {has(access, CAN.updateCourse) && (
         <Link className="button secondary" to={`/courses/${shortname}/settings`}>
           {t('course.settings')}
+        </Link>
+      )}
+      {has(access, CAN.viewCompletion) && (
+        <Link className="button secondary" to={`/courses/${shortname}/completion`}>
+          {t('completion.report')}
         </Link>
       )}
       {has(access, CAN.manageActivities) && (

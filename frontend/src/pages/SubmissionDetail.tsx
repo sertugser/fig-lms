@@ -1,7 +1,9 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { api, type Assignment, type Submission } from '../api';
+import { CAN, courseAccess, has } from '../capabilities';
 import { Badge } from '../components/badge';
+import { StudentSettings } from '../components/student-settings';
 import { courseColor } from '../course-view';
 import { dateTime, grade, statusLabel } from '../format';
 import { Meter } from '../grade-meter';
@@ -20,14 +22,15 @@ export default function SubmissionDetail() {
       api.get<Assignment>(`/api/assignment/assignments/${id}`),
       api.get<Submission>(`/api/assignment/assignments/${id}/submissions/${encodeURIComponent(username)}`),
     ]);
-    return { assignment, submission };
+    const access = await courseAccess(assignment.course);
+    return { assignment, submission, access };
   }, [id, username]);
   const [value, setValue] = useState('');
   const [addAttempt, setAddAttempt] = useState(false);
   const [actionError, setActionError] = useState<unknown>(null);
   const [notice, setNotice] = useState<string | null>(null);
   if (!data) return error ? <LoadFailed title={t('grading.loadFailed')} error={error} /> : <GradingSkeleton />;
-  const { assignment, submission: s } = data;
+  const { assignment, submission: s, access } = data;
   const base = `/api/assignment/assignments/${id}/submissions/${encodeURIComponent(username)}`;
 
   async function act(what: () => Promise<unknown>, message: string) {
@@ -145,6 +148,7 @@ export default function SubmissionDetail() {
           <button type="submit">{t('common.save')}</button>
         </form>
       </div>
+      <StudentSettings assignment={assignment} submission={s} mayOverride={has(access, CAN.manageActivities)} onChange={reload} />
     </div>
   );
 }

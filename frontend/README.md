@@ -21,6 +21,11 @@ e2e/new-screens.spec.ts  announcements, advisor approval, calendar, profile, set
 | Course settings: prerequisites, credits, advisor approval, self enrolment, grades shown | `/courses/{c}/settings` | | REQ-ADV-09..11, REQ-CRS-08 |
 | Add a course (site administrator) | `/admin/courses/new` | | REQ-CRS-01..03 |
 | Users: list, add, suspend (site administrator) | `/admin/users` | | REQ-IDN-01, -07 |
+| Manage categories: add, move, delete (site administrator) | `/admin/categories` | | REQ-CRS-04 |
+| Edit an assignment | `/assignments/{id}/edit` | | REQ-ASG-01, -05..07 |
+| One student: own dates, extension, lock, another attempt | on `/assignments/{id}/submissions/{user}` | | REQ-ASG-01, -03, -06 |
+| Gradebook setup: categories, items, weights, one student's grade | `/courses/{c}/gradebook` | | REQ-GRD-01..08 |
+| Course completion: criteria (course settings), report, mark complete, self completion | `/courses/{c}/completion` | | REQ-ADV-05 |
 | Course, enrolment options, approval request, announcements | `/courses/{c}` | 6, FLOW-05 | REQ-CRS-03, -08, -11, REQ-ADV-09, -10 |
 | Add an assignment | `/courses/{c}/assignments/new` | 2, FLOW-03 | REQ-ASG-01, -05..07 |
 | Assignment (student) | `/assignments/{id}` | 3, FLOW-01 | REQ-ASG-01..05, REQ-FIL |

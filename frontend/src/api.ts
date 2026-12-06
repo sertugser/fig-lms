@@ -119,6 +119,64 @@ export interface SelfEnrolmentSettings {
   allowNew: boolean;
 }
 
+export type CriterionType = 'SELF' | 'DATE' | 'ACTIVITY' | 'GRADE' | 'ROLE' | 'COURSE';
+
+/** One course completion criterion, as PUT completion-criteria takes it and GET completion-settings returns it. */
+export interface CriterionInput {
+  type: CriterionType;
+  activityKey?: string | null;
+  otherCourse?: string | null;
+  role?: Role | null;
+  gradePass?: number | null;
+  timeEnd?: string | null;
+}
+
+export interface CompletionSettings {
+  overall: 'ALL' | 'ANY';
+  methods: Partial<Record<CriterionType, 'ALL' | 'ANY'>>;
+  criteria: CriterionInput[];
+  activities: { key: string; name: string }[];
+}
+
+/** A user's course completion (GET /api/advising/courses/{c}/completion/{username}). */
+export interface CompletionStatus {
+  tracked: boolean;
+  complete: boolean;
+  timeCompleted: string | null;
+  overall: string;
+  criteria: { id: number; type: CriterionType; description: string; met: boolean }[];
+}
+
+export interface GradeCategory {
+  id: number;
+  parentId: number | null;
+  fullname: string;
+  aggregation: string;
+  aggregateOnlyGraded: boolean;
+  dropLow: number;
+  keepHigh: number;
+}
+
+/** A grade item with its category (GET /api/grading/courses/{c}/items). */
+export interface GradeItemInfo {
+  id: number;
+  name: string;
+  type: 'COURSE' | 'CATEGORY' | 'ACTIVITY' | 'MANUAL';
+  gradeMin: number;
+  gradeMax: number;
+  gradePass: number | null;
+  weight: number;
+  hidden: boolean;
+  locked: boolean;
+  categoryId: number;
+}
+
+export interface EnrolmentMethodView {
+  method: EnrolmentMethod;
+  enabled: boolean;
+  defaultRole: Role;
+}
+
 export interface CourseSummary {
   shortname: string;
   fullname: string;

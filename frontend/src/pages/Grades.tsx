@@ -32,7 +32,16 @@ export default function Grades() {
         <Link to={`/courses/${shortname}`}>{shortname}</Link> / {t('common.grades')}
       </p>
       {data.user && <UserGrades report={data.user} />}
-      {data.grader && <GraderGrades report={data.grader} />}
+      {data.grader && (
+        <>
+          <div className="actions">
+            <Link className="button secondary" to={`/courses/${shortname}/gradebook`}>
+              {t('gradebook.title')}
+            </Link>
+          </div>
+          <GraderGrades report={data.grader} />
+        </>
+      )}
     </div>
   );
 }

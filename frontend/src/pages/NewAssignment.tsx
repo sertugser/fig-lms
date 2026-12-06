@@ -1,24 +1,12 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api, type Assignment, type ReopenMethod } from '../api';
+import { bodyOf, formOf, newForm, type AssignmentFormState } from '../assignment-form';
 import { assignmentSummary, type AssignmentForm } from '../assignment-summary';
 import { courseColor } from '../course-view';
-import { fromLocalInput, toLocalInput } from '../format';
 import { t } from '../i18n';
-import { ErrorBox } from '../ui';
-
-function startOfToday(): Date {
-  const d = new Date();
-  d.setHours(0, 0, 0, 0);
-  return d;
-}
-
-/** Midnight {@code days} calendar days from today (not days × 24 h, which is off by an hour across a DST change). */
-function daysFromToday(days: number): Date {
-  const d = startOfToday();
-  d.setDate(d.getDate() + days);
-  return d;
-}
+import { LoadFailed } from '../load-failed';
+import { ErrorBox, useLoad } from '../ui';
 
 /**
  * Teacher: add an assignment (REQ-ASG-01, REQ-ASG-05..07; FLOW-03). The fields are Moodle's, with its defaults:
@@ -26,52 +14,57 @@ function daysFromToday(days: number): Date {
  */
 export default function NewAssignment() {
   const { shortname = '' } = useParams();
+  return (
+    <AssignmentEditor
+      course={shortname}
+      initial={newForm()}
+      title={t('newAssignment.title')}
+      crumb={t('newAssignment.crumb')}
+      save={(body) => api.post<Assignment>(`/api/assignment/courses/${encodeURIComponent(shortname)}/assignments`, body)}
+    />
+  );
+}
+
+/** Teacher: change the settings of an assignment (moodle/course:manageactivities), with the same form. */
+export function EditAssignment() {
+  const { id = '' } = useParams();
+  const { data, error } = useLoad(() => api.get<Assignment>(`/api/assignment/assignments/${id}`), [id]);
+  if (!data) return error ? <LoadFailed title={t('assignment.loadFailed')} error={error} /> : <p className="muted">{t('common.loading')}</p>;
+  return (
+    <AssignmentEditor
+      course={data.course}
+      initial={formOf(data)}
+      title={t('editAssignment.title', { name: data.name })}
+      crumb={t('editAssignment.crumb')}
+      save={(body) => api.put<Assignment>(`/api/assignment/assignments/${data.id}`, body)}
+    />
+  );
+}
+
+function AssignmentEditor({
+  course: shortname,
+  initial,
+  title,
+  crumb,
+  save,
+}: {
+  course: string;
+  initial: AssignmentFormState;
+  title: string;
+  crumb: string;
+  save: (body: ReturnType<typeof bodyOf>) => Promise<Assignment>;
+}) {
   const navigate = useNavigate();
-  const [form, setForm] = useState({
-    name: '',
-    intro: '',
-    fromOn: true,
-    from: toLocalInput(startOfToday().toISOString()),
-    dueOn: true,
-    due: toLocalInput(daysFromToday(7).toISOString()),
-    cutoffOn: false,
-    cutoff: toLocalInput(daysFromToday(8).toISOString()),
-    onlineText: false,
-    files: true,
-    maxFiles: 20,
-    maxBytes: 0,
-    drafts: false,
-    statement: false,
-    maxGrade: 100,
-    gradePass: '',
-    reopen: 'UNTIL_PASS' as ReopenMethod,
-    maxAttempts: 1,
-  });
+  const [form, setForm] = useState(initial);
   const [error, setError] = useState<unknown>(null);
-  const set = <K extends keyof typeof form>(key: K, value: (typeof form)[K]) => setForm((f) => ({ ...f, [key]: value }));
+  const set = <K extends keyof AssignmentFormState>(key: K, value: AssignmentFormState[K]) => setForm((f) => ({ ...f, [key]: value }));
 
   async function submit(e: FormEvent) {
     e.preventDefault();
     setError(null);
     try {
-      const created = await api.post<Assignment>(`/api/assignment/courses/${encodeURIComponent(shortname)}/assignments`, {
-        name: form.name,
-        intro: form.intro,
-        allowSubmissionsFrom: fromLocalInput(form.fromOn ? form.from : ''),
-        dueDate: fromLocalInput(form.dueOn ? form.due : ''),
-        cutoffDate: fromLocalInput(form.cutoffOn ? form.cutoff : ''),
-        onlineTextEnabled: form.onlineText,
-        fileEnabled: form.files,
-        maxFiles: form.maxFiles,
-        maxBytes: form.maxBytes,
-        submissionDrafts: form.drafts,
-        requireStatement: form.statement,
-        maxGrade: form.maxGrade,
-        gradePass: form.gradePass === '' ? null : Number(form.gradePass),
-        reopenMethod: form.reopen,
-        maxAttempts: form.maxAttempts,
-      });
-      navigate(`/assignments/${created.id}`);
+      const saved = await save(bodyOf(form));
+      navigate(`/assignments/${saved.id}`);
     } catch (err) {
       setError(err);
     }
@@ -95,10 +88,10 @@ export default function NewAssignment() {
   return (
     <div className={`c${courseColor(shortname)}`}>
       <p className="crumbs">
-        <Link to={`/courses/${shortname}`}>{shortname}</Link> / {t('newAssignment.crumb')}
+        <Link to={`/courses/${shortname}`}>{shortname}</Link> / {crumb}
       </p>
       <header className="hero form-hero">
-        <h1>{t('newAssignment.title')}</h1>
+        <h1>{title}</h1>
         <p>{t('newAssignment.for', { course: shortname })}</p>
       </header>
       <div className="authoring">

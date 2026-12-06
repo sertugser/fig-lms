@@ -84,6 +84,15 @@ class AdvisingRepository {
                 .optional();
     }
 
+    /** The course's activities that completion criteria can name (not deleted), by name. */
+    List<ActivityRow> activitiesOf(long courseId) {
+        return jdbc.sql("SELECT activity_key, course_id, name, deleted FROM adv_activity WHERE course_id = ? AND deleted = FALSE ORDER BY name")
+                .param(courseId)
+                .query((rs, n) -> new ActivityRow(rs.getString("activity_key"), rs.getLong("course_id"),
+                        rs.getString("name"), rs.getBoolean("deleted")))
+                .list();
+    }
+
     void upsertActivity(String key, long courseId, String name) {
         int updated = jdbc.sql("UPDATE adv_activity SET course_id = ?, name = ?, deleted = FALSE WHERE activity_key = ?")
                 .params(courseId, name, key).update();

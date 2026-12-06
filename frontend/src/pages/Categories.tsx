@@ -47,9 +47,14 @@ export default function Categories() {
       <div className="page-head">
         <h1>{t('common.courseCategories')}</h1>
         {me?.siteAdmin && (
-          <Link className="button" to="/admin/courses/new">
-            {t('newCourse.title')}
-          </Link>
+          <div className="actions">
+            <Link className="button secondary" to="/admin/categories">
+              {t('manageCategories.title')}
+            </Link>
+            <Link className="button" to="/admin/courses/new">
+              {t('newCourse.title')}
+            </Link>
+          </div>
         )}
       </div>
       {data.length === 0 ? (

@@ -401,3 +401,94 @@
     padding: 0 var(--space-3);
   }
 }
+
+.inline-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-2);
+}
+.inline-form label {
+  margin: 0;
+}
+.student-settings {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--gap-section);
+}
+.student-settings h2,
+.student-settings h3 {
+  margin: 0;
+}
+.facts.compact > div {
+  background: var(--color-surface-sunken);
+}
+.override-form {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-radius: var(--radius-inner);
+  background: var(--color-surface-sunken);
+}
+.override-form label {
+  margin: 0;
+}
+.override-form .muted {
+  margin: 0;
+}
+.criteria-list {
+  list-style: none;
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+}
+.criterion {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-inner);
+  background: var(--color-surface-sunken);
+}
+.criteria-status {
+  list-style: none;
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+}
+.criteria-status li {
+  color: var(--color-muted);
+}
+.criteria-status li.met {
+  color: var(--color-success);
+}
+.my-completion {
+  margin-bottom: var(--gap-section);
+}
+.my-completion h2 {
+  margin: 0 0 var(--space-2);
+}
+.prerequisite-info {
+  margin: var(--space-3) 0;
+}
+.prerequisite-info p {
+  margin: 0 0 var(--space-1);
+  font-weight: var(--weight-bold);
+}
+.plain-list {
+  list-style: none;
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+}
+button.danger {
+  color: var(--color-danger);
+}
+.admin-table td input:not([type='checkbox']),
+.admin-table td select,
+.admin-table th input {
+  min-width: 6rem;
+}
+.admin-table button {
+  white-space: nowrap;
+}

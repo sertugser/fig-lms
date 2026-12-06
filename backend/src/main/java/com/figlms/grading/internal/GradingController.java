@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
  * GET  /courses/{shortname}/users/{username}       user report (own grades, or anyone's for staff)
  * GET  /courses/{shortname}/report                 grader report, all students       moodle/grade:viewall
  * GET  /courses/{shortname}/categories             grade categories                  moodle/grade:viewall
+ * GET  /courses/{shortname}/items                  grade items with their category   moodle/grade:viewall
  * POST /courses/{shortname}/categories             {fullname, parentId, aggregation} moodle/grade:manage
  * PUT  /courses/{shortname}/categories/{id}        {aggregation, aggregateOnlyGraded, dropLow, keepHigh}
  * POST /courses/{shortname}/items                  manual grade item                 moodle/grade:manage
@@ -50,6 +51,11 @@ class GradingController {
     @GetMapping("/courses/{shortname}/categories")
     List<GradingRepository.CategoryRow> categories(@PathVariable String shortname, Authentication caller) {
         return reports.categories(caller.getName(), shortname);
+    }
+
+    @GetMapping("/courses/{shortname}/items")
+    List<GradeReports.GradeItemInfoView> items(@PathVariable String shortname, Authentication caller) {
+        return reports.items(caller.getName(), shortname);
     }
 
     @PostMapping("/courses/{shortname}/categories")

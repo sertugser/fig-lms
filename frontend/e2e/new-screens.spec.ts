@@ -188,3 +188,111 @@ test('the admin adds a user and suspends them, and the user can no longer log in
   await page.getByRole('button', { name: 'Log in' }).click();
   await expect(page.getByRole('alert')).toContainText('Invalid login');
 });
+
+/** A moment {@code days} from now as the value of a datetime-local input. */
+function localInput(days: number): string {
+  const d = new Date(Date.now() + days * 86_400_000);
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+const newCourse = () => `NEW${run}`.toUpperCase();
+
+test('the teacher edits an assignment and gives one student an extension, a lock and own dates', async ({ page }) => {
+  const code = newCourse();
+  await login(page, 'teacher2');
+  await page.goto(`/courses/${code}/assignments/new`);
+  await page.getByLabel('Assignment name').fill(`Essay ${run}`);
+  await page.getByRole('button', { name: 'Save and display' }).click();
+  await page.getByRole('link', { name: 'Edit settings' }).click();
+  await page.getByLabel('Assignment name').fill(`Essay ${run} v2`);
+  await page.getByRole('button', { name: 'Save and display' }).click();
+  await expect(page.getByRole('heading', { name: `Essay ${run} v2`, level: 1 })).toBeVisible();
+
+  await page.goto(`${page.url()}/submissions/student3`);
+  const settings = page.getByRole('region', { name: 'This student only' });
+  await settings.getByLabel('Extension until').fill(localInput(14));
+  await settings.getByRole('button', { name: 'Grant extension' }).click();
+  await expect(page.getByText('The extension is saved.')).toBeVisible();
+  await settings.getByLabel('Prevent submission changes').check();
+  await expect(page.getByText('The submission is locked.')).toBeVisible();
+  await settings.getByLabel('Due date').fill(localInput(3));
+  await settings.getByRole('button', { name: 'Save own dates' }).click();
+  await expect(page.getByText('The student’s own dates are saved.')).toBeVisible();
+});
+
+test('the gradebook: a category, a manual item with its weight, and one student’s grade', async ({ page }) => {
+  const code = newCourse();
+  await login(page, 'teacher2');
+  await page.goto(`/courses/${code}/grades`);
+  await page.getByRole('link', { name: 'Gradebook setup' }).click();
+
+  const category = page.getByRole('form', { name: 'Add category' });
+  await category.getByLabel('New category').fill('Labs');
+  await category.getByRole('button', { name: 'Add category' }).click();
+  await expect(page.getByText('The category is added.')).toBeVisible();
+
+  const item = page.getByRole('form', { name: 'Add grade item' });
+  await item.getByLabel('New grade item').fill('Participation');
+  await item.getByLabel('Maximum').fill('10');
+  await item.getByRole('button', { name: 'Add grade item' }).click();
+  await expect(page.getByText('The grade item is added.')).toBeVisible();
+
+  const row = page.getByTestId('grade-item-Participation');
+  await row.getByLabel('Weight').fill('2');
+  await row.getByRole('button', { name: 'Save changes' }).click();
+  await expect(page.getByText('The grade item is saved.')).toBeVisible();
+
+  const one = page.getByRole('form', { name: 'One student’s grade' });
+  await one.getByLabel('Grade item').selectOption({ label: 'Participation' });
+  await one.getByRole('combobox', { name: /^Student/ }).selectOption('student3');
+  await one.getByLabel('Grade', { exact: true }).fill('8');
+  await one.getByRole('button', { name: 'Save grade' }).click();
+  await expect(page.getByText('The grade is saved.')).toBeVisible();
+
+  await page.goto(`/courses/${code}/grades`);
+  await expect(page.getByTestId('grader-report')).toContainText('Participation');
+});
+
+test('course completion: the teacher sets self completion, the student completes the course, the report shows it', async ({ page }) => {
+  const code = newCourse();
+  await login(page, 'teacher2');
+  await page.goto(`/courses/${code}/settings`);
+  await page.getByLabel('New criterion').selectOption('SELF');
+  await page.getByRole('button', { name: 'Add criterion' }).click();
+  await page.getByRole('button', { name: 'Save completion' }).click();
+  await expect(page.getByText('Course completion is saved.')).toBeVisible();
+
+  await login(page, 'student3');
+  await page.goto(`/courses/${code}`);
+  await page.getByRole('button', { name: 'I have completed this course' }).click();
+  await expect(page.getByRole('heading', { name: 'You completed this course' })).toBeVisible();
+
+  await login(page, 'teacher2');
+  await page.goto(`/courses/${code}`);
+  await page.getByRole('link', { name: 'Course completion' }).click();
+  await expect(page.getByTestId('completion-student3')).toContainText('Complete');
+});
+
+test('the admin adds, moves and deletes a category; a student sees the prerequisites before enrolling', async ({ page }) => {
+  const name = `Dept ${run}`;
+  await login(page, 'admin');
+  await page.getByRole('link', { name: 'Course categories' }).click();
+  await page.getByRole('link', { name: 'Manage categories' }).click();
+  const add = page.getByRole('form', { name: 'Add a category' });
+  await add.getByLabel('Category name').fill(name);
+  await add.getByRole('button', { name: 'Add a category' }).click();
+  await expect(page.getByText(`${name} is added.`)).toBeVisible();
+
+  const row = page.getByTestId(`manage-category-${name}`);
+  await row.getByLabel(`New place of ${name}`).selectOption({ label: 'Engineering' });
+  await row.getByRole('button', { name: 'Move' }).click();
+  await expect(page.getByText(`${name} is moved.`)).toBeVisible();
+  await page.getByTestId(`manage-category-${name}`).getByRole('button', { name: 'Delete' }).click();
+  await expect(page.getByText(`${name} is deleted.`)).toBeVisible();
+
+  await login(page, 'student4');
+  await page.goto('/courses/CS201');
+  await expect(page.getByTestId('prerequisite-info')).toContainText('CS101');
+  await expect(page.getByTestId('prerequisite-info')).toContainText('not completed yet');
+});

@@ -1,7 +1,8 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { api, type CategoryView, type CourseAccess, type CourseApprovalSettings, type CourseDetails, type SelfEnrolmentSettings } from '../api';
+import { api, type CategoryView, type CourseAccess, type CourseApprovalSettings, type CourseDetails, type EnrolmentMethodView, type SelfEnrolmentSettings } from '../api';
 import { coursesOf, toggled } from '../admin-view';
+import { CompletionCriteriaCard } from '../components/completion';
 import { CAN, courseAccess, has } from '../capabilities';
 import { courseColor } from '../course-view';
 import { t } from '../i18n';
@@ -45,6 +46,8 @@ export default function CourseSettings() {
           <Approval settings={editable.settings} onChange={page.reload} />
           {editable.self && <SelfEnrolment course={shortname} current={editable.self} />}
           <ShowGrades course={shortname} current={editable.details.course.showGrades} access={page.data.access} />
+          <CompletionCriteriaCard course={shortname} courses={editable.courses.map((x) => x.shortname)} />
+          <EnrolmentMethods course={shortname} />
         </>
       )}
     </div>
@@ -192,6 +195,27 @@ function ShowGrades({ course, current, access }: { course: string; current: bool
       <label className="inline">
         <input type="checkbox" checked={shown} onChange={(e) => change(e.target.checked)} /> {t('courseSettings.showGrades')}
       </label>
+    </section>
+  );
+}
+
+/** The course's enrolment methods and whether each is on (REQ-CRS-03), as Moodle's "Enrolment methods" page lists them. */
+function EnrolmentMethods({ course }: { course: string }) {
+  const { data, error } = useLoad(() => api.get<EnrolmentMethodView[]>(`/api/course/courses/${encodeURIComponent(course)}/enrolment-methods`), [course]);
+  return (
+    <section className="card" aria-labelledby="methods-title">
+      <h2 id="methods-title">{t('courseSettings.methods')}</h2>
+      <ErrorBox error={error} />
+      {data && (
+        <ul className="plain-list" data-testid="enrolment-methods">
+          {data.map((m) => (
+            <li key={m.method}>
+              <strong>{t(`method.${m.method}`)}</strong> · {m.enabled ? t('courseSettings.methodOn') : t('courseSettings.methodOff')} ·{' '}
+              {t('courseSettings.defaultRole', { role: t(`role.${m.defaultRole}`) })}
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
   );
 }

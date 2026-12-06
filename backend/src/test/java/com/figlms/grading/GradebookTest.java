@@ -123,6 +123,16 @@ class GradebookTest {
     }
 
     @Test
+    void normal_theSetupPageListsEveryItemWithItsCategory() throws Exception {
+        mvc.perform(get("/api/grading/courses/CS101/items").with(httpBasic("teacher1", PASSWORD)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[?(@.type == 'COURSE')]").exists())
+                .andExpect(jsonPath("$[0].categoryId").isNumber());
+        mvc.perform(get("/api/grading/courses/CS101/items").with(httpBasic("student1", PASSWORD)))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
     void normal_graderReportForTeachersOnly() throws Exception {
         mvc.perform(get("/api/grading/courses/CS101/report").with(httpBasic("teacher1", PASSWORD)))
                 .andExpect(status().isOk())

@@ -30,7 +30,7 @@ Golden master on 2026-11-28: each of the 44 preserved rules has four scenarios (
 | REQ-CRS-01 | preserved | #9 | `course.internal.CourseService`; UI `pages/NewCourse.tsx` | `CourseEnrolmentTest`, `e2e/new-screens.spec.ts` |
 | REQ-CRS-02 | preserved | #9 | `course.internal.CourseService.validateDates`, `defaults` | `CourseEnrolmentTest` |
 | REQ-CRS-03 | preserved | #9 | `course.internal.CourseService.create` (default enrolment methods, creator enrolled) | `CourseEnrolmentTest` |
-| REQ-CRS-04 | preserved | #9 | `course.internal.CategoryService` | `BrowseOwnCoursesTest` (listing; moving and deleting categories have no test yet) |
+| REQ-CRS-04 | preserved | #9 | `course.internal.CategoryService`; UI `pages/ManageCategories.tsx` (add, move, delete) | `BrowseOwnCoursesTest` (listing; moving and deleting categories have no test yet), `e2e/new-screens.spec.ts` |
 | REQ-CRS-05 | preserved | #9 | `course.internal.EnrolmentService.enrolManually`; UI `pages/Participants.tsx` (enrol, suspend, reactivate) | `CourseEnrolmentTest`, `e2e/new-screens.spec.ts` |
 | REQ-CRS-06 | preserved | #9 | `course.internal.CourseRepository.EnrolmentRow.isActive`, `DefaultAccessControl` | `CourseEnrolmentTest` |
 | REQ-CRS-07 | preserved | #9 | `course.internal.EnrolmentService` (`assignableRoles`), `identity.api.Role.assignableRoles`; UI `pages/Participants.tsx` (role choice, teacher assignment) | `CourseEnrolmentTest`, `e2e/new-screens.spec.ts` |
@@ -47,11 +47,11 @@ Golden master on 2026-11-28: each of the 44 preserved rules has four scenarios (
 | REQ-ADV-02 | preserved | #4 | `advising.internal.AvailabilityEvaluator`, `CompletionTracker` | `AvailabilityAndCompletionTest` |
 | REQ-ADV-03 | preserved | #4 | `advising.internal.AvailabilityEvaluator` | `AvailabilityAndCompletionTest` |
 | REQ-ADV-04 | preserved | #4 | `advising.internal.AvailabilityEvaluator` | `AvailabilityAndCompletionTest` |
-| REQ-ADV-05 | preserved | #4 | `advising.internal.CompletionTracker`, `AdvisingController` | `AvailabilityAndCompletionTest`, `AssignmentFlowTest` |
+| REQ-ADV-05 | preserved | #4 | `advising.internal.CompletionTracker`, `AdvisingController`; UI `components/completion.tsx` (criteria in course settings, own progress, self completion), `pages/CompletionReport.tsx`; `GET …/completion-settings` | `AvailabilityAndCompletionTest`, `AssignmentFlowTest`, `e2e/new-screens.spec.ts` |
 | REQ-ADV-06 | preserved | #4 | `advising.internal.AvailabilityEvaluator` (information text, hiding), `assignment.internal.AssignmentService.list` | `AvailabilityAndCompletionTest`, `AssignmentFlowTest` |
 | REQ-ADV-07 | preserved | #4 | `advising.internal.AvailabilityEvaluator` (`moodle/course:ignoreavailabilityrestrictions`) | `AvailabilityAndCompletionTest`, `AssignmentFlowTest` |
 | REQ-ADV-08 | preserved | #4 | `advising.internal.CompletionTracker` (course criterion); the new enrolment check is `PrerequisiteEnrolmentRule` (REQ-ADV-09) | `AvailabilityAndCompletionTest`, `CourseEnrolmentTest` |
-| REQ-ADV-09 | new | #4, #6 | `advising.api.PrerequisiteService`, `advising.internal.PrerequisiteController`; UI `pages/CourseSettings.tsx` (prerequisites) | `PrerequisiteServiceTest`, `PrerequisiteControllerTest`, `AssignmentFlowTest`; golden master `PrerequisiteGoldenMasterTest` (#13), `e2e/new-screens.spec.ts` |
+| REQ-ADV-09 | new | #4, #6 | `advising.api.PrerequisiteService`, `advising.internal.PrerequisiteController`; UI `pages/CourseSettings.tsx` (prerequisites); `components/prerequisite-info.tsx` (before enrolling) | `PrerequisiteServiceTest`, `PrerequisiteControllerTest`, `AssignmentFlowTest`; golden master `PrerequisiteGoldenMasterTest` (#13), `e2e/new-screens.spec.ts` |
 | REQ-ADV-10 | new | | `advising.internal.ApprovalService`, `ApprovalController`, `ApprovalEnrolmentRule`; UI `frontend/src/pages/Approvals.tsx`, the approval step on `pages/Course.tsx` | `ApprovalAndCreditTest`, `e2e/new-screens.spec.ts` |
 | REQ-ADV-11 | new | | `advising.api.CreditPolicy`, `advising.internal.CreditLimitEnrolmentRule`; UI `pages/CourseSettings.tsx` (credits) | `ApprovalAndCreditTest`, `StudyPlannerCreditLimitTest`, `e2e/new-screens.spec.ts` |
 
@@ -59,12 +59,12 @@ Golden master on 2026-11-28: each of the 44 preserved rules has four scenarios (
 
 | Requirement | Type | Issue | Code | Test |
 |---|---|---|---|---|
-| REQ-ASG-01 | preserved | #10 | `assignment.internal.Window`, `AssignmentService` (date validation, overrides, extensions) | `WindowTest`, `AssignmentFlowTest` |
+| REQ-ASG-01 | preserved | #10 | `assignment.internal.Window`, `AssignmentService` (date validation, overrides, extensions); UI `pages/NewAssignment.tsx` (`EditAssignment`), `components/student-settings.tsx` (own dates, extension) | `WindowTest`, `AssignmentFlowTest`, `e2e/new-screens.spec.ts` |
 | REQ-ASG-02 | preserved | #10 | `assignment.internal.Window.isLate` | `WindowTest`, `AssignmentFlowTest` |
-| REQ-ASG-03 | preserved | #10 | `assignment.internal.SubmissionService.editRefusal` | `AssignmentFlowTest` |
+| REQ-ASG-03 | preserved | #10 | `assignment.internal.SubmissionService.editRefusal`; UI `components/student-settings.tsx` (lock) | `AssignmentFlowTest`, `e2e/new-screens.spec.ts` |
 | REQ-ASG-04 | preserved | #10 | `assignment.internal.SubmissionService.save`, `submit` | `AssignmentFlowTest` |
 | REQ-ASG-05 | preserved | #10 | `assignment.internal.SubmissionService.save`, `files.api.FileStore` | `AssignmentFlowTest` |
-| REQ-ASG-06 | preserved | #10 | `assignment.internal.AssignmentGrading.addAttempt`, `grade` | `AssignmentFlowTest` |
+| REQ-ASG-06 | preserved | #10 | `assignment.internal.AssignmentGrading.addAttempt`, `grade`; UI `components/student-settings.tsx` (allow another attempt) | `AssignmentFlowTest` |
 | REQ-ASG-07 | preserved | #10 | `assignment.internal.AssignmentGrading.reopenIfRequired` | `AssignmentFlowTest` |
 | REQ-ASG-08 | bug fix (MDL-87490) | #10 | `assignment.internal.AssignmentGrading.revertToDraft` | `AssignmentFlowTest.bugfix_revertToDraftKeepsTheSameAttemptAndItsFile` |
 
@@ -72,14 +72,14 @@ Golden master on 2026-11-28: each of the 44 preserved rules has four scenarios (
 
 | Requirement | Type | Issue | Code | Test |
 |---|---|---|---|---|
-| REQ-GRD-01 | preserved | #14 | `grading.internal.GradeCalculator`, `Aggregation` | `GradeCalculatorTest` |
-| REQ-GRD-02 | preserved | #14 | `grading.internal.GradeCalculator` | `GradeCalculatorTest` |
+| REQ-GRD-01 | preserved | #14 | `grading.internal.GradeCalculator`, `Aggregation`; UI `pages/Gradebook.tsx` (category totals) | `GradeCalculatorTest`, `e2e/new-screens.spec.ts` |
+| REQ-GRD-02 | preserved | #14 | `grading.internal.GradeCalculator`; UI `pages/Gradebook.tsx` (weights) | `GradeCalculatorTest`, `e2e/new-screens.spec.ts` |
 | REQ-GRD-03 | preserved | #14 | `grading.internal.GradeCalculator` | `GradeCalculatorTest` |
-| REQ-GRD-04 | preserved | #14 | `grading.internal.GradeCalculator`, `GradeReports.updateCategory` | `GradeCalculatorTest`, `GradebookTest` |
+| REQ-GRD-04 | preserved | #14 | `grading.internal.GradeCalculator`, `GradeReports.updateCategory`; UI `pages/Gradebook.tsx` (drop lowest, keep highest) | `GradeCalculatorTest`, `GradebookTest` |
 | REQ-GRD-05 | preserved | #14 | `grading.internal.Gradebook.bounded` | `GradebookTest` |
 | REQ-GRD-06 | preserved | #14 | `grading.internal.GradeReports.userReport` | `GradebookTest` |
-| REQ-GRD-07 | preserved | #14 | `grading.internal.GradeReports.userReport` | `GradebookTest` |
-| REQ-GRD-08 | preserved | #14 | `grading.internal.GradeReports` | `GradebookTest` |
+| REQ-GRD-07 | preserved | #14 | `grading.internal.GradeReports.userReport`; UI `pages/Gradebook.tsx` (hide a grade or an item) | `GradebookTest` |
+| REQ-GRD-08 | preserved | #14 | `grading.internal.GradeReports`; UI `pages/Gradebook.tsx` (manual items, one student's grade, `GET …/items`) | `GradebookTest`, `e2e/new-screens.spec.ts` |
 
 ## Files
 
