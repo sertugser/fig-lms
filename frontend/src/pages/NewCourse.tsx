@@ -67,7 +67,7 @@ function CourseForm({ categories, defaults }: { categories: CategoryView[]; defa
         <ErrorBox error={error} />
         <label>
           {t('newCourse.fullname')}
-          <input value={fullname} onChange={(e) => setFullname(e.target.value)} maxLength={254} required />
+          <input value={fullname} onChange={(e) => setFullname(e.target.value)} maxLength={1333} required />
         </label>
         <label>
           {t('newCourse.shortname')}
