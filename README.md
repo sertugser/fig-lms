@@ -40,6 +40,7 @@ Without the script: `cp infra/.env.example infra/.env`, `docker compose -f infra
 - **Golden master:** the 44 preserved rules give the same result in Moodle and the new system (181 scenarios), and the two bug fixes give the fixed result: `tests/golden-master/run-all.sh`, also in CI.
 - **KPIs:** every KPI with the Moodle baseline, the target and the new system's value: [docs/srs/kpi.md](docs/srs/kpi.md); the measurements and how to repeat them are in [docs/kpi/](docs/kpi/).
 - **Data migration:** `./infra/migration/verify.sh` (or `./demo.sh migrate`) copies the Moodle data and compares every row: [infra/migration/README.md](infra/migration/README.md).
+- **Method and final report:** the modernization process model with checklists and templates, [docs/methodology/](docs/methodology/README.md), and the final project report, [docs/report/final-report.md](docs/report/final-report.md).
 
 ### Backend (new system)
 Requires Java 21 (Maven is downloaded by the wrapper):
@@ -83,7 +84,8 @@ docs/kpi/            KPI measurements of Moodle and the new system, with their s
 docs/bugs/           The two Moodle bugs the new system fixes (MDL-85503, MDL-87490)
 docs/adr/            Architecture decision records
 docs/ai-log/         AI usage log
-docs/methodology/    Modernization methodology and literature
+docs/methodology/    Modernization methodology: process model, checklists, templates, literature
+docs/report/         Final project report
 docs/presentation/   Presentation material in the repository
 ```
 
