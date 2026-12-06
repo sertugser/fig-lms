@@ -176,6 +176,24 @@ class CourseEnrolmentTest {
     }
 
     @Test
+    void normal_theConfigurationFormReadsTheSelfEnrolmentSettingsWithTheKey() throws Exception {
+        mvc.perform(json(put("/api/course/courses/MATH101/self-enrolment"), "teacher2",
+                        "{\"enabled\":true,\"enrolmentKey\":\"secret\",\"maxEnrolled\":12}"))
+                .andExpect(status().isOk());
+        mvc.perform(get("/api/course/courses/MATH101/self-enrolment").with(httpBasic("teacher2", PASSWORD)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.enabled").value(true))
+                .andExpect(jsonPath("$.enrolmentKey").value("secret"))
+                .andExpect(jsonPath("$.maxEnrolled").value(12));
+    }
+
+    @Test
+    void unauthorized_aStudentCannotReadTheSelfEnrolmentSettings() throws Exception {
+        mvc.perform(get("/api/course/courses/MATH101/self-enrolment").with(httpBasic("student4", PASSWORD)))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
     void invalid_prerequisiteRuleRefusesStudentEnrolment() throws Exception {
         // CS201 requires CS101 (REQ-ADV-09); student4 has not completed it. The rule is advising's, run by course.
         mvc.perform(json(post("/api/course/courses/CS201/enrolments"), "teacher1",

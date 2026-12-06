@@ -94,6 +94,31 @@ export interface Me {
   siteAdmin: boolean;
 }
 
+/** An account as the site administrator's user list shows it (GET /api/identity/users). */
+export type UserAccount = Me & { suspended: boolean };
+
+export type Role = 'STUDENT' | 'TEACHER' | 'EDITING_TEACHER' | 'MANAGER';
+export type EnrolmentMethod = 'MANUAL' | 'SELF' | 'GUEST';
+
+export interface Participant {
+  username: string;
+  fullName: string;
+  roles: Role[];
+  enrolments: { method: EnrolmentMethod; status: 'ACTIVE' | 'SUSPENDED'; timeStart: string | null; timeEnd: string | null; active: boolean }[];
+  active: boolean;
+}
+
+/** The self enrolment method of a course as its settings form reads and writes it. */
+export interface SelfEnrolmentSettings {
+  enabled: boolean;
+  enrolmentKey: string | null;
+  maxEnrolled: number;
+  enrolStart: string | null;
+  enrolEnd: string | null;
+  enrolPeriodSeconds: number | null;
+  allowNew: boolean;
+}
+
 export interface CourseSummary {
   shortname: string;
   fullname: string;

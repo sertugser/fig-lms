@@ -32,6 +32,12 @@ class AccountRepository {
                 .param(username).query(AccountRepository::account).optional();
     }
 
+    /** Every account that is not deleted, by username (the site administrator's user list). */
+    List<UserAccount> findAll() {
+        return jdbc.sql("SELECT " + ACCOUNT_COLUMNS + " FROM idn_user WHERE deleted = FALSE ORDER BY username")
+                .query(AccountRepository::account).list();
+    }
+
     Optional<UserAccount> findById(long id) {
         return jdbc.sql("SELECT " + ACCOUNT_COLUMNS + " FROM idn_user WHERE id = ? AND deleted = FALSE")
                 .param(id).query(AccountRepository::account).optional();

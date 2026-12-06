@@ -21,6 +21,10 @@ import Plan from './pages/Plan';
 import Calendar from './pages/Calendar';
 import Approvals from './pages/Approvals';
 import Profile from './pages/Profile';
+import Participants from './pages/Participants';
+import CourseSettings from './pages/CourseSettings';
+import NewCourse from './pages/NewCourse';
+import Users from './pages/Users';
 import Settings from './pages/Settings';
 
 export default function App() {
@@ -67,7 +71,7 @@ function Shell() {
   return (
     <>
       <header className="topbar">
-        <div className="topbar-inner">
+        <div className={me?.siteAdmin ? 'topbar-inner has-admin-nav' : 'topbar-inner'}>
           <Link to="/" className="brand">
             <Logo />
           </Link>
@@ -88,6 +92,12 @@ function Shell() {
               <NavIcon name="plan" />
               <span>{t('nav.plan')}</span>
             </NavLink>
+            {me?.siteAdmin && (
+              <NavLink to="/admin/users">
+                <NavIcon name="users" />
+                <span>{t('nav.users')}</span>
+              </NavLink>
+            )}
           </nav>
           <div className="usermenu">
             <AppearanceButton />
@@ -120,6 +130,10 @@ function Shell() {
           <Route path="/courses/:shortname" element={<Course />} />
           <Route path="/courses/:shortname/assignments/new" element={<NewAssignment />} />
           <Route path="/courses/:shortname/grades" element={<Grades />} />
+          <Route path="/courses/:shortname/participants" element={<Participants />} />
+          <Route path="/courses/:shortname/settings" element={<CourseSettings />} />
+          <Route path="/admin/courses/new" element={<NewCourse />} />
+          <Route path="/admin/users" element={<Users />} />
           <Route path="/assignments/:id" element={<AssignmentPage />} />
           <Route path="/assignments/:id/submissions/:username" element={<SubmissionDetail />} />
           <Route path="/plan" element={<Plan />} />

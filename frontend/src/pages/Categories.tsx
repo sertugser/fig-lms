@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useSession } from '../session';
 import { api, type CategoryView } from '../api';
 import { ArrowIcon, EmptyShelfArt } from '../art';
 import { Badge } from '../components/badge';
@@ -13,6 +14,7 @@ import { useLoad } from '../ui';
  * they are enrolled in and only those courses; Moodle 5.3.1 shows nothing there (MDL-85503).
  */
 export default function Categories() {
+  const { me } = useSession();
   const { data, error } = useLoad(() => api.get<CategoryView[]>('/api/course/categories'), []);
   if (!data) {
     return error ? <LoadFailed title={t('categories.loadFailed')} error={error} /> : <CatalogueSkeleton />;
@@ -42,7 +44,14 @@ export default function Categories() {
   };
   return (
     <>
-      <h1>{t('common.courseCategories')}</h1>
+      <div className="page-head">
+        <h1>{t('common.courseCategories')}</h1>
+        {me?.siteAdmin && (
+          <Link className="button" to="/admin/courses/new">
+            {t('newCourse.title')}
+          </Link>
+        )}
+      </div>
       {data.length === 0 ? (
         <section className="state">
           <EmptyShelfArt />

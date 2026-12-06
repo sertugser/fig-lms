@@ -9,14 +9,18 @@ src/i18n.tsx          the interface language (English or Turkish), t() and the b
 src/locales/          en.ts and tr.ts: every text of the interface, with the same keys
 src/pages/            one file per page
 e2e/demo.spec.ts      the final demo, step by step, in Chromium
-e2e/new-screens.spec.ts  announcements, advisor approval, calendar, profile, settings and the Turkish interface
+e2e/new-screens.spec.ts  announcements, advisor approval, calendar, profile, settings, the Turkish interface, course and user management
 ```
 
 | Page | Path | Demo step / flow | Requirements |
 |---|---|---|---|
 | Log in | `/login` | 1 (lockout) | REQ-IDN-01, -06 |
 | My courses (latest announcements, waiting approvals) | `/` | | REQ-CRS-05, -11, REQ-ADV-10 |
-| Course categories | `/categories` | 8 (browsing off) | REQ-CRS-04, -10 |
+| Course categories (admin: add a course) | `/categories` | 8 (browsing off) | REQ-CRS-04, -10 |
+| Participants: enrol users, assign teachers, suspend | `/courses/{c}/participants` | | REQ-CRS-05, -07, REQ-IDN-05 |
+| Course settings: prerequisites, credits, advisor approval, self enrolment, grades shown | `/courses/{c}/settings` | | REQ-ADV-09..11, REQ-CRS-08 |
+| Add a course (site administrator) | `/admin/courses/new` | | REQ-CRS-01..03 |
+| Users: list, add, suspend (site administrator) | `/admin/users` | | REQ-IDN-01, -07 |
 | Course, enrolment options, approval request, announcements | `/courses/{c}` | 6, FLOW-05 | REQ-CRS-03, -08, -11, REQ-ADV-09, -10 |
 | Add an assignment | `/courses/{c}/assignments/new` | 2, FLOW-03 | REQ-ASG-01, -05..07 |
 | Assignment (student) | `/assignments/{id}` | 3, FLOW-01 | REQ-ASG-01..05, REQ-FIL |

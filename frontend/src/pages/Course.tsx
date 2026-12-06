@@ -82,7 +82,6 @@ export default function Course() {
             <>
               <Assignments assignments={assignments} />
               <CourseAnnouncements course={shortname} canPost={has(access, CAN.addNews)} />
-              {has(access, CAN.updateCourse) && <CourseSettingsPanel settings={settings} onChange={course.reload} />}
             </>
           )}
         </div>
@@ -97,6 +96,16 @@ function CourseActions({ access, shortname }: { access: CourseAccess; shortname:
       {(has(access, CAN.viewOwnGrades) || has(access, CAN.viewAllGrades)) && (
         <Link className="button secondary" to={`/courses/${shortname}/grades`}>
           {t('common.grades')}
+        </Link>
+      )}
+      {has(access, CAN.viewParticipants) && (
+        <Link className="button secondary" to={`/courses/${shortname}/participants`}>
+          {t('course.participants')}
+        </Link>
+      )}
+      {has(access, CAN.updateCourse) && (
+        <Link className="button secondary" to={`/courses/${shortname}/settings`}>
+          {t('course.settings')}
         </Link>
       )}
       {has(access, CAN.manageActivities) && (
@@ -195,33 +204,6 @@ function ApprovalStep({
         </>
       )}
     </>
-  );
-}
-
-/** Staff with moodle/course:update: does self enrolment need the advisor's approval (REQ-ADV-10)? */
-function CourseSettingsPanel({ settings, onChange }: { settings: CourseApprovalSettings; onChange: () => void }) {
-  const [error, setError] = useState<unknown>(null);
-  const [notice, setNotice] = useState<string | null>(null);
-  async function toggle(required: boolean) {
-    setError(null);
-    try {
-      await api.put(`/api/advising/courses/${encodeURIComponent(settings.course)}/approval`, { required });
-      setNotice(required ? t('course.approvalOn') : t('course.approvalOff'));
-      onChange();
-    } catch (e) {
-      setError(e);
-    }
-  }
-  return (
-    <section className="card course-settings" aria-labelledby="course-settings-title">
-      <h2 id="course-settings-title">{t('course.settings')}</h2>
-      {notice && <Notice>{notice}</Notice>}
-      <ErrorBox error={error} />
-      <label className="inline">
-        <input type="checkbox" checked={settings.approvalRequired} onChange={(e) => toggle(e.target.checked)} />{' '}
-        {t('course.approvalToggle')}
-      </label>
-    </section>
   );
 }
 

@@ -9,6 +9,9 @@ export const CAN = {
   viewOwnGrades: 'moodle/grade:view',
   updateCourse: 'moodle/course:update',
   addNews: 'mod/forum:addnews',
+  viewParticipants: 'moodle/course:viewparticipants',
+  enrolManual: 'enrol/manual:enrol',
+  configureSelf: 'enrol/self:config',
 } as const;
 
 /** The caller's access to a course: null when they may not enter it (not enrolled, 403). */

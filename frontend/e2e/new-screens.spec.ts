@@ -123,3 +123,68 @@ test('the interface switches to Turkish and back, and keeps the choice', async (
   await page.getByText('English', { exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Settings', level: 1 })).toBeVisible();
 });
+
+test('the admin adds a course, assigns a teacher and a student, and sets its prerequisites and credits', async ({ page }) => {
+  const code = `NEW${run}`.toUpperCase();
+  await login(page, 'admin');
+  await page.getByRole('link', { name: 'Course categories' }).click();
+  await page.getByRole('link', { name: 'Add a course' }).click();
+  await page.getByLabel('Full name').fill(`New course ${run}`);
+  await page.getByLabel('Short name').fill(code);
+  await page.getByRole('button', { name: 'Create course' }).click();
+  await expect(page.getByRole('heading', { name: 'Participants', level: 1 })).toBeVisible();
+
+  await page.getByLabel('Username').fill('teacher2');
+  await page.getByLabel('Role').selectOption('EDITING_TEACHER');
+  await page.getByRole('button', { name: 'Enrol', exact: true }).click();
+  await expect(page.getByTestId('participant-teacher2')).toContainText('Teacher');
+  await page.getByLabel('Username').fill('student3');
+  await page.getByLabel('Role').selectOption('STUDENT');
+  await page.getByRole('button', { name: 'Enrol', exact: true }).click();
+  const student = page.getByTestId('participant-student3');
+  await expect(student).toContainText('Active');
+  await student.getByRole('button', { name: 'Suspend' }).click();
+  await expect(student).toContainText('Suspended');
+  await student.getByRole('button', { name: 'Reactivate' }).click();
+  await expect(student).toContainText('Active');
+
+  await page.getByRole('link', { name: code }).click();
+  await page.getByRole('link', { name: 'Course settings' }).click();
+  await page.getByRole('checkbox', { name: /CS101/ }).check();
+  await page.getByRole('button', { name: 'Save prerequisites' }).click();
+  await expect(page.getByText('The prerequisites are saved.')).toBeVisible();
+  await page.getByRole('spinbutton', { name: 'Credits' }).fill('5');
+  await page.getByRole('button', { name: 'Save credits' }).click();
+  await expect(page.getByText('The credits are saved.')).toBeVisible();
+
+  await page.reload();
+  await expect(page.getByRole('checkbox', { name: /CS101/ })).toBeChecked();
+  await expect(page.getByRole('spinbutton', { name: 'Credits' })).toHaveValue('5');
+
+  await login(page, 'teacher2');
+  await page.goto(`/courses/${code}`);
+  await expect(page.getByRole('link', { name: 'Participants' })).toBeVisible();
+});
+
+test('the admin adds a user and suspends them, and the user can no longer log in', async ({ page }) => {
+  const username = `user${run}`;
+  const newPassword = 'Fig-Users-2026!';
+  await login(page, 'admin');
+  await page.getByRole('link', { name: 'Users' }).click();
+  await page.getByLabel('Username').fill(username);
+  await page.getByLabel('Password').fill(newPassword);
+  await page.getByLabel('First name').fill('New');
+  await page.getByLabel('Last name').fill('User');
+  await page.getByLabel('Email').fill(`${username}@example.com`);
+  await page.getByRole('button', { name: 'Create user' }).click();
+  const row = page.getByTestId(`user-${username}`);
+  await expect(row).toContainText('Active');
+  await row.getByRole('button', { name: 'Suspend' }).click();
+  await expect(row).toContainText('Suspended');
+
+  await page.getByRole('button', { name: 'Log out' }).click();
+  await page.getByLabel('Username').fill(username);
+  await page.getByLabel('Password').fill(newPassword);
+  await page.getByRole('button', { name: 'Log in' }).click();
+  await expect(page.getByRole('alert')).toContainText('Invalid login');
+});
