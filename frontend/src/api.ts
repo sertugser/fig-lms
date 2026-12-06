@@ -240,6 +240,29 @@ export interface StudyPlan {
   warnings: string[];
 }
 
+export type CurriculumState = 'COMPLETED' | 'IN_PROGRESS' | 'NOT_TAKEN';
+
+/** One course of the curriculum seen from the student (GET /api/planning/students/{u}/curriculum). */
+export interface CurriculumCourse {
+  code: string;
+  title: string;
+  credits: number;
+  offered: 'FALL' | 'SPRING' | 'BOTH';
+  difficulty: number;
+  prerequisites: string[];
+  state: CurriculumState;
+  term: string | null;
+  grade: number | null;
+}
+
+export interface Curriculum {
+  student: string;
+  totalCredits: number;
+  completedCredits: number;
+  inProgressCredits: number;
+  courses: CurriculumCourse[];
+}
+
 export interface Announcement {
   id: number;
   course: string;

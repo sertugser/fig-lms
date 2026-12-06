@@ -261,3 +261,83 @@
 .settings-page button[type='submit'] {
   justify-self: start;
 }
+
+.plan-section {
+  margin-top: var(--gap-section);
+}
+.curriculum-progress {
+  display: grid;
+  gap: var(--space-2);
+  max-width: var(--measure);
+  margin-top: var(--space-4);
+}
+.curriculum-progress p {
+  margin: 0;
+  font-weight: var(--weight-bold);
+}
+.load.stacked {
+  position: relative;
+}
+.load.stacked > span {
+  position: absolute;
+  inset: 0;
+}
+.load.stacked > span.running {
+  background: var(--color-primary-soft);
+}
+.timeline.history > li .stop {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+.timeline.history .term-courses small {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+.curriculum table {
+  width: 100%;
+}
+.curriculum tbody th {
+  color: var(--course);
+  white-space: nowrap;
+}
+.curriculum-state small {
+  display: block;
+  margin-top: var(--space-1);
+}
+@media (max-width: 759px) {
+  .curriculum table,
+  .curriculum tbody,
+  .curriculum tr,
+  .curriculum th,
+  .curriculum td {
+    display: block;
+  }
+  .curriculum thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .curriculum tr {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-1) var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border-bottom: var(--line-1) solid var(--color-border);
+  }
+  .curriculum :is(th, td) {
+    padding: 0;
+    border: 0;
+  }
+  .curriculum td[data-label],
+  .curriculum td.curriculum-state {
+    grid-column: 1 / -1;
+  }
+  .curriculum td[data-label]::before {
+    content: attr(data-label) ': ';
+    color: var(--color-muted);
+  }
+}

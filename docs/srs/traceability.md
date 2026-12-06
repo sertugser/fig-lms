@@ -107,6 +107,7 @@ Golden master on 2026-11-28: each of the 44 preserved rules has four scenarios (
 | REQ-PLN-08 | new | | `planning.internal.StudyPlanConstraints.finishEarly` | `StudyPlannerTest` |
 | REQ-PLN-09 | new | | `planning.internal.StudyPlanner` (solver configuration) | `StudyPlannerTest` |
 | REQ-PLN-10 | new | | `planning.internal.StudyPlanner.requireMayRead`, `advising.api.AdvisorDirectory` | `StudyPlannerTest` |
+| REQ-PLN-11 | new | | `planning.internal.StudentCurriculum`, `PlanningController`, `Term.containing`; UI `frontend/src/pages/Plan.tsx`, `plan-view.ts` | `StudentCurriculumTest`, `plan-view.test.ts`, `e2e/new-screens.spec.ts` |
 
 ## Non-functional
 

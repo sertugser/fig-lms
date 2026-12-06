@@ -232,7 +232,8 @@ class StudyPlanner {
     }
 
     /** REQ-PLN-10: the student, their advisor and the site administrator may see the plan. */
-    private void requireMayRead(String caller, UserAccount student) {
+    /** May the caller see this student's plan and curriculum? The student, their advisor and the site administrator. */
+    void requireMayRead(String caller, UserAccount student) {
         UserAccount user = users.require(caller);
         if (user.id() == student.id() || user.siteAdmin() || advisors.isAdvisorOf(user.id(), student.id())) {
             return;

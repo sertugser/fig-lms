@@ -25,6 +25,16 @@ record Term(int year, Season season) implements Comparable<Term> {
         return new Term(date.getYear(), Season.FALL); // spring term running, or the summer break
     }
 
+    /** The term a course that starts at {@code start} belongs to; a start in July or August counts as autumn. */
+    static Term containing(Instant start) {
+        LocalDate date = start.atZone(ZoneOffset.UTC).toLocalDate();
+        int month = date.getMonthValue();
+        if (month == 1) {
+            return new Term(date.getYear() - 1, Season.FALL);
+        }
+        return new Term(date.getYear(), month >= 7 ? Season.FALL : Season.SPRING);
+    }
+
     Term next() {
         return season == Season.SPRING ? new Term(year, Season.FALL) : new Term(year + 1, Season.SPRING);
     }

@@ -22,7 +22,7 @@ e2e/new-screens.spec.ts  announcements, advisor approval, calendar, profile, set
 | Assignment (student) | `/assignments/{id}` | 3, FLOW-01 | REQ-ASG-01..05, REQ-FIL |
 | Assignment (teacher) and one submission | `/assignments/{id}`, `/assignments/{id}/submissions/{user}` | 4, 5, 7, FLOW-04 | REQ-ASG-06..08, REQ-FIL-05 |
 | Grades | `/courses/{c}/grades` | 5, FLOW-02 | REQ-GRD-06..08 |
-| My study plan | `/plan` | 9 | REQ-PLN |
+| My study plan (past terms, plan, whole curriculum) | `/plan` | 9 | REQ-PLN, REQ-PLN-11 |
 | Calendar (due dates and cut-offs by month) | `/calendar` | | REQ-ASG-02 |
 | Advisor approvals (to decide, own requests, decided) | `/approvals` | | REQ-ADV-10 |
 | Profile | `/profile` | | REQ-IDN-01, -02 |

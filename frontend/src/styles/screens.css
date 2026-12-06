@@ -959,7 +959,7 @@ table.grader td.total {
   background: var(--surface-card);
   box-shadow: var(--shadow-1);
 }
-.term-head h2 {
+.term-head :is(h2, h3) {
   margin: 0;
 }
 .term-head p {

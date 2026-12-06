@@ -95,6 +95,17 @@ test('the calendar, the profile and the settings open from the menu', async ({ p
   await expect(page.getByRole('heading', { name: 'Settings', level: 1 })).toBeVisible();
 });
 
+test('the study plan shows the completed terms and the whole curriculum', async ({ page }) => {
+  await login(page, 'student1');
+  await page.getByRole('link', { name: 'My study plan' }).click();
+  await expect(page.getByTestId('curriculum-progress')).toContainText('6 of 54 credits completed');
+  await expect(page.getByTestId('past-2026-FALL')).toContainText('CS101');
+  const cs101 = page.getByTestId('curriculum').getByRole('row', { name: /^CS101 / });
+  await expect(cs101).toContainText('Completed');
+  await expect(cs101).toContainText('grade 85');
+  await expect(page.getByTestId('curriculum').getByRole('row')).toHaveCount(11);
+});
+
 test('the interface switches to Turkish and back, and keeps the choice', async ({ page }) => {
   await login(page, 'student3');
   await page.goto('/settings');
