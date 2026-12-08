@@ -56,6 +56,11 @@ class ConfigTest(unittest.TestCase):
         self.assertEqual(engine["contextOptions"]["recordVideo"]["dir"], "C:/videos")
         self.assertFalse(engine["launchOptions"]["headless"])
 
+    def test_the_browsers_ask_for_english_whatever_the_language_of_the_machine(self):
+        config = run_ui.config(run_ui.Run("login", 1, 0, "fig", 0), "http://x", None, False)
+
+        self.assertEqual(config["config"]["engines"]["playwright"]["contextOptions"]["locale"], "en-US")
+
 
 class RowsTest(unittest.TestCase):
     RUN = None

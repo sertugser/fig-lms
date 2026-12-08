@@ -2,7 +2,7 @@
 
 The same user flows on both systems under load, with [k6](https://grafana.com/docs/k6/) (used here: 2.4.0) and the same test users.
 
-**Status:** run against both systems on 2026-11-30 at 20, 50 and 100 users (login, grade: no errors); results in [docs/kpi/performance/side-by-side-2026-11-30](../../docs/kpi/performance/side-by-side-2026-11-30/README.md).
+**Status:** run against both systems on 2026-11-30 and again on 2026-12-08 with the new interface, at 20, 50 and 100 users (login, grade); results in [side-by-side-2026-12-08](../../docs/kpi/performance/side-by-side-2026-12-08/README.md) (latest) and [side-by-side-2026-11-30](../../docs/kpi/performance/side-by-side-2026-11-30/README.md). On 2026-12-08 Moodle had 0.2 to 0.3 % errors in its first `grade` run without a warm-up; the new system had none.
 
 ## Run
 Needs Docker, Python 3 and k6 (`winget install -e --id GrafanaLabs.k6`).
@@ -35,7 +35,7 @@ Results go to `tests/load/results/<time>/summary.md`, with one JSON file per run
 ## Real browser users (`ui/`)
 [Artillery](https://www.artillery.io/docs/reference/engines/playwright) (2.0.34) starts Chrome users that type, click and wait on the screens like a person. Flows: `login`, `grade`, `enrol`, in [`ui/flows.js`](ui/flows.js).
 
-**Status:** run against both systems on 2026-11-30; numbers in [docs/kpi/performance/side-by-side-2026-11-30](../../docs/kpi/performance/side-by-side-2026-11-30/README.md).
+**Status:** run against both systems on 2026-11-30 and 2026-12-08; numbers in [side-by-side-2026-12-08](../../docs/kpi/performance/side-by-side-2026-12-08/README.md) (latest). The browsers ask for English (`locale: en-US`): the new system shows the browser's language and the flows click on English labels.
 
 Needs Node 22.18 or newer. `npm ci` also downloads Chromium.
 ```bash
@@ -51,7 +51,7 @@ python tests/load/ui/run_ui.py test --background 50,100      # 3. C: the same wi
 - `enrol` uses every test user once per run of this command; reset and seed before repeating it.
 - Videos are saved only by `record`: recording uses CPU and would change the times.
 - The browsers, k6 and both systems share one machine. Raise the number of users step by step: when the times of both systems grow together, the machine is the limit, not the systems.
-- `seed` also turns off Moodle's guided tours, which would cover the pages of new users.
+- `seed` also turns off Moodle's guided tours, which would cover the pages of new users. Run it after `./reset.sh` before `record` and `record_modules.js` too.
 
 ## JMeter (`jmeter/`)
 **Status:** run against both systems on 2026-11-30, same flows and user numbers as k6; no errors after a warm-up.

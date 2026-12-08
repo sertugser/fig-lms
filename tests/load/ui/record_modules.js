@@ -66,7 +66,8 @@ const scenarios = {
       await pause(page);
       await page.getByRole('link', { name: 'Introduction to Programming' }).click();
       await pause(page);
-      await page.getByRole('link', { name: ASSIGNMENT }).click();
+      // The course page lists a coming assignment twice: in the card on top and in its section.
+      await page.getByRole('link', { name: ASSIGNMENT }).first().click();
       await pause(page);
       await page.getByRole('button', { name: 'Add submission' }).click();
       await page.getByLabel('File submissions').setInputFiles(FILE);
@@ -150,7 +151,7 @@ async function main() {
     for (const [system, run] of Object.entries(scenarios[name])) {
       const folder = path.join(out, `${system}-${name}`);
       const context = await browser.newContext({
-        baseURL: BASE[system], viewport: SIZE, recordVideo: { dir: folder, size: SIZE },
+        baseURL: BASE[system], viewport: SIZE, recordVideo: { dir: folder, size: SIZE }, locale: 'en-US',
       });
       await context.addInitScript(showClicks);
       const page = await context.newPage();

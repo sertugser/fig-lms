@@ -54,7 +54,8 @@ def plan(flows, users, backgrounds):
 
 
 def config(run, target, video_dir, show):
-    context = {"viewport": {"width": 1440, "height": 900}}
+    # The new system shows the browser's language; the flows click on the English labels.
+    context = {"viewport": {"width": 1440, "height": 900}, "locale": "en-US"}
     if video_dir:
         context["recordVideo"] = {"dir": video_dir, "size": {"width": 1440, "height": 900}}
     return {
