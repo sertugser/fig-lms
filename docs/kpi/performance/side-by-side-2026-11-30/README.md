@@ -237,6 +237,9 @@ and a request with redirects counts once.
 - In one trial run of 5 users after the fixes, 1 Moodle user timed out; 120 further log-ins did not repeat it.
 
 ## Screen recordings and presentation
+Since 2026-12-08 the presentation shows the [run of that day](../side-by-side-2026-12-08/README.md) with the new
+interface; the numbers on this page are the ones of the first version.
+
 [`docs/presentation/eski-yeni-moodle-test-karsilastirmasi.pptx`](../../../presentation/eski-yeni-moodle-test-karsilastirmasi.pptx) (videos inside) and
 the [PDF](../../../presentation/eski-yeni-moodle-test-karsilastirmasi.pdf). The recordings are demonstrations; no number above was
 measured while recording.
