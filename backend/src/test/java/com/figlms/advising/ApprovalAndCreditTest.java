@@ -73,6 +73,37 @@ class ApprovalAndCreditTest {
     // ---- REQ-ADV-10
 
     @Test
+    void normal_studentSeesTheirAdvisor() throws Exception {
+        mvc.perform(get("/api/advising/advising").with(httpBasic("student2", PASSWORD)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.advisor.username").value("teacher1"))
+                .andExpect(jsonPath("$.advisor.firstname").isNotEmpty())
+                .andExpect(jsonPath("$.advisees.length()").value(0));
+    }
+
+    @Test
+    void normal_advisorSeesTheStudentsTheyAdvise() throws Exception {
+        mvc.perform(get("/api/advising/advising").with(httpBasic("teacher1", PASSWORD)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.advisor").doesNotExist())
+                .andExpect(jsonPath("$.advisees[*].username").value(
+                        org.hamcrest.Matchers.contains("student1", "student2", "student3", "student4", "student5")));
+    }
+
+    @Test
+    void boundary_userWithoutAdvisingRelationSeesNeither() throws Exception {
+        mvc.perform(get("/api/advising/advising").with(httpBasic("teacher2", PASSWORD)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.advisor").doesNotExist())
+                .andExpect(jsonPath("$.advisees.length()").value(0));
+    }
+
+    @Test
+    void unauthorized_advisingNeedsALogin() throws Exception {
+        mvc.perform(get("/api/advising/advising")).andExpect(status().isUnauthorized());
+    }
+
+    @Test
     void normal_sampleCoursesHaveCreditsAndNeedNoApproval() throws Exception {
         mvc.perform(get("/api/advising/courses/CS201/settings").with(httpBasic("student1", PASSWORD)))
                 .andExpect(status().isOk())

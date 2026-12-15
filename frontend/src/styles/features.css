@@ -222,6 +222,25 @@
   margin: 0;
   padding: 0;
 }
+.profile-layout > .profile-advisees-card {
+  grid-column: 1 / -1;
+}
+.profile-advisees {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+}
+.profile-advisees li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-inner);
+  background: var(--color-surface-sunken);
+}
 .profile-links a {
   display: flex;
   align-items: center;

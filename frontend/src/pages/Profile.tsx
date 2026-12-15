@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { api, type CourseSummary } from '../api';
+import { api, type Advising, type AdvisingPerson, type CourseSummary } from '../api';
 import { ArrowIcon } from '../art';
 import { courseColor } from '../course-view';
 import { t } from '../i18n';
@@ -10,7 +10,10 @@ import { useLoad } from '../ui';
 export default function Profile() {
   const { me } = useSession();
   const courses = useLoad(() => api.get<CourseSummary[]>('/api/course/my-courses'), []);
+  const advising = useLoad(() => api.get<Advising>('/api/advising/advising'), []);
   const user = me!;
+  const advisees = advising.data?.advisees ?? [];
+  const advisor = advising.data?.advisor ?? null;
   const initials = `${user.firstname.charAt(0)}${user.lastname.charAt(0)}`.toUpperCase();
   return (
     <>
@@ -40,6 +43,12 @@ export default function Profile() {
               <dt>{t('profile.role')}</dt>
               <dd>{user.siteAdmin ? t('profile.admin') : t('profile.user')}</dd>
             </div>
+            {advisor && (
+              <div>
+                <dt>{t('profile.advisor')}</dt>
+                <dd data-testid="profile-advisor">{fullName(advisor)}</dd>
+              </div>
+            )}
           </dl>
         </section>
         <section className="card" aria-labelledby="profile-courses">
@@ -76,7 +85,24 @@ export default function Profile() {
             </li>
           </ul>
         </nav>
+        {advisees.length > 0 && (
+          <section className="card profile-advisees-card" aria-labelledby="profile-advisees">
+            <h2 id="profile-advisees">{t('profile.advisees')}</h2>
+            <p className="muted">{t('profile.adviseesLead')}</p>
+            <ul className="profile-advisees" data-testid="profile-advisees">
+              {advisees.map((s) => (
+                <li key={s.username}>
+                  <span>{fullName(s)}</span> <span className="muted">{s.username}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </div>
     </>
   );
+}
+
+function fullName(p: AdvisingPerson): string {
+  return `${p.firstname} ${p.lastname}`;
 }

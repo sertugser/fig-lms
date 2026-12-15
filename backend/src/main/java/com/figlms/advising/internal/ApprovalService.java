@@ -29,6 +29,14 @@ class ApprovalService {
             String decidedBy, String note) {
     }
 
+    /** A user named in the advising relation: login name and full name. */
+    record Person(String username, String firstname, String lastname) {
+    }
+
+    /** The caller's advisor (null if they have none) and the students the caller advises (empty if none). */
+    record AdvisingView(Person advisor, List<Person> advisees) {
+    }
+
     private final CreditRepository repository;
     private final CourseCatalog courses;
     private final UserDirectory users;
@@ -93,6 +101,20 @@ class ApprovalService {
         long id = repository.openRequest(student.id(), course.id(), clock.instant()).orElseThrow(
                 () -> ApiException.conflict("ALREADY_REQUESTED", "Your request for " + course.shortname() + " is already open."));
         return view(repository.request(id).orElseThrow());
+    }
+
+    @Transactional(readOnly = true)
+    AdvisingView advising(String caller) {
+        UserAccount user = users.require(caller);
+        Person advisor = repository.advisorOf(user.id()).flatMap(users::findById).map(ApprovalService::person)
+                .orElse(null);
+        List<Person> advisees = repository.studentsOf(user.id()).stream().map(users::findById)
+                .flatMap(java.util.Optional::stream).map(ApprovalService::person).toList();
+        return new AdvisingView(advisor, advisees);
+    }
+
+    private static Person person(UserAccount account) {
+        return new Person(account.username(), account.firstname(), account.lastname());
     }
 
     @Transactional(readOnly = true)

@@ -361,6 +361,10 @@ const en = {
   'profile.approvals': 'Advisor approvals',
   'profile.plan': 'My study plan',
   'profile.calendar': 'Calendar',
+  'profile.advisor': 'Your advisor',
+  'profile.advisees': 'Students you advise',
+  'profile.adviseesLead': 'You decide on the advisor approval requests of these students.',
+  'approvals.yourAdvisor': 'Your advisor: {name}',
 
   // ---- settings
   'settings.title': 'Settings',

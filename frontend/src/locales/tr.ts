@@ -363,6 +363,10 @@ const tr: Messages = {
   'profile.approvals': 'Danışman onayları',
   'profile.plan': 'Ders planım',
   'profile.calendar': 'Takvim',
+  'profile.advisor': 'Danışmanınız',
+  'profile.advisees': 'Danışmanı olduğunuz öğrenciler',
+  'profile.adviseesLead': 'Bu öğrencilerin danışman onayı isteklerine siz karar verirsiniz.',
+  'approvals.yourAdvisor': 'Danışmanınız: {name}',
 
   // ---- ayarlar
   'settings.title': 'Ayarlar',
