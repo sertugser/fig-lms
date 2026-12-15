@@ -2,8 +2,9 @@ import { expect, test, type Page } from '@playwright/test';
 
 // The features added after the final demo, through the screens: advisor assignment (REQ-ADV-12), the activity chooser
 // with page, forum and quiz (REQ-ACT-01..05), private files and the file resource (REQ-FIL-08), calendar events
-// (REQ-CAL-01..03) and notifications (REQ-NTF-01..03). It uses CS101, teacher1, teacher2 and student3..5 only, so the
-// demo data of student1, student2, CS201 and MATH101 stays as it is. Every name carries the run id, so it can run again.
+// (REQ-CAL-01..03) and notifications (REQ-NTF-01..03). It uses CS101, teacher1, teacher2, student3 and student4 only, so the
+// demo data of student1, student2, CS201 and MATH101 stays as it is. (demo.spec.ts locks student5 for a while, so this
+// file leaves student5 alone.) Every name carries the run id, so it can run again.
 
 const password = process.env.SAMPLE_USER_PASSWORD ?? '';
 const run = Date.now().toString(36);
@@ -27,16 +28,16 @@ test.beforeAll(() => {
   expect(password, 'SAMPLE_USER_PASSWORD must be set').not.toBe('');
 });
 
-test('the administrator gives student5 a new advisor, and both are notified', async ({ page }) => {
+test('the administrator gives student4 a new advisor, and both are notified', async ({ page }) => {
   await login(page, 'admin');
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Advisors' }).click();
   await expect(page.getByRole('heading', { name: 'Advisor assignments' })).toBeVisible();
-  await page.getByRole('checkbox', { name: /Choose Emre Dogan/ }).check();
+  await page.getByRole('checkbox', { name: /Choose Elif Arslan/ }).check();
   await page.getByTestId('advisor-select').selectOption('teacher2');
   await page.getByRole('button', { name: 'Assign advisor' }).click();
-  await expect(page.getByTestId('advisor-of-student5')).toHaveText('Mehmet Kaya');
+  await expect(page.getByTestId('advisor-of-student4')).toHaveText('Mehmet Kaya');
 
-  await login(page, 'student5');
+  await login(page, 'student4');
   await page.goto('/profile');
   await expect(page.getByTestId('profile-advisor')).toHaveText('Mehmet Kaya');
   await page.getByTestId('notification-bell').click();
@@ -45,10 +46,10 @@ test('the administrator gives student5 a new advisor, and both are notified', as
   // Back to teacher1, as in the sample data.
   await login(page, 'admin');
   await page.goto('/admin/advisors');
-  await page.getByRole('checkbox', { name: /Choose Emre Dogan/ }).check();
+  await page.getByRole('checkbox', { name: /Choose Elif Arslan/ }).check();
   await page.getByTestId('advisor-select').selectOption('teacher1');
   await page.getByRole('button', { name: 'Assign advisor' }).click();
-  await expect(page.getByTestId('advisor-of-student5')).toHaveText('Ayse Yilmaz');
+  await expect(page.getByTestId('advisor-of-student4')).toHaveText('Ayse Yilmaz');
 });
 
 test('the teacher adds a page and a quiz with the chooser; student3 takes the quiz and is graded', async ({ page }) => {
