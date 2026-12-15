@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { api, type ApprovalRequest, type ApprovalStatus } from '../api';
+import { api, type Advising, type ApprovalRequest, type ApprovalStatus } from '../api';
 import { EmptyTrayArt } from '../art';
 import { Badge } from '../components/badge';
 import { courseColor } from '../course-view';
@@ -20,6 +20,8 @@ const TONE: Record<ApprovalStatus, Tone> = { PENDING: 'warning', APPROVED: 'succ
 export default function Approvals() {
   const { me } = useSession();
   const { data, error, reload } = useLoad(() => api.get<ApprovalRequest[]>('/api/advising/approvals'), []);
+  const advising = useLoad(() => api.get<Advising>('/api/advising/advising'), []);
+  const advisor = advising.data?.advisor;
   const [notice, setNotice] = useState<string | null>(null);
   if (!data) return error ? <LoadFailed title={t('approvals.loadFailed')} error={error} /> : <p className="muted">{t('common.loading')}</p>;
 
@@ -32,6 +34,11 @@ export default function Approvals() {
     <>
       <h1>{t('approvals.title')}</h1>
       <p className="muted">{t('approvals.lead')}</p>
+      {advisor && (
+        <p data-testid="approvals-advisor">
+          {t('approvals.yourAdvisor', { name: `${advisor.firstname} ${advisor.lastname}` })}
+        </p>
+      )}
       {notice && <Notice>{notice}</Notice>}
       {advises && (
         <section aria-labelledby="waiting-title">

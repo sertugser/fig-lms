@@ -407,6 +407,19 @@ export interface ApprovalRequest {
   note: string | null;
 }
 
+/** A user in the advising relation (REQ-ADV-10). */
+export interface AdvisingPerson {
+  username: string;
+  firstname: string;
+  lastname: string;
+}
+
+/** GET /api/advising/advising: the caller's advisor (null if none) and the students they advise. */
+export interface Advising {
+  advisor: AdvisingPerson | null;
+  advisees: AdvisingPerson[];
+}
+
 export interface CourseApprovalSettings {
   course: string;
   credits: number | null;
