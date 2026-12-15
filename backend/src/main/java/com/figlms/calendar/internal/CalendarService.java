@@ -166,13 +166,7 @@ class CalendarService {
         UserAccount user = users.require(caller);
         EventRow row = requireVisible(user, id);
         requireEdit(caller, user, row);
-        if (in.type() != null && type(in.type()) != row.type()) {
-            throw ApiException.invalid("TYPE_CANNOT_CHANGE", "The type of an event cannot be changed.");
-        }
-        if (in.course() != null && row.courseId() != null
-                && !courses.require(in.course()).equals(courses.findById(row.courseId()).orElse(null))) {
-            throw ApiException.invalid("COURSE_CANNOT_CHANGE", "The course of an event cannot be changed.");
-        }
+        requireSameTypeAndCourse(row, in);
         String name = in.name() == null ? row.name() : name(in.name());
         String description = in.description() == null ? row.description() : text(in.description(), 10_000, "description");
         String location = in.location() == null ? row.location() : text(in.location(), 255, "location");
@@ -191,6 +185,16 @@ class CalendarService {
         Map<Long, CourseSummary> mine = myCourses(user);
         return targets.stream().map(t -> repository.find(t.id()).orElseThrow())
                 .map(r -> view(caller, user, r, mine, owners(List.of(r)))).toList();
+    }
+
+    private void requireSameTypeAndCourse(EventRow row, EventInput in) {
+        if (in.type() != null && type(in.type()) != row.type()) {
+            throw ApiException.invalid("TYPE_CANNOT_CHANGE", "The type of an event cannot be changed.");
+        }
+        if (in.course() != null && row.courseId() != null
+                && !courses.require(in.course()).equals(courses.findById(row.courseId()).orElse(null))) {
+            throw ApiException.invalid("COURSE_CANNOT_CHANGE", "The course of an event cannot be changed.");
+        }
     }
 
     /** Deletes one event, or its whole series; answers how many were deleted. */

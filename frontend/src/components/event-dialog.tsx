@@ -108,47 +108,17 @@ export function EventDialog({
     }
   }
 
-  const types: CalendarEntryType[] = ['USER', ...((options?.courses.length ?? 0) > 0 ? (['COURSE'] as const) : []), ...(options?.site ? (['SITE'] as const) : [])];
+  const types = typesFor(options);
   return (
     <dialog ref={dialog} className="sheet modal event-dialog" aria-labelledby={title} onClose={onClose} onClick={(e) => e.target === dialog.current && onClose()}>
       <div className="sheet-head">
-        <h2 id={title}>{entry == null ? t('event.new') : editing ? t('event.edit') : entry.name}</h2>
+        <h2 id={title}>{dialogTitle(entry, editing)}</h2>
         <button type="button" className="quiet icon-only" aria-label={t('common.close')} onClick={onClose}>
           <CloseIcon />
         </button>
       </div>
       <ErrorBox error={error} />
-      {open && entry && !editing && (
-        <div className="event-details" data-testid="event-details">
-          <p>
-            <span className={`event-type is-${entry.type.toLowerCase()}`}>{t(`event.type.${entry.type}`)}</span>
-            {entry.course && <span className="muted"> · {entry.courseName ?? entry.course}</span>}
-          </p>
-          <p>
-            {dateTime(entry.start)}
-            {entry.durationMinutes > 0 && ` – ${dateTime(entry.end)}`}
-          </p>
-          {entry.location && <p>{t('event.at', { location: entry.location })}</p>}
-          {entry.description && <p className="event-description">{entry.description}</p>}
-          {entry.seriesSize > 1 && <p className="muted">{t('event.inSeries', { n: entry.seriesSize })}</p>}
-          {entry.ownerName && entry.type !== 'USER' && <p className="muted">{t('event.addedBy', { name: entry.ownerName })}</p>}
-          {entry.canEdit && (
-            <div className="actions">
-              <button type="button" onClick={() => setEditing(true)}>
-                {t('event.editButton')}
-              </button>
-              <button type="button" className="quiet danger" onClick={() => remove(false)}>
-                {t('event.delete')}
-              </button>
-              {entry.seriesSize > 1 && (
-                <button type="button" className="quiet danger" onClick={() => remove(true)}>
-                  {t('event.deleteSeries')}
-                </button>
-              )}
-            </div>
-          )}
-        </div>
-      )}
+      {open && entry && !editing && <EventDetails entry={entry} onEdit={() => setEditing(true)} onDelete={remove} />}
       {open && editing && (
         <form onSubmit={save} className="event-form" data-testid="event-form">
           {entry == null && types.length > 1 && (
@@ -225,4 +195,51 @@ export function EventDialog({
       )}
     </dialog>
   );
+}
+
+/** The types the caller may add: user always, course where they manage entries, site for the administrator. */
+function typesFor(options: CalendarOptions | null): CalendarEntryType[] {
+  const types: CalendarEntryType[] = ['USER'];
+  if ((options?.courses.length ?? 0) > 0) types.push('COURSE');
+  if (options?.site) types.push('SITE');
+  return types;
+}
+
+function EventDetails({ entry, onEdit, onDelete }: { entry: CalendarEntry; onEdit: () => void; onDelete: (series: boolean) => void }) {
+  return (
+    <div className="event-details" data-testid="event-details">
+      <p>
+        <span className={`event-type is-${entry.type.toLowerCase()}`}>{t(`event.type.${entry.type}`)}</span>
+        {entry.course && <span className="muted"> · {entry.courseName ?? entry.course}</span>}
+      </p>
+      <p>
+        {dateTime(entry.start)}
+        {entry.durationMinutes > 0 && ` – ${dateTime(entry.end)}`}
+      </p>
+      {entry.location && <p>{t('event.at', { location: entry.location })}</p>}
+      {entry.description && <p className="event-description">{entry.description}</p>}
+      {entry.seriesSize > 1 && <p className="muted">{t('event.inSeries', { n: entry.seriesSize })}</p>}
+      {entry.ownerName && entry.type !== 'USER' && <p className="muted">{t('event.addedBy', { name: entry.ownerName })}</p>}
+      {entry.canEdit && (
+        <div className="actions">
+          <button type="button" onClick={onEdit}>
+            {t('event.editButton')}
+          </button>
+          <button type="button" className="quiet danger" onClick={() => onDelete(false)}>
+            {t('event.delete')}
+          </button>
+          {entry.seriesSize > 1 && (
+            <button type="button" className="quiet danger" onClick={() => onDelete(true)}>
+              {t('event.deleteSeries')}
+            </button>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function dialogTitle(entry: CalendarEntry | null, editing: boolean): string {
+  if (entry == null) return t('event.new');
+  return editing ? t('event.edit') : entry.name;
 }
