@@ -1,6 +1,6 @@
 import type { AppNotification, NotificationType } from './api';
 import { dateTime } from './format';
-import { t, type MessageKey } from './i18n';
+import { locale, t, type MessageKey } from './i18n';
 import { gradeText } from './activity-view';
 
 /** Every type, in the order the preferences list them. */
@@ -49,7 +49,7 @@ export function notificationText(n: Pick<AppNotification, 'type' | 'params' | 'a
   if (typeof p.max === 'number') vars.max = gradeText(p.max);
   if (typeof p.start === 'string') vars.start = dateTime(p.start);
   if (typeof p.due === 'string') vars.due = dateTime(p.due);
-  if (typeof p.role === 'string') vars.role = t(`role.${p.role}` as MessageKey);
+  if (typeof p.role === 'string') vars.role = t(`role.${p.role}` as MessageKey).toLocaleLowerCase(locale());
   vars.course = typeof p.course === 'string' ? p.course : '';
   return t(notificationKey(n), vars);
 }

@@ -1274,6 +1274,8 @@ button.danger {
   padding: 0;
 }
 .bell-item button {
+  white-space: normal;
+  overflow-wrap: anywhere;
   display: grid;
   justify-items: start;
   gap: 2px;
