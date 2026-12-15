@@ -5,9 +5,11 @@ KİŞİSEL ÇALIŞMA NOTU (Hasan). Hocaya gösterilmez; hocaya yalnız sunum ve 
 gösterilir. Bu not, iki sistemi tanımak ve demoyu prova etmek için.
 
 Bu klasörde:
-  demo-rehberi-akis-2-ve-5.txt   bu not
-  sifirla.sh                     iki öğrenciyi demo başlangıcına döndürür
-  sifirla-moodle.php, sifirla-fig.sql   sifirla.sh'in kullandığı dosyalar
+  demo-baslat.cmd                ÇİFT TIKLA: her şeyi hazırlar (aşağıda 0. bölüm)
+  gorsel-rehber.html             aynı akışlar, işaretli ekran görüntüleriyle (önce buna bak)
+  demo-rehberi-akis-2-ve-5.txt   bu not (ayrıntılar, sorular, iki sistemin bütün özellikleri)
+  sifirla.sh                     yalnız öğrencileri sıfırlar (demo-baslat.cmd bunu zaten çağırır)
+  demo-baslat.ps1, sifirla-moodle.php, sifirla-fig.sql   bunların kullandığı dosyalar
 
 Bu dosyadaki her adım 15 Aralık 2026'da iki sistemde de tarayıcıda gerçekten yürütüldü.
 Ekrandaki yazılar aşağıda birebir yazıyor. Fig, tarayıcı dili Türkçe olduğu için Türkçe açılıyor.
@@ -25,14 +27,19 @@ Moodle İngilizce.
 0. DEMODAN ÖNCE (5 dakika)
 -------------------------------------------------------------------------------------
 
-1. Docker Desktop açık olsun. İki sistem çalışmıyorsa, proje klasöründe Git Bash ile:
-       ./demo.sh
-   (İlk açılış birkaç dakika sürer.)
+1. demo-baslat.cmd dosyasına ÇİFT TIKLA. Sırayla şunları yapar:
+     - Docker Desktop kapalıysa açar.
+     - İki sistem çalışmıyorsa ./demo.sh ile başlatır (başka bir bilgisayarda ilk sefer
+       yaklaşık 10 dakika sürer ve internet ister; sonra internetsiz çalışır).
+     - student1 ve student2'yi akışların başına döndürür, Moodle'da "Home"u açar.
+     - Öğrenci şifresini PANOYA kopyalar (ekrana yazmaz).
+     - Ekranı ikiye bölen iki temiz Chrome penceresi açar:
+           SOL : http://localhost:8000   -> ESKİ sistem (Moodle 5.3.1), giriş sayfası
+           SAĞ : http://localhost:8081   -> YENİ sistem (Fig LMS), giriş sayfası
+   Siyah pencere "Hazır." deyince kapatabilirsin. Hocanın önünde ayar yapmana, ders
+   açmana ya da adres yazmana gerek yok.
 
-2. İki tarayıcı penceresi aç, ekranı ikiye böl (Windows tuşu + sol ok / sağ ok):
-       SOL  : http://localhost:8000   -> ESKİ sistem (Moodle 5.3.1)
-       SAĞ  : http://localhost:8081   -> YENİ sistem (Fig LMS)
-   Hep aynı düzen: eski solda, yeni sağda. Sunumdaki videolarla da aynı.
+2. Giriş sayfasında kullanıcı adını yaz, şifre kutusunda Ctrl+V.
 
 3. Kullanıcılar:
        Eski sistem : student1  (Ali Demir)
@@ -42,9 +49,10 @@ Moodle İngilizce.
    (ödevleri teslim edilmiş ama not verilmemiş).
 
 4. Bu iki kullanıcıyla akışları bir kez denedikten sonra dersler kayıtlı kalır.
-   Her provadan sonra ve hocadan hemen önce, proje klasöründe Git Bash ile:
+   Her provadan sonra ve hocadan hemen önce demo-baslat.cmd'ye yeniden çift tıkla
+   (önce açık demo pencerelerini kapat). Yalnız sıfırlamak istersen, Git Bash ile:
        bash docs/presentation/demo-notlari/sifirla.sh
-   Bu betik: student1 ve student2'yi yalnız CS101'e kayıtlı ve CS101'i geçmemiş hâle
+   Sıfırlama: student1 ve student2'yi yalnız CS101'e kayıtlı ve CS101'i geçmemiş hâle
    getirir, MATH101 ve CS201'de kendi kendine kaydı açar, Moodle'da "Home" menüsünü açar.
    Sonunda "Hazır." yazar. Birkaç saniye sürer.
    DİKKAT: ./reset.sh Moodle'ı demo başlangıç kaydına döndürür ve "Home" menüsünü yeniden
