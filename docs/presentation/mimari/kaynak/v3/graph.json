@@ -1,0 +1,6961 @@
+{
+ "flows": {
+  "login": "Giriş",
+  "course": "Ders sayfası",
+  "assignment": "Ödev sayfası",
+  "grader": "Not defteri"
+ },
+ "moodle": {
+  "nodes": [
+   {
+    "id": "GET /mod/assign/view.php",
+    "layer": 0,
+    "flows": [
+     "assignment"
+    ],
+    "module": "assignment",
+    "kind": "endpoint"
+   },
+   {
+    "id": "GET /my/index.php",
+    "layer": 0,
+    "flows": [
+     "login"
+    ],
+    "module": "core",
+    "kind": "endpoint"
+   },
+   {
+    "id": "GET /course/view.php",
+    "layer": 0,
+    "flows": [
+     "course"
+    ],
+    "module": "course",
+    "kind": "endpoint"
+   },
+   {
+    "id": "GET /grade/report/grader/index.php",
+    "layer": 0,
+    "flows": [
+     "grader"
+    ],
+    "module": "grading",
+    "kind": "endpoint"
+   },
+   {
+    "id": "GET /login/index.php",
+    "layer": 0,
+    "flows": [
+     "login"
+    ],
+    "module": "identity",
+    "kind": "endpoint"
+   },
+   {
+    "id": "POST /login/index.php",
+    "layer": 0,
+    "flows": [
+     "login"
+    ],
+    "module": "identity",
+    "kind": "endpoint"
+   },
+   {
+    "id": "mod/assign/view.php",
+    "layer": 1,
+    "flows": [
+     "assignment"
+    ],
+    "module": "assignment",
+    "kind": "page"
+   },
+   {
+    "id": "my/index.php",
+    "layer": 1,
+    "flows": [
+     "login"
+    ],
+    "module": "core",
+    "kind": "page"
+   },
+   {
+    "id": "course/view.php",
+    "layer": 1,
+    "flows": [
+     "course"
+    ],
+    "module": "course",
+    "kind": "page"
+   },
+   {
+    "id": "grade/report/grader/index.php",
+    "layer": 1,
+    "flows": [
+     "grader"
+    ],
+    "module": "grading",
+    "kind": "page"
+   },
+   {
+    "id": "login/index.php",
+    "layer": 1,
+    "flows": [
+     "login"
+    ],
+    "module": "identity",
+    "kind": "page"
+   },
+   {
+    "id": "lib/completionlib.php",
+    "layer": 2,
+    "flows": [
+     "course"
+    ],
+    "module": "advising",
+    "kind": "file"
+   },
+   {
+    "id": "mod/assign/locallib.php",
+    "layer": 2,
+    "flows": [
+     "assignment"
+    ],
+    "module": "assignment",
+    "kind": "file"
+   },
+   {
+    "id": "lib/classes/authentication.php",
+    "layer": 2,
+    "flows": [
+     "login"
+    ],
+    "module": "core",
+    "kind": "file"
+   },
+   {
+    "id": "lib/classes/content.php",
+    "layer": 2,
+    "flows": [
+     "course"
+    ],
+    "module": "core",
+    "kind": "file"
+   },
+   {
+    "id": "lib/classes/di.php",
+    "layer": 2,
+    "flows": [
+     "login"
+    ],
+    "module": "core",
+    "kind": "file"
+   },
+   {
+    "id": "lib/classes/event/dashboard_viewed.php",
+    "layer": 2,
+    "flows": [
+     "login"
+    ],
+    "module": "core",
+    "kind": "file"
+   },
+   {
+    "id": "lib/classes/hook/manager.php",
+    "layer": 2,
+    "flows": [
+     "course"
+    ],
+    "module": "core",
+    "kind": "file"
+   },
+   {
+    "id": "lib/classes/hub/registration.php",
+    "layer": 2,
+    "flows": [
+     "login"
+    ],
+    "module": "core",
+    "kind": "file"
+   },
+   {
+    "id": "lib/classes/output/notification.php",
+    "layer": 2,
+    "flows": [
+     "course",
+     "login"
+    ],
+    "module": "core",
+    "kind": "file"
+   },
+   {
+    "id": "lib/classes/output/sticky_footer.php",
+    "layer": 2,
+    "flows": [
+     "grader"
+    ],
+    "module": "core",
+    "kind": "file"
+   },
+   {
+    "id": "lib/classes/output/task_indicator.php",
+    "layer": 2,
+    "flows": [
+     "grader"
+    ],
+    "module": "core",
+    "kind": "file"
+   },
+   {
+    "id": "lib/classes/session/manager.php",
+    "layer": 2,
+    "flows": [
+     "login"
+    ],
+    "module": "core",
+    "kind": "file"
+   },
+   {
+    "id": "lib/classes/text.php",
+    "layer": 2,
+    "flows": [
+     "login"
+    ],
+    "module": "core",
+    "kind": "file"
+   },
+   {
+    "id": "lib/classes/userfeedback.php",
+    "layer": 2,
+    "flows": [
+     "login"
+    ],
+    "module": "core",
+    "kind": "file"
+   },
+   {
+    "id": "lib/datalib.php",
+    "layer": 2,
+    "flows": [
+     "login"
+    ],
+    "module": "core",
+    "kind": "file"
+   },
+   {
+    "id": "lib/moodlelib.php",
+    "layer": 2,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "core",
+    "kind": "file"
+   },
+   {
+    "id": "lib/sessionlib.php",
+    "layer": 2,
+    "flows": [
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "core",
+    "kind": "file"
+   },
+   {
+    "id": "lib/setup.php",
+    "layer": 2,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "core",
+    "kind": "file"
+   },
+   {
+    "id": "lib/setuplib.php",
+    "layer": 2,
+    "flows": [
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "core",
+    "kind": "file"
+   },
+   {
+    "id": "lib/weblib.php",
+    "layer": 2,
+    "flows": [
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "core",
+    "kind": "file"
+   },
+   {
+    "id": "my/lib.php",
+    "layer": 2,
+    "flows": [
+     "login"
+    ],
+    "module": "core",
+    "kind": "file"
+   },
+   {
+    "id": "course/classes/hook/before_course_viewed.php",
+    "layer": 2,
+    "flows": [
+     "course"
+    ],
+    "module": "course",
+    "kind": "file"
+   },
+   {
+    "id": "course/classes/task/regrade_final_grades.php",
+    "layer": 2,
+    "flows": [
+     "grader"
+    ],
+    "module": "course",
+    "kind": "file"
+   },
+   {
+    "id": "course/classes/task/reset_course.php",
+    "layer": 2,
+    "flows": [
+     "course"
+    ],
+    "module": "course",
+    "kind": "file"
+   },
+   {
+    "id": "course/format/classes/formatactions.php",
+    "layer": 2,
+    "flows": [
+     "course"
+    ],
+    "module": "course",
+    "kind": "file"
+   },
+   {
+    "id": "course/format/lib.php",
+    "layer": 2,
+    "flows": [
+     "course"
+    ],
+    "module": "course",
+    "kind": "file"
+   },
+   {
+    "id": "course/lib.php",
+    "layer": 2,
+    "flows": [
+     "course"
+    ],
+    "module": "course",
+    "kind": "file"
+   },
+   {
+    "id": "lib/modinfolib.php",
+    "layer": 2,
+    "flows": [
+     "assignment",
+     "course"
+    ],
+    "module": "course",
+    "kind": "file"
+   },
+   {
+    "id": "grade/lib.php",
+    "layer": 2,
+    "flows": [
+     "grader"
+    ],
+    "module": "grading",
+    "kind": "file"
+   },
+   {
+    "id": "grade/report/grader/classes/event/grade_report_viewed.php",
+    "layer": 2,
+    "flows": [
+     "grader"
+    ],
+    "module": "grading",
+    "kind": "file"
+   },
+   {
+    "id": "grade/report/grader/classes/output/action_bar.php",
+    "layer": 2,
+    "flows": [
+     "grader"
+    ],
+    "module": "grading",
+    "kind": "file"
+   },
+   {
+    "id": "grade/report/grader/lib.php",
+    "layer": 2,
+    "flows": [
+     "grader"
+    ],
+    "module": "grading",
+    "kind": "file"
+   },
+   {
+    "id": "lib/gradelib.php",
+    "layer": 2,
+    "flows": [
+     "grader"
+    ],
+    "module": "grading",
+    "kind": "file"
+   },
+   {
+    "id": "auth/classes/output/login.php",
+    "layer": 2,
+    "flows": [
+     "login"
+    ],
+    "module": "identity",
+    "kind": "file"
+   },
+   {
+    "id": "lib/accesslib.php",
+    "layer": 2,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "identity",
+    "kind": "file"
+   },
+   {
+    "id": "lib/authlib.php",
+    "layer": 2,
+    "flows": [
+     "login"
+    ],
+    "module": "identity",
+    "kind": "file"
+   },
+   {
+    "id": "login/lib.php",
+    "layer": 2,
+    "flows": [
+     "login"
+    ],
+    "module": "identity",
+    "kind": "file"
+   },
+   {
+    "id": "login/restored_password_form.php",
+    "layer": 2,
+    "flows": [
+     "login"
+    ],
+    "module": "identity",
+    "kind": "file"
+   },
+   {
+    "id": "user/renderer.php",
+    "layer": 2,
+    "flows": [
+     "grader"
+    ],
+    "module": "identity",
+    "kind": "file"
+   },
+   {
+    "id": "$DB",
+    "layer": 3,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "core",
+    "kind": "dml"
+   },
+   {
+    "id": "course_completion_aggr_methd",
+    "layer": 4,
+    "flows": [
+     "course"
+    ],
+    "module": "advising",
+    "kind": "table"
+   },
+   {
+    "id": "course_completion_crit_compl",
+    "layer": 4,
+    "flows": [
+     "course"
+    ],
+    "module": "advising",
+    "kind": "table"
+   },
+   {
+    "id": "course_completion_criteria",
+    "layer": 4,
+    "flows": [
+     "course"
+    ],
+    "module": "advising",
+    "kind": "table"
+   },
+   {
+    "id": "course_completion_defaults",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "advising",
+    "kind": "table"
+   },
+   {
+    "id": "course_completions",
+    "layer": 4,
+    "flows": [
+     "course"
+    ],
+    "module": "advising",
+    "kind": "table"
+   },
+   {
+    "id": "course_modules_completion",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "advising",
+    "kind": "table"
+   },
+   {
+    "id": "assign",
+    "layer": 4,
+    "flows": [
+     "assignment"
+    ],
+    "module": "assignment",
+    "kind": "table"
+   },
+   {
+    "id": "assign_allocated_marker",
+    "layer": 4,
+    "flows": [
+     "assignment"
+    ],
+    "module": "assignment",
+    "kind": "table"
+   },
+   {
+    "id": "assign_grades",
+    "layer": 4,
+    "flows": [
+     "assignment"
+    ],
+    "module": "assignment",
+    "kind": "table"
+   },
+   {
+    "id": "assign_mark",
+    "layer": 4,
+    "flows": [
+     "assignment"
+    ],
+    "module": "assignment",
+    "kind": "table"
+   },
+   {
+    "id": "assign_overrides",
+    "layer": 4,
+    "flows": [
+     "assignment"
+    ],
+    "module": "assignment",
+    "kind": "table"
+   },
+   {
+    "id": "assign_plugin_config",
+    "layer": 4,
+    "flows": [
+     "assignment"
+    ],
+    "module": "assignment",
+    "kind": "table"
+   },
+   {
+    "id": "assign_submission",
+    "layer": 4,
+    "flows": [
+     "assignment"
+    ],
+    "module": "assignment",
+    "kind": "table"
+   },
+   {
+    "id": "assign_user_flags",
+    "layer": 4,
+    "flows": [
+     "assignment"
+    ],
+    "module": "assignment",
+    "kind": "table"
+   },
+   {
+    "id": "assign_user_mapping",
+    "layer": 4,
+    "flows": [
+     "assignment"
+    ],
+    "module": "assignment",
+    "kind": "table"
+   },
+   {
+    "id": "ai_action_register",
+    "layer": 4,
+    "flows": [
+     "login"
+    ],
+    "module": "core",
+    "kind": "table"
+   },
+   {
+    "id": "badge",
+    "layer": 4,
+    "flows": [
+     "login"
+    ],
+    "module": "core",
+    "kind": "table"
+   },
+   {
+    "id": "badge_issued",
+    "layer": 4,
+    "flows": [
+     "login"
+    ],
+    "module": "core",
+    "kind": "table"
+   },
+   {
+    "id": "block_instances",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "core",
+    "kind": "table"
+   },
+   {
+    "id": "block_positions",
+    "layer": 4,
+    "flows": [
+     "login"
+    ],
+    "module": "core",
+    "kind": "table"
+   },
+   {
+    "id": "cache_flags",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "core",
+    "kind": "table"
+   },
+   {
+    "id": "cohort_members",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "core",
+    "kind": "table"
+   },
+   {
+    "id": "config",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "core",
+    "kind": "table"
+   },
+   {
+    "id": "config_log",
+    "layer": 4,
+    "flows": [
+     "login"
+    ],
+    "module": "core",
+    "kind": "table"
+   },
+   {
+    "id": "config_plugins",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "core",
+    "kind": "table"
+   },
+   {
+    "id": "customfield_category",
+    "layer": 4,
+    "flows": [
+     "course"
+    ],
+    "module": "core",
+    "kind": "table"
+   },
+   {
+    "id": "customfield_data",
+    "layer": 4,
+    "flows": [
+     "course"
+    ],
+    "module": "core",
+    "kind": "table"
+   },
+   {
+    "id": "customfield_field",
+    "layer": 4,
+    "flows": [
+     "course"
+    ],
+    "module": "core",
+    "kind": "table"
+   },
+   {
+    "id": "event",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "core",
+    "kind": "table"
+   },
+   {
+    "id": "event_subscriptions",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "core",
+    "kind": "table"
+   },
+   {
+    "id": "external_services_users",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "core",
+    "kind": "table"
+   },
+   {
+    "id": "external_tokens",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "core",
+    "kind": "table"
+   },
+   {
+    "id": "mnet_host",
+    "layer": 4,
+    "flows": [
+     "login"
+    ],
+    "module": "core",
+    "kind": "table"
+   },
+   {
+    "id": "mnet_log",
+    "layer": 4,
+    "flows": [
+     "course"
+    ],
+    "module": "core",
+    "kind": "table"
+   },
+   {
+    "id": "modules",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "core",
+    "kind": "table"
+   },
+   {
+    "id": "my_pages",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "core",
+    "kind": "table"
+   },
+   {
+    "id": "oauth2_refresh_token",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "core",
+    "kind": "table"
+   },
+   {
+    "id": "question",
+    "layer": 4,
+    "flows": [
+     "login"
+    ],
+    "module": "core",
+    "kind": "table"
+   },
+   {
+    "id": "registration_hubs",
+    "layer": 4,
+    "flows": [
+     "login"
+    ],
+    "module": "core",
+    "kind": "table"
+   },
+   {
+    "id": "tag_instance",
+    "layer": 4,
+    "flows": [
+     "course"
+    ],
+    "module": "core",
+    "kind": "table"
+   },
+   {
+    "id": "task_adhoc",
+    "layer": 4,
+    "flows": [
+     "course"
+    ],
+    "module": "core",
+    "kind": "table"
+   },
+   {
+    "id": "upgrade_log",
+    "layer": 4,
+    "flows": [
+     "login"
+    ],
+    "module": "core",
+    "kind": "table"
+   },
+   {
+    "id": "course",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "course",
+    "kind": "table"
+   },
+   {
+    "id": "course_categories",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "course",
+    "kind": "table"
+   },
+   {
+    "id": "course_format_options",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "course",
+    "kind": "table"
+   },
+   {
+    "id": "course_modules",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "course",
+    "kind": "table"
+   },
+   {
+    "id": "course_modules_viewed",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "course",
+    "kind": "table"
+   },
+   {
+    "id": "course_sections",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "course",
+    "kind": "table"
+   },
+   {
+    "id": "enrol",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "course",
+    "kind": "table"
+   },
+   {
+    "id": "groups",
+    "layer": 4,
+    "flows": [
+     "assignment"
+    ],
+    "module": "course",
+    "kind": "table"
+   },
+   {
+    "id": "groups_members",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "course",
+    "kind": "table"
+   },
+   {
+    "id": "user_enrolments",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "course",
+    "kind": "table"
+   },
+   {
+    "id": "files",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "login"
+    ],
+    "module": "files",
+    "kind": "table"
+   },
+   {
+    "id": "grade_categories",
+    "layer": 4,
+    "flows": [
+     "grader"
+    ],
+    "module": "grading",
+    "kind": "table"
+   },
+   {
+    "id": "grade_grades",
+    "layer": 4,
+    "flows": [
+     "grader"
+    ],
+    "module": "grading",
+    "kind": "table"
+   },
+   {
+    "id": "grade_grades_history",
+    "layer": 4,
+    "flows": [
+     "grader"
+    ],
+    "module": "grading",
+    "kind": "table"
+   },
+   {
+    "id": "grade_items",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "grader"
+    ],
+    "module": "grading",
+    "kind": "table"
+   },
+   {
+    "id": "grade_letters",
+    "layer": 4,
+    "flows": [
+     "grader"
+    ],
+    "module": "grading",
+    "kind": "table"
+   },
+   {
+    "id": "grade_outcomes_courses",
+    "layer": 4,
+    "flows": [
+     "grader"
+    ],
+    "module": "grading",
+    "kind": "table"
+   },
+   {
+    "id": "grade_outcomes_modules",
+    "layer": 4,
+    "flows": [
+     "grader"
+    ],
+    "module": "grading",
+    "kind": "table"
+   },
+   {
+    "id": "grade_settings",
+    "layer": 4,
+    "flows": [
+     "grader"
+    ],
+    "module": "grading",
+    "kind": "table"
+   },
+   {
+    "id": "scale",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "grading",
+    "kind": "table"
+   },
+   {
+    "id": "capabilities",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "identity",
+    "kind": "table"
+   },
+   {
+    "id": "context",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "identity",
+    "kind": "table"
+   },
+   {
+    "id": "role",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "identity",
+    "kind": "table"
+   },
+   {
+    "id": "role_allow_assign",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "identity",
+    "kind": "table"
+   },
+   {
+    "id": "role_allow_override",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "identity",
+    "kind": "table"
+   },
+   {
+    "id": "role_allow_switch",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "identity",
+    "kind": "table"
+   },
+   {
+    "id": "role_allow_view",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "identity",
+    "kind": "table"
+   },
+   {
+    "id": "role_assignments",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "identity",
+    "kind": "table"
+   },
+   {
+    "id": "role_capabilities",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "identity",
+    "kind": "table"
+   },
+   {
+    "id": "role_context_levels",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "identity",
+    "kind": "table"
+   },
+   {
+    "id": "role_names",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "identity",
+    "kind": "table"
+   },
+   {
+    "id": "user",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "identity",
+    "kind": "table"
+   },
+   {
+    "id": "user_devices",
+    "layer": 4,
+    "flows": [
+     "login"
+    ],
+    "module": "identity",
+    "kind": "table"
+   },
+   {
+    "id": "user_info_data",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "identity",
+    "kind": "table"
+   },
+   {
+    "id": "user_lastaccess",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "identity",
+    "kind": "table"
+   },
+   {
+    "id": "user_password_history",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "identity",
+    "kind": "table"
+   },
+   {
+    "id": "user_password_resets",
+    "layer": 4,
+    "flows": [
+     "login"
+    ],
+    "module": "identity",
+    "kind": "table"
+   },
+   {
+    "id": "user_preferences",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "identity",
+    "kind": "table"
+   },
+   {
+    "id": "user_private_key",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "identity",
+    "kind": "table"
+   }
+  ],
+  "edges": [
+   {
+    "from": "GET /course/view.php",
+    "to": "course/view.php",
+    "flows": [
+     "course"
+    ],
+    "via": []
+   },
+   {
+    "from": "GET /grade/report/grader/index.php",
+    "to": "grade/report/grader/index.php",
+    "flows": [
+     "grader"
+    ],
+    "via": []
+   },
+   {
+    "from": "GET /login/index.php",
+    "to": "login/index.php",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "GET /mod/assign/view.php",
+    "to": "mod/assign/view.php",
+    "flows": [
+     "assignment"
+    ],
+    "via": []
+   },
+   {
+    "from": "GET /my/index.php",
+    "to": "my/index.php",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "POST /login/index.php",
+    "to": "login/index.php",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "course/view.php",
+    "to": "$DB",
+    "flows": [
+     "course"
+    ],
+    "via": []
+   },
+   {
+    "from": "course/view.php",
+    "to": "course",
+    "flows": [
+     "course"
+    ],
+    "via": []
+   },
+   {
+    "from": "course/view.php",
+    "to": "course/classes/hook/before_course_viewed.php",
+    "flows": [
+     "course"
+    ],
+    "via": [
+     "before_course_viewed"
+    ]
+   },
+   {
+    "from": "course/view.php",
+    "to": "course/classes/task/reset_course.php",
+    "flows": [
+     "course"
+    ],
+    "via": [
+     "reset_course"
+    ]
+   },
+   {
+    "from": "course/view.php",
+    "to": "course/format/classes/formatactions.php",
+    "flows": [
+     "course"
+    ],
+    "via": [
+     "formatactions"
+    ]
+   },
+   {
+    "from": "course/view.php",
+    "to": "course/format/lib.php",
+    "flows": [
+     "course"
+    ],
+    "via": [
+     "course_get_format()"
+    ]
+   },
+   {
+    "from": "course/view.php",
+    "to": "course/lib.php",
+    "flows": [
+     "course"
+    ],
+    "via": [
+     "lib.php"
+    ]
+   },
+   {
+    "from": "course/view.php",
+    "to": "course_sections",
+    "flows": [
+     "course"
+    ],
+    "via": []
+   },
+   {
+    "from": "course/view.php",
+    "to": "lib/accesslib.php",
+    "flows": [
+     "course"
+    ],
+    "via": [
+     "role_switch()"
+    ]
+   },
+   {
+    "from": "course/view.php",
+    "to": "lib/classes/content.php",
+    "flows": [
+     "course"
+    ],
+    "via": [
+     "content"
+    ]
+   },
+   {
+    "from": "course/view.php",
+    "to": "lib/classes/hook/manager.php",
+    "flows": [
+     "course"
+    ],
+    "via": [
+     "manager"
+    ]
+   },
+   {
+    "from": "course/view.php",
+    "to": "lib/classes/output/notification.php",
+    "flows": [
+     "course"
+    ],
+    "via": [
+     "notification"
+    ]
+   },
+   {
+    "from": "course/view.php",
+    "to": "lib/completionlib.php",
+    "flows": [
+     "course"
+    ],
+    "via": [
+     "completion_info"
+    ]
+   },
+   {
+    "from": "course/view.php",
+    "to": "lib/modinfolib.php",
+    "flows": [
+     "course"
+    ],
+    "via": [
+     "get_fast_modinfo()"
+    ]
+   },
+   {
+    "from": "course/view.php",
+    "to": "lib/moodlelib.php",
+    "flows": [
+     "course"
+    ],
+    "via": [
+     "optional_param()"
+    ]
+   },
+   {
+    "from": "course/view.php",
+    "to": "lib/sessionlib.php",
+    "flows": [
+     "course"
+    ],
+    "via": [
+     "confirm_sesskey()"
+    ]
+   },
+   {
+    "from": "course/view.php",
+    "to": "lib/setup.php",
+    "flows": [
+     "course"
+    ],
+    "via": [
+     "setup.php"
+    ]
+   },
+   {
+    "from": "course/view.php",
+    "to": "lib/setuplib.php",
+    "flows": [
+     "course"
+    ],
+    "via": [
+     "redirect_if_major_upgrade_required()"
+    ]
+   },
+   {
+    "from": "course/view.php",
+    "to": "lib/weblib.php",
+    "flows": [
+     "course"
+    ],
+    "via": [
+     "redirect()"
+    ]
+   },
+   {
+    "from": "grade/report/grader/index.php",
+    "to": "$DB",
+    "flows": [
+     "grader"
+    ],
+    "via": []
+   },
+   {
+    "from": "grade/report/grader/index.php",
+    "to": "course",
+    "flows": [
+     "grader"
+    ],
+    "via": []
+   },
+   {
+    "from": "grade/report/grader/index.php",
+    "to": "course/classes/task/regrade_final_grades.php",
+    "flows": [
+     "grader"
+    ],
+    "via": [
+     "regrade_final_grades"
+    ]
+   },
+   {
+    "from": "grade/report/grader/index.php",
+    "to": "grade/lib.php",
+    "flows": [
+     "grader"
+    ],
+    "via": [
+     "lib.php"
+    ]
+   },
+   {
+    "from": "grade/report/grader/index.php",
+    "to": "grade/report/grader/classes/event/grade_report_viewed.php",
+    "flows": [
+     "grader"
+    ],
+    "via": [
+     "grade_report_viewed"
+    ]
+   },
+   {
+    "from": "grade/report/grader/index.php",
+    "to": "grade/report/grader/classes/output/action_bar.php",
+    "flows": [
+     "grader"
+    ],
+    "via": [
+     "action_bar"
+    ]
+   },
+   {
+    "from": "grade/report/grader/index.php",
+    "to": "grade/report/grader/lib.php",
+    "flows": [
+     "grader"
+    ],
+    "via": [
+     "lib.php"
+    ]
+   },
+   {
+    "from": "grade/report/grader/index.php",
+    "to": "lib/accesslib.php",
+    "flows": [
+     "grader"
+    ],
+    "via": [
+     "require_capability()"
+    ]
+   },
+   {
+    "from": "grade/report/grader/index.php",
+    "to": "lib/classes/output/sticky_footer.php",
+    "flows": [
+     "grader"
+    ],
+    "via": [
+     "sticky_footer"
+    ]
+   },
+   {
+    "from": "grade/report/grader/index.php",
+    "to": "lib/classes/output/task_indicator.php",
+    "flows": [
+     "grader"
+    ],
+    "via": [
+     "task_indicator"
+    ]
+   },
+   {
+    "from": "grade/report/grader/index.php",
+    "to": "lib/gradelib.php",
+    "flows": [
+     "grader"
+    ],
+    "via": [
+     "grade_regrade_final_grades_if_required()"
+    ]
+   },
+   {
+    "from": "grade/report/grader/index.php",
+    "to": "lib/moodlelib.php",
+    "flows": [
+     "grader"
+    ],
+    "via": [
+     "required_param()"
+    ]
+   },
+   {
+    "from": "grade/report/grader/index.php",
+    "to": "lib/sessionlib.php",
+    "flows": [
+     "grader"
+    ],
+    "via": [
+     "confirm_sesskey()"
+    ]
+   },
+   {
+    "from": "grade/report/grader/index.php",
+    "to": "lib/setup.php",
+    "flows": [
+     "grader"
+    ],
+    "via": [
+     "setup.php"
+    ]
+   },
+   {
+    "from": "grade/report/grader/index.php",
+    "to": "lib/setuplib.php",
+    "flows": [
+     "grader"
+    ],
+    "via": [
+     "raise_memory_limit()"
+    ]
+   },
+   {
+    "from": "grade/report/grader/index.php",
+    "to": "lib/weblib.php",
+    "flows": [
+     "grader"
+    ],
+    "via": [
+     "data_submitted()"
+    ]
+   },
+   {
+    "from": "grade/report/grader/index.php",
+    "to": "user/renderer.php",
+    "flows": [
+     "grader"
+    ],
+    "via": [
+     "renderer.php"
+    ]
+   },
+   {
+    "from": "login/index.php",
+    "to": "auth/classes/output/login.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "login"
+    ]
+   },
+   {
+    "from": "login/index.php",
+    "to": "lib/accesslib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "isguestuser()"
+    ]
+   },
+   {
+    "from": "login/index.php",
+    "to": "lib/authlib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "login_captcha_enabled()"
+    ]
+   },
+   {
+    "from": "login/index.php",
+    "to": "lib/classes/authentication.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "authentication"
+    ]
+   },
+   {
+    "from": "login/index.php",
+    "to": "lib/classes/di.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "di"
+    ]
+   },
+   {
+    "from": "login/index.php",
+    "to": "lib/classes/output/notification.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "notification"
+    ]
+   },
+   {
+    "from": "login/index.php",
+    "to": "lib/classes/session/manager.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "manager"
+    ]
+   },
+   {
+    "from": "login/index.php",
+    "to": "lib/classes/text.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "core_text"
+    ]
+   },
+   {
+    "from": "login/index.php",
+    "to": "lib/datalib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "get_site()"
+    ]
+   },
+   {
+    "from": "login/index.php",
+    "to": "lib/moodlelib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "optional_param()"
+    ]
+   },
+   {
+    "from": "login/index.php",
+    "to": "lib/sessionlib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "set_moodle_cookie()"
+    ]
+   },
+   {
+    "from": "login/index.php",
+    "to": "lib/setup.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "setup.php"
+    ]
+   },
+   {
+    "from": "login/index.php",
+    "to": "lib/setuplib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "redirect_if_major_upgrade_required()"
+    ]
+   },
+   {
+    "from": "login/index.php",
+    "to": "lib/weblib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "redirect()"
+    ]
+   },
+   {
+    "from": "login/index.php",
+    "to": "login/lib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "lib.php"
+    ]
+   },
+   {
+    "from": "login/index.php",
+    "to": "login/restored_password_form.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "restored_password_form.php"
+    ]
+   },
+   {
+    "from": "mod/assign/view.php",
+    "to": "lib/accesslib.php",
+    "flows": [
+     "assignment"
+    ],
+    "via": [
+     "require_capability()"
+    ]
+   },
+   {
+    "from": "mod/assign/view.php",
+    "to": "lib/modinfolib.php",
+    "flows": [
+     "assignment"
+    ],
+    "via": [
+     "get_course_and_cm_from_cmid()"
+    ]
+   },
+   {
+    "from": "mod/assign/view.php",
+    "to": "lib/moodlelib.php",
+    "flows": [
+     "assignment"
+    ],
+    "via": [
+     "required_param()"
+    ]
+   },
+   {
+    "from": "mod/assign/view.php",
+    "to": "lib/setup.php",
+    "flows": [
+     "assignment"
+    ],
+    "via": [
+     "setup.php"
+    ]
+   },
+   {
+    "from": "mod/assign/view.php",
+    "to": "mod/assign/locallib.php",
+    "flows": [
+     "assignment"
+    ],
+    "via": [
+     "locallib.php"
+    ]
+   },
+   {
+    "from": "my/index.php",
+    "to": "lib/accesslib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "has_capability()"
+    ]
+   },
+   {
+    "from": "my/index.php",
+    "to": "lib/classes/event/dashboard_viewed.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "dashboard_viewed"
+    ]
+   },
+   {
+    "from": "my/index.php",
+    "to": "lib/classes/hub/registration.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "registration"
+    ]
+   },
+   {
+    "from": "my/index.php",
+    "to": "lib/classes/userfeedback.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "core_userfeedback"
+    ]
+   },
+   {
+    "from": "my/index.php",
+    "to": "lib/moodlelib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "optional_param()"
+    ]
+   },
+   {
+    "from": "my/index.php",
+    "to": "lib/sessionlib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "confirm_sesskey()"
+    ]
+   },
+   {
+    "from": "my/index.php",
+    "to": "lib/setup.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "setup.php"
+    ]
+   },
+   {
+    "from": "my/index.php",
+    "to": "lib/setuplib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "redirect_if_major_upgrade_required()"
+    ]
+   },
+   {
+    "from": "my/index.php",
+    "to": "lib/weblib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "redirect()"
+    ]
+   },
+   {
+    "from": "my/index.php",
+    "to": "my/lib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "lib.php"
+    ]
+   },
+   {
+    "from": "auth/classes/output/login.php",
+    "to": "lib/accesslib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "isguestuser()"
+    ]
+   },
+   {
+    "from": "auth/classes/output/login.php",
+    "to": "lib/authlib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "login_captcha_enabled()"
+    ]
+   },
+   {
+    "from": "auth/classes/output/login.php",
+    "to": "lib/classes/authentication.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "authentication"
+    ]
+   },
+   {
+    "from": "auth/classes/output/login.php",
+    "to": "lib/classes/di.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "di"
+    ]
+   },
+   {
+    "from": "auth/classes/output/login.php",
+    "to": "lib/classes/session/manager.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "manager"
+    ]
+   },
+   {
+    "from": "auth/classes/output/login.php",
+    "to": "lib/moodlelib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "get_string()"
+    ]
+   },
+   {
+    "from": "auth/classes/output/login.php",
+    "to": "lib/weblib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "format_text()"
+    ]
+   },
+   {
+    "from": "course/classes/task/regrade_final_grades.php",
+    "to": "lib/gradelib.php",
+    "flows": [
+     "grader"
+    ],
+    "via": [
+     "grade_regrade_final_grades()"
+    ]
+   },
+   {
+    "from": "course/classes/task/reset_course.php",
+    "to": "$DB",
+    "flows": [
+     "course"
+    ],
+    "via": []
+   },
+   {
+    "from": "course/classes/task/reset_course.php",
+    "to": "lib/moodlelib.php",
+    "flows": [
+     "course"
+    ],
+    "via": [
+     "get_string()"
+    ]
+   },
+   {
+    "from": "course/classes/task/reset_course.php",
+    "to": "task_adhoc",
+    "flows": [
+     "course"
+    ],
+    "via": []
+   },
+   {
+    "from": "course/format/lib.php",
+    "to": "lib/accesslib.php",
+    "flows": [
+     "course"
+    ],
+    "via": [
+     "can_access_course()"
+    ]
+   },
+   {
+    "from": "course/format/lib.php",
+    "to": "lib/modinfolib.php",
+    "flows": [
+     "course"
+    ],
+    "via": [
+     "get_course_and_cm_from_cmid()"
+    ]
+   },
+   {
+    "from": "course/format/lib.php",
+    "to": "lib/moodlelib.php",
+    "flows": [
+     "course"
+    ],
+    "via": [
+     "get_string()"
+    ]
+   },
+   {
+    "from": "course/format/lib.php",
+    "to": "lib/weblib.php",
+    "flows": [
+     "course"
+    ],
+    "via": [
+     "format_string()"
+    ]
+   },
+   {
+    "from": "course/lib.php",
+    "to": "$DB",
+    "flows": [
+     "course"
+    ],
+    "via": []
+   },
+   {
+    "from": "course/lib.php",
+    "to": "context",
+    "flows": [
+     "course"
+    ],
+    "via": []
+   },
+   {
+    "from": "course/lib.php",
+    "to": "course",
+    "flows": [
+     "course"
+    ],
+    "via": []
+   },
+   {
+    "from": "course/lib.php",
+    "to": "course/format/classes/formatactions.php",
+    "flows": [
+     "course"
+    ],
+    "via": [
+     "formatactions"
+    ]
+   },
+   {
+    "from": "course/lib.php",
+    "to": "course/format/lib.php",
+    "flows": [
+     "course"
+    ],
+    "via": [
+     "lib.php"
+    ]
+   },
+   {
+    "from": "course/lib.php",
+    "to": "course_categories",
+    "flows": [
+     "course"
+    ],
+    "via": []
+   },
+   {
+    "from": "course/lib.php",
+    "to": "course_format_options",
+    "flows": [
+     "course"
+    ],
+    "via": []
+   },
+   {
+    "from": "course/lib.php",
+    "to": "course_modules",
+    "flows": [
+     "course"
+    ],
+    "via": []
+   },
+   {
+    "from": "course/lib.php",
+    "to": "course_sections",
+    "flows": [
+     "course"
+    ],
+    "via": []
+   },
+   {
+    "from": "course/lib.php",
+    "to": "customfield_category",
+    "flows": [
+     "course"
+    ],
+    "via": []
+   },
+   {
+    "from": "course/lib.php",
+    "to": "customfield_data",
+    "flows": [
+     "course"
+    ],
+    "via": []
+   },
+   {
+    "from": "course/lib.php",
+    "to": "customfield_field",
+    "flows": [
+     "course"
+    ],
+    "via": []
+   },
+   {
+    "from": "course/lib.php",
+    "to": "enrol",
+    "flows": [
+     "course"
+    ],
+    "via": []
+   },
+   {
+    "from": "course/lib.php",
+    "to": "lib/accesslib.php",
+    "flows": [
+     "course"
+    ],
+    "via": [
+     "has_any_capability()"
+    ]
+   },
+   {
+    "from": "course/lib.php",
+    "to": "lib/classes/hook/manager.php",
+    "flows": [
+     "course"
+    ],
+    "via": [
+     "manager"
+    ]
+   },
+   {
+    "from": "course/lib.php",
+    "to": "lib/completionlib.php",
+    "flows": [
+     "course"
+    ],
+    "via": [
+     "completion_info"
+    ]
+   },
+   {
+    "from": "course/lib.php",
+    "to": "lib/modinfolib.php",
+    "flows": [
+     "course"
+    ],
+    "via": [
+     "get_fast_modinfo()"
+    ]
+   },
+   {
+    "from": "course/lib.php",
+    "to": "lib/moodlelib.php",
+    "flows": [
+     "course"
+    ],
+    "via": [
+     "clean_param()"
+    ]
+   },
+   {
+    "from": "course/lib.php",
+    "to": "lib/sessionlib.php",
+    "flows": [
+     "course"
+    ],
+    "via": [
+     "sesskey()"
+    ]
+   },
+   {
+    "from": "course/lib.php",
+    "to": "lib/weblib.php",
+    "flows": [
+     "course"
+    ],
+    "via": [
+     "debugging()"
+    ]
+   },
+   {
+    "from": "course/lib.php",
+    "to": "mnet_log",
+    "flows": [
+     "course"
+    ],
+    "via": []
+   },
+   {
+    "from": "course/lib.php",
+    "to": "modules",
+    "flows": [
+     "course"
+    ],
+    "via": []
+   },
+   {
+    "from": "course/lib.php",
+    "to": "role_names",
+    "flows": [
+     "course"
+    ],
+    "via": []
+   },
+   {
+    "from": "course/lib.php",
+    "to": "tag_instance",
+    "flows": [
+     "course"
+    ],
+    "via": []
+   },
+   {
+    "from": "course/lib.php",
+    "to": "user",
+    "flows": [
+     "course"
+    ],
+    "via": []
+   },
+   {
+    "from": "course/lib.php",
+    "to": "user_enrolments",
+    "flows": [
+     "course"
+    ],
+    "via": []
+   },
+   {
+    "from": "course/lib.php",
+    "to": "user_lastaccess",
+    "flows": [
+     "course"
+    ],
+    "via": []
+   },
+   {
+    "from": "grade/lib.php",
+    "to": "$DB",
+    "flows": [
+     "grader"
+    ],
+    "via": []
+   },
+   {
+    "from": "grade/lib.php",
+    "to": "course",
+    "flows": [
+     "grader"
+    ],
+    "via": []
+   },
+   {
+    "from": "grade/lib.php",
+    "to": "grade_grades",
+    "flows": [
+     "grader"
+    ],
+    "via": []
+   },
+   {
+    "from": "grade/lib.php",
+    "to": "grade_items",
+    "flows": [
+     "grader"
+    ],
+    "via": []
+   },
+   {
+    "from": "grade/lib.php",
+    "to": "lib/accesslib.php",
+    "flows": [
+     "grader"
+    ],
+    "via": [
+     "has_capability()"
+    ]
+   },
+   {
+    "from": "grade/lib.php",
+    "to": "lib/gradelib.php",
+    "flows": [
+     "grader"
+    ],
+    "via": [
+     "grade_set_setting()"
+    ]
+   },
+   {
+    "from": "grade/lib.php",
+    "to": "lib/moodlelib.php",
+    "flows": [
+     "grader"
+    ],
+    "via": [
+     "get_user_preferences()"
+    ]
+   },
+   {
+    "from": "grade/lib.php",
+    "to": "lib/sessionlib.php",
+    "flows": [
+     "grader"
+    ],
+    "via": [
+     "confirm_sesskey()"
+    ]
+   },
+   {
+    "from": "grade/lib.php",
+    "to": "lib/setuplib.php",
+    "flows": [
+     "grader"
+    ],
+    "via": [
+     "get_docs_url()"
+    ]
+   },
+   {
+    "from": "grade/lib.php",
+    "to": "lib/weblib.php",
+    "flows": [
+     "grader"
+    ],
+    "via": [
+     "debugging()"
+    ]
+   },
+   {
+    "from": "grade/lib.php",
+    "to": "role_assignments",
+    "flows": [
+     "grader"
+    ],
+    "via": []
+   },
+   {
+    "from": "grade/lib.php",
+    "to": "user",
+    "flows": [
+     "grader"
+    ],
+    "via": []
+   },
+   {
+    "from": "grade/lib.php",
+    "to": "user_info_data",
+    "flows": [
+     "grader"
+    ],
+    "via": []
+   },
+   {
+    "from": "grade/report/grader/classes/event/grade_report_viewed.php",
+    "to": "lib/moodlelib.php",
+    "flows": [
+     "grader"
+    ],
+    "via": [
+     "get_string()"
+    ]
+   },
+   {
+    "from": "grade/report/grader/classes/output/action_bar.php",
+    "to": "lib/accesslib.php",
+    "flows": [
+     "grader"
+    ],
+    "via": [
+     "has_capability()"
+    ]
+   },
+   {
+    "from": "grade/report/grader/classes/output/action_bar.php",
+    "to": "lib/moodlelib.php",
+    "flows": [
+     "grader"
+    ],
+    "via": [
+     "optional_param()"
+    ]
+   },
+   {
+    "from": "grade/report/grader/classes/output/action_bar.php",
+    "to": "lib/weblib.php",
+    "flows": [
+     "grader"
+    ],
+    "via": [
+     "right_to_left()"
+    ]
+   },
+   {
+    "from": "grade/report/grader/lib.php",
+    "to": "$DB",
+    "flows": [
+     "grader"
+    ],
+    "via": []
+   },
+   {
+    "from": "grade/report/grader/lib.php",
+    "to": "enrol",
+    "flows": [
+     "grader"
+    ],
+    "via": []
+   },
+   {
+    "from": "grade/report/grader/lib.php",
+    "to": "grade/lib.php",
+    "flows": [
+     "grader"
+    ],
+    "via": [
+     "grade_tree"
+    ]
+   },
+   {
+    "from": "grade/report/grader/lib.php",
+    "to": "grade_categories",
+    "flows": [
+     "grader"
+    ],
+    "via": []
+   },
+   {
+    "from": "grade/report/grader/lib.php",
+    "to": "grade_grades",
+    "flows": [
+     "grader"
+    ],
+    "via": []
+   },
+   {
+    "from": "grade/report/grader/lib.php",
+    "to": "grade_items",
+    "flows": [
+     "grader"
+    ],
+    "via": []
+   },
+   {
+    "from": "grade/report/grader/lib.php",
+    "to": "lib/accesslib.php",
+    "flows": [
+     "grader"
+    ],
+    "via": [
+     "has_capability()"
+    ]
+   },
+   {
+    "from": "grade/report/grader/lib.php",
+    "to": "lib/gradelib.php",
+    "flows": [
+     "grader"
+    ],
+    "via": [
+     "grade_get_setting()"
+    ]
+   },
+   {
+    "from": "grade/report/grader/lib.php",
+    "to": "lib/moodlelib.php",
+    "flows": [
+     "grader"
+    ],
+    "via": [
+     "get_user_preferences()"
+    ]
+   },
+   {
+    "from": "grade/report/grader/lib.php",
+    "to": "lib/sessionlib.php",
+    "flows": [
+     "grader"
+    ],
+    "via": [
+     "sesskey()"
+    ]
+   },
+   {
+    "from": "grade/report/grader/lib.php",
+    "to": "lib/weblib.php",
+    "flows": [
+     "grader"
+    ],
+    "via": [
+     "s()"
+    ]
+   },
+   {
+    "from": "grade/report/grader/lib.php",
+    "to": "role_assignments",
+    "flows": [
+     "grader"
+    ],
+    "via": []
+   },
+   {
+    "from": "grade/report/grader/lib.php",
+    "to": "scale",
+    "flows": [
+     "grader"
+    ],
+    "via": []
+   },
+   {
+    "from": "grade/report/grader/lib.php",
+    "to": "user",
+    "flows": [
+     "grader"
+    ],
+    "via": []
+   },
+   {
+    "from": "grade/report/grader/lib.php",
+    "to": "user_enrolments",
+    "flows": [
+     "grader"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/accesslib.php",
+    "to": "$DB",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/accesslib.php",
+    "to": "block_instances",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/accesslib.php",
+    "to": "capabilities",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/accesslib.php",
+    "to": "context",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/accesslib.php",
+    "to": "course",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/accesslib.php",
+    "to": "course_categories",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/accesslib.php",
+    "to": "course_modules",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/accesslib.php",
+    "to": "enrol",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/accesslib.php",
+    "to": "groups_members",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/accesslib.php",
+    "to": "lib/classes/di.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "di"
+    ]
+   },
+   {
+    "from": "lib/accesslib.php",
+    "to": "lib/classes/hook/manager.php",
+    "flows": [
+     "course"
+    ],
+    "via": [
+     "manager"
+    ]
+   },
+   {
+    "from": "lib/accesslib.php",
+    "to": "lib/datalib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "get_site()"
+    ]
+   },
+   {
+    "from": "lib/accesslib.php",
+    "to": "lib/moodlelib.php",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": [
+     "set_config()"
+    ]
+   },
+   {
+    "from": "lib/accesslib.php",
+    "to": "lib/setuplib.php",
+    "flows": [
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": [
+     "during_initial_install()"
+    ]
+   },
+   {
+    "from": "lib/accesslib.php",
+    "to": "lib/weblib.php",
+    "flows": [
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": [
+     "debugging()"
+    ]
+   },
+   {
+    "from": "lib/accesslib.php",
+    "to": "role",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/accesslib.php",
+    "to": "role_allow_assign",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/accesslib.php",
+    "to": "role_allow_override",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/accesslib.php",
+    "to": "role_allow_switch",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/accesslib.php",
+    "to": "role_allow_view",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/accesslib.php",
+    "to": "role_assignments",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/accesslib.php",
+    "to": "role_capabilities",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/accesslib.php",
+    "to": "role_context_levels",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/accesslib.php",
+    "to": "role_names",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/accesslib.php",
+    "to": "user",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/accesslib.php",
+    "to": "user_enrolments",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/accesslib.php",
+    "to": "user_lastaccess",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/authlib.php",
+    "to": "$DB",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/authlib.php",
+    "to": "lib/accesslib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "has_capability()"
+    ]
+   },
+   {
+    "from": "lib/authlib.php",
+    "to": "lib/classes/authentication.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "authentication"
+    ]
+   },
+   {
+    "from": "lib/authlib.php",
+    "to": "lib/classes/di.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "di"
+    ]
+   },
+   {
+    "from": "lib/authlib.php",
+    "to": "lib/classes/session/manager.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "manager"
+    ]
+   },
+   {
+    "from": "lib/authlib.php",
+    "to": "lib/classes/text.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "core_text"
+    ]
+   },
+   {
+    "from": "lib/authlib.php",
+    "to": "lib/datalib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "get_site()"
+    ]
+   },
+   {
+    "from": "lib/authlib.php",
+    "to": "lib/moodlelib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "get_string()"
+    ]
+   },
+   {
+    "from": "lib/authlib.php",
+    "to": "lib/weblib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "debugging()"
+    ]
+   },
+   {
+    "from": "lib/authlib.php",
+    "to": "user",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/classes/authentication.php",
+    "to": "$DB",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/classes/authentication.php",
+    "to": "lib/datalib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "add_to_config_log()"
+    ]
+   },
+   {
+    "from": "lib/classes/authentication.php",
+    "to": "lib/moodlelib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "get_string()"
+    ]
+   },
+   {
+    "from": "lib/classes/authentication.php",
+    "to": "lib/weblib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "debugging()"
+    ]
+   },
+   {
+    "from": "lib/classes/authentication.php",
+    "to": "user",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/classes/content.php",
+    "to": "lib/accesslib.php",
+    "flows": [
+     "course"
+    ],
+    "via": [
+     "has_capability()"
+    ]
+   },
+   {
+    "from": "lib/classes/content.php",
+    "to": "lib/modinfolib.php",
+    "flows": [
+     "course"
+    ],
+    "via": [
+     "get_fast_modinfo()"
+    ]
+   },
+   {
+    "from": "lib/classes/content.php",
+    "to": "lib/moodlelib.php",
+    "flows": [
+     "course"
+    ],
+    "via": [
+     "get_config()"
+    ]
+   },
+   {
+    "from": "lib/classes/di.php",
+    "to": "lib/moodlelib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "get_string_manager()"
+    ]
+   },
+   {
+    "from": "lib/classes/di.php",
+    "to": "lib/setuplib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "make_localcache_directory()"
+    ]
+   },
+   {
+    "from": "lib/classes/event/dashboard_viewed.php",
+    "to": "lib/moodlelib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "get_string()"
+    ]
+   },
+   {
+    "from": "lib/classes/hook/manager.php",
+    "to": "lib/setuplib.php",
+    "flows": [
+     "course"
+    ],
+    "via": [
+     "make_localcache_directory()"
+    ]
+   },
+   {
+    "from": "lib/classes/hook/manager.php",
+    "to": "lib/weblib.php",
+    "flows": [
+     "course"
+    ],
+    "via": [
+     "debugging()"
+    ]
+   },
+   {
+    "from": "lib/classes/hub/registration.php",
+    "to": "$DB",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/classes/hub/registration.php",
+    "to": "ai_action_register",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/classes/hub/registration.php",
+    "to": "badge",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/classes/hub/registration.php",
+    "to": "badge_issued",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/classes/hub/registration.php",
+    "to": "block_instances",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/classes/hub/registration.php",
+    "to": "course",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/classes/hub/registration.php",
+    "to": "course_modules",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/classes/hub/registration.php",
+    "to": "files",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/classes/hub/registration.php",
+    "to": "lib/accesslib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "has_capability()"
+    ]
+   },
+   {
+    "from": "lib/classes/hub/registration.php",
+    "to": "lib/classes/di.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "di"
+    ]
+   },
+   {
+    "from": "lib/classes/hub/registration.php",
+    "to": "lib/classes/output/notification.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "notification"
+    ]
+   },
+   {
+    "from": "lib/classes/hub/registration.php",
+    "to": "lib/datalib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "get_admins()"
+    ]
+   },
+   {
+    "from": "lib/classes/hub/registration.php",
+    "to": "lib/moodlelib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "get_config()"
+    ]
+   },
+   {
+    "from": "lib/classes/hub/registration.php",
+    "to": "lib/weblib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "redirect()"
+    ]
+   },
+   {
+    "from": "lib/classes/hub/registration.php",
+    "to": "modules",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/classes/hub/registration.php",
+    "to": "question",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/classes/hub/registration.php",
+    "to": "registration_hubs",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/classes/hub/registration.php",
+    "to": "role_assignments",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/classes/hub/registration.php",
+    "to": "user",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/classes/hub/registration.php",
+    "to": "user_devices",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/classes/output/notification.php",
+    "to": "lib/weblib.php",
+    "flows": [
+     "course",
+     "login"
+    ],
+    "via": [
+     "clean_text()"
+    ]
+   },
+   {
+    "from": "lib/classes/output/task_indicator.php",
+    "to": "lib/accesslib.php",
+    "flows": [
+     "grader"
+    ],
+    "via": [
+     "has_capability()"
+    ]
+   },
+   {
+    "from": "lib/classes/output/task_indicator.php",
+    "to": "lib/moodlelib.php",
+    "flows": [
+     "grader"
+    ],
+    "via": [
+     "get_string()"
+    ]
+   },
+   {
+    "from": "lib/classes/session/manager.php",
+    "to": "$DB",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/classes/session/manager.php",
+    "to": "external_tokens",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/classes/session/manager.php",
+    "to": "lib/accesslib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "isguestuser()"
+    ]
+   },
+   {
+    "from": "lib/classes/session/manager.php",
+    "to": "lib/classes/authentication.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "authentication"
+    ]
+   },
+   {
+    "from": "lib/classes/session/manager.php",
+    "to": "lib/classes/di.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "di"
+    ]
+   },
+   {
+    "from": "lib/classes/session/manager.php",
+    "to": "lib/moodlelib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "display_size()"
+    ]
+   },
+   {
+    "from": "lib/classes/session/manager.php",
+    "to": "lib/sessionlib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "is_moodle_cookie_secure()"
+    ]
+   },
+   {
+    "from": "lib/classes/session/manager.php",
+    "to": "lib/setuplib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "set_access_log_user()"
+    ]
+   },
+   {
+    "from": "lib/classes/session/manager.php",
+    "to": "lib/weblib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "debugging()"
+    ]
+   },
+   {
+    "from": "lib/classes/text.php",
+    "to": "lib/moodlelib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "fix_utf8()"
+    ]
+   },
+   {
+    "from": "lib/classes/userfeedback.php",
+    "to": "$DB",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/classes/userfeedback.php",
+    "to": "lib/accesslib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "isloggedin()"
+    ]
+   },
+   {
+    "from": "lib/classes/userfeedback.php",
+    "to": "lib/moodlelib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "get_string()"
+    ]
+   },
+   {
+    "from": "lib/classes/userfeedback.php",
+    "to": "upgrade_log",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/completionlib.php",
+    "to": "$DB",
+    "flows": [
+     "course"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/completionlib.php",
+    "to": "course",
+    "flows": [
+     "course"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/completionlib.php",
+    "to": "course_completion_aggr_methd",
+    "flows": [
+     "course"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/completionlib.php",
+    "to": "course_completion_crit_compl",
+    "flows": [
+     "course"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/completionlib.php",
+    "to": "course_completion_criteria",
+    "flows": [
+     "course"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/completionlib.php",
+    "to": "course_completions",
+    "flows": [
+     "course"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/completionlib.php",
+    "to": "course_modules",
+    "flows": [
+     "course"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/completionlib.php",
+    "to": "course_modules_completion",
+    "flows": [
+     "course"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/completionlib.php",
+    "to": "course_modules_viewed",
+    "flows": [
+     "course"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/completionlib.php",
+    "to": "lib/accesslib.php",
+    "flows": [
+     "course"
+    ],
+    "via": [
+     "isloggedin()"
+    ]
+   },
+   {
+    "from": "lib/completionlib.php",
+    "to": "lib/classes/hook/manager.php",
+    "flows": [
+     "course"
+    ],
+    "via": [
+     "manager"
+    ]
+   },
+   {
+    "from": "lib/completionlib.php",
+    "to": "lib/modinfolib.php",
+    "flows": [
+     "course"
+    ],
+    "via": [
+     "get_fast_modinfo()"
+    ]
+   },
+   {
+    "from": "lib/completionlib.php",
+    "to": "lib/moodlelib.php",
+    "flows": [
+     "course"
+    ],
+    "via": [
+     "get_string()"
+    ]
+   },
+   {
+    "from": "lib/completionlib.php",
+    "to": "lib/weblib.php",
+    "flows": [
+     "course"
+    ],
+    "via": [
+     "debugging()"
+    ]
+   },
+   {
+    "from": "lib/completionlib.php",
+    "to": "modules",
+    "flows": [
+     "course"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/completionlib.php",
+    "to": "user",
+    "flows": [
+     "course"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/datalib.php",
+    "to": "$DB",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/datalib.php",
+    "to": "config_log",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/datalib.php",
+    "to": "context",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/datalib.php",
+    "to": "course",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/datalib.php",
+    "to": "course_categories",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/datalib.php",
+    "to": "course_modules",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/datalib.php",
+    "to": "course_sections",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/datalib.php",
+    "to": "groups_members",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/datalib.php",
+    "to": "lib/accesslib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "has_all_capabilities()"
+    ]
+   },
+   {
+    "from": "lib/datalib.php",
+    "to": "lib/classes/session/manager.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "manager"
+    ]
+   },
+   {
+    "from": "lib/datalib.php",
+    "to": "lib/classes/text.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "core_text"
+    ]
+   },
+   {
+    "from": "lib/datalib.php",
+    "to": "lib/moodlelib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "getremoteaddr()"
+    ]
+   },
+   {
+    "from": "lib/datalib.php",
+    "to": "lib/setuplib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "during_initial_install()"
+    ]
+   },
+   {
+    "from": "lib/datalib.php",
+    "to": "lib/weblib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "debugging()"
+    ]
+   },
+   {
+    "from": "lib/datalib.php",
+    "to": "mnet_host",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/datalib.php",
+    "to": "modules",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/datalib.php",
+    "to": "role_assignments",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/datalib.php",
+    "to": "scale",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/datalib.php",
+    "to": "user",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/datalib.php",
+    "to": "user_lastaccess",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/gradelib.php",
+    "to": "$DB",
+    "flows": [
+     "grader"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/gradelib.php",
+    "to": "course/classes/task/regrade_final_grades.php",
+    "flows": [
+     "grader"
+    ],
+    "via": [
+     "regrade_final_grades"
+    ]
+   },
+   {
+    "from": "lib/gradelib.php",
+    "to": "course_modules",
+    "flows": [
+     "grader"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/gradelib.php",
+    "to": "grade_grades",
+    "flows": [
+     "grader"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/gradelib.php",
+    "to": "grade_grades_history",
+    "flows": [
+     "grader"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/gradelib.php",
+    "to": "grade_items",
+    "flows": [
+     "grader"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/gradelib.php",
+    "to": "grade_letters",
+    "flows": [
+     "grader"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/gradelib.php",
+    "to": "grade_outcomes_courses",
+    "flows": [
+     "grader"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/gradelib.php",
+    "to": "grade_outcomes_modules",
+    "flows": [
+     "grader"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/gradelib.php",
+    "to": "grade_settings",
+    "flows": [
+     "grader"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/gradelib.php",
+    "to": "lib/accesslib.php",
+    "flows": [
+     "grader"
+    ],
+    "via": [
+     "has_capability()"
+    ]
+   },
+   {
+    "from": "lib/gradelib.php",
+    "to": "lib/moodlelib.php",
+    "flows": [
+     "grader"
+    ],
+    "via": [
+     "get_string()"
+    ]
+   },
+   {
+    "from": "lib/gradelib.php",
+    "to": "lib/setuplib.php",
+    "flows": [
+     "grader"
+    ],
+    "via": [
+     "raise_memory_limit()"
+    ]
+   },
+   {
+    "from": "lib/gradelib.php",
+    "to": "lib/weblib.php",
+    "flows": [
+     "grader"
+    ],
+    "via": [
+     "debugging()"
+    ]
+   },
+   {
+    "from": "lib/gradelib.php",
+    "to": "modules",
+    "flows": [
+     "grader"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/modinfolib.php",
+    "to": "$DB",
+    "flows": [
+     "assignment",
+     "course"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/modinfolib.php",
+    "to": "course",
+    "flows": [
+     "assignment",
+     "course"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/modinfolib.php",
+    "to": "course_modules",
+    "flows": [
+     "assignment",
+     "course"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/moodlelib.php",
+    "to": "$DB",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/moodlelib.php",
+    "to": "cache_flags",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/moodlelib.php",
+    "to": "cohort_members",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/moodlelib.php",
+    "to": "config",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/moodlelib.php",
+    "to": "config_plugins",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/moodlelib.php",
+    "to": "context",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/moodlelib.php",
+    "to": "course",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/moodlelib.php",
+    "to": "course/format/lib.php",
+    "flows": [
+     "course"
+    ],
+    "via": [
+     "course_get_format()"
+    ]
+   },
+   {
+    "from": "lib/moodlelib.php",
+    "to": "course/lib.php",
+    "flows": [
+     "course"
+    ],
+    "via": [
+     "lib.php"
+    ]
+   },
+   {
+    "from": "lib/moodlelib.php",
+    "to": "course_completion_defaults",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/moodlelib.php",
+    "to": "course_format_options",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/moodlelib.php",
+    "to": "course_modules",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/moodlelib.php",
+    "to": "course_modules_completion",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/moodlelib.php",
+    "to": "course_modules_viewed",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/moodlelib.php",
+    "to": "course_sections",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/moodlelib.php",
+    "to": "enrol",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/moodlelib.php",
+    "to": "event",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/moodlelib.php",
+    "to": "event_subscriptions",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/moodlelib.php",
+    "to": "external_services_users",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/moodlelib.php",
+    "to": "external_tokens",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/moodlelib.php",
+    "to": "groups_members",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/moodlelib.php",
+    "to": "lib/accesslib.php",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": [
+     "get_users_by_capability()"
+    ]
+   },
+   {
+    "from": "lib/moodlelib.php",
+    "to": "lib/authlib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "login_captcha_enabled()"
+    ]
+   },
+   {
+    "from": "lib/moodlelib.php",
+    "to": "lib/classes/authentication.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "authentication"
+    ]
+   },
+   {
+    "from": "lib/moodlelib.php",
+    "to": "lib/classes/di.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "di"
+    ]
+   },
+   {
+    "from": "lib/moodlelib.php",
+    "to": "lib/classes/hook/manager.php",
+    "flows": [
+     "course"
+    ],
+    "via": [
+     "manager"
+    ]
+   },
+   {
+    "from": "lib/moodlelib.php",
+    "to": "lib/classes/output/notification.php",
+    "flows": [
+     "course",
+     "login"
+    ],
+    "via": [
+     "notification"
+    ]
+   },
+   {
+    "from": "lib/moodlelib.php",
+    "to": "lib/classes/session/manager.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "manager"
+    ]
+   },
+   {
+    "from": "lib/moodlelib.php",
+    "to": "lib/classes/text.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "core_text"
+    ]
+   },
+   {
+    "from": "lib/moodlelib.php",
+    "to": "lib/completionlib.php",
+    "flows": [
+     "course"
+    ],
+    "via": [
+     "completion_info"
+    ]
+   },
+   {
+    "from": "lib/moodlelib.php",
+    "to": "lib/datalib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "add_to_config_log()"
+    ]
+   },
+   {
+    "from": "lib/moodlelib.php",
+    "to": "lib/gradelib.php",
+    "flows": [
+     "grader"
+    ],
+    "via": [
+     "grade_user_delete()"
+    ]
+   },
+   {
+    "from": "lib/moodlelib.php",
+    "to": "lib/modinfolib.php",
+    "flows": [
+     "assignment",
+     "course"
+    ],
+    "via": [
+     "get_fast_modinfo()"
+    ]
+   },
+   {
+    "from": "lib/moodlelib.php",
+    "to": "lib/sessionlib.php",
+    "flows": [
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": [
+     "sesskey()"
+    ]
+   },
+   {
+    "from": "lib/moodlelib.php",
+    "to": "lib/setuplib.php",
+    "flows": [
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": [
+     "make_cache_directory()"
+    ]
+   },
+   {
+    "from": "lib/moodlelib.php",
+    "to": "lib/weblib.php",
+    "flows": [
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": [
+     "reset_text_filters_cache()"
+    ]
+   },
+   {
+    "from": "lib/moodlelib.php",
+    "to": "login/lib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "lib.php"
+    ]
+   },
+   {
+    "from": "lib/moodlelib.php",
+    "to": "modules",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/moodlelib.php",
+    "to": "my_pages",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/moodlelib.php",
+    "to": "oauth2_refresh_token",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/moodlelib.php",
+    "to": "role_assignments",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/moodlelib.php",
+    "to": "scale",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/moodlelib.php",
+    "to": "user",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/moodlelib.php",
+    "to": "user_enrolments",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/moodlelib.php",
+    "to": "user_info_data",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/moodlelib.php",
+    "to": "user_lastaccess",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/moodlelib.php",
+    "to": "user_password_history",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/moodlelib.php",
+    "to": "user_preferences",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/moodlelib.php",
+    "to": "user_private_key",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/sessionlib.php",
+    "to": "lib/classes/session/manager.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "manager"
+    ]
+   },
+   {
+    "from": "lib/sessionlib.php",
+    "to": "lib/moodlelib.php",
+    "flows": [
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": [
+     "random_string()"
+    ]
+   },
+   {
+    "from": "lib/sessionlib.php",
+    "to": "lib/weblib.php",
+    "flows": [
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": [
+     "is_https()"
+    ]
+   },
+   {
+    "from": "lib/setup.php",
+    "to": "$DB",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/setup.php",
+    "to": "config",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/setup.php",
+    "to": "lib/accesslib.php",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": [
+     "isloggedin()"
+    ]
+   },
+   {
+    "from": "lib/setup.php",
+    "to": "lib/authlib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "auth_plugin_base"
+    ]
+   },
+   {
+    "from": "lib/setup.php",
+    "to": "lib/classes/di.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "di"
+    ]
+   },
+   {
+    "from": "lib/setup.php",
+    "to": "lib/classes/hook/manager.php",
+    "flows": [
+     "course"
+    ],
+    "via": [
+     "manager"
+    ]
+   },
+   {
+    "from": "lib/setup.php",
+    "to": "lib/classes/session/manager.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "manager"
+    ]
+   },
+   {
+    "from": "lib/setup.php",
+    "to": "lib/datalib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "get_site()"
+    ]
+   },
+   {
+    "from": "lib/setup.php",
+    "to": "lib/moodlelib.php",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": [
+     "unset_config()"
+    ]
+   },
+   {
+    "from": "lib/setup.php",
+    "to": "lib/setuplib.php",
+    "flows": [
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": [
+     "raise_memory_limit()"
+    ]
+   },
+   {
+    "from": "lib/setup.php",
+    "to": "lib/weblib.php",
+    "flows": [
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": [
+     "debugging()"
+    ]
+   },
+   {
+    "from": "lib/setuplib.php",
+    "to": "$DB",
+    "flows": [
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "lib/setuplib.php",
+    "to": "lib/accesslib.php",
+    "flows": [
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": [
+     "isloggedin()"
+    ]
+   },
+   {
+    "from": "lib/setuplib.php",
+    "to": "lib/classes/di.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "di"
+    ]
+   },
+   {
+    "from": "lib/setuplib.php",
+    "to": "lib/classes/session/manager.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "manager"
+    ]
+   },
+   {
+    "from": "lib/setuplib.php",
+    "to": "lib/moodlelib.php",
+    "flows": [
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": [
+     "get_login_url()"
+    ]
+   },
+   {
+    "from": "lib/setuplib.php",
+    "to": "lib/weblib.php",
+    "flows": [
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": [
+     "qualified_me()"
+    ]
+   },
+   {
+    "from": "lib/weblib.php",
+    "to": "course/format/lib.php",
+    "flows": [
+     "course"
+    ],
+    "via": [
+     "course_get_format()"
+    ]
+   },
+   {
+    "from": "lib/weblib.php",
+    "to": "lib/accesslib.php",
+    "flows": [
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": [
+     "has_capability()"
+    ]
+   },
+   {
+    "from": "lib/weblib.php",
+    "to": "lib/classes/di.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "di"
+    ]
+   },
+   {
+    "from": "lib/weblib.php",
+    "to": "lib/classes/output/notification.php",
+    "flows": [
+     "course",
+     "login"
+    ],
+    "via": [
+     "notification"
+    ]
+   },
+   {
+    "from": "lib/weblib.php",
+    "to": "lib/classes/session/manager.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "manager"
+    ]
+   },
+   {
+    "from": "lib/weblib.php",
+    "to": "lib/classes/text.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "core_text"
+    ]
+   },
+   {
+    "from": "lib/weblib.php",
+    "to": "lib/moodlelib.php",
+    "flows": [
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": [
+     "clean_param()"
+    ]
+   },
+   {
+    "from": "lib/weblib.php",
+    "to": "lib/setuplib.php",
+    "flows": [
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": [
+     "during_initial_install()"
+    ]
+   },
+   {
+    "from": "login/lib.php",
+    "to": "$DB",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "login/lib.php",
+    "to": "lib/accesslib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "has_capability()"
+    ]
+   },
+   {
+    "from": "login/lib.php",
+    "to": "lib/authlib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "login_unlock_account()"
+    ]
+   },
+   {
+    "from": "login/lib.php",
+    "to": "lib/classes/authentication.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "authentication"
+    ]
+   },
+   {
+    "from": "login/lib.php",
+    "to": "lib/classes/di.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "di"
+    ]
+   },
+   {
+    "from": "login/lib.php",
+    "to": "lib/classes/session/manager.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "manager"
+    ]
+   },
+   {
+    "from": "login/lib.php",
+    "to": "lib/classes/text.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "core_text"
+    ]
+   },
+   {
+    "from": "login/lib.php",
+    "to": "lib/moodlelib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "get_login_url()"
+    ]
+   },
+   {
+    "from": "login/lib.php",
+    "to": "lib/weblib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "redirect()"
+    ]
+   },
+   {
+    "from": "login/lib.php",
+    "to": "user",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "login/lib.php",
+    "to": "user_password_resets",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "login/restored_password_form.php",
+    "to": "lib/moodlelib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "get_string()"
+    ]
+   },
+   {
+    "from": "mod/assign/locallib.php",
+    "to": "$DB",
+    "flows": [
+     "assignment"
+    ],
+    "via": []
+   },
+   {
+    "from": "mod/assign/locallib.php",
+    "to": "assign",
+    "flows": [
+     "assignment"
+    ],
+    "via": []
+   },
+   {
+    "from": "mod/assign/locallib.php",
+    "to": "assign_allocated_marker",
+    "flows": [
+     "assignment"
+    ],
+    "via": []
+   },
+   {
+    "from": "mod/assign/locallib.php",
+    "to": "assign_grades",
+    "flows": [
+     "assignment"
+    ],
+    "via": []
+   },
+   {
+    "from": "mod/assign/locallib.php",
+    "to": "assign_mark",
+    "flows": [
+     "assignment"
+    ],
+    "via": []
+   },
+   {
+    "from": "mod/assign/locallib.php",
+    "to": "assign_overrides",
+    "flows": [
+     "assignment"
+    ],
+    "via": []
+   },
+   {
+    "from": "mod/assign/locallib.php",
+    "to": "assign_plugin_config",
+    "flows": [
+     "assignment"
+    ],
+    "via": []
+   },
+   {
+    "from": "mod/assign/locallib.php",
+    "to": "assign_submission",
+    "flows": [
+     "assignment"
+    ],
+    "via": []
+   },
+   {
+    "from": "mod/assign/locallib.php",
+    "to": "assign_user_flags",
+    "flows": [
+     "assignment"
+    ],
+    "via": []
+   },
+   {
+    "from": "mod/assign/locallib.php",
+    "to": "assign_user_mapping",
+    "flows": [
+     "assignment"
+    ],
+    "via": []
+   },
+   {
+    "from": "mod/assign/locallib.php",
+    "to": "context",
+    "flows": [
+     "assignment"
+    ],
+    "via": []
+   },
+   {
+    "from": "mod/assign/locallib.php",
+    "to": "course",
+    "flows": [
+     "assignment"
+    ],
+    "via": []
+   },
+   {
+    "from": "mod/assign/locallib.php",
+    "to": "course_modules",
+    "flows": [
+     "assignment"
+    ],
+    "via": []
+   },
+   {
+    "from": "mod/assign/locallib.php",
+    "to": "event",
+    "flows": [
+     "assignment"
+    ],
+    "via": []
+   },
+   {
+    "from": "mod/assign/locallib.php",
+    "to": "files",
+    "flows": [
+     "assignment"
+    ],
+    "via": []
+   },
+   {
+    "from": "mod/assign/locallib.php",
+    "to": "grade_items",
+    "flows": [
+     "assignment"
+    ],
+    "via": []
+   },
+   {
+    "from": "mod/assign/locallib.php",
+    "to": "groups",
+    "flows": [
+     "assignment"
+    ],
+    "via": []
+   },
+   {
+    "from": "mod/assign/locallib.php",
+    "to": "groups_members",
+    "flows": [
+     "assignment"
+    ],
+    "via": []
+   },
+   {
+    "from": "mod/assign/locallib.php",
+    "to": "lib/accesslib.php",
+    "flows": [
+     "assignment"
+    ],
+    "via": [
+     "has_capability()"
+    ]
+   },
+   {
+    "from": "mod/assign/locallib.php",
+    "to": "lib/modinfolib.php",
+    "flows": [
+     "assignment"
+    ],
+    "via": [
+     "get_fast_modinfo()"
+    ]
+   },
+   {
+    "from": "mod/assign/locallib.php",
+    "to": "lib/moodlelib.php",
+    "flows": [
+     "assignment"
+    ],
+    "via": [
+     "clean_param()"
+    ]
+   },
+   {
+    "from": "mod/assign/locallib.php",
+    "to": "modules",
+    "flows": [
+     "assignment"
+    ],
+    "via": []
+   },
+   {
+    "from": "mod/assign/locallib.php",
+    "to": "scale",
+    "flows": [
+     "assignment"
+    ],
+    "via": []
+   },
+   {
+    "from": "mod/assign/locallib.php",
+    "to": "user",
+    "flows": [
+     "assignment"
+    ],
+    "via": []
+   },
+   {
+    "from": "my/lib.php",
+    "to": "$DB",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "my/lib.php",
+    "to": "block_instances",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "my/lib.php",
+    "to": "block_positions",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "my/lib.php",
+    "to": "context",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "my/lib.php",
+    "to": "lib/accesslib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "get_all_roles()"
+    ]
+   },
+   {
+    "from": "my/lib.php",
+    "to": "lib/moodlelib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "get_string()"
+    ]
+   },
+   {
+    "from": "my/lib.php",
+    "to": "lib/weblib.php",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "debugging()"
+    ]
+   },
+   {
+    "from": "my/lib.php",
+    "to": "my_pages",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "user/renderer.php",
+    "to": "$DB",
+    "flows": [
+     "grader"
+    ],
+    "via": []
+   },
+   {
+    "from": "user/renderer.php",
+    "to": "lib/accesslib.php",
+    "flows": [
+     "grader"
+    ],
+    "via": [
+     "role_get_name()"
+    ]
+   },
+   {
+    "from": "user/renderer.php",
+    "to": "lib/moodlelib.php",
+    "flows": [
+     "grader"
+    ],
+    "via": [
+     "set_user_preference()"
+    ]
+   },
+   {
+    "from": "user/renderer.php",
+    "to": "role",
+    "flows": [
+     "grader"
+    ],
+    "via": []
+   }
+  ],
+  "stats": {
+   "nodes": 132,
+   "edges": 413,
+   "layer_skips": 166,
+   "upward": 0,
+   "per_layer": [
+    6,
+    5,
+    39,
+    1,
+    81
+   ]
+  }
+ },
+ "fig": {
+  "nodes": [
+   {
+    "id": "GET /api/advising/approvals",
+    "layer": 0,
+    "flows": [
+     "login"
+    ],
+    "module": "advising",
+    "kind": "endpoint"
+   },
+   {
+    "id": "GET /api/assignment/assignments/{id}",
+    "layer": 0,
+    "flows": [
+     "assignment"
+    ],
+    "module": "assignment",
+    "kind": "endpoint"
+   },
+   {
+    "id": "GET /api/assignment/assignments/{id}/submission",
+    "layer": 0,
+    "flows": [
+     "assignment"
+    ],
+    "module": "assignment",
+    "kind": "endpoint"
+   },
+   {
+    "id": "GET /api/assignment/courses/{shortname}/assignments",
+    "layer": 0,
+    "flows": [
+     "course"
+    ],
+    "module": "assignment",
+    "kind": "endpoint"
+   },
+   {
+    "id": "GET /api/course/announcements",
+    "layer": 0,
+    "flows": [
+     "login"
+    ],
+    "module": "course",
+    "kind": "endpoint"
+   },
+   {
+    "id": "GET /api/course/courses/{shortname}",
+    "layer": 0,
+    "flows": [
+     "course"
+    ],
+    "module": "course",
+    "kind": "endpoint"
+   },
+   {
+    "id": "GET /api/course/courses/{shortname}/access",
+    "layer": 0,
+    "flows": [
+     "assignment",
+     "course",
+     "grader"
+    ],
+    "module": "course",
+    "kind": "endpoint"
+   },
+   {
+    "id": "GET /api/course/my-courses",
+    "layer": 0,
+    "flows": [
+     "login"
+    ],
+    "module": "course",
+    "kind": "endpoint"
+   },
+   {
+    "id": "GET /api/grading/courses/{shortname}/report",
+    "layer": 0,
+    "flows": [
+     "grader"
+    ],
+    "module": "grading",
+    "kind": "endpoint"
+   },
+   {
+    "id": "GET /api/identity/me",
+    "layer": 0,
+    "flows": [
+     "login"
+    ],
+    "module": "identity",
+    "kind": "endpoint"
+   },
+   {
+    "id": "POST /api/identity/login",
+    "layer": 0,
+    "flows": [
+     "login"
+    ],
+    "module": "identity",
+    "kind": "endpoint"
+   },
+   {
+    "id": "ApprovalController",
+    "layer": 1,
+    "flows": [
+     "login"
+    ],
+    "module": "advising",
+    "kind": "controller"
+   },
+   {
+    "id": "AssignmentController",
+    "layer": 1,
+    "flows": [
+     "assignment",
+     "course"
+    ],
+    "module": "assignment",
+    "kind": "controller"
+   },
+   {
+    "id": "AnnouncementController",
+    "layer": 1,
+    "flows": [
+     "login"
+    ],
+    "module": "course",
+    "kind": "controller"
+   },
+   {
+    "id": "CourseController",
+    "layer": 1,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "course",
+    "kind": "controller"
+   },
+   {
+    "id": "GradingController",
+    "layer": 1,
+    "flows": [
+     "grader"
+    ],
+    "module": "grading",
+    "kind": "controller"
+   },
+   {
+    "id": "AccountController",
+    "layer": 1,
+    "flows": [
+     "login"
+    ],
+    "module": "identity",
+    "kind": "controller"
+   },
+   {
+    "id": "ApprovalService",
+    "layer": 2,
+    "flows": [
+     "login"
+    ],
+    "module": "advising",
+    "kind": "class"
+   },
+   {
+    "id": "AvailabilityEvaluator",
+    "layer": 2,
+    "flows": [
+     "assignment",
+     "course"
+    ],
+    "module": "advising",
+    "kind": "class"
+   },
+   {
+    "id": "AvailabilityService",
+    "layer": 2,
+    "flows": [
+     "assignment",
+     "course"
+    ],
+    "module": "advising",
+    "kind": "interface"
+   },
+   {
+    "id": "AssignmentService",
+    "layer": 2,
+    "flows": [
+     "assignment",
+     "course"
+    ],
+    "module": "assignment",
+    "kind": "class"
+   },
+   {
+    "id": "SubmissionService",
+    "layer": 2,
+    "flows": [
+     "assignment"
+    ],
+    "module": "assignment",
+    "kind": "class"
+   },
+   {
+    "id": "AccessControl",
+    "layer": 2,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "course",
+    "kind": "interface"
+   },
+   {
+    "id": "AnnouncementService",
+    "layer": 2,
+    "flows": [
+     "login"
+    ],
+    "module": "course",
+    "kind": "class"
+   },
+   {
+    "id": "CourseCatalog",
+    "layer": 2,
+    "flows": [
+     "assignment",
+     "course",
+     "grader"
+    ],
+    "module": "course",
+    "kind": "interface"
+   },
+   {
+    "id": "CourseService",
+    "layer": 2,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "course",
+    "kind": "class"
+   },
+   {
+    "id": "CourseSettingsService",
+    "layer": 2,
+    "flows": [
+     "course"
+    ],
+    "module": "course",
+    "kind": "class"
+   },
+   {
+    "id": "CourseStructure",
+    "layer": 2,
+    "flows": [
+     "assignment",
+     "course"
+    ],
+    "module": "course",
+    "kind": "interface"
+   },
+   {
+    "id": "DefaultAccessControl",
+    "layer": 2,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "course",
+    "kind": "class"
+   },
+   {
+    "id": "DefaultCourseCatalog",
+    "layer": 2,
+    "flows": [
+     "assignment",
+     "course",
+     "grader"
+    ],
+    "module": "course",
+    "kind": "class"
+   },
+   {
+    "id": "DefaultCourseStructure",
+    "layer": 2,
+    "flows": [
+     "assignment",
+     "course"
+    ],
+    "module": "course",
+    "kind": "class"
+   },
+   {
+    "id": "EnrolmentService",
+    "layer": 2,
+    "flows": [
+     "course"
+    ],
+    "module": "course",
+    "kind": "class"
+   },
+   {
+    "id": "DefaultFileStore",
+    "layer": 2,
+    "flows": [
+     "assignment"
+    ],
+    "module": "files",
+    "kind": "class"
+   },
+   {
+    "id": "FileStore",
+    "layer": 2,
+    "flows": [
+     "assignment"
+    ],
+    "module": "files",
+    "kind": "interface"
+   },
+   {
+    "id": "GradeReports",
+    "layer": 2,
+    "flows": [
+     "grader"
+    ],
+    "module": "grading",
+    "kind": "class"
+   },
+   {
+    "id": "Gradebook",
+    "layer": 2,
+    "flows": [
+     "assignment",
+     "course",
+     "grader"
+    ],
+    "module": "grading",
+    "kind": "class"
+   },
+   {
+    "id": "GradebookService",
+    "layer": 2,
+    "flows": [
+     "assignment",
+     "course"
+    ],
+    "module": "grading",
+    "kind": "interface"
+   },
+   {
+    "id": "DefaultUserDirectory",
+    "layer": 2,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "identity",
+    "kind": "class"
+   },
+   {
+    "id": "UserDirectory",
+    "layer": 2,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "identity",
+    "kind": "interface"
+   },
+   {
+    "id": "AdvisingRepository",
+    "layer": 3,
+    "flows": [
+     "assignment",
+     "course"
+    ],
+    "module": "advising",
+    "kind": "class"
+   },
+   {
+    "id": "CreditRepository",
+    "layer": 3,
+    "flows": [
+     "login"
+    ],
+    "module": "advising",
+    "kind": "class"
+   },
+   {
+    "id": "AssignmentRepository",
+    "layer": 3,
+    "flows": [
+     "assignment",
+     "course"
+    ],
+    "module": "assignment",
+    "kind": "class"
+   },
+   {
+    "id": "AnnouncementRepository",
+    "layer": 3,
+    "flows": [
+     "login"
+    ],
+    "module": "course",
+    "kind": "class"
+   },
+   {
+    "id": "CourseRepository",
+    "layer": 3,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "course",
+    "kind": "class"
+   },
+   {
+    "id": "CourseStructureRepository",
+    "layer": 3,
+    "flows": [
+     "assignment",
+     "course"
+    ],
+    "module": "course",
+    "kind": "class"
+   },
+   {
+    "id": "FileRepository",
+    "layer": 3,
+    "flows": [
+     "assignment"
+    ],
+    "module": "files",
+    "kind": "class"
+   },
+   {
+    "id": "GradingRepository",
+    "layer": 3,
+    "flows": [
+     "assignment",
+     "course",
+     "grader"
+    ],
+    "module": "grading",
+    "kind": "class"
+   },
+   {
+    "id": "AccountRepository",
+    "layer": 3,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "identity",
+    "kind": "class"
+   },
+   {
+    "id": "adv_activity",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course"
+    ],
+    "module": "advising",
+    "kind": "table"
+   },
+   {
+    "id": "adv_activity_completion",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course"
+    ],
+    "module": "advising",
+    "kind": "table"
+   },
+   {
+    "id": "adv_advisor",
+    "layer": 4,
+    "flows": [
+     "login"
+    ],
+    "module": "advising",
+    "kind": "table"
+   },
+   {
+    "id": "adv_approval_request",
+    "layer": 4,
+    "flows": [
+     "login"
+    ],
+    "module": "advising",
+    "kind": "table"
+   },
+   {
+    "id": "asg_assignment",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course"
+    ],
+    "module": "assignment",
+    "kind": "table"
+   },
+   {
+    "id": "asg_grade",
+    "layer": 4,
+    "flows": [
+     "assignment"
+    ],
+    "module": "assignment",
+    "kind": "table"
+   },
+   {
+    "id": "asg_override",
+    "layer": 4,
+    "flows": [
+     "assignment"
+    ],
+    "module": "assignment",
+    "kind": "table"
+   },
+   {
+    "id": "asg_submission",
+    "layer": 4,
+    "flows": [
+     "assignment"
+    ],
+    "module": "assignment",
+    "kind": "table"
+   },
+   {
+    "id": "asg_user_flag",
+    "layer": 4,
+    "flows": [
+     "assignment"
+    ],
+    "module": "assignment",
+    "kind": "table"
+   },
+   {
+    "id": "crs_announcement",
+    "layer": 4,
+    "flows": [
+     "login"
+    ],
+    "module": "course",
+    "kind": "table"
+   },
+   {
+    "id": "crs_course",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "course",
+    "kind": "table"
+   },
+   {
+    "id": "crs_course_tag",
+    "layer": 4,
+    "flows": [
+     "course"
+    ],
+    "module": "course",
+    "kind": "table"
+   },
+   {
+    "id": "crs_enrol_method",
+    "layer": 4,
+    "flows": [
+     "course"
+    ],
+    "module": "course",
+    "kind": "table"
+   },
+   {
+    "id": "crs_role_assignment",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course",
+     "grader"
+    ],
+    "module": "course",
+    "kind": "table"
+   },
+   {
+    "id": "crs_role_name",
+    "layer": 4,
+    "flows": [
+     "course"
+    ],
+    "module": "course",
+    "kind": "table"
+   },
+   {
+    "id": "crs_section",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course"
+    ],
+    "module": "course",
+    "kind": "table"
+   },
+   {
+    "id": "crs_section_item",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course"
+    ],
+    "module": "course",
+    "kind": "table"
+   },
+   {
+    "id": "fil_file",
+    "layer": 4,
+    "flows": [
+     "assignment"
+    ],
+    "module": "files",
+    "kind": "table"
+   },
+   {
+    "id": "grd_category",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course",
+     "grader"
+    ],
+    "module": "grading",
+    "kind": "table"
+   },
+   {
+    "id": "grd_grade",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course",
+     "grader"
+    ],
+    "module": "grading",
+    "kind": "table"
+   },
+   {
+    "id": "grd_item",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course",
+     "grader"
+    ],
+    "module": "grading",
+    "kind": "table"
+   },
+   {
+    "id": "idn_user",
+    "layer": 4,
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "module": "identity",
+    "kind": "table"
+   }
+  ],
+  "edges": [
+   {
+    "from": "GET /api/advising/approvals",
+    "to": "ApprovalController",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "GET /api/assignment/assignments/{id}",
+    "to": "AssignmentController",
+    "flows": [
+     "assignment"
+    ],
+    "via": []
+   },
+   {
+    "from": "GET /api/assignment/assignments/{id}/submission",
+    "to": "AssignmentController",
+    "flows": [
+     "assignment"
+    ],
+    "via": []
+   },
+   {
+    "from": "GET /api/assignment/courses/{shortname}/assignments",
+    "to": "AssignmentController",
+    "flows": [
+     "course"
+    ],
+    "via": []
+   },
+   {
+    "from": "GET /api/course/announcements",
+    "to": "AnnouncementController",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "GET /api/course/courses/{shortname}",
+    "to": "CourseController",
+    "flows": [
+     "course"
+    ],
+    "via": []
+   },
+   {
+    "from": "GET /api/course/courses/{shortname}/access",
+    "to": "CourseController",
+    "flows": [
+     "assignment",
+     "course",
+     "grader"
+    ],
+    "via": []
+   },
+   {
+    "from": "GET /api/course/my-courses",
+    "to": "CourseController",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "GET /api/grading/courses/{shortname}/report",
+    "to": "GradingController",
+    "flows": [
+     "grader"
+    ],
+    "via": []
+   },
+   {
+    "from": "GET /api/identity/me",
+    "to": "AccountController",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "POST /api/identity/login",
+    "to": "AccountController",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "AccountController",
+    "to": "AccountRepository",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "accounts.findByUsername()"
+    ]
+   },
+   {
+    "from": "AnnouncementController",
+    "to": "AnnouncementService",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "service.inMyCourses()"
+    ]
+   },
+   {
+    "from": "ApprovalController",
+    "to": "ApprovalService",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "service.visibleTo()"
+    ]
+   },
+   {
+    "from": "AssignmentController",
+    "to": "AssignmentService",
+    "flows": [
+     "assignment",
+     "course"
+    ],
+    "via": [
+     "assignments.list()",
+     "assignments.get()"
+    ]
+   },
+   {
+    "from": "AssignmentController",
+    "to": "SubmissionService",
+    "flows": [
+     "assignment"
+    ],
+    "via": [
+     "submissions.status()"
+    ]
+   },
+   {
+    "from": "CourseController",
+    "to": "AccessControl",
+    "flows": [
+     "assignment",
+     "course",
+     "grader"
+    ],
+    "via": [
+     "access.requireCourseAccess()",
+     "access.has()"
+    ]
+   },
+   {
+    "from": "CourseController",
+    "to": "CourseService",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": [
+     "courses.myCourses()",
+     "courses.details()",
+     "courses.require()"
+    ]
+   },
+   {
+    "from": "GradingController",
+    "to": "GradeReports",
+    "flows": [
+     "grader"
+    ],
+    "via": [
+     "reports.graderReport()"
+    ]
+   },
+   {
+    "from": "AccessControl",
+    "to": "DefaultAccessControl",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": [
+     "isEnrolled()",
+     "usersWithRole()",
+     "has()"
+    ]
+   },
+   {
+    "from": "AnnouncementService",
+    "to": "AnnouncementRepository",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "repository.inCourses()"
+    ]
+   },
+   {
+    "from": "AnnouncementService",
+    "to": "CourseService",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "courses.myCourses()"
+    ]
+   },
+   {
+    "from": "AnnouncementService",
+    "to": "UserDirectory",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "users.findById()"
+    ]
+   },
+   {
+    "from": "ApprovalService",
+    "to": "CreditRepository",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "repository.studentsOf()",
+     "repository.requestsOfStudents()"
+    ]
+   },
+   {
+    "from": "ApprovalService",
+    "to": "UserDirectory",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "users.require()"
+    ]
+   },
+   {
+    "from": "AssignmentService",
+    "to": "AccessControl",
+    "flows": [
+     "assignment",
+     "course"
+    ],
+    "via": [
+     "access.requireCourseAccess()",
+     "access.require()"
+    ]
+   },
+   {
+    "from": "AssignmentService",
+    "to": "AssignmentRepository",
+    "flows": [
+     "assignment",
+     "course"
+    ],
+    "via": [
+     "repository.inCourse()",
+     "repository.find()",
+     "repository.override()"
+    ]
+   },
+   {
+    "from": "AssignmentService",
+    "to": "AvailabilityService",
+    "flows": [
+     "assignment",
+     "course"
+    ],
+    "via": [
+     "availability.evaluate()"
+    ]
+   },
+   {
+    "from": "AssignmentService",
+    "to": "CourseCatalog",
+    "flows": [
+     "assignment",
+     "course"
+    ],
+    "via": [
+     "courses.require()",
+     "courses.findById()"
+    ]
+   },
+   {
+    "from": "AssignmentService",
+    "to": "CourseStructure",
+    "flows": [
+     "assignment",
+     "course"
+    ],
+    "via": [
+     "structure.sectionVisibleTo()",
+     "structure.sectionOf()"
+    ]
+   },
+   {
+    "from": "AvailabilityEvaluator",
+    "to": "AccessControl",
+    "flows": [
+     "assignment",
+     "course"
+    ],
+    "via": [
+     "access.has()"
+    ]
+   },
+   {
+    "from": "AvailabilityEvaluator",
+    "to": "AdvisingRepository",
+    "flows": [
+     "assignment",
+     "course"
+    ],
+    "via": [
+     "repository.activity()",
+     "repository.activityState()"
+    ]
+   },
+   {
+    "from": "AvailabilityEvaluator",
+    "to": "GradebookService",
+    "flows": [
+     "assignment",
+     "course"
+    ],
+    "via": [
+     "gradebook.item()",
+     "gradebook.gradePercent()"
+    ]
+   },
+   {
+    "from": "AvailabilityEvaluator",
+    "to": "UserDirectory",
+    "flows": [
+     "assignment",
+     "course"
+    ],
+    "via": [
+     "users.require()"
+    ]
+   },
+   {
+    "from": "AvailabilityService",
+    "to": "AvailabilityEvaluator",
+    "flows": [
+     "assignment",
+     "course"
+    ],
+    "via": [
+     "evaluate()"
+    ]
+   },
+   {
+    "from": "CourseCatalog",
+    "to": "DefaultCourseCatalog",
+    "flows": [
+     "assignment",
+     "course",
+     "grader"
+    ],
+    "via": [
+     "findById()",
+     "require()"
+    ]
+   },
+   {
+    "from": "CourseService",
+    "to": "AccessControl",
+    "flows": [
+     "course",
+     "login"
+    ],
+    "via": [
+     "access.isEnrolled()",
+     "access.has()",
+     "access.usersWithRole()"
+    ]
+   },
+   {
+    "from": "CourseService",
+    "to": "CourseRepository",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": [
+     "repository.courses()",
+     "repository.courseByShortname()"
+    ]
+   },
+   {
+    "from": "CourseService",
+    "to": "CourseSettingsService",
+    "flows": [
+     "course"
+    ],
+    "via": [
+     "settings.roleName()",
+     "settings.options()"
+    ]
+   },
+   {
+    "from": "CourseService",
+    "to": "EnrolmentService",
+    "flows": [
+     "course"
+    ],
+    "via": [
+     "enrolments.selfEnrolmentOpen()"
+    ]
+   },
+   {
+    "from": "CourseService",
+    "to": "UserDirectory",
+    "flows": [
+     "login"
+    ],
+    "via": [
+     "users.require()"
+    ]
+   },
+   {
+    "from": "CourseSettingsService",
+    "to": "CourseStructureRepository",
+    "flows": [
+     "course"
+    ],
+    "via": [
+     "repository.options()",
+     "repository.roleNames()",
+     "repository.tags()"
+    ]
+   },
+   {
+    "from": "CourseStructure",
+    "to": "DefaultCourseStructure",
+    "flows": [
+     "assignment",
+     "course"
+    ],
+    "via": [
+     "sectionOf()",
+     "sectionVisibleTo()"
+    ]
+   },
+   {
+    "from": "DefaultAccessControl",
+    "to": "CourseRepository",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": [
+     "repository.enrolments()",
+     "repository.usersWithRole()",
+     "repository.roles()"
+    ]
+   },
+   {
+    "from": "DefaultAccessControl",
+    "to": "UserDirectory",
+    "flows": [
+     "assignment",
+     "course",
+     "grader"
+    ],
+    "via": [
+     "users.findByUsername()"
+    ]
+   },
+   {
+    "from": "DefaultCourseCatalog",
+    "to": "CourseRepository",
+    "flows": [
+     "assignment",
+     "course"
+    ],
+    "via": [
+     "repository.course()"
+    ]
+   },
+   {
+    "from": "DefaultCourseStructure",
+    "to": "AccessControl",
+    "flows": [
+     "assignment",
+     "course"
+    ],
+    "via": [
+     "access.has()"
+    ]
+   },
+   {
+    "from": "DefaultCourseStructure",
+    "to": "CourseStructureRepository",
+    "flows": [
+     "assignment",
+     "course"
+    ],
+    "via": [
+     "repository.sectionOf()",
+     "repository.section()"
+    ]
+   },
+   {
+    "from": "DefaultFileStore",
+    "to": "FileRepository",
+    "flows": [
+     "assignment"
+    ],
+    "via": [
+     "files.list()"
+    ]
+   },
+   {
+    "from": "DefaultUserDirectory",
+    "to": "AccountRepository",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": [
+     "accounts.findById()",
+     "accounts.findByUsername()"
+    ]
+   },
+   {
+    "from": "EnrolmentService",
+    "to": "CourseRepository",
+    "flows": [
+     "course"
+    ],
+    "via": [
+     "repository.method()"
+    ]
+   },
+   {
+    "from": "FileStore",
+    "to": "DefaultFileStore",
+    "flows": [
+     "assignment"
+    ],
+    "via": [
+     "list()"
+    ]
+   },
+   {
+    "from": "GradeReports",
+    "to": "AccessControl",
+    "flows": [
+     "grader"
+    ],
+    "via": [
+     "access.has()",
+     "access.usersWithRole()"
+    ]
+   },
+   {
+    "from": "GradeReports",
+    "to": "CourseCatalog",
+    "flows": [
+     "grader"
+    ],
+    "via": [
+     "courses.require()"
+    ]
+   },
+   {
+    "from": "GradeReports",
+    "to": "Gradebook",
+    "flows": [
+     "grader"
+    ],
+    "via": [
+     "gradebook.ensureRoot()",
+     "gradebook.totals()"
+    ]
+   },
+   {
+    "from": "GradeReports",
+    "to": "GradingRepository",
+    "flows": [
+     "grader"
+    ],
+    "via": [
+     "repository.items()",
+     "repository.grades()"
+    ]
+   },
+   {
+    "from": "GradeReports",
+    "to": "UserDirectory",
+    "flows": [
+     "grader"
+    ],
+    "via": [
+     "users.findById()"
+    ]
+   },
+   {
+    "from": "Gradebook",
+    "to": "GradingRepository",
+    "flows": [
+     "assignment",
+     "course",
+     "grader"
+    ],
+    "via": [
+     "repository.item()",
+     "repository.grade()",
+     "repository.categories()"
+    ]
+   },
+   {
+    "from": "GradebookService",
+    "to": "Gradebook",
+    "flows": [
+     "assignment",
+     "course"
+    ],
+    "via": [
+     "item()",
+     "gradePercent()",
+     "isLocked()"
+    ]
+   },
+   {
+    "from": "SubmissionService",
+    "to": "AccessControl",
+    "flows": [
+     "assignment"
+    ],
+    "via": [
+     "access.isEnrolled()",
+     "access.has()"
+    ]
+   },
+   {
+    "from": "SubmissionService",
+    "to": "AssignmentRepository",
+    "flows": [
+     "assignment"
+    ],
+    "via": [
+     "repository.latestSubmission()",
+     "repository.attempts()",
+     "repository.grade()"
+    ]
+   },
+   {
+    "from": "SubmissionService",
+    "to": "AssignmentService",
+    "flows": [
+     "assignment"
+    ],
+    "via": [
+     "assignments.require()",
+     "assignments.requireView()",
+     "assignments.window()"
+    ]
+   },
+   {
+    "from": "SubmissionService",
+    "to": "FileStore",
+    "flows": [
+     "assignment"
+    ],
+    "via": [
+     "files.list()"
+    ]
+   },
+   {
+    "from": "SubmissionService",
+    "to": "GradebookService",
+    "flows": [
+     "assignment"
+    ],
+    "via": [
+     "gradebook.item()",
+     "gradebook.isLocked()"
+    ]
+   },
+   {
+    "from": "SubmissionService",
+    "to": "UserDirectory",
+    "flows": [
+     "assignment"
+    ],
+    "via": [
+     "users.require()"
+    ]
+   },
+   {
+    "from": "UserDirectory",
+    "to": "DefaultUserDirectory",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": [
+     "require()",
+     "findById()",
+     "findByUsername()"
+    ]
+   },
+   {
+    "from": "AccountRepository",
+    "to": "idn_user",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "AdvisingRepository",
+    "to": "adv_activity",
+    "flows": [
+     "assignment",
+     "course"
+    ],
+    "via": []
+   },
+   {
+    "from": "AdvisingRepository",
+    "to": "adv_activity_completion",
+    "flows": [
+     "assignment",
+     "course"
+    ],
+    "via": []
+   },
+   {
+    "from": "AnnouncementRepository",
+    "to": "crs_announcement",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "AssignmentRepository",
+    "to": "asg_assignment",
+    "flows": [
+     "assignment",
+     "course"
+    ],
+    "via": []
+   },
+   {
+    "from": "AssignmentRepository",
+    "to": "asg_grade",
+    "flows": [
+     "assignment"
+    ],
+    "via": []
+   },
+   {
+    "from": "AssignmentRepository",
+    "to": "asg_override",
+    "flows": [
+     "assignment"
+    ],
+    "via": []
+   },
+   {
+    "from": "AssignmentRepository",
+    "to": "asg_submission",
+    "flows": [
+     "assignment"
+    ],
+    "via": []
+   },
+   {
+    "from": "AssignmentRepository",
+    "to": "asg_user_flag",
+    "flows": [
+     "assignment"
+    ],
+    "via": []
+   },
+   {
+    "from": "CourseRepository",
+    "to": "crs_course",
+    "flows": [
+     "assignment",
+     "course",
+     "grader",
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "CourseRepository",
+    "to": "crs_enrol_method",
+    "flows": [
+     "course"
+    ],
+    "via": []
+   },
+   {
+    "from": "CourseRepository",
+    "to": "crs_role_assignment",
+    "flows": [
+     "assignment",
+     "course",
+     "grader"
+    ],
+    "via": []
+   },
+   {
+    "from": "CourseStructureRepository",
+    "to": "crs_course",
+    "flows": [
+     "course"
+    ],
+    "via": []
+   },
+   {
+    "from": "CourseStructureRepository",
+    "to": "crs_course_tag",
+    "flows": [
+     "course"
+    ],
+    "via": []
+   },
+   {
+    "from": "CourseStructureRepository",
+    "to": "crs_role_name",
+    "flows": [
+     "course"
+    ],
+    "via": []
+   },
+   {
+    "from": "CourseStructureRepository",
+    "to": "crs_section",
+    "flows": [
+     "assignment",
+     "course"
+    ],
+    "via": []
+   },
+   {
+    "from": "CourseStructureRepository",
+    "to": "crs_section_item",
+    "flows": [
+     "assignment",
+     "course"
+    ],
+    "via": []
+   },
+   {
+    "from": "CreditRepository",
+    "to": "adv_advisor",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "CreditRepository",
+    "to": "adv_approval_request",
+    "flows": [
+     "login"
+    ],
+    "via": []
+   },
+   {
+    "from": "FileRepository",
+    "to": "fil_file",
+    "flows": [
+     "assignment"
+    ],
+    "via": []
+   },
+   {
+    "from": "GradingRepository",
+    "to": "grd_category",
+    "flows": [
+     "assignment",
+     "course",
+     "grader"
+    ],
+    "via": []
+   },
+   {
+    "from": "GradingRepository",
+    "to": "grd_grade",
+    "flows": [
+     "assignment",
+     "course",
+     "grader"
+    ],
+    "via": []
+   },
+   {
+    "from": "GradingRepository",
+    "to": "grd_item",
+    "flows": [
+     "assignment",
+     "course",
+     "grader"
+    ],
+    "via": []
+   }
+  ],
+  "stats": {
+   "nodes": 70,
+   "edges": 89,
+   "layer_skips": 1,
+   "upward": 0,
+   "per_layer": [
+    11,
+    6,
+    22,
+    9,
+    22
+   ]
+  }
+ },
+ "source": {
+  "moodle": "v5.3.1 (git tag)",
+  "fig": "backend/src/main/java",
+  "requests": "v2/trace.json (2026-12-14 21:32)"
+ }
+}
