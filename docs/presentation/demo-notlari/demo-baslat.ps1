@@ -20,6 +20,10 @@ function Answers($url) {
     catch { return [bool]$_.Exception.Response }   # 401 and the like: the server is up
 }
 
+if (-not (Test-Path (Join-Path $root 'demo.sh'))) {
+    throw ('Bu dosya repo içinden çalışır: iki sistemi repodaki demo.sh ve Docker dosyaları kaldırır. ' +
+           'Repoyu çek (dal: docs/final-presentation) ve docs\presentation\demo-notlari\demo-baslat.cmd dosyasına çift tıkla.')
+}
 if (-not (Test-Path $bash)) { throw "Git Bash bulunamadı ($bash). Git for Windows'u kur." }
 
 Step 'Docker'
