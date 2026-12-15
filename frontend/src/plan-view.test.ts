@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { CurriculumCourse, StudyPlan } from './api';
-import { loadShare, pastTerms, plannedTerms, rowState, termName, termOrder, warningText } from './plan-view';
+import type { CurriculumCourse, PlanWhy, StudyPlan } from './api';
+import { loadShare, pastTerms, pinTargets, plannedTerms, rowState, termName, termOrder, toggleSkipped, warningText, whyText } from './plan-view';
 
 describe('termName', () => {
   it('names a term by its academic year: autumn and the spring after it share one', () => {
@@ -81,5 +81,46 @@ describe('warningText', () => {
 
   it('leaves a warning it does not know as the backend sent it', () => {
     expect(warningText('Something new.')).toBe('Something new.');
+  });
+});
+
+describe('whyText', () => {
+  const why: PlanWhy = { reason: 'EARLIEST', after: [], offered: 'BOTH', cause: null, earliest: null };
+
+  it('names the prerequisites a course waits for and the only season it is taught in', () => {
+    expect(whyText({ ...why, after: ['CS201', 'MATH101'], offered: 'SPRING' })).toBe(
+      'The first term after CS201, MATH101. Taught only in Spring.',
+    );
+    expect(whyText(why)).toBe('The first term it can be taken.');
+  });
+
+  it('says why an earlier term was not used', () => {
+    expect(whyText({ ...why, reason: 'LATER', cause: 'HARD_COURSES', earliest: '2027-SPRING' })).toBe(
+      '2026-2027 Spring was possible, but already has a hard course.',
+    );
+    expect(whyText({ ...why, reason: 'PINNED' })).toBe('You pinned it to this term.');
+  });
+});
+
+describe('pinTargets', () => {
+  const terms = [
+    { term: '2027-SPRING', credits: 0, skipped: false, courses: [] },
+    { term: '2027-FALL', credits: 0, skipped: true, courses: [] },
+    { term: '2028-SPRING', credits: 0, skipped: false, courses: [] },
+    { term: '2028-FALL', credits: 0, skipped: false, courses: [] },
+  ];
+  const course = (offered: PlanWhy['offered']) => ({ why: { reason: 'EARLIEST', after: [], offered, cause: null, earliest: null } satisfies PlanWhy });
+
+  it('offers only terms that are not skipped and in which the course is taught', () => {
+    expect(pinTargets(course('SPRING'), terms)).toEqual(['2027-SPRING', '2028-SPRING']);
+    expect(pinTargets(course('FALL'), terms)).toEqual(['2028-FALL']);
+    expect(pinTargets(course('BOTH'), terms)).toEqual(['2027-SPRING', '2028-SPRING', '2028-FALL']);
+  });
+});
+
+describe('toggleSkipped', () => {
+  it('adds a term in order and removes it again', () => {
+    expect(toggleSkipped(['2028-FALL'], '2027-FALL')).toEqual(['2027-FALL', '2028-FALL']);
+    expect(toggleSkipped(['2027-FALL', '2028-FALL'], '2027-FALL')).toEqual(['2028-FALL']);
   });
 });

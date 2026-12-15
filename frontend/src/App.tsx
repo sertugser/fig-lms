@@ -18,6 +18,7 @@ import AssignmentPage from './pages/AssignmentPage';
 import SubmissionDetail from './pages/SubmissionDetail';
 import Grades from './pages/Grades';
 import Plan from './pages/Plan';
+import CurriculumEditor from './pages/CurriculumEditor';
 import Calendar from './pages/Calendar';
 import Approvals from './pages/Approvals';
 import Profile from './pages/Profile';
@@ -148,6 +149,7 @@ function Shell() {
           <Route path="/assignments/:id/submissions/:username" element={<SubmissionDetail />} />
           <Route path="/assignments/:id/edit" element={<EditAssignment />} />
           <Route path="/plan" element={<Plan />} />
+          <Route path="/curriculum" element={<CurriculumEditor />} />
           <Route path="/calendar" element={<Calendar />} />
           <Route path="/approvals" element={<Approvals />} />
           <Route path="/profile" element={<Profile />} />

@@ -112,6 +112,11 @@ Golden master on 2026-11-28, and for REQ-CRS-12..15 on 2026-12-07: each of the 4
 | REQ-PLN-09 | new | | `planning.internal.StudyPlanner` (solver configuration) | `StudyPlannerTest` |
 | REQ-PLN-10 | new | | `planning.internal.StudyPlanner.requireMayRead`, `advising.api.AdvisorDirectory` | `StudyPlannerTest` |
 | REQ-PLN-11 | new | | `planning.internal.StudentCurriculum`, `PlanningController`, `Term.containing`; UI `frontend/src/pages/Plan.tsx`, `plan-view.ts` | `StudentCurriculumTest`, `plan-view.test.ts`, `e2e/new-screens.spec.ts` |
+| REQ-PLN-12 | new | | `planning.internal.StudyPlanner.setPreferences`, `StudyPlanConstraints.balanceCredits`, `spreadHardCourses`, V16; UI `Plan.tsx` | `StudyPlanSettingsTest`, `StudyPlanConstraintsTest` |
+| REQ-PLN-13 | new | | `planning.internal.StudyPlanner.plan`, `TermSlot.skipped`, `StudyPlan.usableSlots`, V16 | `StudyPlanSettingsTest`, `plan-view.test.ts` |
+| REQ-PLN-14 | new | | `planning.internal.StudyPlanner.pin`, `unpin`, `pinProblems`, `PlannedCourse` (`@PlanningPin`), V16 | `StudyPlanSettingsTest`, `plan-view.test.ts` |
+| REQ-PLN-15 | new | | `planning.internal.StudyPlanner.why`; UI `plan-view.ts` `whyText`, `Plan.tsx` `Rules` | `StudyPlanSettingsTest`, `plan-view.test.ts` |
+| REQ-PLN-16 | new | | `planning.internal.CurriculumEditor`, `PlanningRepository`, `advising.api.AdvisorDirectory.isAdvisor`; UI `CurriculumEditor.tsx` | `CurriculumEditorTest` |
 
 ## Non-functional
 

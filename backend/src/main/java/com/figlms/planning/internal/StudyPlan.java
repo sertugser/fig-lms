@@ -17,13 +17,26 @@ import java.util.List;
 @PlanningSolution
 public class StudyPlan {
 
-    /** Limits the constraints read. */
-    public record Settings(int creditLimit, Integer preferredMaxCredits) {
+    /**
+     * Limits and switches the constraints read.
+     *
+     * @param spreadHardCourses REQ-PLN-07 on or off
+     * @param balanced          REQ-PLN-12: spread credits evenly instead of only finishing early
+     */
+    public record Settings(int creditLimit, Integer preferredMaxCredits, boolean spreadHardCourses, boolean balanced) {
+
+        Settings(int creditLimit, Integer preferredMaxCredits) {
+            this(creditLimit, preferredMaxCredits, true, false);
+        }
     }
 
-    @ValueRangeProvider
+    /** Every term of the plan, skipped ones included. */
     @ProblemFactCollectionProperty
     private List<TermSlot> slots;
+
+    /** The terms a course may go to: every term that is not skipped (REQ-PLN-13). */
+    @ValueRangeProvider
+    private List<TermSlot> usableSlots;
 
     @PlanningEntityCollectionProperty
     private List<PlannedCourse> courses;
@@ -39,12 +52,17 @@ public class StudyPlan {
 
     StudyPlan(List<TermSlot> slots, List<PlannedCourse> courses, Settings settings) {
         this.slots = slots;
+        this.usableSlots = slots.stream().filter(s -> !s.skipped()).toList();
         this.courses = courses;
         this.settings = settings;
     }
 
     public List<TermSlot> getSlots() {
         return slots;
+    }
+
+    public List<TermSlot> getUsableSlots() {
+        return usableSlots;
     }
 
     public List<PlannedCourse> getCourses() {

@@ -33,4 +33,9 @@ class DefaultCreditPolicy implements CreditPolicy, AdvisorDirectory {
     public boolean isAdvisorOf(long advisorId, long studentId) {
         return repository.advisorOf(studentId).filter(a -> a == advisorId).isPresent();
     }
+
+    @Override
+    public boolean isAdvisor(long userId) {
+        return !repository.studentsOf(userId).isEmpty();
+    }
 }

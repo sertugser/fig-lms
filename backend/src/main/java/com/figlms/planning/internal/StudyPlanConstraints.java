@@ -29,6 +29,7 @@ public class StudyPlanConstraints implements ConstraintProvider {
                 everyCoursePlanned(factory),
                 preferredCredits(factory),
                 spreadHardCourses(factory),
+                balanceCredits(factory),
                 finishEarly(factory) };
     }
 
@@ -80,14 +81,29 @@ public class StudyPlanConstraints implements ConstraintProvider {
                 .asConstraint("Preferred credits per term");
     }
 
-    /** REQ-PLN-07: at most one hard course per term. */
+    /** REQ-PLN-07: at most one hard course per term, unless the student switched this rule off (REQ-PLN-12). */
     Constraint spreadHardCourses(ConstraintFactory factory) {
         return factory.forEach(PlannedCourse.class)
                 .filter(course -> course.course().hard())
                 .groupBy(PlannedCourse::getSlot, count())
                 .filter((slot, count) -> count > 1)
-                .penalize(HardMediumSoftScore.ofSoft(HARD_COURSES_WEIGHT), (slot, count) -> count - 1)
+                .join(StudyPlan.Settings.class)
+                .filter((slot, count, settings) -> settings.spreadHardCourses())
+                .penalize(HardMediumSoftScore.ofSoft(HARD_COURSES_WEIGHT), (slot, count, settings) -> count - 1)
                 .asConstraint("Spread hard courses");
+    }
+
+    /**
+     * REQ-PLN-12, goal BALANCED: the square of each term's credits, so two terms of 12 cost less than one of 18 and one
+     * of 6, and the plan spreads its credits evenly over all its terms.
+     */
+    Constraint balanceCredits(ConstraintFactory factory) {
+        return factory.forEach(PlannedCourse.class)
+                .groupBy(PlannedCourse::getSlot, sum(PlannedCourse::credits))
+                .join(StudyPlan.Settings.class)
+                .filter((slot, credits, settings) -> settings.balanced())
+                .penalize(HardMediumSoftScore.ONE_SOFT, (slot, credits, settings) -> credits * credits)
+                .asConstraint("Balance credits");
     }
 
     /** REQ-PLN-08: take courses as early as possible, so the student finishes early. */

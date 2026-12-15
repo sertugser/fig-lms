@@ -350,15 +350,48 @@ export interface PrerequisiteCheck {
   missingPrerequisites: string[];
 }
 
+export type PlanGoal = 'FINISH_EARLY' | 'BALANCED';
+
+/** Why a planned course is in its term (REQ-PLN-15). */
+export interface PlanWhy {
+  reason: 'PINNED' | 'EARLIEST' | 'LATER';
+  after: string[];
+  offered: 'FALL' | 'SPRING' | 'BOTH';
+  cause: 'CREDIT_LIMIT' | 'PREFERENCE' | 'HARD_COURSES' | 'BALANCE' | null;
+  earliest: string | null;
+}
+
+export interface PlannedCourse {
+  code: string;
+  title: string;
+  credits: number;
+  difficulty: number;
+  pinned: boolean;
+  why: PlanWhy;
+}
+
+export interface PlanTerm {
+  term: string;
+  credits: number;
+  skipped: boolean;
+  courses: PlannedCourse[];
+}
+
+export type PinProblem = 'OUTSIDE_PLAN' | 'NOT_OFFERED' | 'PREREQUISITE_NOT_BEFORE' | 'CREDIT_LIMIT';
+
 export interface StudyPlan {
   student: string;
   firstTerm: string;
   creditLimit: number;
   valid: boolean;
   completed: string[];
-  terms: { term: string; credits: number; courses: { code: string; title: string; credits: number }[] }[];
+  terms: PlanTerm[];
   unplanned: { code: string; title: string; credits: number; reason: string; message: string }[];
   warnings: string[];
+  settings: PlanPreferences;
+  /** Course code -> the term the student pinned it to. */
+  pins: Record<string, string>;
+  pinConflicts: { code: string; term: string; problems: PinProblem[] }[];
 }
 
 export type CurriculumState = 'COMPLETED' | 'IN_PROGRESS' | 'NOT_TAKEN';
@@ -423,4 +456,28 @@ export interface PasswordPolicy {
 
 export interface PlanPreferences {
   maxCreditsPerTerm: number | null;
+  terms: number;
+  spreadHardCourses: boolean;
+  goal: PlanGoal;
+  skippedTerms: string[];
+}
+
+/** One course of the curriculum as its editors see it (GET /api/planning/curriculum, REQ-PLN-16). */
+export interface CurriculumEntry {
+  code: string;
+  title: string;
+  credits: number;
+  offered: 'FALL' | 'SPRING' | 'BOTH';
+  difficulty: number;
+  prerequisites: string[];
+  /** The course exists in the course module; it cannot be removed from the curriculum. */
+  linked: boolean;
+  requiredBy: string[];
+}
+
+export interface CurriculumEditorView {
+  canEdit: boolean;
+  creditLimit: number;
+  totalCredits: number;
+  courses: CurriculumEntry[];
 }

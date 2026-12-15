@@ -146,7 +146,7 @@ Complete example to copy from: `REQ-ADV-01` in [advising.md](modules/advising.md
 | Assignments | [assignment.md](modules/assignment.md) | `REQ-ASG-01`…`08`, 7 preserved, 1 bug fix (MDL-87490) |
 | Grading | [grading.md](modules/grading.md) | `REQ-GRD-01`…`08`, 8 preserved |
 | Files | [files.md](modules/files.md) | `REQ-FIL-01`…`07`, 6 preserved, 1 new |
-| Study planner | [planning.md](modules/planning.md) | `REQ-PLN-01`…`10`, 10 new |
+| Study planner | [planning.md](modules/planning.md) | `REQ-PLN-01`…`16`, 16 new |
 
 67 functional requirements in total: 48 preserved, 17 new, 2 bug fixes.
 

@@ -1,4 +1,4 @@
-import type { CurriculumCourse, StudyPlan } from './api';
+import type { CurriculumCourse, PlannedCourse, PlanTerm, PlanWhy, StudyPlan } from './api';
 import { t } from './i18n';
 
 /**
@@ -62,4 +62,30 @@ export function warningText(warning: string): string {
   const hard = /^(\d{4}-(?:SPRING|FALL)): (\d+) hard courses in one term\.$/.exec(warning);
   if (hard) return t('plan.warn.hard', { term: termName(hard[1]), n: hard[2] });
   return warning;
+}
+
+/** REQ-PLN-15: why a course is in its term, in one short sentence. */
+export function whyText(why: PlanWhy): string {
+  if (why.reason === 'PINNED') return t('plan.why.pinned');
+  if (why.reason === 'LATER') return t(`plan.why.later.${why.cause ?? 'BALANCE'}`, { term: termName(why.earliest ?? '') });
+  const first = why.after.length > 0 ? t('plan.why.after', { list: why.after.join(', ') }) : t('plan.why.first');
+  return why.offered === 'BOTH' ? first : `${first} ${t('plan.why.only', { season: t(`plan.offered.${why.offered}`) })}`;
+}
+
+/** The terms of the plan a course can be pinned to: not skipped, and taught in that season. */
+export function pinTargets(course: Pick<PlannedCourse, 'why'>, terms: PlanTerm[]): string[] {
+  return terms
+    .filter((term) => !term.skipped && (course.why.offered === 'BOTH' || term.term.endsWith(`-${course.why.offered}`)))
+    .map((term) => term.term);
+}
+
+/** The skipped terms after turning {@code term} on or off. */
+export function toggleSkipped(skipped: string[], term: string): string[] {
+  return skipped.includes(term) ? skipped.filter((s) => s !== term) : [...skipped, term].sort((a, b) => termOrder(a) - termOrder(b));
+}
+
+/** Why a course is not in the plan (REQ-PLN-05) in the interface language; an unknown reason keeps the backend's text. */
+export function unplannedText(course: StudyPlan['unplanned'][number]): string {
+  const known = ['PREREQUISITE_NOT_PLANNED', 'NO_TERM_LEFT', 'CREDIT_LIMIT'];
+  return known.includes(course.reason) ? t(`plan.unplannedReason.${course.reason}` as 'plan.unplannedReason.NO_TERM_LEFT') : course.message;
 }
