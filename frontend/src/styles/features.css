@@ -1211,7 +1211,9 @@ button.danger {
 .event-form label {
   margin: 0;
 }
-.event-link {
+.due-words .event-link {
+  min-height: auto;
+  padding: 0;
   justify-content: flex-start;
   color: var(--color-text);
   font-weight: var(--weight-bold);

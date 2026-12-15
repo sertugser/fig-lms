@@ -110,7 +110,7 @@ export function EventDialog({
 
   const types: CalendarEntryType[] = ['USER', ...((options?.courses.length ?? 0) > 0 ? (['COURSE'] as const) : []), ...(options?.site ? (['SITE'] as const) : [])];
   return (
-    <dialog ref={dialog} className="sheet event-dialog" aria-labelledby={title} onClose={onClose} onClick={(e) => e.target === dialog.current && onClose()}>
+    <dialog ref={dialog} className="sheet modal event-dialog" aria-labelledby={title} onClose={onClose} onClick={(e) => e.target === dialog.current && onClose()}>
       <div className="sheet-head">
         <h2 id={title}>{entry == null ? t('event.new') : editing ? t('event.edit') : entry.name}</h2>
         <button type="button" className="quiet icon-only" aria-label={t('common.close')} onClick={onClose}>
