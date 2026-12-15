@@ -15,6 +15,23 @@ $old = 'http://localhost:8000'
 $new = 'http://localhost:8081'
 
 function Step($text) { Write-Host ''; Write-Host "== $text" -ForegroundColor Cyan }
+# Windows PowerShell 5.1 turns anything a program writes to stderr into an error, and with
+# $ErrorActionPreference = 'Stop' that error ends the script. docker and docker compose write
+# progress and "not running" messages to stderr, so run programs through these two helpers.
+function Test-Docker {
+    cmd /c "docker info --format {{.ServerVersion}} >nul 2>&1"
+    return ($LASTEXITCODE -eq 0)
+}
+function Invoke-Bash($script) {
+    $prev = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try {
+        & $bash $script 2>&1 | ForEach-Object {
+            if ($_ -is [System.Management.Automation.ErrorRecord]) { Write-Host $_.Exception.Message } else { Write-Host $_ }
+        }
+        return $LASTEXITCODE
+    } finally { $ErrorActionPreference = $prev }
+}
 function Answers($url) {
     try { $null = Invoke-WebRequest -Uri $url -UseBasicParsing -TimeoutSec 5; return $true }
     catch { return [bool]$_.Exception.Response }   # 401 and the like: the server is up
@@ -27,16 +44,15 @@ if (-not (Test-Path (Join-Path $root 'demo.sh'))) {
 if (-not (Test-Path $bash)) { throw "Git Bash bulunamadı ($bash). Git for Windows'u kur." }
 
 Step 'Docker'
-docker info --format '{{.ServerVersion}}' 2>$null | Out-Null
-if ($LASTEXITCODE -ne 0) {
+if (-not (Test-Docker)) {
     Write-Host 'Docker Desktop açılıyor...'
     Start-Process (Join-Path $env:ProgramFiles 'Docker\Docker\Docker Desktop.exe')
-    for ($i = 0; $i -lt 60; $i++) {
+    $up = $false
+    for ($i = 0; $i -lt 60 -and -not $up; $i++) {
         Start-Sleep -Seconds 5
-        docker info --format '{{.ServerVersion}}' 2>$null | Out-Null
-        if ($LASTEXITCODE -eq 0) { break }
+        $up = Test-Docker
     }
-    if ($LASTEXITCODE -ne 0) { throw 'Docker 5 dakikada açılmadı. Docker Desktop''ı elle açıp yeniden dene.' }
+    if (-not $up) { throw 'Docker 5 dakikada açılmadı. Docker Desktop''ı elle açıp yeniden dene.' }
 }
 Write-Host 'Docker hazır.'
 
@@ -46,16 +62,14 @@ if ((Answers "$old/login/index.php") -and (Answers "$new/api/identity/me")) {
 } else {
     Write-Host 'Başlatılıyor (./demo.sh)...'
     Push-Location $root
-    & $bash ./demo.sh
-    $code = $LASTEXITCODE
+    $code = Invoke-Bash ./demo.sh
     Pop-Location
     if ($code -ne 0) { throw './demo.sh hata verdi. Yukarıdaki mesaja bak.' }
 }
 
 Step 'Öğrenciler sıfırlanıyor'
 Push-Location $root
-& $bash docs/presentation/demo-notlari/sifirla.sh
-$code = $LASTEXITCODE
+$code = Invoke-Bash docs/presentation/demo-notlari/sifirla.sh
 Pop-Location
 if ($code -ne 0) { throw 'sifirla.sh hata verdi. Yukarıdaki mesaja bak.' }
 
