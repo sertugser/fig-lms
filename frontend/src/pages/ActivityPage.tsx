@@ -33,20 +33,7 @@ export default function ActivityPage() {
         <div>
           <p className="muted">{t(typeLabel(a.type))}</p>
           <h1>{a.name}</h1>
-          <div className="activity-badges">
-            {!a.visible && <Badge tone="warning">{t('activity.hiddenBadge')}</Badge>}
-            {a.completion !== 'NONE' && (
-              <Badge tone={a.done ? 'success' : 'neutral'} testId="completion-badge">
-                {a.done ? (
-                  <>
-                    <CheckIcon /> {t('activity.done')}
-                  </>
-                ) : (
-                  t(`completionTodo.${a.completion}`)
-                )}
-              </Badge>
-            )}
-          </div>
+          <ActivityBadges activity={a} />
         </div>
         {a.canManage && <ManageTools activity={a} onChange={activity.reload} />}
       </header>
@@ -240,88 +227,11 @@ function QuizBody({ activity: a }: { activity: ActivityView }) {
 
   if (!quiz.data) return quiz.error ? <ErrorBox error={quiz.error} /> : <p className="muted">{t('common.loading')}</p>;
   const q = quiz.data;
-  const refusal = q.refusal && q.refusal !== 'NO_ATTEMPT_PERMISSION' ? refusalText(q.refusal) : null;
   return (
     <>
-      <section className="card quiz-info" aria-labelledby="quiz-info">
-        <h2 id="quiz-info" className="sr-only">
-          {t('quiz.info')}
-        </h2>
-        <dl className="facts">
-          <div>
-            <dt>{t('quiz.opens')}</dt>
-            <dd>{isSet(q.openAt) ? dateTime(q.openAt) : t('quiz.always')}</dd>
-          </div>
-          <div>
-            <dt>{t('quiz.closes')}</dt>
-            <dd>{isSet(q.closeAt) ? dateTime(q.closeAt) : t('quiz.never')}</dd>
-          </div>
-          <div>
-            <dt>{t('quiz.timeLimit')}</dt>
-            <dd>{q.timeLimitMinutes ? t('quiz.minutes', { n: q.timeLimitMinutes }) : t('quiz.noLimit')}</dd>
-          </div>
-          <div>
-            <dt>{t('quiz.attemptsAllowed')}</dt>
-            <dd>{q.attemptsAllowed ? q.attemptsAllowed : t('activityForm.unlimited')}</dd>
-          </div>
-          <div>
-            <dt>{t('quiz.questions')}</dt>
-            <dd>{t('quiz.questionCount', { n: q.questionCount, points: gradeText(q.totalPoints) })}</dd>
-          </div>
-          <div>
-            <dt>{t('activityForm.gradingMethod')}</dt>
-            <dd>{q.gradingMethod ? t(`gradingMethod.${q.gradingMethod}`) : '–'}</dd>
-          </div>
-        </dl>
-        {q.attempts.length > 0 && (
-          <p className="quiz-grade" data-testid="quiz-grade">
-            {t('quiz.yourGrade', { grade: gradeText(q.quizGrade), max: gradeText(q.gradeMax) })}
-          </p>
-        )}
-        <ErrorBox error={error} />
-        {q.openAttemptId != null ? (
-          <button type="button" onClick={() => navigate(`/attempts/${q.openAttemptId}`)}>
-            {t('quiz.continue')}
-          </button>
-        ) : q.canAttempt ? (
-          <button type="button" onClick={start} data-testid="start-attempt">
-            {q.attempts.length === 0 ? t('quiz.start') : t('quiz.again')}
-          </button>
-        ) : (
-          refusal && <p className="alert warn">{refusal}</p>
-        )}
-      </section>
+      <QuizInfo quiz={q} error={error} onStart={start} onContinue={(id) => navigate(`/attempts/${id}`)} />
 
-      {q.attempts.length > 0 && (
-        <section aria-labelledby="my-attempts">
-          <h2 id="my-attempts">{t('quiz.yourAttempts')}</h2>
-          <table className="admin-table">
-            <thead>
-              <tr>
-                <th scope="col">{t('quiz.attempt')}</th>
-                <th scope="col">{t('common.status')}</th>
-                <th scope="col">{t('common.grade')}</th>
-                <th scope="col" aria-label={t('quiz.review')} />
-              </tr>
-            </thead>
-            <tbody>
-              {q.attempts.map((at) => (
-                <tr key={at.id}>
-                  <th scope="row">{at.attemptNumber}</th>
-                  <td>
-                    {at.state === 'FINISHED' ? t('quiz.finishedOn', { date: dateTime(at.finishedAt) }) : t('quiz.inProgress')}
-                    {at.autoFinished && ` · ${t('quiz.autoFinished')}`}
-                  </td>
-                  <td>{at.state === 'FINISHED' ? `${gradeText(at.grade)} / ${gradeText(q.gradeMax)}` : '–'}</td>
-                  <td>
-                    <Link to={`/attempts/${at.id}`}>{at.state === 'FINISHED' ? t('quiz.review') : t('quiz.continue')}</Link>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </section>
-      )}
+      {q.attempts.length > 0 && <MyAttempts quiz={q} />}
 
       {q.canManage && q.questions && (
         <section aria-labelledby="quiz-questions" className="card">
@@ -402,4 +312,110 @@ function QuizResults({ quizId, gradeMax }: { quizId: number; gradeMax: number | 
 /** Why the quiz cannot be started, in the interface language (the error texts of the codes). */
 function refusalText(code: string): string {
   return errorText(code) ?? code;
+}
+
+function ActivityBadges({ activity: a }: { activity: ActivityView }) {
+  return (
+    <div className="activity-badges">
+      {!a.visible && <Badge tone="warning">{t('activity.hiddenBadge')}</Badge>}
+      {a.completion !== 'NONE' && (
+        <Badge tone={a.done ? 'success' : 'neutral'} testId="completion-badge">
+          {a.done ? (
+            <>
+              <CheckIcon /> {t('activity.done')}
+            </>
+          ) : (
+            t(`completionTodo.${a.completion}`)
+          )}
+        </Badge>
+      )}
+    </div>
+  );
+}
+
+function QuizInfo({ quiz: q, error, onStart, onContinue }: { quiz: QuizView; error: unknown; onStart: () => void; onContinue: (id: number) => void }) {
+  const refusal = q.refusal && q.refusal !== 'NO_ATTEMPT_PERMISSION' ? refusalText(q.refusal) : null;
+  return (
+    <section className="card quiz-info" aria-labelledby="quiz-info">
+      <h2 id="quiz-info" className="sr-only">
+        {t('quiz.info')}
+      </h2>
+      <dl className="facts">
+        <div>
+          <dt>{t('quiz.opens')}</dt>
+          <dd>{isSet(q.openAt) ? dateTime(q.openAt) : t('quiz.always')}</dd>
+        </div>
+        <div>
+          <dt>{t('quiz.closes')}</dt>
+          <dd>{isSet(q.closeAt) ? dateTime(q.closeAt) : t('quiz.never')}</dd>
+        </div>
+        <div>
+          <dt>{t('quiz.timeLimit')}</dt>
+          <dd>{q.timeLimitMinutes ? t('quiz.minutes', { n: q.timeLimitMinutes }) : t('quiz.noLimit')}</dd>
+        </div>
+        <div>
+          <dt>{t('quiz.attemptsAllowed')}</dt>
+          <dd>{q.attemptsAllowed ? q.attemptsAllowed : t('activityForm.unlimited')}</dd>
+        </div>
+        <div>
+          <dt>{t('quiz.questions')}</dt>
+          <dd>{t('quiz.questionCount', { n: q.questionCount, points: gradeText(q.totalPoints) })}</dd>
+        </div>
+        <div>
+          <dt>{t('activityForm.gradingMethod')}</dt>
+          <dd>{q.gradingMethod ? t(`gradingMethod.${q.gradingMethod}`) : '–'}</dd>
+        </div>
+      </dl>
+      {q.attempts.length > 0 && (
+        <p className="quiz-grade" data-testid="quiz-grade">
+          {t('quiz.yourGrade', { grade: gradeText(q.quizGrade), max: gradeText(q.gradeMax) })}
+        </p>
+      )}
+      <ErrorBox error={error} />
+      {q.openAttemptId != null ? (
+        <button type="button" onClick={() => onContinue(q.openAttemptId!)}>
+          {t('quiz.continue')}
+        </button>
+      ) : q.canAttempt ? (
+        <button type="button" onClick={onStart} data-testid="start-attempt">
+          {q.attempts.length === 0 ? t('quiz.start') : t('quiz.again')}
+        </button>
+      ) : (
+        refusal && <p className="alert warn">{refusal}</p>
+      )}
+    </section>
+  );
+}
+
+function MyAttempts({ quiz: q }: { quiz: QuizView }) {
+  return (
+    <section aria-labelledby="my-attempts">
+      <h2 id="my-attempts">{t('quiz.yourAttempts')}</h2>
+      <table className="admin-table">
+        <thead>
+          <tr>
+            <th scope="col">{t('quiz.attempt')}</th>
+            <th scope="col">{t('common.status')}</th>
+            <th scope="col">{t('common.grade')}</th>
+            <th scope="col" aria-label={t('quiz.review')} />
+          </tr>
+        </thead>
+        <tbody>
+          {q.attempts.map((at) => (
+            <tr key={at.id}>
+              <th scope="row">{at.attemptNumber}</th>
+              <td>
+                {at.state === 'FINISHED' ? t('quiz.finishedOn', { date: dateTime(at.finishedAt) }) : t('quiz.inProgress')}
+                {at.autoFinished && ` · ${t('quiz.autoFinished')}`}
+              </td>
+              <td>{at.state === 'FINISHED' ? `${gradeText(at.grade)} / ${gradeText(q.gradeMax)}` : '–'}</td>
+              <td>
+                <Link to={`/attempts/${at.id}`}>{at.state === 'FINISHED' ? t('quiz.review') : t('quiz.continue')}</Link>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  );
 }

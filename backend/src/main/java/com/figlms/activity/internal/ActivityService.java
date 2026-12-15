@@ -321,82 +321,105 @@ class ActivityService {
     /** The old row with the given settings applied, checked as Moodle's settings forms check them. */
     private ActivityRow merge(ActivityRow old, ActivityInput in) {
         ActivityType type = old.type();
-        String name = in.name() != null ? in.name().strip() : old.name();
+        String name = validName(first(in.name() == null ? null : in.name().strip(), old.name()));
+        String intro = first(in.intro(), old.intro());
+        if (intro.length() > 20_000) {
+            throw ApiException.invalid("FIELD_TOO_LONG", "The description can have at most 20000 characters.");
+        }
+        boolean visible = first(in.visible(), old.visible());
+        String completionRule = in.completion() != null ? in.completion().toUpperCase(Locale.ROOT) : old.completion();
+        if (!type.allows(completionRule)) {
+            throw ApiException.invalid("INVALID_COMPLETION", "This completion rule is not available for this type.");
+        }
+        String content = type == ActivityType.PAGE ? validContent(first(in.content(), old.content())) : old.content();
+        String url = type == ActivityType.URL ? validUrl(first(in.url(), old.externalUrl())) : old.externalUrl();
+        QuizSettings quiz = type == ActivityType.QUIZ ? quizSettings(old, in, completionRule) : QuizSettings.of(old);
+        return new ActivityRow(old.id(), old.courseId(), type, name, intro, visible, completionRule, content, url,
+                quiz.openAt(), quiz.closeAt(), quiz.timeLimit(), quiz.attempts(), quiz.gradeMax(), quiz.gradePass(),
+                quiz.gradingMethod(), old.gradeItemId(), old.createdBy(), old.timeCreated(), old.timeModified());
+    }
+
+    /** The quiz columns of a row. */
+    private record QuizSettings(Instant openAt, Instant closeAt, Integer timeLimit, Integer attempts, Double gradeMax,
+            Double gradePass, String gradingMethod) {
+
+        static QuizSettings of(ActivityRow row) {
+            return new QuizSettings(row.openAt(), row.closeAt(), row.timeLimitSeconds(), row.attemptsAllowed(),
+                    row.gradeMax(), row.gradePass(), row.gradingMethod());
+        }
+    }
+
+    private static QuizSettings quizSettings(ActivityRow old, ActivityInput in, String completionRule) {
+        Instant openAt = in.openAt() != null ? noneIfEpoch(in.openAt()) : old.openAt();
+        Instant closeAt = in.closeAt() != null ? noneIfEpoch(in.closeAt()) : old.closeAt();
+        if (openAt != null && closeAt != null && !closeAt.isAfter(openAt)) {
+            throw ApiException.invalid("CLOSE_BEFORE_OPEN", "You have specified a close date before the open date.");
+        }
+        Integer timeLimit = in.timeLimitMinutes() == null ? old.timeLimitSeconds() : timeLimitSeconds(in.timeLimitMinutes());
+        int attempts = validAttempts(first(in.attemptsAllowed(), old.attemptsAllowed()));
+        double gradeMax = validGradeMax(first(in.gradeMax(), old.gradeMax()));
+        Double gradePass = validGradePass(in.gradePass() != null ? (in.gradePass() == 0 ? null : in.gradePass()) : old.gradePass(),
+                gradeMax);
+        String gradingMethod = in.gradingMethod() != null ? in.gradingMethod().toUpperCase(Locale.ROOT) : old.gradingMethod();
+        if (!List.of("HIGHEST", "AVERAGE", "FIRST", "LAST").contains(gradingMethod)) {
+            throw ApiException.invalid("INVALID_GRADING_METHOD", "Grading method must be HIGHEST, AVERAGE, FIRST or LAST.");
+        }
+        if ("PASS".equals(completionRule) && gradePass == null) {
+            throw ApiException.invalid("PASS_GRADE_REQUIRED", "This quiz does not have a grade to pass set. Set one first.");
+        }
+        return new QuizSettings(openAt, closeAt, timeLimit, attempts, gradeMax, gradePass, gradingMethod);
+    }
+
+    private static String validName(String name) {
         if (name == null || name.isEmpty()) {
             throw ApiException.invalid("NAME_REQUIRED", "You must supply a value here.");
         }
         if (name.length() > 255) {
             throw ApiException.invalid("NAME_TOO_LONG", "The name can have at most 255 characters.");
         }
-        String intro = in.intro() != null ? in.intro() : old.intro();
-        if (intro.length() > 20_000) {
-            throw ApiException.invalid("FIELD_TOO_LONG", "The description can have at most 20000 characters.");
-        }
-        boolean visible = in.visible() != null ? in.visible() : old.visible();
-        String completionRule = in.completion() != null ? in.completion().toUpperCase(Locale.ROOT) : old.completion();
-        if (!type.allows(completionRule)) {
-            throw ApiException.invalid("INVALID_COMPLETION", "This completion rule is not available for this type.");
-        }
+        return name;
+    }
 
-        String content = old.content();
-        String url = old.externalUrl();
-        Instant openAt = old.openAt();
-        Instant closeAt = old.closeAt();
-        Integer timeLimit = old.timeLimitSeconds();
-        Integer attempts = old.attemptsAllowed();
-        Double gradeMax = old.gradeMax();
-        Double gradePass = old.gradePass();
-        String gradingMethod = old.gradingMethod();
-        switch (type) {
-            case PAGE -> {
-                content = in.content() != null ? in.content() : old.content();
-                if (content == null || content.isBlank()) {
-                    throw ApiException.invalid("CONTENT_REQUIRED", "A page needs content.");
-                }
-                if (content.length() > 200_000) {
-                    throw ApiException.invalid("FIELD_TOO_LONG", "The page content is too long.");
-                }
-            }
-            case URL -> url = validUrl(in.url() != null ? in.url() : old.externalUrl());
-            case QUIZ -> {
-                openAt = in.openAt() != null ? noneIfEpoch(in.openAt()) : old.openAt();
-                closeAt = in.closeAt() != null ? noneIfEpoch(in.closeAt()) : old.closeAt();
-                if (openAt != null && closeAt != null && !closeAt.isAfter(openAt)) {
-                    throw ApiException.invalid("CLOSE_BEFORE_OPEN", "You have specified a close date before the open date.");
-                }
-                if (in.timeLimitMinutes() != null) {
-                    int minutes = in.timeLimitMinutes();
-                    if (minutes < 0 || minutes > 24 * 60) {
-                        throw ApiException.invalid("INVALID_TIME_LIMIT", "The time limit must be from 0 to 1440 minutes.");
-                    }
-                    timeLimit = minutes == 0 ? null : minutes * 60;
-                }
-                attempts = in.attemptsAllowed() != null ? in.attemptsAllowed() : old.attemptsAllowed();
-                if (attempts == null || attempts < 0 || attempts > MAX_ATTEMPTS) {
-                    throw ApiException.invalid("INVALID_ATTEMPTS", "Attempts allowed must be from 0 (unlimited) to " + MAX_ATTEMPTS + ".");
-                }
-                gradeMax = in.gradeMax() != null ? in.gradeMax() : old.gradeMax();
-                if (gradeMax == null || gradeMax <= 0 || gradeMax > 1000) {
-                    throw ApiException.invalid("INVALID_MAX_GRADE", "The maximum grade must be greater than 0 and at most 1000.");
-                }
-                gradePass = in.gradePass() != null ? (in.gradePass() == 0 ? null : in.gradePass()) : old.gradePass();
-                if (gradePass != null && (gradePass < 0 || gradePass > gradeMax)) {
-                    throw ApiException.invalid("INVALID_GRADE_PASS", "The grade to pass can not be greater than the maximum possible grade " + gradeMax);
-                }
-                gradingMethod = in.gradingMethod() != null ? in.gradingMethod().toUpperCase(Locale.ROOT) : old.gradingMethod();
-                if (!List.of("HIGHEST", "AVERAGE", "FIRST", "LAST").contains(gradingMethod)) {
-                    throw ApiException.invalid("INVALID_GRADING_METHOD", "Grading method must be HIGHEST, AVERAGE, FIRST or LAST.");
-                }
-                if ("PASS".equals(completionRule) && gradePass == null) {
-                    throw ApiException.invalid("PASS_GRADE_REQUIRED", "This quiz does not have a grade to pass set. Set one first.");
-                }
-            }
-            case FORUM, RESOURCE -> {
-            }
+    private static String validContent(String content) {
+        if (content == null || content.isBlank()) {
+            throw ApiException.invalid("CONTENT_REQUIRED", "A page needs content.");
         }
-        return new ActivityRow(old.id(), old.courseId(), type, name, intro, visible, completionRule, content, url,
-                openAt, closeAt, timeLimit, attempts, gradeMax, gradePass, gradingMethod, old.gradeItemId(),
-                old.createdBy(), old.timeCreated(), old.timeModified());
+        if (content.length() > 200_000) {
+            throw ApiException.invalid("FIELD_TOO_LONG", "The page content is too long.");
+        }
+        return content;
+    }
+
+    private static Integer timeLimitSeconds(int minutes) {
+        if (minutes < 0 || minutes > 24 * 60) {
+            throw ApiException.invalid("INVALID_TIME_LIMIT", "The time limit must be from 0 to 1440 minutes.");
+        }
+        return minutes == 0 ? null : minutes * 60;
+    }
+
+    private static int validAttempts(Integer attempts) {
+        if (attempts == null || attempts < 0 || attempts > MAX_ATTEMPTS) {
+            throw ApiException.invalid("INVALID_ATTEMPTS", "Attempts allowed must be from 0 (unlimited) to " + MAX_ATTEMPTS + ".");
+        }
+        return attempts;
+    }
+
+    private static double validGradeMax(Double gradeMax) {
+        if (gradeMax == null || gradeMax <= 0 || gradeMax > 1000) {
+            throw ApiException.invalid("INVALID_MAX_GRADE", "The maximum grade must be greater than 0 and at most 1000.");
+        }
+        return gradeMax;
+    }
+
+    private static Double validGradePass(Double gradePass, double gradeMax) {
+        if (gradePass != null && (gradePass < 0 || gradePass > gradeMax)) {
+            throw ApiException.invalid("INVALID_GRADE_PASS", "The grade to pass can not be greater than the maximum possible grade " + gradeMax);
+        }
+        return gradePass;
+    }
+
+    private static <T> T first(T value, T fallback) {
+        return value != null ? value : fallback;
     }
 
     /** Moodle {@code url} accepts many schemes; only web addresses are allowed here, so a link can never run script. */
