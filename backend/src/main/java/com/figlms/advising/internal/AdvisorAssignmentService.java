@@ -78,46 +78,55 @@ class AdvisorAssignmentService {
         }
         List<UserAccount> students = names.stream().map(users::require).toList();
         UserAccount advisor = change.advisor() == null || change.advisor().isBlank() ? null : users.require(change.advisor());
-
-        for (UserAccount student : students) {
-            if (student.siteAdmin()) {
-                throw ApiException.invalid("CANNOT_ADVISE_ADMIN", "The site administrator cannot have an advisor.");
-            }
-        }
+        checkStudents(students);
         if (advisor != null) {
-            if (advisor.suspended()) {
-                throw ApiException.invalid("ADVISOR_SUSPENDED", advisor.username() + " is suspended and cannot advise students.");
-            }
-            if (names.contains(advisor.username())) {
-                throw ApiException.invalid("ADVISOR_IS_STUDENT", "A user cannot be their own advisor.");
-            }
-            if (repository.advisorOf(advisor.id()).isPresent()) {
-                throw ApiException.conflict("ADVISOR_HAS_ADVISOR",
-                        advisor.username() + " has an advisor, so they are a student and cannot advise others.");
-            }
-            for (UserAccount student : students) {
-                if (!repository.studentsOf(student.id()).isEmpty()) {
-                    throw ApiException.conflict("STUDENT_IS_ADVISOR",
-                            student.username() + " advises other students and cannot have an advisor.");
-                }
-            }
+            checkAdvisor(advisor, names, students);
         }
-
         Instant now = clock.instant();
         for (UserAccount student : students) {
-            Long before = repository.advisorOf(student.id()).orElse(null);
-            Long after = advisor == null ? null : advisor.id();
-            if (java.util.Objects.equals(before, after)) {
-                continue;
-            }
-            if (advisor == null) {
-                repository.removeAdvisor(student.id());
-            } else {
-                repository.setAdvisor(student.id(), advisor.id(), now, admin.id());
-            }
-            events.publishEvent(new com.figlms.advising.api.AdvisorChanged(student.id(), before, after, admin.id(), now));
+            apply(student, advisor, admin, now);
         }
         return assignees(students.stream().map(UserAccount::id).collect(Collectors.toSet()));
+    }
+
+    private static void checkStudents(List<UserAccount> students) {
+        if (students.stream().anyMatch(UserAccount::siteAdmin)) {
+            throw ApiException.invalid("CANNOT_ADVISE_ADMIN", "The site administrator cannot have an advisor.");
+        }
+    }
+
+    private void checkAdvisor(UserAccount advisor, Set<String> names, List<UserAccount> students) {
+        if (advisor.suspended()) {
+            throw ApiException.invalid("ADVISOR_SUSPENDED", advisor.username() + " is suspended and cannot advise students.");
+        }
+        if (names.contains(advisor.username())) {
+            throw ApiException.invalid("ADVISOR_IS_STUDENT", "A user cannot be their own advisor.");
+        }
+        if (repository.advisorOf(advisor.id()).isPresent()) {
+            throw ApiException.conflict("ADVISOR_HAS_ADVISOR",
+                    advisor.username() + " has an advisor, so they are a student and cannot advise others.");
+        }
+        for (UserAccount student : students) {
+            if (!repository.studentsOf(student.id()).isEmpty()) {
+                throw ApiException.conflict("STUDENT_IS_ADVISOR",
+                        student.username() + " advises other students and cannot have an advisor.");
+            }
+        }
+    }
+
+    /** Gives the student the advisor (null removes); nothing happens when it is already theirs. */
+    private void apply(UserAccount student, UserAccount advisor, UserAccount admin, Instant now) {
+        Long before = repository.advisorOf(student.id()).orElse(null);
+        Long after = advisor == null ? null : advisor.id();
+        if (java.util.Objects.equals(before, after)) {
+            return;
+        }
+        if (advisor == null) {
+            repository.removeAdvisor(student.id());
+        } else {
+            repository.setAdvisor(student.id(), advisor.id(), now, admin.id());
+        }
+        events.publishEvent(new com.figlms.advising.api.AdvisorChanged(student.id(), before, after, admin.id(), now));
     }
 
     private List<Assignee> assignees(Set<Long> only) {
