@@ -40,7 +40,7 @@ export function ActivityChooser({
       </button>
       <dialog
         ref={dialog}
-        className="sheet chooser"
+        className="sheet modal chooser"
         aria-labelledby={title}
         onClose={() => setOpen(false)}
         onClick={(e) => e.target === dialog.current && setOpen(false)}
