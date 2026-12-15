@@ -148,13 +148,7 @@ class QuizService {
 
     private static QuestionInput validQuestion(QuestionInput q, int number) {
         String where = "Question " + number + ": ";
-        if (q == null || q.type() == null) {
-            throw ApiException.invalid("INVALID_QUESTION", where + "choose the question type.");
-        }
-        String type = q.type().toUpperCase(Locale.ROOT);
-        if (!List.of("MULTICHOICE", "TRUEFALSE", "SHORTANSWER").contains(type)) {
-            throw ApiException.invalid("INVALID_QUESTION", where + "the type must be MULTICHOICE, TRUEFALSE or SHORTANSWER.");
-        }
+        String type = questionType(q, where);
         String text = q.text() == null ? "" : q.text().strip();
         if (text.isEmpty() || text.length() > 10_000) {
             throw ApiException.invalid("QUESTION_TEXT_REQUIRED", where + "write the question (at most 10000 characters).");
@@ -163,45 +157,67 @@ class QuizService {
         if (points <= 0 || points > 100) {
             throw ApiException.invalid("INVALID_POINTS", where + "points must be greater than 0 and at most 100.");
         }
+        List<ChoiceInput> choices = filledChoices(q.choices(), where);
+        List<ChoiceInput> checked = switch (type) {
+            case "TRUEFALSE" -> trueFalseChoices(choices, where);
+            case "MULTICHOICE" -> multipleChoices(choices, where);
+            default -> acceptedAnswers(choices, where);
+        };
+        return new QuestionInput(type, text, points, checked);
+    }
+
+    private static String questionType(QuestionInput q, String where) {
+        if (q == null || q.type() == null) {
+            throw ApiException.invalid("INVALID_QUESTION", where + "choose the question type.");
+        }
+        String type = q.type().toUpperCase(Locale.ROOT);
+        if (!List.of("MULTICHOICE", "TRUEFALSE", "SHORTANSWER").contains(type)) {
+            throw ApiException.invalid("INVALID_QUESTION", where + "the type must be MULTICHOICE, TRUEFALSE or SHORTANSWER.");
+        }
+        return type;
+    }
+
+    /** The choices with a text, stripped; empty ones are dropped. */
+    private static List<ChoiceInput> filledChoices(List<ChoiceInput> input, String where) {
         List<ChoiceInput> choices = new ArrayList<>();
-        for (ChoiceInput c : q.choices() == null ? List.<ChoiceInput>of() : q.choices()) {
-            String choiceText = c == null || c.text() == null ? "" : c.text().strip();
-            if (!choiceText.isEmpty()) {
-                if (choiceText.length() > 1000) {
-                    throw ApiException.invalid("INVALID_CHOICES", where + "an answer can have at most 1000 characters.");
-                }
-                choices.add(new ChoiceInput(choiceText, c.correct() != null && c.correct()));
+        for (ChoiceInput c : input == null ? List.<ChoiceInput>of() : input) {
+            String text = c == null || c.text() == null ? "" : c.text().strip();
+            if (text.length() > 1000) {
+                throw ApiException.invalid("INVALID_CHOICES", where + "an answer can have at most 1000 characters.");
+            }
+            if (!text.isEmpty()) {
+                choices.add(new ChoiceInput(text, Boolean.TRUE.equals(c.correct())));
             }
         }
-        switch (type) {
-            case "TRUEFALSE" -> {
-                boolean trueIsRight = choices.stream().filter(ChoiceInput::correct).findFirst()
-                        .map(c -> c.text().equalsIgnoreCase("true")).orElseThrow(() -> ApiException.invalid(
-                                "INVALID_CHOICES", where + "say whether the statement is true or false."));
-                choices = List.of(new ChoiceInput("True", trueIsRight), new ChoiceInput("False", !trueIsRight));
-            }
-            case "MULTICHOICE" -> {
-                if (choices.size() < 2 || choices.size() > MAX_CHOICES) {
-                    throw ApiException.invalid("INVALID_CHOICES", where + "give from 2 to " + MAX_CHOICES + " answers.");
-                }
-                if (choices.stream().filter(ChoiceInput::correct).count() != 1) {
-                    throw ApiException.invalid("INVALID_CHOICES", where + "mark exactly one answer as right.");
-                }
-                Set<String> seen = new HashSet<>();
-                for (ChoiceInput c : choices) {
-                    if (!seen.add(QuizGrader.normalized(c.text()))) {
-                        throw ApiException.invalid("INVALID_CHOICES", where + "two answers are the same.");
-                    }
-                }
-            }
-            default -> {
-                if (choices.isEmpty() || choices.size() > MAX_CHOICES) {
-                    throw ApiException.invalid("INVALID_CHOICES", where + "give from 1 to " + MAX_CHOICES + " accepted answers.");
-                }
-                choices = choices.stream().map(c -> new ChoiceInput(c.text(), true)).toList();
-            }
+        return choices;
+    }
+
+    private static List<ChoiceInput> trueFalseChoices(List<ChoiceInput> choices, String where) {
+        boolean trueIsRight = choices.stream().filter(ChoiceInput::correct).findFirst()
+                .map(c -> c.text().equalsIgnoreCase("true")).orElseThrow(() -> ApiException.invalid(
+                        "INVALID_CHOICES", where + "say whether the statement is true or false."));
+        return List.of(new ChoiceInput("True", trueIsRight), new ChoiceInput("False", !trueIsRight));
+    }
+
+    private static List<ChoiceInput> multipleChoices(List<ChoiceInput> choices, String where) {
+        if (choices.size() < 2 || choices.size() > MAX_CHOICES) {
+            throw ApiException.invalid("INVALID_CHOICES", where + "give from 2 to " + MAX_CHOICES + " answers.");
         }
-        return new QuestionInput(type, text, points, choices);
+        if (choices.stream().filter(ChoiceInput::correct).count() != 1) {
+            throw ApiException.invalid("INVALID_CHOICES", where + "mark exactly one answer as right.");
+        }
+        Set<String> seen = new HashSet<>();
+        if (!choices.stream().allMatch(c -> seen.add(QuizGrader.normalized(c.text())))) {
+            throw ApiException.invalid("INVALID_CHOICES", where + "two answers are the same.");
+        }
+        return choices;
+    }
+
+    private static List<ChoiceInput> acceptedAnswers(List<ChoiceInput> choices, String where) {
+        if (choices.isEmpty() || choices.size() > MAX_CHOICES) {
+            throw ApiException.invalid("INVALID_CHOICES", where + "give from 1 to " + MAX_CHOICES + " accepted answers.");
+        }
+        return choices.stream().map(c -> new ChoiceInput(c.text(), true)).toList();
     }
 
     private List<QuestionView> questionViews(long quizId, boolean withAnswers) {
