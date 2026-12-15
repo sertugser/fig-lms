@@ -67,46 +67,7 @@ export default function AdvisorAssignments() {
       {notice && <Notice>{notice}</Notice>}
       <ErrorBox error={error} />
 
-      <section aria-labelledby="advisor-load" className="advisor-load">
-        <h2 id="advisor-load" className="sr-only">
-          {t('advisors.loadTitle')}
-        </h2>
-        <button
-          type="button"
-          className={filter.kind === 'all' ? 'advisor-tile is-on' : 'advisor-tile'}
-          aria-pressed={filter.kind === 'all'}
-          onClick={() => setFilter({ kind: 'all' })}
-        >
-          <b>{all.length}</b>
-          <span>{t('advisors.everyone')}</span>
-        </button>
-        <button
-          type="button"
-          className={filter.kind === 'none' ? 'advisor-tile is-on' : 'advisor-tile'}
-          aria-pressed={filter.kind === 'none'}
-          onClick={() => setFilter({ kind: 'none' })}
-          data-testid="filter-none"
-        >
-          <b>{all.filter((u) => !u.advisor && u.adviseeCount === 0).length}</b>
-          <span>{t('advisors.withoutAdvisor')}</span>
-        </button>
-        {load.map(({ advisor: a, count }) => {
-          const on = filter.kind === 'advisor' && filter.username === a.username;
-          return (
-            <button
-              key={a.username}
-              type="button"
-              className={on ? 'advisor-tile is-on' : 'advisor-tile'}
-              aria-pressed={on}
-              onClick={() => setFilter({ kind: 'advisor', username: a.username })}
-              data-testid={`load-${a.username}`}
-            >
-              <b>{count}</b>
-              <span>{t('advisors.studentsOf', { name: fullName(a) })}</span>
-            </button>
-          );
-        })}
-      </section>
+      <LoadTiles users={all} load={load} filter={filter} onFilter={setFilter} />
 
       <form
         className="card advisor-bar"
@@ -192,38 +153,103 @@ export default function AdvisorAssignments() {
               </tr>
             )}
             {shown.map((u) => (
-              <tr key={u.username} data-testid={`advisee-${u.username}`} className={chosen.includes(u.username) ? 'is-chosen' : undefined}>
-                <td>
-                  <input
-                    type="checkbox"
-                    aria-label={t('advisors.chooseOne', { name: fullName(u) })}
-                    checked={chosen.includes(u.username)}
-                    disabled={!canHaveAdvisor(u)}
-                    title={canHaveAdvisor(u) ? undefined : t('advisors.isAdvisor')}
-                    onChange={() => setChosen((c) => toggled(c, u.username))}
-                  />
-                </td>
-                <th scope="row">{u.username}</th>
-                <td>
-                  {fullName(u)} {u.suspended && <Badge tone="danger">{t('users.suspended')}</Badge>}
-                </td>
-                <td data-testid={`advisor-of-${u.username}`}>
-                  {u.advisor ? (
-                    fullName(u.advisor)
-                  ) : u.adviseeCount > 0 ? (
-                    <Badge tone="primary">{t('advisors.advisesN', { n: u.adviseeCount })}</Badge>
-                  ) : (
-                    <span className="muted">{t('advisors.none')}</span>
-                  )}
-                </td>
-                <td className="muted">
-                  {u.assignedAt ? t('advisors.assignedOn', { date: dateTime(u.assignedAt), by: u.assignedBy ?? '–' }) : u.advisor ? t('advisors.fromSample') : ''}
-                </td>
-              </tr>
+              <AssigneeRow key={u.username} user={u} chosen={chosen.includes(u.username)} onToggle={() => setChosen((c) => toggled(c, u.username))} />
             ))}
           </tbody>
         </table>
       </div>
     </div>
+  );
+}
+
+function AssigneeRow({ user: u, chosen, onToggle }: { user: AdvisorAssignee; chosen: boolean; onToggle: () => void }) {
+  return (
+    <tr data-testid={`advisee-${u.username}`} className={chosen ? 'is-chosen' : undefined}>
+      <td>
+        <input
+          type="checkbox"
+          aria-label={t('advisors.chooseOne', { name: fullName(u) })}
+          checked={chosen}
+          disabled={!canHaveAdvisor(u)}
+          title={canHaveAdvisor(u) ? undefined : t('advisors.isAdvisor')}
+          onChange={onToggle}
+        />
+      </td>
+      <th scope="row">{u.username}</th>
+      <td>
+        {fullName(u)} {u.suspended && <Badge tone="danger">{t('users.suspended')}</Badge>}
+      </td>
+      <td data-testid={`advisor-of-${u.username}`}>
+        <AdvisorCell user={u} />
+      </td>
+      <td className="muted">{assignedText(u)}</td>
+    </tr>
+  );
+}
+
+function AdvisorCell({ user: u }: { user: AdvisorAssignee }) {
+  if (u.advisor) return <>{fullName(u.advisor)}</>;
+  if (u.adviseeCount > 0) return <Badge tone="primary">{t('advisors.advisesN', { n: u.adviseeCount })}</Badge>;
+  return <span className="muted">{t('advisors.none')}</span>;
+}
+
+function assignedText(u: AdvisorAssignee): string {
+  if (u.assignedAt) return t('advisors.assignedOn', { date: dateTime(u.assignedAt), by: u.assignedBy ?? '–' });
+  return u.advisor ? t('advisors.fromSample') : '';
+}
+
+/** The summary tiles; each one filters the list. */
+function LoadTiles({
+  users: all,
+  load,
+  filter,
+  onFilter: setFilter,
+}: {
+  users: AdvisorAssignee[];
+  load: { advisor: AdvisorAssignee; count: number }[];
+  filter: AdvisorFilter;
+  onFilter: (f: AdvisorFilter) => void;
+}) {
+  return (
+        <section aria-labelledby="advisor-load" className="advisor-load">
+          <h2 id="advisor-load" className="sr-only">
+            {t('advisors.loadTitle')}
+          </h2>
+          <button
+            type="button"
+            className={filter.kind === 'all' ? 'advisor-tile is-on' : 'advisor-tile'}
+            aria-pressed={filter.kind === 'all'}
+            onClick={() => setFilter({ kind: 'all' })}
+          >
+            <b>{all.length}</b>
+            <span>{t('advisors.everyone')}</span>
+          </button>
+          <button
+            type="button"
+            className={filter.kind === 'none' ? 'advisor-tile is-on' : 'advisor-tile'}
+            aria-pressed={filter.kind === 'none'}
+            onClick={() => setFilter({ kind: 'none' })}
+            data-testid="filter-none"
+          >
+            <b>{all.filter((u) => !u.advisor && u.adviseeCount === 0).length}</b>
+            <span>{t('advisors.withoutAdvisor')}</span>
+          </button>
+          {load.map(({ advisor: a, count }) => {
+            const on = filter.kind === 'advisor' && filter.username === a.username;
+            return (
+              <button
+                key={a.username}
+                type="button"
+                className={on ? 'advisor-tile is-on' : 'advisor-tile'}
+                aria-pressed={on}
+                onClick={() => setFilter({ kind: 'advisor', username: a.username })}
+                data-testid={`load-${a.username}`}
+              >
+                <b>{count}</b>
+                <span>{t('advisors.studentsOf', { name: fullName(a) })}</span>
+              </button>
+            );
+          })}
+        </section>
   );
 }
