@@ -449,3 +449,181 @@ export interface AdvisorAssignee {
   assignedBy: string | null;
   adviseeCount: number;
 }
+
+// ---- activities and resources (REQ-ACT-01..05, /api/activity)
+
+export type ActivityType = 'QUIZ' | 'FORUM' | 'PAGE' | 'RESOURCE' | 'URL';
+export type ActivityCompletion = 'NONE' | 'VIEW' | 'SUBMIT' | 'PASS' | 'POST';
+export type GradingMethod = 'HIGHEST' | 'AVERAGE' | 'FIRST' | 'LAST';
+
+/** An activity on the course page. */
+export interface ActivitySummary {
+  id: number;
+  course: string;
+  type: ActivityType;
+  name: string;
+  visible: boolean;
+  section: number;
+  completion: ActivityCompletion;
+  done: boolean;
+  openAt: string | null;
+  closeAt: string | null;
+  url: string | null;
+}
+
+export interface ActivityView {
+  id: number;
+  course: string;
+  courseName: string;
+  type: ActivityType;
+  name: string;
+  intro: string;
+  visible: boolean;
+  section: number;
+  completion: ActivityCompletion;
+  done: boolean;
+  content: string | null;
+  url: string | null;
+  files: FileView[];
+  openAt: string | null;
+  closeAt: string | null;
+  timeLimitMinutes: number | null;
+  attemptsAllowed: number | null;
+  gradeMax: number | null;
+  gradePass: number | null;
+  gradingMethod: GradingMethod | null;
+  canManage: boolean;
+  timeModified: string;
+}
+
+export type QuestionType = 'MULTICHOICE' | 'TRUEFALSE' | 'SHORTANSWER';
+
+export interface QuizChoice {
+  id: number;
+  text: string;
+  correct: boolean | null;
+}
+
+export interface QuizQuestion {
+  id: number;
+  position: number;
+  type: QuestionType;
+  text: string;
+  points: number;
+  choices: QuizChoice[];
+}
+
+export interface AttemptSummary {
+  id: number;
+  attemptNumber: number;
+  state: 'IN_PROGRESS' | 'FINISHED';
+  startedAt: string;
+  deadline: string | null;
+  finishedAt: string | null;
+  points: number | null;
+  grade: number | null;
+  autoFinished: boolean;
+}
+
+export interface QuizView {
+  id: number;
+  questionCount: number;
+  totalPoints: number;
+  gradeMax: number | null;
+  gradingMethod: GradingMethod | null;
+  attemptsAllowed: number | null;
+  openAt: string | null;
+  closeAt: string | null;
+  timeLimitMinutes: number | null;
+  attempts: AttemptSummary[];
+  quizGrade: number | null;
+  canAttempt: boolean;
+  refusal: string | null;
+  openAttemptId: number | null;
+  canManage: boolean;
+  canViewReports: boolean;
+  hasAttempts: boolean;
+  questions: QuizQuestion[] | null;
+}
+
+export interface AttemptQuestion {
+  id: number;
+  type: QuestionType;
+  text: string;
+  points: number;
+  choices: QuizChoice[];
+  choiceId: number | null;
+  textAnswer: string | null;
+  right: boolean | null;
+  earned: number | null;
+  rightAnswers: string[] | null;
+}
+
+export interface AttemptView {
+  id: number;
+  quizId: number;
+  quizName: string;
+  course: string;
+  student: string;
+  studentName: string;
+  attemptNumber: number;
+  state: 'IN_PROGRESS' | 'FINISHED';
+  startedAt: string;
+  deadline: string | null;
+  finishedAt: string | null;
+  secondsLeft: number | null;
+  points: number | null;
+  totalPoints: number;
+  grade: number | null;
+  gradeMax: number | null;
+  autoFinished: boolean;
+  questions: AttemptQuestion[];
+}
+
+export interface QuizResultRow {
+  username: string;
+  fullName: string;
+  attempts: number;
+  quizGrade: number | null;
+  lastFinished: string | null;
+  openAttemptId: number | null;
+  attemptList: AttemptSummary[];
+}
+
+export interface DiscussionSummary {
+  id: number;
+  subject: string;
+  author: string;
+  authorName: string;
+  timeCreated: string;
+  lastPost: string;
+  replies: number;
+}
+
+export interface ForumView {
+  forumId: number;
+  canStart: boolean;
+  discussions: DiscussionSummary[];
+}
+
+export interface ForumPost {
+  id: number;
+  parentId: number | null;
+  author: string;
+  authorName: string;
+  message: string;
+  timeCreated: string;
+  timeModified: string;
+  canEdit: boolean;
+  canDelete: boolean;
+}
+
+export interface DiscussionView {
+  id: number;
+  forumId: number;
+  forumName: string;
+  course: string;
+  subject: string;
+  canReply: boolean;
+  posts: ForumPost[];
+}

@@ -51,6 +51,18 @@ public enum Capability {
     MARK_COMPLETE("moodle/course:markcomplete", EnumSet.of(TEACHER, EDITING_TEACHER, MANAGER)),
     /** {@code mod/forum:addnews}: post a course announcement (REQ-CRS-11; Moodle's "Announcements" forum). */
     FORUM_ADD_NEWS("mod/forum:addnews", EnumSet.of(TEACHER, EDITING_TEACHER, MANAGER)),
+    /** {@code moodle/course:viewhiddenactivities}: see activities that are hidden from students (REQ-ACT-01). */
+    VIEW_HIDDEN_ACTIVITIES("moodle/course:viewhiddenactivities", EnumSet.of(TEACHER, EDITING_TEACHER, MANAGER)),
+    /** {@code mod/forum:startdiscussion} (REQ-ACT-03). */
+    FORUM_START_DISCUSSION("mod/forum:startdiscussion", EnumSet.of(STUDENT, TEACHER, EDITING_TEACHER, MANAGER)),
+    /** {@code mod/forum:replypost} (REQ-ACT-03). */
+    FORUM_REPLY("mod/forum:replypost", EnumSet.of(STUDENT, TEACHER, EDITING_TEACHER, MANAGER)),
+    /** {@code mod/forum:deleteanypost}: delete other users' posts (REQ-ACT-03). */
+    FORUM_DELETE_ANY("mod/forum:deleteanypost", EnumSet.of(TEACHER, EDITING_TEACHER, MANAGER)),
+    /** {@code mod/quiz:attempt} (REQ-ACT-02). */
+    QUIZ_ATTEMPT("mod/quiz:attempt", EnumSet.of(STUDENT)),
+    /** {@code mod/quiz:viewreports}: see every student's attempts and grades (REQ-ACT-02). */
+    QUIZ_VIEW_REPORTS("mod/quiz:viewreports", EnumSet.of(TEACHER, EDITING_TEACHER, MANAGER)),
     /** {@code mod/assign:view}. */
     ASSIGN_VIEW("mod/assign:view", EnumSet.of(STUDENT, TEACHER, EDITING_TEACHER, MANAGER)),
     /** {@code mod/assign:submit}. */

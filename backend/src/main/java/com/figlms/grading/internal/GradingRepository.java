@@ -100,6 +100,12 @@ class GradingRepository {
         return keys.getKey().longValue();
     }
 
+    /** Deletes an item with its grades. */
+    void deleteItem(long id) {
+        jdbc.sql("DELETE FROM grd_grade WHERE item_id = ?").param(id).update();
+        jdbc.sql("DELETE FROM grd_item WHERE id = ?").param(id).update();
+    }
+
     void updateItem(long id, String name, double max, Double pass, double weight, boolean hidden, boolean locked) {
         jdbc.sql("UPDATE grd_item SET itemname = ?, grade_max = ?, grade_pass = ?, weight = ?, hidden = ?, locked = ? WHERE id = ?")
                 .params(name, max, pass, weight, hidden, locked, id).update();

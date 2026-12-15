@@ -111,3 +111,21 @@ export function CheckIcon() {
     </svg>
   );
 }
+
+const ACTIVITY_PATHS: Record<string, string> = {
+  ASSIGNMENT: 'M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5',
+  QUIZ: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.700.300-1 .800-1 1.500v.700M12 17h.010',
+  FORUM: 'M4 5h12v8H9l-4 3v-3H4zM16 9h4v8h-1v3l-3-3h-5v-2',
+  PAGE: 'M6 3h12v18H6zM9 7h6M9 11h6M9 15h4',
+  RESOURCE: 'M13 3H7v18h10V7zM13 3v4h4M12 11v6M9.500 14.500 12 17l2.500-2.500',
+  URL: 'M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1',
+};
+
+/** The icon of an activity or resource type, as Moodle shows one before each activity. */
+export function ActivityIcon({ type }: { type: string }) {
+  return (
+    <svg className={`icon activity-icon is-${type.toLowerCase()}`} width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+      <path d={ACTIVITY_PATHS[type] ?? ACTIVITY_PATHS.PAGE} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}

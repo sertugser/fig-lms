@@ -711,3 +711,345 @@ button.danger {
 .admin-table tr.is-chosen {
   background: var(--color-primary-soft);
 }
+
+.activity-list {
+  list-style: none;
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+}
+.activity-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-card);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-1);
+}
+.activity-row.is-hidden {
+  opacity: 0.7;
+}
+.activity-row > .icon,
+.activity-hero > .icon,
+.chooser-tile > .icon {
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  border-radius: var(--radius-inner);
+  background: var(--course-soft, var(--color-primary-soft));
+  color: var(--course, var(--color-primary));
+}
+.activity-icon.is-page,
+.activity-icon.is-resource,
+.activity-icon.is-url {
+  background: var(--color-surface-sunken);
+  color: var(--color-text);
+}
+.activity-words {
+  display: grid;
+  gap: 2px;
+  overflow-wrap: anywhere;
+}
+.activity-words .muted {
+  font-size: var(--text-sm);
+}
+.activity-done {
+  color: var(--color-success);
+}
+.section-add {
+  margin-top: var(--space-2);
+}
+@media (min-width: 760px) {
+  .sheet.modal {
+    inset: 0;
+    width: min(720px, calc(100vw - 2 * var(--space-6)));
+    height: fit-content;
+    max-height: calc(100dvh - 2 * var(--space-8));
+    margin: auto;
+    transform-origin: center;
+  }
+  .sheet.modal::backdrop {
+    background: var(--color-scrim);
+  }
+}
+.chooser-tabs {
+  display: flex;
+  gap: var(--space-1);
+  margin-bottom: var(--space-3);
+}
+.chooser-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+}
+.chooser-tile {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: var(--space-2);
+  width: 100%;
+  height: 100%;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-weight: var(--weight-regular);
+  text-align: left;
+  cursor: pointer;
+}
+.chooser-tile:hover,
+.chooser-tile:focus-visible {
+  border-color: var(--color-primary);
+}
+.chooser-tile b {
+  font-size: var(--text-lg);
+}
+.chooser-tile span {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+.activity-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+.activity-hero > div {
+  flex: 1 1 260px;
+}
+.activity-hero h1 {
+  margin: 0;
+}
+.activity-hero p {
+  margin: 0;
+}
+.activity-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+}
+.activity-badges .icon {
+  width: 14px;
+  height: 14px;
+  vertical-align: -2px;
+}
+.activity-intro,
+.page-content,
+.post-message,
+.question-text {
+  max-width: var(--measure);
+  white-space: pre-line;
+}
+.page-content {
+  max-width: none;
+  line-height: 1.7;
+}
+.activity-form {
+  max-width: 760px;
+}
+.url-card {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+}
+.url-card p {
+  margin: 0;
+}
+.url-text {
+  overflow-wrap: anywhere;
+}
+.file-list {
+  list-style: none;
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+}
+.file-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+.forum {
+  display: grid;
+  gap: var(--space-4);
+}
+.forum h2 {
+  margin: 0;
+}
+.new-discussion summary {
+  cursor: pointer;
+  font-weight: var(--weight-bold);
+}
+.new-discussion form {
+  margin-top: var(--space-3);
+}
+.post-tree {
+  list-style: none;
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+}
+.post-tree .post-tree {
+  margin-top: var(--space-3);
+  padding-left: var(--space-6);
+  border-left: 2px solid var(--color-border);
+}
+.post-card {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+.post.is-first > .post-card {
+  border-left: 4px solid var(--color-primary);
+}
+.post-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.post-message {
+  margin: 0;
+}
+.post-actions {
+  display: flex;
+  gap: var(--space-1);
+}
+.reply-form {
+  display: grid;
+  gap: var(--space-2);
+}
+.reply-form label {
+  margin: 0;
+}
+.quiz-info {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+}
+.quiz-info .facts {
+  width: 100%;
+}
+.quiz-grade {
+  margin: 0;
+  font-weight: var(--weight-heavy);
+  font-size: var(--text-lg);
+}
+.question-list,
+.attempt-questions {
+  list-style: none;
+  display: grid;
+  gap: var(--space-3);
+  margin: var(--space-3) 0;
+  padding: 0;
+}
+.question-card {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-radius: var(--radius-inner);
+  background: var(--color-surface-sunken);
+}
+.question-card.has-problem {
+  outline: 2px solid var(--color-danger);
+}
+.question-card label {
+  margin: 0;
+}
+.question-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.question-tools {
+  margin-left: auto;
+  display: flex;
+  gap: var(--space-1);
+}
+.points-field {
+  max-width: 10rem;
+}
+.choice-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.choice-row input:not([type='radio']) {
+  flex: 1;
+}
+.question-preview {
+  display: grid;
+  gap: var(--space-1);
+}
+.attempt-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+.attempt-hero h1,
+.attempt-hero p {
+  margin: 0;
+}
+.attempt-status {
+  text-align: right;
+}
+.timer {
+  margin: 0;
+  font: var(--weight-heavy) var(--text-xl) / 1.2 var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+.timer.is-low {
+  color: var(--color-danger);
+}
+.question {
+  display: grid;
+  gap: var(--space-2);
+}
+.question p {
+  margin: 0;
+}
+.question.is-right {
+  border-left: 4px solid var(--color-success);
+}
+.question.is-wrong {
+  border-left: 4px solid var(--color-danger);
+}
+.question-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.choice {
+  padding: var(--space-1) 0;
+}
+.attempt-finish {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+}
+.attempt-finish p {
+  margin: 0;
+}
+.attempt-score {
+  display: grid;
+  justify-items: end;
+  margin: 0;
+}
+.attempt-score b {
+  font: var(--weight-heavy) var(--text-3xl) / 1.1 var(--font-display);
+}
