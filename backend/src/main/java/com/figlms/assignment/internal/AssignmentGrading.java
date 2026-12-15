@@ -48,10 +48,12 @@ class AssignmentGrading {
     private final CompletionService completion;
     private final CourseStructure structure;
     private final Clock clock;
+    private final org.springframework.context.ApplicationEventPublisher events;
 
     AssignmentGrading(AssignmentService assignments, AssignmentRepository repository, AccessControl access,
             UserDirectory users, GradebookService gradebook, CompletionService completion, CourseStructure structure,
-            Clock clock) {
+            org.springframework.context.ApplicationEventPublisher events, Clock clock) {
+        this.events = events;
         this.structure = structure;
         this.assignments = assignments;
         this.repository = repository;
@@ -128,6 +130,8 @@ class AssignmentGrading {
                 gradebook.pushGrade(row.gradeItemId(), student.id(), grade, grader.id());
             }
             graded(row, student.id(), grade);
+            events.publishEvent(new com.figlms.assignment.api.AssignmentGraded(row.id(), row.courseId(), row.name(),
+                    student.id(), grade, row.maxGrade(), grader.id()));
             if (grade != null) {
                 added = reopenIfRequired(row, student.id(), latest, grade, Boolean.TRUE.equals(in.addAttempt()));
             }

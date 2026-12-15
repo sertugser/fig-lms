@@ -37,9 +37,11 @@ class AnnouncementService {
     private final AccessControl access;
     private final UserDirectory users;
     private final Clock clock;
+    private final org.springframework.context.ApplicationEventPublisher events;
 
     AnnouncementService(AnnouncementRepository repository, CourseService courses, AccessControl access,
-            UserDirectory users, Clock clock) {
+            UserDirectory users, org.springframework.context.ApplicationEventPublisher events, Clock clock) {
+        this.events = events;
         this.repository = repository;
         this.courses = courses;
         this.access = access;
@@ -68,6 +70,7 @@ class AnnouncementService {
         UserAccount author = users.require(caller);
         Instant now = clock.instant();
         long id = repository.insert(course.id(), author.id(), cleanSubject, cleanMessage, now);
+        events.publishEvent(new com.figlms.course.api.AnnouncementPosted(id, course.id(), cleanSubject, author.id()));
         return new AnnouncementView(id, course.shortname(), course.fullname(), cleanSubject, cleanMessage,
                 author.fullName(), now);
     }

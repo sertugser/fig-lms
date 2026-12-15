@@ -71,10 +71,12 @@ class SubmissionService {
     private final CompletionService completion;
     private final FileStore files;
     private final Clock clock;
+    private final org.springframework.context.ApplicationEventPublisher events;
 
     SubmissionService(AssignmentService assignments, AssignmentRepository repository, AssignmentProperties properties,
             AccessControl access, UserDirectory users, GradebookService gradebook, CompletionService completion,
-            FileStore files, Clock clock) {
+            FileStore files, org.springframework.context.ApplicationEventPublisher events, Clock clock) {
+        this.events = events;
         this.assignments = assignments;
         this.repository = repository;
         this.properties = properties;
@@ -320,6 +322,7 @@ class SubmissionService {
     }
 
     private void submitted(AssignmentRepository.AssignmentRow row, long userId) {
+        events.publishEvent(new com.figlms.assignment.api.SubmissionSubmitted(row.id(), row.courseId(), row.name(), userId));
         if (row.completion() == CompletionRule.SUBMIT) {
             completion.recordActivityCompletion(row.activityKey(), userId, CompletionState.COMPLETE);
         }

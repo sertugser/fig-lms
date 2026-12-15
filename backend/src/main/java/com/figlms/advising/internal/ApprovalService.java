@@ -41,10 +41,12 @@ class ApprovalService {
     private final CourseCatalog courses;
     private final UserDirectory users;
     private final AccessControl access;
+    private final org.springframework.context.ApplicationEventPublisher events;
     private final Clock clock;
 
     ApprovalService(CreditRepository repository, CourseCatalog courses, UserDirectory users, AccessControl access,
-            Clock clock) {
+            org.springframework.context.ApplicationEventPublisher events, Clock clock) {
+        this.events = events;
         this.repository = repository;
         this.courses = courses;
         this.users = users;
@@ -100,6 +102,8 @@ class ApprovalService {
         });
         long id = repository.openRequest(student.id(), course.id(), clock.instant()).orElseThrow(
                 () -> ApiException.conflict("ALREADY_REQUESTED", "Your request for " + course.shortname() + " is already open."));
+        events.publishEvent(new com.figlms.advising.api.ApprovalRequested(id, student.id(),
+                repository.advisorOf(student.id()).orElseThrow(), course.id()));
         return view(repository.request(id).orElseThrow());
     }
 
@@ -145,6 +149,8 @@ class ApprovalService {
         if (!repository.decide(id, approved ? Status.APPROVED : Status.REJECTED, advisor.id(), note, clock.instant())) {
             throw ApiException.conflict("ALREADY_DECIDED", "This request was decided in the meantime.");
         }
+        events.publishEvent(new com.figlms.advising.api.ApprovalDecided(id, row.studentId(), row.courseId(), approved,
+                advisor.id(), note));
         return view(repository.request(id).orElseThrow());
     }
 
