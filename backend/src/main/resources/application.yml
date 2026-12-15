@@ -11,6 +11,9 @@ spring:
       # Must not be lower than fig.files.max-bytes; a request may carry several files.
       max-file-size: 20MB
       max-request-size: 100MB
+  flyway:
+    # Feature branches add migrations in parallel; a lower version merged after a higher one still runs.
+    out-of-order: true
   jpa:
     open-in-view: false
     hibernate:

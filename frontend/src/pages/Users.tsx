@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { Link } from 'react-router-dom';
 import { api, type PasswordPolicy, type UserAccount } from '../api';
 import { Badge } from '../components/badge';
 import { t } from '../i18n';
@@ -32,7 +33,12 @@ export default function Users() {
 
   return (
     <div className="admin-page">
-      <h1>{t('users.title')}</h1>
+      <header className="page-head">
+        <h1>{t('users.title')}</h1>
+        <Link className="button secondary" to="/admin/advisors">
+          {t('users.advisors')}
+        </Link>
+      </header>
       {notice && <Notice>{notice}</Notice>}
       <ErrorBox error={error} />
       <NewUser

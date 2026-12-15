@@ -74,6 +74,31 @@ class CreditRepository {
                 .query(Long.class).list();
     }
 
+    /** One row of {@code adv_advisor}; {@code assignedAt} and {@code assignedBy} are null for the sample data. */
+    record AdvisorRow(long studentId, long advisorId, Instant assignedAt, Long assignedBy) {
+    }
+
+    List<AdvisorRow> advisorRows() {
+        return jdbc.sql("SELECT * FROM adv_advisor ORDER BY student_id").query((rs, n) -> new AdvisorRow(
+                rs.getLong("student_id"), rs.getLong("advisor_id"), instant(rs, "assigned_at"),
+                nullableLong(rs, "assigned_by"))).list();
+    }
+
+    /** Sets (or replaces) the advisor of a student (REQ-ADV-12). */
+    void setAdvisor(long studentId, long advisorId, Instant now, long assignedBy) {
+        int changed = jdbc.sql("UPDATE adv_advisor SET advisor_id = ?, assigned_at = ?, assigned_by = ? WHERE student_id = ?")
+                .params(advisorId, ts(now), assignedBy, studentId).update();
+        if (changed == 0) {
+            jdbc.sql("INSERT INTO adv_advisor (student_id, advisor_id, assigned_at, assigned_by) VALUES (?, ?, ?, ?)")
+                    .params(studentId, advisorId, ts(now), assignedBy).update();
+        }
+    }
+
+    /** Removes the advisor of a student; false when they had none. */
+    boolean removeAdvisor(long studentId) {
+        return jdbc.sql("DELETE FROM adv_advisor WHERE student_id = ?").param(studentId).update() == 1;
+    }
+
     // ---- approval requests
 
     Optional<RequestRow> request(long id) {
