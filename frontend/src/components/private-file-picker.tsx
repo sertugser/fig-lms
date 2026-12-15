@@ -51,7 +51,7 @@ export function PrivateFilePicker({ activityId, onAdded }: { activityId: number;
       <button type="button" className="secondary" aria-haspopup="dialog" onClick={() => setOpen(true)} data-testid="pick-private">
         {t('picker.open')}
       </button>
-      <dialog ref={dialog} className="sheet picker" aria-labelledby={title} onClose={() => setOpen(false)} onClick={(e) => e.target === dialog.current && setOpen(false)}>
+      <dialog ref={dialog} className="sheet modal picker" aria-labelledby={title} onClose={() => setOpen(false)} onClick={(e) => e.target === dialog.current && setOpen(false)}>
         <div className="sheet-head">
           <h2 id={title}>{t('picker.title')}</h2>
           <button type="button" className="quiet icon-only" aria-label={t('common.close')} onClick={() => setOpen(false)}>
