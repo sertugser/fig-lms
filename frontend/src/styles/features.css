@@ -740,3 +740,7 @@ button.danger {
 .curriculum td.tight {
   white-space: nowrap;
 }
+.plan-student {
+  max-width: 360px;
+  margin-block: var(--space-3);
+}

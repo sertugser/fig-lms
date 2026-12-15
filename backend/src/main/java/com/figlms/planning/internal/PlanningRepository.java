@@ -10,7 +10,7 @@ import java.util.TreeSet;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
-/** The {@code pln_*} tables (V10, V16). */
+/** The {@code pln_*} tables (V10, V19). */
 @Repository
 class PlanningRepository {
 

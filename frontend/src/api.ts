@@ -481,3 +481,12 @@ export interface CurriculumEditorView {
   totalCredits: number;
   courses: CurriculumEntry[];
 }
+
+/** REQ-PLN-17: whose plans the caller may open (GET /api/planning/students). */
+export interface PlanningStudents {
+  /** The site administrator or an advisor: the plan page lets them choose a student. */
+  staff: boolean;
+  /** May change the chosen student's plan settings and pins (the site administrator). */
+  mayChange: boolean;
+  students: { username: string; fullName: string }[];
+}

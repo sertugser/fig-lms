@@ -1,6 +1,6 @@
-import { useState, type FormEvent } from 'react';
-import { Link } from 'react-router-dom';
-import { api, type Curriculum, type CurriculumEditorView, type CurriculumCourse, type PlanGoal, type PlannedCourse, type PlanPreferences, type PlanTerm, type StudyPlan } from '../api';
+import { useState, type FormEvent, type ReactNode } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { api, type Curriculum, type CurriculumEditorView, type CurriculumCourse, type PlanGoal, type PlannedCourse, type PlanPreferences, type PlanTerm, type PlanningStudents, type StudyPlan } from '../api';
 import { EmptyCalendarArt } from '../art';
 import { Badge } from '../components/badge';
 import { Segmented } from '../components/segmented';
@@ -32,7 +32,58 @@ import { ErrorBox, Notice, useLoad } from '../ui';
  */
 export default function Plan() {
   const { me } = useSession();
-  const student = `/api/planning/students/${encodeURIComponent(me!.username)}`;
+  const [query, setQuery] = useSearchParams();
+  const who = useLoad(() => api.get<PlanningStudents>('/api/planning/students'), [me?.username]);
+  if (!who.data) return who.error ? <LoadFailed title={t('plan.loadFailed')} error={who.error} /> : <PlanSkeleton />;
+  if (!who.data.staff) return <StudentPlan username={me!.username} mayChange title={t('plan.title')} />;
+
+  // REQ-PLN-17: the site administrator and advisors do not plan their own studies; they open a student's plan.
+  const { students, mayChange } = who.data;
+  const chosen = students.find((s) => s.username === query.get('student'))?.username ?? students[0]?.username;
+  const picker = (
+    <label className="plan-student">
+      {t('plan.student')}
+      <select value={chosen} onChange={(e) => setQuery({ student: e.target.value })}>
+        {students.map((s) => (
+          <option key={s.username} value={s.username}>
+            {s.fullName} ({s.username})
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+  const lead = (
+    <p className="muted">
+      {mayChange ? t('plan.staffLeadAdmin') : t('plan.staffLeadAdvisor')} <Link to="/curriculum">{t('plan.editCurriculum')}</Link>
+    </p>
+  );
+  if (!chosen) {
+    return (
+      <>
+        <h1>{t('plan.staffTitle')}</h1>
+        {lead}
+        <p className="muted">{t('plan.noStudents')}</p>
+      </>
+    );
+  }
+  return <StudentPlan key={chosen} username={chosen} mayChange={mayChange} title={t('plan.staffTitle')} lead={lead} picker={picker} />;
+}
+
+/** One student's plan; {@code mayChange} shows the settings, the free-term buttons and the pins (REQ-PLN-10). */
+function StudentPlan({
+  username,
+  mayChange,
+  title,
+  lead,
+  picker,
+}: {
+  username: string;
+  mayChange: boolean;
+  title: string;
+  lead?: ReactNode;
+  picker?: ReactNode;
+}) {
+  const student = `/api/planning/students/${encodeURIComponent(username)}`;
   const { data, error, reload } = useLoad(async () => {
     const [plan, curriculum, editor] = await Promise.all([
       api.get<StudyPlan>(`${student}/plan`),
@@ -64,7 +115,9 @@ export default function Plan() {
 
   return (
     <>
-      <h1>{t('plan.title')}</h1>
+      <h1>{title}</h1>
+      {lead}
+      {picker}
       <p className="muted">
         {t('plan.limit', { n: plan.creditLimit })} · {plan.valid ? t('plan.valid') : t('plan.invalid')}
       </p>
@@ -72,7 +125,9 @@ export default function Plan() {
       <History courses={curriculum.courses} />
       <h2 className="plan-section">{t('plan.next')}</h2>
       <div className="plan-controls">
-        <PlanSettings key={JSON.stringify(plan.settings)} settings={plan.settings} creditLimit={plan.creditLimit} onSave={(s) => saveSettings(s, true)} />
+        {mayChange && (
+          <PlanSettings key={JSON.stringify(plan.settings)} settings={plan.settings} creditLimit={plan.creditLimit} onSave={(s) => saveSettings(s, true)} />
+        )}
         <Rules plan={plan} />
       </div>
       {saved && <Notice>{t('plan.saved')}</Notice>}
@@ -93,8 +148,8 @@ export default function Plan() {
       ))}
       <Timeline
         plan={plan}
-        onSkip={(term) => saveSettings({ ...plan.settings, skippedTerms: toggleSkipped(plan.settings.skippedTerms, term) })}
-        onPin={pin}
+        onSkip={mayChange ? (term) => saveSettings({ ...plan.settings, skippedTerms: toggleSkipped(plan.settings.skippedTerms, term) }) : undefined}
+        onPin={mayChange ? pin : undefined}
       />
       {plan.unplanned.length > 0 && <Unplanned courses={plan.unplanned} />}
       <CurriculumTable courses={curriculum.courses} planned={plannedTerms(plan)} canEdit={canEditCurriculum} />
@@ -249,7 +304,7 @@ function History({ courses }: { courses: CurriculumCourse[] }) {
   );
 }
 
-function Timeline({ plan, onSkip, onPin }: { plan: StudyPlan; onSkip: (term: string) => void; onPin: (code: string, term: string) => void }) {
+function Timeline({ plan, onSkip, onPin }: { plan: StudyPlan; onSkip?: (term: string) => void; onPin?: (code: string, term: string) => void }) {
   if (plan.terms.length === 0) {
     return (
       <section className="state">
@@ -277,9 +332,11 @@ function Timeline({ plan, onSkip, onPin }: { plan: StudyPlan; onSkip: (term: str
                   </span>
                 </>
               )}
-              <button type="button" className="quiet small" onClick={() => onSkip(term.term)}>
-                {term.skipped ? t('plan.unskip') : t('plan.skip')}
-              </button>
+              {onSkip && (
+                <button type="button" className="quiet small" onClick={() => onSkip(term.term)}>
+                  {term.skipped ? t('plan.unskip') : t('plan.skip')}
+                </button>
+              )}
             </div>
             {term.skipped ? (
               <p className="muted">{t('plan.skippedTerm')}</p>
@@ -307,7 +364,7 @@ function TimelineCourse({
   course: PlannedCourse;
   term: PlanTerm;
   terms: PlanTerm[];
-  onPin: (code: string, term: string) => void;
+  onPin?: (code: string, term: string) => void;
 }) {
   return (
     <li className={`c${courseColor(c.code)}${c.pinned ? ' pinned' : ''}`} data-testid={`planned-${c.code}`}>
@@ -322,6 +379,7 @@ function TimelineCourse({
         )}
       </small>
       <small className="why">{whyText(c.why)}</small>
+      {onPin && (
       <select
         aria-label={t('plan.move', { code: c.code })}
         value={c.pinned ? term.term : ''}
@@ -334,6 +392,7 @@ function TimelineCourse({
           </option>
         ))}
       </select>
+      )}
     </li>
   );
 }

@@ -207,4 +207,19 @@ class StudyPlanSettingsTest {
         settings("student4", "student3", "{\"terms\":5}").andExpect(status().isForbidden());
         pin("admin", "student3", "CS101", "2027-SPRING").andExpect(status().isOk());
     }
+
+    @Test
+    void normal_advisorsAndTheAdminChooseAStudentStudentsPlanTheirOwn() throws Exception {
+        mvc.perform(get("/api/planning/students").with(httpBasic("student3", PASSWORD))).andExpect(status().isOk())
+                .andExpect(jsonPath("$.staff").value(false)).andExpect(jsonPath("$.students.length()").value(0));
+        mvc.perform(get("/api/planning/students").with(httpBasic("teacher1", PASSWORD)))
+                .andExpect(jsonPath("$.staff").value(true)).andExpect(jsonPath("$.mayChange").value(false))
+                .andExpect(jsonPath("$.students.length()").value(5))
+                .andExpect(jsonPath("$.students[0].username").value("student1"));
+        mvc.perform(get("/api/planning/students").with(httpBasic("teacher2", PASSWORD)))
+                .andExpect(jsonPath("$.staff").value(false));
+        mvc.perform(get("/api/planning/students").with(httpBasic("admin", PASSWORD)))
+                .andExpect(jsonPath("$.staff").value(true)).andExpect(jsonPath("$.mayChange").value(true))
+                .andExpect(jsonPath("$.students.length()").value(5));
+    }
 }

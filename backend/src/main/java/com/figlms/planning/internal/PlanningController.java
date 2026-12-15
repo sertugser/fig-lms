@@ -23,6 +23,7 @@ import org.springframework.web.bind.annotation.RestController;
  *                                                                            the student, site admin
  * PUT /students/{username}/pins/{code}      {term}: fix the course there      the student, site admin
  * DELETE /students/{username}/pins/{code}   let the planner choose again      the student, site admin
+ * GET /students                             students whose plans I may open   everyone logged in
  * GET /curriculum                           every course with its rules       everyone logged in
  * POST /curriculum                          add a course                      site admin, advisors
  * PUT /curriculum/{code}                    change a course                   site admin, advisors
@@ -74,6 +75,11 @@ class PlanningController {
     @DeleteMapping("/students/{username}/pins/{code}")
     Map<String, String> unpin(@PathVariable String username, @PathVariable String code, Authentication caller) {
         return planner.unpin(caller.getName(), username, code);
+    }
+
+    @GetMapping("/students")
+    StudyPlanner.StudentsView students(Authentication caller) {
+        return planner.students(caller.getName());
     }
 
     @GetMapping("/curriculum")

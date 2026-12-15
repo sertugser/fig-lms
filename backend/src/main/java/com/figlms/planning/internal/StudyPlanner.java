@@ -20,6 +20,7 @@ import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.regex.Matcher;
@@ -94,6 +95,16 @@ class StudyPlanner {
     }
 
     record PinRequest(String term) {
+    }
+
+    record StudentRef(String username, String fullName) {
+    }
+
+    /**
+     * REQ-PLN-17: whose plans the caller may open. {@code staff}: the caller is the site administrator or an advisor,
+     * so the plan page lets them choose a student instead of planning their own studies.
+     */
+    record StudentsView(boolean staff, boolean mayChange, List<StudentRef> students) {
     }
 
     private final PlanningRepository repository;
@@ -353,6 +364,19 @@ class StudyPlanner {
         }
         return new UnplannedView(c.code(), c.title(), c.credits(), "CREDIT_LIMIT", "Every term where " + c.code()
                 + " could go is full: " + limit + " credits per term at most.");
+    }
+
+    // ---- REQ-PLN-17: the students whose plans the caller may open
+
+    @Transactional(readOnly = true)
+    StudentsView students(String caller) {
+        UserAccount user = users.require(caller);
+        List<Long> ids = user.siteAdmin() ? advisors.advisedStudents() : advisors.studentsOf(user.id());
+        boolean staff = user.siteAdmin() || !ids.isEmpty();
+        List<StudentRef> students = ids.stream().map(users::findById).flatMap(Optional::stream)
+                .map(s -> new StudentRef(s.username(), s.fullName())).sorted(Comparator.comparing(StudentRef::username))
+                .toList();
+        return new StudentsView(staff, user.siteAdmin(), students);
     }
 
     // ---- REQ-PLN-06, REQ-PLN-12, REQ-PLN-13: settings
