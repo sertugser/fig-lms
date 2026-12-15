@@ -306,29 +306,39 @@ class StudyPlanner {
         if (course.isPinned()) {
             return new Why("PINNED", after, c.offered(), null, null);
         }
-        TermSlot first = null;
-        for (TermSlot slot : slots) {
-            if (!slot.skipped() && slot.getIndex() >= earliest && c.offeredIn(slot.term().season())) {
-                first = slot;
-                break;
-            }
-        }
+        TermSlot first = firstPossible(slots, earliest, c);
         if (first == null || first.getIndex() >= course.getSlot().getIndex()) {
             return new Why("EARLIEST", after, c.offered(), null, null);
         }
-        int there = creditsByTerm.get(first.getIndex()) + c.credits();
-        String cause;
-        if (there > settings.creditLimit()) {
-            cause = "CREDIT_LIMIT";
-        } else if (settings.preferredMaxCredits() != null && there > settings.preferredMaxCredits()) {
-            cause = "PREFERENCE";
-        } else if (settings.spreadHardCourses() && c.hard()
-                && byTerm.get(first.getIndex()).stream().anyMatch(o -> o.course().hard())) {
-            cause = "HARD_COURSES";
-        } else {
-            cause = "BALANCE";
+        return new Why("LATER", after, c.offered(), laterCause(c, first, byTerm, creditsByTerm, settings),
+                first.term().label());
+    }
+
+    /** The first term from {@code earliest} that is not skipped and in which the course is taught, or {@code null}. */
+    private static TermSlot firstPossible(List<TermSlot> slots, int earliest, CurriculumCourse c) {
+        for (TermSlot slot : slots) {
+            if (!slot.skipped() && slot.getIndex() >= earliest && c.offeredIn(slot.term().season())) {
+                return slot;
+            }
         }
-        return new Why("LATER", after, c.offered(), cause, first.term().label());
+        return null;
+    }
+
+    /** Why the earliest possible term {@code first} was not used. */
+    private static String laterCause(CurriculumCourse c, TermSlot first, Map<Integer, List<PlannedCourse>> byTerm,
+            Map<Integer, Integer> creditsByTerm, StudyPlan.Settings settings) {
+        int there = creditsByTerm.get(first.getIndex()) + c.credits();
+        if (there > settings.creditLimit()) {
+            return "CREDIT_LIMIT";
+        }
+        if (settings.preferredMaxCredits() != null && there > settings.preferredMaxCredits()) {
+            return "PREFERENCE";
+        }
+        if (settings.spreadHardCourses() && c.hard()
+                && byTerm.get(first.getIndex()).stream().anyMatch(o -> o.course().hard())) {
+            return "HARD_COURSES";
+        }
+        return "BALANCE";
     }
 
     /** Why a course is not in the plan (REQ-PLN-05). */
@@ -401,25 +411,35 @@ class StudyPlanner {
         if (terms != null && (terms < 1 || terms > MAX_TERMS)) {
             throw ApiException.invalid("INVALID_TERMS", "terms must be from 1 to " + MAX_TERMS + ".");
         }
-        String goal = preferences.goal() == null ? GOAL_FINISH_EARLY : preferences.goal();
-        if (!GOAL_FINISH_EARLY.equals(goal) && !GOAL_BALANCED.equals(goal)) {
+        String goal = validGoal(preferences.goal());
+        Set<String> skipped = validSkippedTerms(preferences.skippedTerms());
+        boolean spread = preferences.spreadHardCourses() == null || preferences.spreadHardCourses();
+        repository.saveSettings(student.id(), new PlanningRepository.StoredSettings(max, terms, spread, goal));
+        repository.setSkippedTerms(student.id(), skipped);
+        return new Preferences(max, terms != null ? terms : DEFAULT_TERMS, spread, goal, List.copyOf(skipped));
+    }
+
+    private static String validGoal(String goal) {
+        String value = goal == null ? GOAL_FINISH_EARLY : goal;
+        if (!GOAL_FINISH_EARLY.equals(value) && !GOAL_BALANCED.equals(value)) {
             throw ApiException.invalid("INVALID_GOAL", "goal must be FINISH_EARLY or BALANCED.");
         }
-        Set<String> skipped = new TreeSet<>(preferences.skippedTerms() == null ? List.of() : preferences.skippedTerms());
+        return value;
+    }
+
+    /** REQ-PLN-13: at most 8 terms, each written like 2027-FALL and not started yet. */
+    private Set<String> validSkippedTerms(List<String> terms) {
+        Set<String> skipped = new TreeSet<>(terms == null ? List.of() : terms);
         if (skipped.size() > MAX_TERMS) {
             throw ApiException.invalid("INVALID_SKIPPED_TERM", "At most " + MAX_TERMS + " terms can be skipped.");
         }
         Term first = Term.firstAfter(clock.instant());
         for (String label : skipped) {
-            Term term = parseTerm(label, "INVALID_SKIPPED_TERM");
-            if (term.compareTo(first) < 0) {
+            if (parseTerm(label, "INVALID_SKIPPED_TERM").compareTo(first) < 0) {
                 throw ApiException.invalid("INVALID_SKIPPED_TERM", label + " has already started.");
             }
         }
-        boolean spread = preferences.spreadHardCourses() == null || preferences.spreadHardCourses();
-        repository.saveSettings(student.id(), new PlanningRepository.StoredSettings(max, terms, spread, goal));
-        repository.setSkippedTerms(student.id(), skipped);
-        return new Preferences(max, terms != null ? terms : DEFAULT_TERMS, spread, goal, List.copyOf(skipped));
+        return skipped;
     }
 
     // ---- REQ-PLN-14: pinned courses

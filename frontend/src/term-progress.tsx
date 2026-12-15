@@ -8,7 +8,7 @@ export { plural };
 
 const MAX_TICKS = 30;
 
-export function termMonths(c: CourseSummary): string {
+export function termMonths(c: Pick<CourseSummary, 'startdate' | 'enddate'>): string {
   const month = (iso: string) => new Date(iso).toLocaleDateString(locale(), { month: 'short', year: 'numeric' });
   if (!isSet(c.startdate)) return '';
   return isSet(c.enddate) ? `${month(c.startdate)} – ${month(c.enddate)}` : t('term.from', { month: month(c.startdate) });

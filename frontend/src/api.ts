@@ -490,3 +490,15 @@ export interface PlanningStudents {
   mayChange: boolean;
   students: { username: string; fullName: string }[];
 }
+
+/** One course of the site as the site administrator's overview shows it (GET /api/course/admin/courses, REQ-CRS-16). */
+export interface CourseOverview {
+  shortname: string;
+  fullname: string;
+  category: string;
+  visible: boolean;
+  startdate: string;
+  enddate: string | null;
+  teachers: string[];
+  students: number;
+}

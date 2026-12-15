@@ -123,10 +123,22 @@ class CurriculumEditor {
     }
 
     private CurriculumCourse validated(String code, CourseRequest r, Long courseId, List<CurriculumCourse> curriculum) {
+        String title = validTitle(r);
+        validateRules(r);
+        Set<String> prerequisites = validPrerequisites(code, r, curriculum);
+        return new CurriculumCourse(code, title, r.credits(), r.offered(), r.difficulty(), courseId, prerequisites);
+    }
+
+    private static String validTitle(CourseRequest r) {
         String title = r.title() == null ? "" : r.title().trim();
         if (title.isEmpty() || title.length() > 255) {
             throw ApiException.invalid("INVALID_TITLE", "A title is 1 to 255 characters.");
         }
+        return title;
+    }
+
+    /** Credits, terms taught and difficulty. */
+    private void validateRules(CourseRequest r) {
         int limit = credits.termCreditLimit();
         if (r.credits() == null || r.credits() < 1 || r.credits() > limit) {
             // A course above the term credit limit could never be planned (REQ-PLN-03).
@@ -138,6 +150,10 @@ class CurriculumEditor {
         if (r.difficulty() == null || r.difficulty() < 1 || r.difficulty() > 3) {
             throw ApiException.invalid("INVALID_DIFFICULTY", "difficulty is 1 (light), 2 (normal) or 3 (hard).");
         }
+    }
+
+    /** Other curriculum courses, and no cycle through them. */
+    private static Set<String> validPrerequisites(String code, CourseRequest r, List<CurriculumCourse> curriculum) {
         Set<String> prerequisites = new TreeSet<>(r.prerequisites() == null ? List.of() : r.prerequisites());
         Map<String, Set<String>> graph = new HashMap<>();
         curriculum.forEach(c -> graph.put(c.code(), c.prerequisites()));
@@ -154,7 +170,7 @@ class CurriculumEditor {
             throw ApiException.invalid("PREREQUISITE_CYCLE",
                     "These prerequisites would make a cycle: a course would need itself through others.");
         }
-        return new CurriculumCourse(code, title, r.credits(), r.offered(), r.difficulty(), courseId, prerequisites);
+        return prerequisites;
     }
 
     /** Does following prerequisites from {@code from} lead back to {@code target}? */

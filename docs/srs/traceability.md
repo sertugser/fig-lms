@@ -42,6 +42,7 @@ Golden master on 2026-11-28, and for REQ-CRS-12..15 on 2026-12-07: each of the 4
 | REQ-CRS-13 | preserved | | `course.internal.SectionService`, `DefaultCourseStructure`, `course.api.CourseStructure`; `assignment.internal.AssignmentService` (placing, hidden sections); UI `components/course-sections.tsx`, `section-view.ts` | `CourseSettingsTest`, `section-view.test.ts`, `e2e/new-screens.spec.ts` |
 | REQ-CRS-14 | preserved | | `course.internal.GroupService`, `EnrolmentService.participants`; `assignment.internal.AssignmentGrading.table`, `grading.internal.GradeReports.graderReport`; UI `pages/Groups.tsx`, `components/group-filter.tsx` | `CourseSettingsTest`, `e2e/new-screens.spec.ts` |
 | REQ-CRS-15 | preserved | | `course.internal.CourseSettingsService` (role names, tags), `CourseService.details`, `CategoryService.view`; UI `admin-view.ts` `roleLabel`, `pages/Categories.tsx` | `CourseSettingsTest`, `e2e/new-screens.spec.ts` |
+| REQ-CRS-16 | new | | `course.internal.CourseOverviewController`; UI `pages/Dashboard.tsx` | `CourseOverviewTest` |
 
 ## Advising
 

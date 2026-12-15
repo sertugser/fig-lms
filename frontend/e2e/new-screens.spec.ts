@@ -118,8 +118,8 @@ test('the interface switches to Turkish and back, and keeps the choice', async (
   expect(await page.evaluate(() => document.documentElement.lang)).toBe('tr');
 
   await page.reload();
-  await expect(page.getByRole('link', { name: 'Ders planım' })).toBeVisible();
-  await page.getByRole('link', { name: 'Ders planım' }).click();
+  await expect(page.getByRole('link', { name: 'Ders planım', exact: true })).toBeVisible();
+  await page.getByRole('link', { name: 'Ders planım', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Ders planım' })).toBeVisible();
 
   await page.goto('/settings');
