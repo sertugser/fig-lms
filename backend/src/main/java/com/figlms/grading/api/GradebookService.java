@@ -15,6 +15,9 @@ public interface GradebookService {
 
     void updateActivityItem(long itemId, String name, double gradeMax, Double gradePass);
 
+    /** The activity is deleted: its grade item and every grade in it go too (Moodle {@code grade_item::delete()}). */
+    void deleteActivityItem(long itemId);
+
     /**
      * Stores the grade of one user (REQ-GRD-05: limited to the item's minimum and maximum). {@code null} removes it.
      *

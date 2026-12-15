@@ -1,6 +1,10 @@
 import { useState, type FormEvent } from 'react';
-import { api, type Assignment, type CourseFormat, type Section } from '../api';
-import { EmptyCalendarArt } from '../art';
+import { Link } from 'react-router-dom';
+import { api, type ActivitySummary, type Assignment, type CourseFormat, type Section } from '../api';
+import { activitiesBySection, typeLabel } from '../activity-view';
+import { ActivityIcon, CheckIcon, EmptyCalendarArt } from '../art';
+import { dateTime, isSet } from '../format';
+import { ActivityChooser } from './activity-chooser';
 import { groupByDue } from '../due';
 import { t } from '../i18n';
 import { bySection, sectionTitle } from '../section-view';
@@ -17,21 +21,26 @@ export function CourseSections({
   format,
   sections,
   assignments,
+  activities = [],
   showDates,
   canEdit,
+  canAddActivities = false,
   onChange,
 }: {
   course: string;
   format: CourseFormat;
   sections: Section[];
   assignments: Assignment[];
+  activities?: ActivitySummary[];
   showDates: boolean;
   canEdit: boolean;
+  canAddActivities?: boolean;
   onChange: () => void;
 }) {
   const now = new Date();
   const next = groupByDue(assignments, now).next;
   const groups = bySection(assignments, sections);
+  const others = activitiesBySection(activities, sections.map((s) => s.section));
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<unknown>(null);
   const base = `/api/course/courses/${encodeURIComponent(course)}/sections`;
@@ -51,10 +60,10 @@ export function CourseSections({
   const last = sections[sections.length - 1];
   return (
     <>
-      <h2>{t('course.assignments')}</h2>
+      <h2>{t('course.content')}</h2>
       {notice && <Notice>{notice}</Notice>}
       <ErrorBox error={error} />
-      {assignments.length === 0 ? (
+      {assignments.length === 0 && activities.length > 0 ? null : assignments.length === 0 ? (
         <section className="state">
           <EmptyCalendarArt />
           <p className="muted">{t('course.noAssignments')}</p>
@@ -78,6 +87,18 @@ export function CourseSections({
                   <DueRow key={a.id} assignment={a} now={now} showDates={showDates} />
                 ))}
               </ul>
+            )}
+            {(others.get(s.section) ?? []).length > 0 && (
+              <ul className="activity-list">
+                {(others.get(s.section) ?? []).map((a) => (
+                  <ActivityRow key={a.id} activity={a} showDates={showDates} />
+                ))}
+              </ul>
+            )}
+            {canAddActivities && (
+              <div className="section-add">
+                <ActivityChooser course={course} section={s.section} className="quiet small" label={t('chooser.addHere')} />
+              </div>
             )}
             {canEdit && (
               <SectionTools
@@ -148,5 +169,31 @@ function SectionTools({
         </button>
       )}
     </div>
+  );
+}
+
+/** A quiz, forum, page, file or URL in its section: icon, name, and the quiz dates or a completion tick. */
+function ActivityRow({ activity: a, showDates }: { activity: ActivitySummary; showDates: boolean }) {
+  return (
+    <li className={a.visible ? 'activity-row' : 'activity-row is-hidden'} data-testid={`activity-${a.id}`}>
+      <ActivityIcon type={a.type} />
+      <div className="activity-words">
+        <Link to={`/activities/${a.id}`} className="stretched">
+          {a.name}
+        </Link>
+        <span className="muted">
+          {t(typeLabel(a.type))}
+          {showDates && a.type === 'QUIZ' && isSet(a.closeAt) && ` · ${t('activity.closesOn', { date: dateTime(a.closeAt) })}`}
+          {showDates && a.type === 'QUIZ' && !isSet(a.closeAt) && isSet(a.openAt) && ` · ${t('activity.opensOn', { date: dateTime(a.openAt) })}`}
+        </span>
+      </div>
+      {!a.visible && <Badge tone="warning">{t('activity.hiddenBadge')}</Badge>}
+      {a.done && (
+        <span className="activity-done" title={t('activity.done')}>
+          <CheckIcon />
+          <span className="sr-only">{t('activity.done')}</span>
+        </span>
+      )}
+    </li>
   );
 }

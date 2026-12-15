@@ -20,6 +20,6 @@ class ModularityTest {
     void hasTheModulesFromAdr0001AndAdr0002() {
         org.assertj.core.api.Assertions.assertThat(MODULES.stream().map(m -> m.getIdentifier().toString()))
                 .containsExactlyInAnyOrder("identity", "course", "advising", "assignment", "grading", "planning",
-                        "files");
+                        "files", "activity");
     }
 }

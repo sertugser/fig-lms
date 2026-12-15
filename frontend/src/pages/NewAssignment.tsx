@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { api, type Assignment, type CourseDetails, type ReopenMethod, type Section } from '../api';
 import { bodyOf, formOf, newForm, type AssignmentFormState } from '../assignment-form';
 import { assignmentSummary, type AssignmentForm } from '../assignment-summary';
@@ -15,10 +15,12 @@ import { ErrorBox, useLoad } from '../ui';
  */
 export default function NewAssignment() {
   const { shortname = '' } = useParams();
+  const [params] = useSearchParams();
+  const section = Number(params.get('section') ?? 0);
   return (
     <AssignmentEditor
       course={shortname}
-      initial={newForm()}
+      initial={{ ...newForm(), section: Number.isInteger(section) && section >= 0 ? section : 0 }}
       title={t('newAssignment.title')}
       crumb={t('newAssignment.crumb')}
       save={(body) => api.post<Assignment>(`/api/assignment/courses/${encodeURIComponent(shortname)}/assignments`, body)}

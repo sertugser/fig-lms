@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   api,
+  type ActivitySummary,
   type ApprovalRequest,
   type Assignment,
   type CourseAccess,
@@ -15,6 +16,7 @@ import { CourseAnnouncements } from '../components/announcements';
 import { MyCompletion } from '../components/completion';
 import { PrerequisiteInfo } from '../components/prerequisite-info';
 import { CourseSections } from '../components/course-sections';
+import { ActivityChooser } from '../components/activity-chooser';
 import { courseColor, courseTime } from '../course-view';
 import { t } from '../i18n';
 import { LoadFailed } from '../load-failed';
@@ -39,7 +41,7 @@ export default function Course() {
   }, [shortname]);
 
   if (!course.data) return course.error ? <LoadFailed title={t('course.loadFailed')} error={course.error} /> : <CourseSkeleton />;
-  const { details, access, settings, assignments, request, sections } = course.data;
+  const { details, access, settings, assignments, activities, request, sections } = course.data;
   const options = details.options;
 
   async function enrolMe() {
@@ -97,8 +99,10 @@ export default function Course() {
                 format={options.format}
                 sections={sections}
                 assignments={assignments}
+                activities={activities}
                 showDates={options.showActivityDates}
                 canEdit={has(access, CAN.updateCourse)}
+                canAddActivities={has(access, CAN.manageActivities)}
                 onChange={course.reload}
               />
               <CourseAnnouncements course={shortname} canPost={has(access, CAN.addNews)} limit={options.newsItems} />
@@ -139,10 +143,11 @@ function CourseActions({ access, shortname }: { access: CourseAccess; shortname:
         </Link>
       )}
       {has(access, CAN.manageActivities) && (
-        <Link className="button" to={`/courses/${shortname}/assignments/new`}>
+        <Link className="button secondary" to={`/courses/${shortname}/assignments/new`}>
           {t('course.addAssignment')}
         </Link>
       )}
+      {has(access, CAN.manageActivities) && <ActivityChooser course={shortname} section={0} />}
     </div>
   );
 }
@@ -172,11 +177,15 @@ async function loadCourse(shortname: string, username: string) {
     courseAccess(shortname),
     api.get<CourseApprovalSettings>(`/api/advising/courses/${c}/settings`),
   ]);
-  const [assignments, sections] = access
-    ? await Promise.all([api.get<Assignment[]>(`/api/assignment/courses/${c}/assignments`), api.get<Section[]>(`/api/course/courses/${c}/sections`)])
-    : [[], []];
+  const [assignments, sections, activities] = access
+    ? await Promise.all([
+        api.get<Assignment[]>(`/api/assignment/courses/${c}/assignments`),
+        api.get<Section[]>(`/api/course/courses/${c}/sections`),
+        api.get<ActivitySummary[]>(`/api/activity/courses/${c}/activities`),
+      ])
+    : [[], [], []];
   const request = !access && settings.approvalRequired ? await myRequest(username, shortname) : null;
-  return { details, access, settings, assignments, sections, request };
+  return { details, access, settings, assignments, sections, activities, request };
 }
 
 /** The caller's newest approval request for the course, if any. */

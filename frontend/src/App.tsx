@@ -15,6 +15,10 @@ import Categories from './pages/Categories';
 import Course from './pages/Course';
 import NewAssignment, { EditAssignment } from './pages/NewAssignment';
 import AssignmentPage from './pages/AssignmentPage';
+import NewActivity, { EditActivity } from './pages/ActivityForm';
+import ActivityPage from './pages/ActivityPage';
+import Discussion from './pages/Discussion';
+import QuizAttempt from './pages/QuizAttempt';
 import SubmissionDetail from './pages/SubmissionDetail';
 import Grades from './pages/Grades';
 import Plan from './pages/Plan';
@@ -142,6 +146,11 @@ function Shell() {
           <Route path="/categories" element={<Categories />} />
           <Route path="/courses/:shortname" element={<Course />} />
           <Route path="/courses/:shortname/assignments/new" element={<NewAssignment />} />
+          <Route path="/courses/:shortname/activities/new" element={<NewActivity />} />
+          <Route path="/activities/:id" element={<ActivityPage />} />
+          <Route path="/activities/:id/edit" element={<EditActivity />} />
+          <Route path="/discussions/:id" element={<Discussion />} />
+          <Route path="/attempts/:id" element={<QuizAttempt />} />
           <Route path="/courses/:shortname/grades" element={<Grades />} />
           <Route path="/courses/:shortname/participants" element={<Participants />} />
           <Route path="/courses/:shortname/settings" element={<CourseSettings />} />

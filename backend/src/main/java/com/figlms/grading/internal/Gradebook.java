@@ -44,6 +44,15 @@ class Gradebook implements GradebookService {
     }
 
     @Override
+    public void deleteActivityItem(long itemId) {
+        GradingRepository.ItemRow item = requireItem(itemId);
+        if (!"ACTIVITY".equals(item.itemtype())) {
+            throw ApiException.invalid("NOT_AN_ACTIVITY_ITEM", "Only the grade item of an activity can be deleted with it.");
+        }
+        repository.deleteItem(itemId);
+    }
+
+    @Override
     public void pushGrade(long itemId, long userId, Double rawGrade, long graderUserId) {
         GradingRepository.ItemRow item = requireItem(itemId);
         if (isLocked(itemId, userId)) {

@@ -32,6 +32,7 @@ Fig LMS is a modular monolith (Java 21, Spring Boot 3, Spring Modulith, PostgreS
 | Grading | `GRD` | Grading, weighted mean, students viewing their own grades | [grading.md](modules/grading.md) |
 | Files | `FIL` | Storing uploads, safe file names, upload limits, protected download | [files.md](modules/files.md) |
 | Study planner (new) | `PLN` | Term-by-term study plan from prerequisites and credit limits | [planning.md](modules/planning.md) |
+| Activities and resources (new) | `ACT` | Quiz, forum, page, file and URL in course sections | [activity.md](modules/activity.md) |
 | Non-functional | `NFR` | Maintainability, security, performance, usability | [kpi.md](kpi.md) |
 
 Moodle bugs fixed in the new system: MDL-87490 (assignments), MDL-85503 (course categories). Out of scope: everything else in Moodle (forums, quizzes, messaging, plugins outside the flows above).
@@ -147,6 +148,7 @@ Complete example to copy from: `REQ-ADV-01` in [advising.md](modules/advising.md
 | Grading | [grading.md](modules/grading.md) | `REQ-GRD-01`…`08`, 8 preserved |
 | Files | [files.md](modules/files.md) | `REQ-FIL-01`…`07`, 6 preserved, 1 new |
 | Study planner | [planning.md](modules/planning.md) | `REQ-PLN-01`…`10`, 10 new |
+| Activities and resources | [activity.md](modules/activity.md) | `REQ-ACT-01`…`05`, 5 new |
 
 67 functional requirements in total: 48 preserved, 17 new, 2 bug fixes.
 
