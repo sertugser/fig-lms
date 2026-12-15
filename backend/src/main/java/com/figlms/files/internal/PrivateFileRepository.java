@@ -11,7 +11,7 @@ import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.stereotype.Repository;
 
-/** The {@code fil_private_folder} table (V19). */
+/** The {@code fil_private_folder} table (V16). */
 @Repository
 class PrivateFileRepository {
 
