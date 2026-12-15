@@ -128,7 +128,9 @@ export default function PrivateFiles() {
           ref={input}
           type="file"
           multiple
-          hidden
+          className="sr-only"
+          tabIndex={-1}
+          aria-hidden="true"
           data-testid="private-upload"
           onChange={(e) => {
             upload(Array.from(e.target.files ?? []));
