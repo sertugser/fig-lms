@@ -5,6 +5,7 @@ import { completesOnView, gradeText, typeLabel } from '../activity-view';
 import { ActivityIcon, CheckIcon } from '../art';
 import { Badge } from '../components/badge';
 import { QuizEditor } from '../components/quiz-editor';
+import { PrivateFilePicker } from '../components/private-file-picker';
 import { courseColor } from '../course-view';
 import { bytes, dateTime, isSet } from '../format';
 import { errorText, t } from '../i18n';
@@ -145,7 +146,46 @@ function ResourceBody({ activity: a, onChange }: { activity: ActivityView; onCha
           ))}
         </ul>
       )}
+      {a.canManage && <ResourceUpload activity={a} onChange={onChange} />}
     </section>
+  );
+}
+
+/** Editors add files to the resource: from the computer, or from their private files. */
+function ResourceUpload({ activity: a, onChange }: { activity: ActivityView; onChange: () => void }) {
+  const [error, setError] = useState<unknown>(null);
+  const [added, setAdded] = useState(false);
+  async function upload(files: File[]) {
+    if (files.length === 0) return;
+    setError(null);
+    const form = new FormData();
+    files.forEach((f) => form.append('files', f));
+    try {
+      await api.post(`/api/activity/activities/${a.id}/files`, form);
+      setAdded(true);
+      onChange();
+    } catch (e) {
+      setError(e);
+    }
+  }
+  return (
+    <div className="resource-upload">
+      {added && <Notice>{t('activity.filesAdded')}</Notice>}
+      <ErrorBox error={error} />
+      <div className="actions">
+        <label className="button secondary file-button">
+          {t('activity.uploadFiles')}
+          <input type="file" multiple className="sr-only" onChange={(e) => upload(Array.from(e.target.files ?? []))} />
+        </label>
+        <PrivateFilePicker
+          activityId={a.id}
+          onAdded={() => {
+            setAdded(true);
+            onChange();
+          }}
+        />
+      </div>
+    </div>
   );
 }
 

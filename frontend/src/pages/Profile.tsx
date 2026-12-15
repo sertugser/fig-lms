@@ -75,6 +75,9 @@ export default function Profile() {
               <Link to="/settings">{t('profile.settings')}</Link>
             </li>
             <li>
+              <Link to="/files">{t('profile.files')}</Link>
+            </li>
+            <li>
               <Link to="/approvals">{t('profile.approvals')}</Link>
             </li>
             <li>

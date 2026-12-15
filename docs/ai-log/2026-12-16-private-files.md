@@ -1,0 +1,5 @@
+# AI log: private files and adding them to a course
+
+| Date | Member | Module | Task | AI used | Model/version | Context | Outcome | Changes | Time (h) | Review defects |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-16 | sertugser | files, activity, frontend | REQ-FIL-08 — files existed only inside assignment submissions. Add Moodle's *Private files*: folders (V16), upload with overwrite check, rename/move, recursive folder delete, quota (`fig.files.private-quota`, 100 MB), owner-only download (`PrivateFilePolicy`), `files.api.PrivateFiles` and copying private files into a course file resource. UI: a *Private files* page with drag and drop, folder path and quota bar, a file picker on the resource page, links in the top bar and on the profile | yes | Claude (Anthropic) | `files` module (DefaultFileStore, FileRepository, FileController, FilesProperties), `activity.internal.ActivityService`, `FileStoreTest`, `frontend/src/pages/ActivityPage.tsx`, locales | pending | Five integration tests in `PrivateFilesTest` (own quota of 1 KB in the test context), four unit tests in `private-files-view.test.ts`. | pending | pending |

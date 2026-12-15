@@ -97,6 +97,7 @@ Golden master on 2026-11-28, and for REQ-CRS-12..15 on 2026-12-07: each of the 4
 | REQ-FIL-05 | preserved | | `files.internal.FileController`, `files.api.FileAccessPolicy`, `assignment.internal.SubmissionFilePolicy` | `AssignmentFlowTest` |
 | REQ-FIL-06 | preserved | | `files.internal.DefaultFileStore.maxUploadBytes` | `FileStoreTest`, `AssignmentFlowTest` |
 | REQ-FIL-07 | new | | `files.internal.ContentStore` | `FileStoreTest` |
+| REQ-FIL-08 | new | | `files.internal.PrivateFileService`, `PrivateFileController`, `PrivateFilePolicy`, `files.api.PrivateFiles`, `activity.internal.ActivityService.addPrivateFiles`; UI `pages/PrivateFiles.tsx`, `components/private-file-picker.tsx` | `PrivateFilesTest`, `private-files-view.test.ts` |
 | REQ-ACT-01 | new | | `activity.internal.ActivityService`, `ActivityController`, `identity.api.Capability.VIEW_HIDDEN_ACTIVITIES`; UI `components/activity-chooser.tsx`, `components/course-sections.tsx`, `pages/ActivityForm.tsx`, `pages/ActivityPage.tsx` | `ActivityFlowTest`, `activity-view.test.ts` |
 | REQ-ACT-02 | new | | `activity.internal.QuizService`, `QuizGrader`, `grading.api.GradebookService.deleteActivityItem`; UI `components/quiz-editor.tsx`, `pages/QuizAttempt.tsx` | `ActivityFlowTest`, `activity-view.test.ts` |
 | REQ-ACT-03 | new | | `activity.internal.ForumService`; UI `pages/ActivityPage.tsx` (forum), `pages/Discussion.tsx` | `ActivityFlowTest`, `activity-view.test.ts` |

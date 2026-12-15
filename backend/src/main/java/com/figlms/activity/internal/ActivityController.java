@@ -26,6 +26,7 @@ import org.springframework.web.multipart.MultipartFile;
  * DELETE /activities/{id}                                                                        moodle/course:manageactivities
  * POST   /activities/{id}/view             the caller opened it (completion "view")
  * POST   /activities/{id}/files            multipart files: add files to a file resource         moodle/course:manageactivities
+ * POST   /activities/{id}/files/private    {fileIds}: copy the caller's private files in          moodle/course:manageactivities
  * DELETE /activities/{id}/files/{fileId}                                                         moodle/course:manageactivities
  *
  * GET    /activities/{id}/discussions      forum: discussions
@@ -59,6 +60,9 @@ class ActivityController {
     }
 
     record Deleted(boolean discussionDeleted) {
+    }
+
+    record PrivateFileIds(List<Long> fileIds) {
     }
 
     private final ActivityService activities;
@@ -112,6 +116,12 @@ class ActivityController {
     List<ActivityService.FileView> addFiles(@PathVariable long id,
             @RequestPart(name = "files", required = false) List<MultipartFile> files, Authentication caller) {
         return activities.addFiles(caller.getName(), id, files);
+    }
+
+    @PostMapping("/activities/{id}/files/private")
+    List<ActivityService.FileView> addPrivateFiles(@PathVariable long id, @RequestBody PrivateFileIds body,
+            Authentication caller) {
+        return activities.addPrivateFiles(caller.getName(), id, body.fileIds());
     }
 
     @DeleteMapping("/activities/{id}/files/{fileId}")

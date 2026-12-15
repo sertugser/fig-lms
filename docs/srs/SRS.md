@@ -146,7 +146,7 @@ Complete example to copy from: `REQ-ADV-01` in [advising.md](modules/advising.md
 | Advising | [advising.md](modules/advising.md) | `REQ-ADV-01`…`11`, 8 preserved, 3 new |
 | Assignments | [assignment.md](modules/assignment.md) | `REQ-ASG-01`…`08`, 7 preserved, 1 bug fix (MDL-87490) |
 | Grading | [grading.md](modules/grading.md) | `REQ-GRD-01`…`08`, 8 preserved |
-| Files | [files.md](modules/files.md) | `REQ-FIL-01`…`07`, 6 preserved, 1 new |
+| Files | [files.md](modules/files.md) | `REQ-FIL-01`…`08`, 6 preserved, 2 new |
 | Study planner | [planning.md](modules/planning.md) | `REQ-PLN-01`…`10`, 10 new |
 | Activities and resources | [activity.md](modules/activity.md) | `REQ-ACT-01`…`05`, 5 new |
 

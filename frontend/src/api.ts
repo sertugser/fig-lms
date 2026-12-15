@@ -627,3 +627,33 @@ export interface DiscussionView {
   canReply: boolean;
   posts: ForumPost[];
 }
+
+// ---- private files (REQ-FIL-08, /api/files/private)
+
+export interface PrivateFolder {
+  id: number;
+  name: string;
+  files: number;
+  folders: number;
+  timeCreated: string;
+}
+
+export interface PrivateFile {
+  id: number;
+  filename: string;
+  mimetype: string;
+  size: number;
+  timeCreated: string;
+  url: string;
+}
+
+export interface PrivateListing {
+  folderId: number;
+  folderName: string;
+  path: { id: number; name: string }[];
+  folders: PrivateFolder[];
+  files: PrivateFile[];
+  usedBytes: number;
+  quotaBytes: number;
+  maxUploadBytes: number;
+}
