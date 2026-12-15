@@ -1140,3 +1140,71 @@ button.danger {
   margin: var(--space-3) 0;
   padding: 0;
 }
+
+.day.is-clickable {
+  cursor: pointer;
+}
+.day.is-clickable:hover {
+  background: var(--color-surface-sunken);
+}
+.chip.is-user {
+  background: var(--color-surface-sunken);
+  color: var(--color-text);
+  cursor: pointer;
+}
+.chip.is-course {
+  cursor: pointer;
+  border-left: var(--line-3) solid var(--course, var(--color-primary));
+}
+.chip.is-site {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  cursor: pointer;
+}
+.chip.is-quizopen,
+.chip.is-quizclose {
+  font-style: italic;
+}
+.calendar-filters {
+  margin-top: 0;
+}
+.event-type {
+  display: inline-block;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-sunken);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+}
+.event-type.is-site {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+.event-type.is-course {
+  background: var(--color-primary-soft);
+  color: var(--color-on-primary-soft);
+}
+.event-details {
+  display: grid;
+  gap: var(--space-2);
+}
+.event-details p {
+  margin: 0;
+}
+.event-description {
+  white-space: pre-line;
+}
+.event-form {
+  display: grid;
+  gap: var(--space-3);
+}
+.event-form label {
+  margin: 0;
+}
+.event-link {
+  justify-content: flex-start;
+  color: var(--color-text);
+  font-weight: var(--weight-bold);
+  text-decoration: none;
+  text-align: left;
+}

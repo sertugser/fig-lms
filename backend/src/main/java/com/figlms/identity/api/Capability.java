@@ -63,6 +63,10 @@ public enum Capability {
     QUIZ_ATTEMPT("mod/quiz:attempt", EnumSet.of(STUDENT)),
     /** {@code mod/quiz:viewreports}: see every student's attempts and grades (REQ-ACT-02). */
     QUIZ_VIEW_REPORTS("mod/quiz:viewreports", EnumSet.of(TEACHER, EDITING_TEACHER, MANAGER)),
+    /** {@code moodle/calendar:manageentries}: add, change and delete the course's calendar events (REQ-CAL-02). */
+    CALENDAR_MANAGE_ENTRIES("moodle/calendar:manageentries", EnumSet.of(TEACHER, EDITING_TEACHER, MANAGER)),
+    /** {@code moodle/calendar:manageownentries}: every logged-in user keeps their own user events (REQ-CAL-01). */
+    CALENDAR_MANAGE_OWN("moodle/calendar:manageownentries", EnumSet.noneOf(Role.class), true),
     /** {@code mod/assign:view}. */
     ASSIGN_VIEW("mod/assign:view", EnumSet.of(STUDENT, TEACHER, EDITING_TEACHER, MANAGER)),
     /** {@code mod/assign:submit}. */
