@@ -1,0 +1,278 @@
+{
+ "login": {
+  "moodle": {
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/login/index.php",
+     "status": 303,
+     "bytes": 1515,
+     "type": "text/html",
+     "server_ms": 47.7
+    },
+    {
+     "method": "GET",
+     "path": "/login/index.php?testsession=5",
+     "status": 303,
+     "bytes": 1489,
+     "type": "text/html",
+     "server_ms": 14.5
+    },
+    {
+     "method": "GET",
+     "path": "/my/",
+     "status": 200,
+     "bytes": 194589,
+     "type": "text/html",
+     "server_ms": 103.8
+    }
+   ],
+   "ms": 171.9,
+   "sql_total": 79,
+   "sql_data": 58,
+   "sql_sample": [
+    "SELECT * FROM mdl_course WHERE category = $1",
+    "SELECT * FROM mdl_sessions WHERE sid = $1",
+    "UPDATE mdl_sessions SET timemodified = $1,userid = $2 WHERE id=$3",
+    "SELECT * FROM mdl_user WHERE username = $1 AND deleted <> 1 AND mnethostid = $2"
+   ]
+  },
+  "fig": {
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/api/identity/login",
+     "status": 200,
+     "bytes": 93,
+     "type": "application/json",
+     "server_ms": 73.8
+    },
+    {
+     "method": "GET",
+     "path": "/api/identity/me",
+     "status": 200,
+     "bytes": 134,
+     "type": "application/json",
+     "server_ms": 5.3
+    },
+    {
+     "method": "GET",
+     "path": "/api/course/my-courses",
+     "status": 200,
+     "bytes": 399,
+     "type": "application/json",
+     "server_ms": 6.9
+    },
+    {
+     "method": "GET",
+     "path": "/api/advising/approvals",
+     "status": 200,
+     "bytes": 2,
+     "type": "application/json",
+     "server_ms": 7.1
+    },
+    {
+     "method": "GET",
+     "path": "/api/course/announcements",
+     "status": 200,
+     "bytes": 311,
+     "type": "application/json",
+     "server_ms": 7.9
+    }
+   ],
+   "ms": 105.4,
+   "sql_total": 32,
+   "sql_data": 22,
+   "sql_sample": [
+    "SELECT id, username, password_hash, suspended, site_admin, failed_count, last_failed_at, locked_until",
+    "SELECT id, username, firstname, lastname, email, suspended, site_admin FROM idn_user WHERE username = $1 AND deleted = FALSE",
+    "select '",
+    "select '",
+    "SELECT id, username, firstname, lastname, email, suspended, site_admin FROM idn_user WHERE username = $1 AND deleted = FALSE",
+    "SELECT id, shortname, fullname, idnumber, category_id, startdate, enddate, visible, show_grades FROM crs_course ORDER BY shortname"
+   ]
+  }
+ },
+ "course": {
+  "moodle": {
+   "requests": [
+    {
+     "method": "GET",
+     "path": "/course/view.php?id=2",
+     "status": 200,
+     "bytes": 175138,
+     "type": "text/html",
+     "server_ms": 86.4
+    }
+   ],
+   "ms": 88.1,
+   "sql_total": 62,
+   "sql_data": 38,
+   "sql_sample": [
+    "SELECT * FROM mdl_course WHERE category = $1",
+    "SELECT * FROM mdl_sessions WHERE sid = $1",
+    "UPDATE mdl_sessions SET timemodified = $1,userid = $2 WHERE id=$3",
+    "SELECT * FROM mdl_course WHERE id = $1"
+   ]
+  },
+  "fig": {
+   "requests": [
+    {
+     "method": "GET",
+     "path": "/api/course/courses/CS101",
+     "status": 200,
+     "bytes": 439,
+     "type": "application/json",
+     "server_ms": 9.3
+    },
+    {
+     "method": "GET",
+     "path": "/api/course/courses/CS101/access",
+     "status": 200,
+     "bytes": 163,
+     "type": "application/json",
+     "server_ms": 35.7
+    },
+    {
+     "method": "GET",
+     "path": "/api/assignment/courses/CS101/assignments",
+     "status": 200,
+     "bytes": 551,
+     "type": "application/json",
+     "server_ms": 7.8
+    }
+   ],
+   "ms": 55.7,
+   "sql_total": 154,
+   "sql_data": 96,
+   "sql_sample": [
+    "SELECT id, shortname, fullname, idnumber, category_id, startdate, enddate, visible, show_grades FROM crs_course WHERE shortname = $1",
+    "SELECT role, name FROM crs_role_name WHERE course_id = $1",
+    "SELECT user_id FROM crs_role_assignment WHERE course_id = $1 AND role = $2 ORDER BY user_id",
+    "SELECT ue.id, ue.method_id, m.method, m.enabled, m.course_id, ue.user_id, ue.status, ue.time_start, ue.time_end",
+    "SELECT id, shortname, fullname, idnumber, category_id, startdate, enddate, visible, show_grades FROM crs_course WHERE shortname = $1",
+    "SELECT id, shortname, fullname, idnumber, category_id, startdate, enddate, visible, show_grades FROM crs_course WHERE id = $1"
+   ]
+  }
+ },
+ "assignment": {
+  "moodle": {
+   "requests": [
+    {
+     "method": "GET",
+     "path": "/mod/assign/view.php?id=1",
+     "status": 200,
+     "bytes": 146266,
+     "type": "text/html",
+     "server_ms": 116.4
+    }
+   ],
+   "ms": 117.8,
+   "sql_total": 148,
+   "sql_data": 100,
+   "sql_sample": [
+    "SELECT * FROM mdl_course WHERE category = $1",
+    "SELECT * FROM mdl_sessions WHERE sid = $1",
+    "SELECT c.*",
+    "SELECT * FROM mdl_context WHERE contextlevel = $1 AND instanceid = $2"
+   ]
+  },
+  "fig": {
+   "requests": [
+    {
+     "method": "GET",
+     "path": "/api/assignment/assignments/1",
+     "status": 200,
+     "bytes": 549,
+     "type": "application/json",
+     "server_ms": 9.3
+    },
+    {
+     "method": "GET",
+     "path": "/api/course/courses/CS101/access",
+     "status": 200,
+     "bytes": 163,
+     "type": "application/json",
+     "server_ms": 33.0
+    },
+    {
+     "method": "GET",
+     "path": "/api/assignment/assignments/1/submission",
+     "status": 200,
+     "bytes": 532,
+     "type": "application/json",
+     "server_ms": 11.6
+    }
+   ],
+   "ms": 56.9,
+   "sql_total": 169,
+   "sql_data": 111,
+   "sql_sample": [
+    "SELECT id, course_id, name, intro, allow_submissions_from, due_date, cutoff_date, submission_drafts,",
+    "SELECT id, shortname, fullname, idnumber, category_id, startdate, enddate, visible, show_grades FROM crs_course WHERE id = $1",
+    "SELECT id, username, firstname, lastname, email, suspended, site_admin FROM idn_user WHERE username = $1 AND deleted = FALSE",
+    "SELECT ue.id, ue.method_id, m.method, m.enabled, m.course_id, ue.user_id, ue.status, ue.time_start, ue.time_end",
+    "SELECT id, shortname, fullname, idnumber, category_id, startdate, enddate, visible, show_grades FROM crs_course WHERE shortname = $1",
+    "SELECT id, shortname, fullname, idnumber, category_id, startdate, enddate, visible, show_grades FROM crs_course WHERE id = $1"
+   ]
+  }
+ },
+ "grader": {
+  "moodle": {
+   "requests": [
+    {
+     "method": "GET",
+     "path": "/grade/report/grader/index.php?id=2",
+     "status": 200,
+     "bytes": 220967,
+     "type": "text/html",
+     "server_ms": 112.6
+    }
+   ],
+   "ms": 114.1,
+   "sql_total": 110,
+   "sql_data": 62,
+   "sql_sample": [
+    "SELECT * FROM mdl_course WHERE category = $1",
+    "SELECT * FROM mdl_sessions WHERE sid = $1",
+    "UPDATE mdl_sessions SET timemodified = $1,userid = $2 WHERE id=$3",
+    "SELECT * FROM mdl_course WHERE id = $1"
+   ]
+  },
+  "fig": {
+   "requests": [
+    {
+     "method": "GET",
+     "path": "/api/course/courses/CS101/access",
+     "status": 200,
+     "bytes": 600,
+     "type": "application/json",
+     "server_ms": 33.0
+    },
+    {
+     "method": "GET",
+     "path": "/api/grading/courses/CS101/report",
+     "status": 200,
+     "bytes": 1506,
+     "type": "application/json",
+     "server_ms": 20.4
+    }
+   ],
+   "ms": 55.4,
+   "sql_total": 178,
+   "sql_data": 122,
+   "sql_sample": [
+    "SELECT id, shortname, fullname, idnumber, category_id, startdate, enddate, visible, show_grades FROM crs_course WHERE shortname = $1",
+    "SELECT id, shortname, fullname, idnumber, category_id, startdate, enddate, visible, show_grades FROM crs_course WHERE id = $1",
+    "SELECT id, username, firstname, lastname, email, suspended, site_admin FROM idn_user WHERE username = $1 AND deleted = FALSE",
+    "SELECT ue.id, ue.method_id, m.method, m.enabled, m.course_id, ue.user_id, ue.status, ue.time_start, ue.time_end",
+    "SELECT id, shortname, fullname, idnumber, category_id, startdate, enddate, visible, show_grades FROM crs_course WHERE shortname = $1",
+    "SELECT id, username, firstname, lastname, email, suspended, site_admin FROM idn_user WHERE username = $1 AND deleted = FALSE"
+   ]
+  }
+ },
+ "_meta": {
+  "date": "2026-12-14 21:32",
+  "note": "second (warm) run; one sample per step"
+ }
+}

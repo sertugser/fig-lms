@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moodle ve Fig LMS · kod şehri (araç verisi)</title>
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<div class="app">
+  <main class="stage" id="stage" aria-label="İki kod tabanının 3B şehir görünümü">
+    <div class="overlay-title">
+      <nav class="pages" aria-label="Sayfalar">
+        <a href="mimari-1-katmanlar.html">Katmanlar</a><a href="mimari-3-backend-graf.html">Backend grafı</a><a href="mimari-2-kod-sehri.html" aria-current="page">Kod şehri</a>
+      </nav>
+      <h1>İki kod tabanı, aynı ölçekte</h1>
+      <p>CodeCharta ile taranan kaynak dosyaları. Bina = dosya, taban = satır, yükseklik = complexity.</p>
+    </div>
+    <div class="overlay-help"><span>Sürükle: döndür</span><span>Sağ tık + sürükle: kaydır</span><span>Tekerlek: yakınlaştır</span><span>Binanın üstüne gel: metrikler</span></div>
+  </main>
+  <aside class="panel">
+    <div class="panel-head" id="panel-head">
+      <div class="seg" role="group" aria-label="Görünüm">
+        <button data-tab="city" aria-pressed="true">Kod şehri</button>
+        <button data-tab="graph" aria-pressed="false">Modül grafiği</button>
+        <button data-tab="trace" aria-pressed="false">Request trace</button>
+        <button data-tab="method" aria-pressed="false">Yöntem</button>
+      </div>
+    </div>
+    <div class="panel-body" id="panel-body"></div>
+  </aside>
+</div>
+<div class="tip" id="tip" role="tooltip"></div>
+<script>/*__JS__*/</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "fig-lms-mimari-sayfalari",
+  "private": true,
+  "description": "3B mimari sayfalarının kaynağı: npm ci, sonra python build.py v1|v2",
+  "dependencies": {
+    "esbuild": "0.25.12",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}

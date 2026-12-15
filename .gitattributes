@@ -10,3 +10,5 @@ Dockerfile text eol=lf
 mvnw text eol=lf
 *.cmd text eol=crlf
 *.java text eol=lf
+# psql meta-commands in the demo notes must not get a carriage return
+docs/presentation/demo-notlari/*.sql text eol=lf

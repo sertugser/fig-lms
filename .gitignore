@@ -43,3 +43,11 @@ docs/design-audit/**/*.mp4
 
 # Raw output of the usability driver (tests/usability)
 tests/usability/results/
+
+# 3B mimari sayfalarının derleme bağımlılıkları
+docs/presentation/mimari/kaynak/node_modules/
+# paylaşım için üretilen sunum paketi
+docs/presentation/*.zip
+docs/presentation/final/.build/
+# sunum paketinin elle açılmış kopyası (asıl dosyalar docs/presentation/final/ altında)
+docs/presentation/fig-lms-final-sunum/

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<XMLDB PATH="lib/db" VERSION="2026111200" COMMENT="fixture: the tables that exist">
+  <TABLES>
+    <TABLE NAME="assign" COMMENT="x"/>
+    <TABLE NAME="grade_items" COMMENT="x"/>
+    <TABLE NAME="user" COMMENT="x"/>
+  </TABLES>
+</XMLDB>

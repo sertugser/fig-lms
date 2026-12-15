@@ -1,0 +1,107 @@
+﻿# Kişisel demo notu: Akış 2 ve 5'i hocanın önünde göstermeden önce her şeyi tek tıkla hazırlar.
+#   1. Docker Desktop kapalıysa açar.
+#   2. İki sistem cevap vermiyorsa ./demo.sh ile başlatır (bir bilgisayarda ilk sefer ~10 dakika, internet gerekir).
+#   3. sifirla.sh ile student1 (eski) ve student2 (yeni) öğrencilerini akışların başına döndürür.
+#   4. Örnek kullanıcıların şifresini panoya kopyalar (ekrana yazmaz): giriş sayfasında Ctrl+V.
+#   5. Ekranı ikiye bölen iki temiz Chrome penceresi açar: solda eski sistem, sağda yeni sistem, ikisi de giriş
+#      sayfasında. Pencereler ayrı ve her seferinde boş bir tarayıcı profiliyle açılır: önceki oturum, kayıtlı şifre
+#      ya da açık sekme gelmez.
+# Çift tıkla: demo-baslat.cmd
+$ErrorActionPreference = 'Stop'
+$here = Split-Path -Parent $MyInvocation.MyCommand.Path
+$root = (Resolve-Path (Join-Path $here '..\..\..')).Path
+$bash = Join-Path $env:ProgramFiles 'Git\bin\bash.exe'
+$old = 'http://localhost:8000'
+$new = 'http://localhost:8081'
+
+function Step($text) { Write-Host ''; Write-Host "== $text" -ForegroundColor Cyan }
+function Answers($url) {
+    try { $null = Invoke-WebRequest -Uri $url -UseBasicParsing -TimeoutSec 5; return $true }
+    catch { return [bool]$_.Exception.Response }   # 401 and the like: the server is up
+}
+
+if (-not (Test-Path (Join-Path $root 'demo.sh'))) {
+    throw ('Bu dosya repo içinden çalışır: iki sistemi repodaki demo.sh ve Docker dosyaları kaldırır. ' +
+           'Repoyu çek (dal: docs/final-presentation) ve docs\presentation\demo-notlari\demo-baslat.cmd dosyasına çift tıkla.')
+}
+if (-not (Test-Path $bash)) { throw "Git Bash bulunamadı ($bash). Git for Windows'u kur." }
+
+Step 'Docker'
+docker info --format '{{.ServerVersion}}' 2>$null | Out-Null
+if ($LASTEXITCODE -ne 0) {
+    Write-Host 'Docker Desktop açılıyor...'
+    Start-Process (Join-Path $env:ProgramFiles 'Docker\Docker\Docker Desktop.exe')
+    for ($i = 0; $i -lt 60; $i++) {
+        Start-Sleep -Seconds 5
+        docker info --format '{{.ServerVersion}}' 2>$null | Out-Null
+        if ($LASTEXITCODE -eq 0) { break }
+    }
+    if ($LASTEXITCODE -ne 0) { throw 'Docker 5 dakikada açılmadı. Docker Desktop''ı elle açıp yeniden dene.' }
+}
+Write-Host 'Docker hazır.'
+
+Step 'İki sistem'
+if ((Answers "$old/login/index.php") -and (Answers "$new/api/identity/me")) {
+    Write-Host 'İkisi de çalışıyor.'
+} else {
+    Write-Host 'Başlatılıyor (./demo.sh)...'
+    Push-Location $root
+    & $bash ./demo.sh
+    $code = $LASTEXITCODE
+    Pop-Location
+    if ($code -ne 0) { throw './demo.sh hata verdi. Yukarıdaki mesaja bak.' }
+}
+
+Step 'Öğrenciler sıfırlanıyor'
+Push-Location $root
+& $bash docs/presentation/demo-notlari/sifirla.sh
+$code = $LASTEXITCODE
+Pop-Location
+if ($code -ne 0) { throw 'sifirla.sh hata verdi. Yukarıdaki mesaja bak.' }
+
+Step 'Şifre'
+$line = Get-Content (Join-Path $root 'infra\.env') | Where-Object { $_ -match '^SAMPLE_USER_PASSWORD=' } | Select-Object -First 1
+if ($line) {
+    Set-Clipboard -Value (($line -replace '^SAMPLE_USER_PASSWORD=', '').Trim('"'))
+    Write-Host 'Öğrenci şifresi panoda: şifre kutusunda Ctrl+V.'
+} else {
+    Write-Host 'infra\.env içinde SAMPLE_USER_PASSWORD bulunamadı.' -ForegroundColor Yellow
+}
+
+Step 'Tarayıcı'
+$chrome = @("$env:ProgramFiles\Google\Chrome\Application\chrome.exe",
+            "${env:ProgramFiles(x86)}\Google\Chrome\Application\chrome.exe",
+            "$env:LOCALAPPDATA\Google\Chrome\Application\chrome.exe",
+            "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe") |
+          Where-Object { Test-Path $_ } | Select-Object -First 1
+if (-not $chrome) { throw 'Chrome ya da Edge bulunamadı.' }
+Add-Type @"
+using System; using System.Runtime.InteropServices;
+public static class DemoWin {
+    [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();
+    [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int cmd);
+    [DllImport("user32.dll")] public static extern bool SetWindowPos(IntPtr h, IntPtr after, int x, int y, int w, int ht, uint flags);
+}
+"@
+[void][DemoWin]::SetProcessDPIAware()   # real pixels, whatever the display scale
+Add-Type -AssemblyName System.Windows.Forms
+$area = [System.Windows.Forms.Screen]::PrimaryScreen.WorkingArea
+$half = [int]($area.Width / 2)
+# One empty profile per side: logged out, nothing restored, and Windows keeps them as two separate windows.
+foreach ($side in @(@{ Name = 'eski'; Url = "$old/login/index.php"; X = $area.X },
+                    @{ Name = 'yeni'; Url = "$new/login"; X = $area.X + $half })) {
+    $profile = Join-Path $env:TEMP "fig-demo-$($side.Name)"
+    if (Test-Path $profile) { Remove-Item -Recurse -Force $profile -ErrorAction SilentlyContinue }
+    $p = Start-Process $chrome -PassThru -ArgumentList @("--user-data-dir=`"$profile`"", '--no-first-run',
+        '--no-default-browser-check', '--disable-features=Translate', '--lang=tr', '--new-window', $side.Url)
+    # Chrome scales its own size flags with the display; placing the window afterwards is exact.
+    for ($i = 0; $i -lt 40 -and $p.MainWindowHandle -eq 0; $i++) { Start-Sleep -Milliseconds 250; $p.Refresh() }
+    if ($p.MainWindowHandle -ne 0) {
+        [void][DemoWin]::ShowWindow($p.MainWindowHandle, 9)   # restore if maximised
+        [void][DemoWin]::SetWindowPos($p.MainWindowHandle, [IntPtr]::Zero, $side.X, $area.Y, $half, $area.Height, 0x0040)
+    }
+}
+
+Write-Host ''
+Write-Host 'Hazır. Solda eski sistem (student1), sağda yeni sistem (student2). Şifre panoda.' -ForegroundColor Green
+Write-Host 'Görsel rehber: docs\presentation\demo-notlari\gorsel-rehber.html'

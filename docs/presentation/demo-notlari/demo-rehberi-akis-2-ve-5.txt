@@ -1,0 +1,329 @@
+FIG LMS - CANLI DEMO REHBERİ: AKIŞ 2 (DERSE KAYIT) VE AKIŞ 5 (ÖN KOŞUL KONTROLÜ)
+=====================================================================================
+
+KİŞİSEL ÇALIŞMA NOTU (Hasan). Hocaya gösterilmez; hocaya yalnız sunum ve canlı demo
+gösterilir. Bu not, iki sistemi tanımak ve demoyu prova etmek için.
+
+Bu klasörde:
+  demo-baslat.cmd                ÇİFT TIKLA: her şeyi hazırlar (aşağıda 0. bölüm)
+  gorsel-rehber.html             aynı akışlar, işaretli ekran görüntüleriyle (önce buna bak)
+  demo-rehberi-akis-2-ve-5.txt   bu not (ayrıntılar, sorular, iki sistemin bütün özellikleri)
+  sifirla.sh                     yalnız öğrencileri sıfırlar (demo-baslat.cmd bunu zaten çağırır)
+  demo-baslat.ps1, sifirla-moodle.php, sifirla-fig.sql   bunların kullandığı dosyalar
+
+Bu dosyadaki her adım 15 Aralık 2026'da iki sistemde de tarayıcıda gerçekten yürütüldü.
+Ekrandaki yazılar aşağıda birebir yazıyor. Fig, tarayıcı dili Türkçe olduğu için Türkçe açılıyor.
+Moodle İngilizce.
+
+İşaretler:
+  [TIKLA]  ekranda tıklayacağın yer
+  [GÖR]    ekranda çıkan şey
+  [SÖYLE]  hocaya söyleyeceğin cümle
+  (-)      eski sistemin eksiği: hocaya mutlaka söyle
+  (+)      yeni sistemin artısı
+
+
+-------------------------------------------------------------------------------------
+0. DEMODAN ÖNCE (5 dakika)
+-------------------------------------------------------------------------------------
+
+1. demo-baslat.cmd dosyasına ÇİFT TIKLA. Sırayla şunları yapar:
+     - Docker Desktop kapalıysa açar.
+     - İki sistem çalışmıyorsa ./demo.sh ile başlatır (başka bir bilgisayarda ilk sefer
+       yaklaşık 10 dakika sürer ve internet ister; sonra internetsiz çalışır).
+     - student1 ve student2'yi akışların başına döndürür, Moodle'da "Home"u açar.
+     - Öğrenci şifresini PANOYA kopyalar (ekrana yazmaz).
+     - Ekranı ikiye bölen iki temiz Chrome penceresi açar:
+           SOL : http://localhost:8000   -> ESKİ sistem (Moodle 5.3.1), giriş sayfası
+           SAĞ : http://localhost:8081   -> YENİ sistem (Fig LMS), giriş sayfası
+   Siyah pencere "Hazır." deyince kapatabilirsin. Hocanın önünde ayar yapmana, ders
+   açmana ya da adres yazmana gerek yok.
+
+2. Giriş sayfasında kullanıcı adını yaz, şifre kutusunda Ctrl+V.
+
+3. Kullanıcılar:
+       Eski sistem : student1  (Ali Demir)
+       Yeni sistem : student2  (Zeynep Çelik)
+   Şifre ikisinde de aynı: infra\.env dosyasındaki SAMPLE_USER_PASSWORD satırı.
+   İkisinin durumu da aynı: yalnız CS101'e kayıtlılar, CS101'i GEÇMEDİLER
+   (ödevleri teslim edilmiş ama not verilmemiş).
+
+4. Bu iki kullanıcıyla akışları bir kez denedikten sonra dersler kayıtlı kalır.
+   Her provadan sonra ve hocadan hemen önce demo-baslat.cmd'ye yeniden çift tıkla
+   (önce açık demo pencerelerini kapat). Yalnız sıfırlamak istersen, Git Bash ile:
+       bash docs/presentation/demo-notlari/sifirla.sh
+   Sıfırlama: student1 ve student2'yi yalnız CS101'e kayıtlı ve CS101'i geçmemiş hâle
+   getirir, MATH101 ve CS201'de kendi kendine kaydı açar, Moodle'da "Home" menüsünü açar.
+   Sonunda "Hazır." yazar. Birkaç saniye sürer.
+   DİKKAT: ./reset.sh Moodle'ı demo başlangıç kaydına döndürür ve "Home" menüsünü yeniden
+   kapatır. reset.sh çalıştırdıysan ardından sifirla.sh'i de çalıştır.
+
+5. Sıra: önce Akış 2, sonra Akış 5. Akış 5, Akış 2'deki kataloğu yeniden kullanır.
+
+
+-------------------------------------------------------------------------------------
+1. AKIŞ 2: DERSE KAYIT  (ders: Discrete Mathematics / MATH101, ön koşulu yok)
+-------------------------------------------------------------------------------------
+
+Hikâye: "Öğrenci yeni dönemde ön koşulu olmayan bir derse kendisi kaydolmak istiyor."
+
+--- 1A. ESKİ SİSTEM (sol pencere, student1) ---
+
+ 1. [GÖR]   Giriş sayfası. Username ve Password kutuları.
+    [TIKLA] student1 + şifre -> "Log in".
+ 2. [GÖR]   "Dashboard  Hi, Ali!" Ortada "Course overview" (tek kart: Introduction to
+            Programming), altta "Timeline", sağda takvim.
+            Üst menüde sadece iki şey var: "Home" ve "Dashboard".
+    (-) [SÖYLE] "Moodle 5.3.1'in kendi varsayılan ayarında bu 'Home' bağlantısı YOK.
+            'Enable Home' diye bir yönetici ayarı var ve varsayılanı kapalı. O zaman
+            öğrencinin hiçbir sayfasında ders kataloğuna giden bir bağlantı olmuyor:
+            Dashboard'da, ders sayfasında, profilde, notlarda... hiçbirinde. Öğrenci
+            derse kendisi kaydolmak isterse adresi bilmek zorunda. Biz demo için bu
+            ayarı yönetici olarak açtık. Kullanılabilirlik testimizde Moodle'ın bu akışı
+            bu yüzden insanla ölçülemedi: test eden kişi kataloğu bulamadı."
+ 3. [TIKLA] Üst menüde "Home".
+    [GÖR]   "Fig LMS - Moodle 5.3.1 baseline" başlığı, altında "Available courses".
+            Dersler alt alta, her birinin altında uzun bir açıklama metni.
+    (-) [SÖYLE] "Ders kodu yok, kategori kartı yok, filtre yok. Dersleri uzun metinlerin
+            arasında aşağı kaydırarak arıyorsunuz."
+ 4. [TIKLA] En üstteki "Discrete Mathematics" bağlantısı.
+    [GÖR]   "Discrete Mathematics  Enrolment options" sayfası. Yine uzun açıklama.
+    [TIKLA] Sayfayı AŞAĞI KAYDIR -> "Enrol me" düğmesi en altta.
+    (-) [SÖYLE] "Asıl düğme ilk ekranda görünmüyor, kaydırmak gerekiyor."
+ 5. [TIKLA] "Enrol me".
+    [GÖR]   Ders sayfası açılır, üstte yeşil "You are enrolled in the course."
+            Solda "General / New section..." bölümleri, üstte Course, Participants,
+            Grades, Activities, Competencies, More sekmeleri.
+    (-) [SÖYLE] "Her tıklamada sayfa baştan yükleniyor: sunucu her seferinde sayfanın
+            bütün HTML'ini gönderiyor, ders sayfası için yaklaşık 175 KB."
+ 6. (İstersen) [TIKLA] "Dashboard" -> Course overview'da artık 2 ders var.
+    (-) Üst menüde "My courses" yok; kayıtlı dersler için Dashboard'a dönmek gerekiyor.
+
+    Moodle'da toplam: Log in -> Home -> (kaydır) Discrete Mathematics -> (kaydır) Enrol me.
+
+--- 1B. YENİ SİSTEM (sağ pencere, student2) ---
+
+ 1. [GÖR]   "Giriş yap" kartı, sağda "Kampüsün, senin renginde." görseli.
+    [TIKLA] Kullanıcı adı: student2, Şifre -> "Giriş yap".
+ 2. [GÖR]   "Derslerim" sayfası: solda büyük tarih kartı, "Tekrar hoş geldin, Zeynep",
+            "1 derse kayıtlısınız. 1 tanesi bu hafta sürüyor".
+            CS101 kartı: "12. hafta / 17", ilerleme noktaları, "Dönemin %68 kadarı geçti".
+            Altta "Son duyurular".
+            Üst menü: Derslerim | Ders kategorileri | Takvim | Ders planım.
+            Sağda iki düğme: "Derslere göz at" ve "Dönemlerimi planla".
+    (+) [SÖYLE] "Kataloğa iki yoldan ulaşılıyor: üst menüdeki 'Ders kategorileri' ya da
+            sayfadaki 'Derslere göz at'. Hiçbir ayar açmamız gerekmedi."
+ 3. [TIKLA] Üst menüde "Ders kategorileri".
+    [GÖR]   "Ders kategorileri" - "Engineering  3 ders". Üç renkli kart, her birinde
+            ders kodu rozeti: CS101, CS201, MATH101.
+    (+) [SÖYLE] "Dersler kategoriye göre, kodlarıyla kart olarak duruyor; uzun metin yok."
+ 4. [TIKLA] "Discrete Mathematics" kartı.
+    [GÖR]   Solda ders kartı: öğretmen (Mehmet Kaya), dönem, "12. hafta / 17".
+            Sağda "Kayıt seçenekleri - Bu derse kayıtlı değilsiniz." ve "Beni kaydet".
+    (+) [SÖYLE] "Kayıt düğmesi ilk ekranda; öğrenci dersin kimin, ne zaman olduğunu da
+            aynı anda görüyor."
+ 5. [TIKLA] "Beni kaydet".
+    [GÖR]   Sayfa YENİLENMEDEN dersin içeriği açılır: Ödevler, Genel, Bölüm 1-4,
+            Duyurular. Sağ altta bildirim: "MATH101 dersine kaydoldunuz."
+    (+) [SÖYLE] "Sayfa yeniden yüklenmedi. Arayüz bir kez indi, artık sunucudan yalnız
+            veri geliyor: ders sayfası için yaklaşık 1,2 KB JSON. Moodle'da 175 KB HTML."
+ 6. [TIKLA] Üst menüde "Derslerim".
+    [GÖR]   "2 derse kayıtlısınız." MATH101 kartı listede.
+
+    Fig'de toplam: Giriş yap -> Ders kategorileri -> Discrete Mathematics -> Beni kaydet.
+
+[SÖYLE - akışın özeti]
+ "İki sistemde de derse kayıt oluyor; fark yolda. Moodle'da varsayılan kurulumda öğrenci
+  kataloğu bulamıyor, bulsa bile uzun metinler arasında arıyor ve düğme ekranın altında
+  kalıyor. Fig'de katalog menüde, kayıt düğmesi ilk ekranda ve sayfa yenilenmiyor."
+
+
+-------------------------------------------------------------------------------------
+2. AKIŞ 5: ÖN KOŞUL KONTROLÜ  (ders: Data Structures / CS201, ön koşulu CS101)
+-------------------------------------------------------------------------------------
+
+Hikâye: "Öğrenci CS101'i geçmedi ama CS201'e kaydolmaya çalışıyor."
+Önce hocaya kuralı söyle: "Örnek verimizde CS201'in ön koşulu CS101. Öğrencimiz CS101'i
+geçmedi."
+
+--- 2A. ESKİ SİSTEM (sol, student1) ---
+
+ 1. [TIKLA] Üst menüde "Home".
+ 2. [TIKLA] Aşağı kaydır -> "Data Structures".
+    [GÖR]   "Data Structures  Enrolment options". Yine uzun açıklama.
+    (-) [SÖYLE] "Bu sayfada dersin bir ön koşulu olduğuna dair tek kelime yok."
+ 3. [TIKLA] Aşağı kaydır -> "Enrol me".
+    [GÖR]   "You are enrolled in the course." KABUL ETTİ.
+    (-) [SÖYLE] "Moodle, CS101'i geçmemiş öğrenciyi CS201'e aldı. Moodle'da 'Completion
+            of other courses' diye bir ayar var ama o yalnızca CS201'in TAMAMLANMASI için
+            geçerli; KAYIT için bir kontrol yok. Bu, Moodle'ın hata takip sisteminde
+            yıllardır açık bir istek: MDL-22648. Moodle'da ayrıca dönem kredi sınırı ve
+            danışman onayı kavramı da yok."
+
+--- 2B. YENİ SİSTEM (sağ, student2) ---
+
+ 1. [TIKLA] Üst menüde "Ders kategorileri".
+ 2. [TIKLA] "Data Structures" kartı.
+    [GÖR]   Sağdaki kutuda, düğmeye BASMADAN önce:
+              "Bu dersin ön koşulları:
+               ○ CS101 — henüz tamamlanmadı"
+            altında "Beni kaydet".
+    (+) [SÖYLE] "Öğrenci denemeden önce neyin eksik olduğunu görüyor."
+ 3. [TIKLA] "Beni kaydet".
+    [GÖR]   Kırmızı kutu: "Henüz kaydolamazsınız: önce önkoşul derslerini tamamlayın.
+            (PREREQUISITES_MISSING)". Kayıt YAPILMADI, öğrenci sayfada kaldı.
+    (+) [SÖYLE] "Kural sunucuda, advising modülünde kontrol ediliyor; yalnız düğmeyi
+            gizlemiyoruz. Biri arayüzü atlayıp API'ye doğrudan istek atsa da aynı cevabı
+            alır. Hata kodu (PREREQUISITES_MISSING) makinenin okuyacağı kod, cümle
+            insanın okuyacağı açıklama."
+    (+) [SÖYLE] "Bu kuralı golden master testleri de koruyor: ön koşul için 5 senaryo
+            var. Aynı yerde iki kural daha var: dönem başına 30 kredi sınırı ve
+            istenirse danışman onayı."
+
+[SÖYLE - akışın özeti]
+ "Moodle kuralı uygulamıyor ve öğrenciye ön koşulu göstermiyor. Fig ön koşulu baştan
+  gösteriyor, kuralı sunucuda uyguluyor ve nedenini açıkça söylüyor."
+
+
+-------------------------------------------------------------------------------------
+3. ESKİ SİSTEMİN EKSİKLERİ: KISA LİSTE (hocaya sırayla söyleyebilirsin)
+-------------------------------------------------------------------------------------
+
+ 1. Varsayılan kurulumda öğrencinin kataloğa giden bağlantısı yok ("Enable Home" kapalı).
+ 2. "Home" sayfasında dersler uzun açıklamalar arasında; kod, kategori, filtre yok.
+ 3. Kayıt düğmesi ("Enrol me") ilk ekranda değil, aşağıda.
+ 4. Üst menüde "My courses" yok.
+ 5. Kayıt sayfasında ön koşul bilgisi yok.
+ 6. Ön koşulu tamamlamamış öğrenciyi kaydediyor (MDL-22648).
+ 7. Kredi sınırı ve danışman onayı yok.
+ 8. Her tıklamada sayfanın tamamı yeniden geliyor (175 KB HTML; Fig'de 1,2 KB JSON).
+
+
+-------------------------------------------------------------------------------------
+4. HOCANIN SORABİLECEKLERİ
+-------------------------------------------------------------------------------------
+
+S: "Home'u siz açtınız, Moodle'a haksızlık değil mi?"
+C: Tam tersi, Moodle lehine. Açmasaydık Moodle'da bu akış hiç yapılamazdı. Varsayılanı
+   kapalı; gerçek bir okulda yöneticinin açması gereken bir ayar.
+
+S: "Moodle'da ön koşul hiç yok mu?"
+C: "Course completion" içinde "Completion of other courses" var, ama sadece dersin
+   tamamlanmasını etkiliyor, kaydı engellemiyor. Kaydı engellemek için eklenti ya da
+   elle kontrol gerekiyor.
+
+S: "Bu kural nerede kodlanmış?"
+C: Backend'de (Spring Boot). course modülü bir arayüz tanımlıyor: EnrolmentRule.
+   advising modülü bu arayüzün üç kuralını veriyor: PrerequisiteEnrolmentRule (ön koşul),
+   CreditLimitEnrolmentRule (kredi sınırı), ApprovalEnrolmentRule (danışman onayı).
+   EnrolmentService kayıttan önce hepsine soruyor; biri reddederse sunucu hata kodunu
+   dönüyor, arayüz de o kodu Türkçe ya da İngilizce cümleye çeviriyor.
+   Güzel tarafı: course modülü advising'i tanımıyor (bağımlılık tersine çevrilmiş);
+   yeni bir kural eklemek için kayıt koduna dokunmak gerekmiyor.
+
+S: "Neden tıklamadan önce gösteriyorsunuz?"
+C: Kullanıcı hata yapmadan önce bilgilendirilmeli; reddetmek son çare.
+
+
+-------------------------------------------------------------------------------------
+5. ESKİ SİSTEMDE (MOODLE) ÖĞRENCİ NELER YAPABİLİYOR
+-------------------------------------------------------------------------------------
+
+Üst menü: Home | Dashboard. Sağ üstte: "Edit mode" anahtarı, zil (bildirimler), mesaj
+balonu, isim (kullanıcı menüsü).
+
+ - Dashboard: Course overview (kayıtlı dersler; All / Search / Sort / Card seçenekleri),
+   Timeline (yaklaşan işler), Calendar bloğu, Recently accessed items.
+ - "Edit mode" açılırsa Dashboard'daki blokları taşıyıp ekleyebiliyor.
+ - Home: Available courses (bütün dersler).
+ - Ders sayfası sekmeleri: Course, Participants, Grades, Activities, Competencies, More.
+   Solda bölüm listesi, "Collapse all".
+ - Ödev: dosya ya da metin ekleyip teslim etme.
+ - Kullanıcı menüsü (isme tıkla): profil, notlar, takvim, tercihler, dil, çıkış gibi
+   seçenekler.
+
+
+-------------------------------------------------------------------------------------
+6. YENİ SİSTEMDE (FIG) KİM NE YAPABİLİYOR, NEREDEN
+-------------------------------------------------------------------------------------
+
+Kullanıcılar (şifre hepsinde SAMPLE_USER_PASSWORD; admin'in şifresi .env'deki ayrı satır):
+   student1..student5  öğrenciler (Ali Demir, Zeynep Çelik, Can Şahin, Elif Arslan,
+                       Emre Doğan)
+   teacher1            Ayşe Yılmaz: CS101 ve CS201 öğretmeni, ayrıca 5 öğrencinin de
+                       DANIŞMANI
+   teacher2            Mehmet Kaya: MATH101 öğretmeni
+   admin               site yöneticisi
+ DİKKAT: Demo için hazırlanan student1/student2 dışındakilerle oynarsan veriyi
+ değiştirirsin. Hocanın önünde yalnızca yukarıdaki iki akışı yap.
+
+--- HERKES (üst menü ve sağ üst) ---
+ - Derslerim        : kayıtlı dersler, haftalık ilerleme, son duyurular,
+                      "Derslere göz at", "Dönemlerimi planla".
+ - Ders kategorileri: katalog (kartlar, ders kodu rozetleri).
+ - Takvim           : bütün son teslim ve kesin bitiş tarihleri; "Önceki ay",
+                      "Sonraki ay", "Bugün".
+ - Ders planım      : bkz. öğrenci.
+ - Palet simgesi    : "Görünüm": renk teması, "Açık / Koyu / Sistem". Hemen uygulanır,
+                      bu tarayıcıda saklanır.
+ - İsim -> Profil   : kullanıcı adı, e-posta, rol, dersleriniz; "Diğer" altında Ayarlar,
+                      Danışman onayları, Ders planım, Takvim bağlantıları.
+ - Ayarlar          : Dil (Türkçe / English), Görünüm, Ders planı (dönem başına tercih
+                      edilen kredi), Şifre ("Mevcut şifre", "Yeni şifre", "Şifreyi
+                      değiştir"; en az 12 karakter kuralı).
+ - "Çıkış yap"      : doğrudan giriş sayfasına döner.
+
+--- ÖĞRENCİ ---
+ - Derse kayıt: Ders kategorileri -> ders -> "Beni kaydet" (Akış 2 ve 5).
+ - Danışman onayı gereken ders: "Beni kaydet" yerine "Danışmanımdan onay iste".
+   Sonra "İsteğiniz danışmanınızın kararını bekliyor." Onaylanınca "Beni kaydet" açılır.
+ - Ödev teslimi: Ders -> ödev -> "Teslim ekle" -> metin yaz / dosya ekle ->
+   "Değişiklikleri kaydet" (taslak) -> "Ödevi teslim et" (uyarı: teslimden sonra
+   değişiklik yapılamaz). Sayfada kalan süre, deneme numarası, not durumu görünür.
+ - Notlar: Ders -> "Notlar": kendi notları, ders toplamı, geçti / geçme notunun altında.
+ - Ders planım: Timefold ile otomatik oluşturulan dönem planı: tamamlanan dersler,
+   sonraki dönemler, bütün müfredat, ön koşullar ve kredi; "bütün kurallar sağlanıyor"
+   ya da "plan bir kuralı çiğniyor" bilgisi. Aynı girdi her zaman aynı planı verir.
+ - Ders tamamlama: kriter buna izin veriyorsa "Bu dersi tamamladım".
+
+--- ÖĞRETMEN (teacher1 ile CS101 veya CS201) ---
+Ders sayfasında üstte düğmeler: Notlar | Katılımcılar | Ders ayarları | Gruplar |
+Ders tamamlama | Ödev ekle.
+ - Ödev ekle      : bölüm, tarihler, en yüksek not, geçme notu -> "Kaydet ve göster".
+ - Bölümler       : "Bölüm ekle", bölümü düzenle, gizle / göster, son bölümü sil.
+ - Duyurular      : "Yeni duyuru" -> "Duyuruyu yayınla".
+ - Ödev -> Teslimler -> öğrenci: not ver ("Değişiklikleri kaydet"), "Teslimi taslağa
+   geri çevir", "Süre uzat", "Bu öğrenciye özel tarihler", "Bir deneme hakkı daha ver",
+   "Teslimin değiştirilmesini engelle".
+ - Notlar -> "Not çizelgesi" (bütün öğrenciler; geçme notunun altındakiler işaretli)
+   ve "Not defteri ayarları": "Kategori ekle", "Not öğesi ekle", tek öğrencinin notunu
+   yaz, "Bu notu öğrenciden gizle", "Bu notu kilitle".
+ - Ders ayarları  : "Ders ayarlarını düzenle" (ad, tarih, bölüm sayısı, grup modu, rol
+   adları...), "Ön koşulları kaydet", "Krediyi kaydet", kendi kendine kayıt ayarları,
+   "Öğrenciler kendi kendine kaydolmak için danışman onayı alsın" anahtarı.
+ - Gruplar        : "Grup ekle", "Üyeleri kaydet", "Yeniden adlandır veya sil".
+ - Ders tamamlama : "Kriter ekle", "Tamamlama ayarlarını kaydet", öğrenci için
+   "Tamamlandı olarak işaretle".
+ - Katılımcılar   : ders listesi ve rolleri.
+ - Danışman onayları (teacher1): Derslerim'de "Kararınızı bekleyen N onay isteği var"
+   + "Onaylara git", ya da Profil -> "Danışman onayları". Öğrenciye not yazıp
+   "Onayla" veya "Reddet".
+
+--- YÖNETİCİ (admin) ---
+ - Üst menüde ayrıca "Kullanıcılar": "Kullanıcı ekle" -> "Kullanıcıyı oluştur",
+   kullanıcıyı "Askıya al".
+ - Ders kategorileri sayfasında: "Kategorileri yönet" (ekle, taşı, sil) ve "Ders ekle".
+ - Katılımcılar   : "Kullanıcı kaydet veya öğretmen ata" (rol seçerek), kaydı askıya alma.
+ - Bütün dersler yöneticiye açık.
+
+
+-------------------------------------------------------------------------------------
+7. DEMO SIRASINDA BİR ŞEY TERS GİDERSE
+-------------------------------------------------------------------------------------
+ - Moodle'da "Home" yoksa: reset.sh çalışmış demektir; sifirla.sh'i çalıştır. (Elle:
+   yönetici olarak Site administration -> Appearance -> Navigation -> "Enable Home".)
+ - Öğrenci zaten kayıtlı görünüyorsa: daha önce denenmiş; sifirla.sh'i çalıştır, sonra
+   iki tarayıcıda sayfayı yenile (F5).
+ - Sayfa açılmıyorsa: Docker Desktop açık mı, ./demo.sh çalıştı mı kontrol et.
+ - B planı: sunumdaki 10. slayttaki (ön koşul) ve 13. slayttaki (derse kayıt) yan yana
+   videolar aynı iki akışı gösteriyor.
