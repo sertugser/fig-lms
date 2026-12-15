@@ -1,0 +1,5 @@
+# AI log: the site administrator assigns and changes advisors
+
+| Date | Member | Module | Task | AI used | Model/version | Context | Outcome | Changes | Time (h) | Review defects |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-16 | sertugser | advising, identity, frontend | REQ-ADV-12 — there was no way to assign an advisor; the relation only came from the V9 sample data. Add `GET/PUT /api/advising/advisor-assignments` (all or nothing, separate advisor and student groups, suspended accounts cannot advise), keep who assigned it and when (V14), publish `AdvisorChanged`, and an *Advisors* screen for the site administrator with filters, search and bulk assignment | yes | Claude (Anthropic) | `advising/internal` (ApprovalService, CreditRepository), `identity/api/UserDirectory`, `ApprovalAndCreditTest`, `frontend/src/pages/Users.tsx`, `Profile.tsx`, locales | pending | `UserDirectory.all()` added for the list. Flyway `out-of-order` turned on so parallel branches can merge migrations in any order. Nine integration tests in `AdvisorAssignmentTest`, five unit tests in `advisor-view.test.ts`. | pending | pending |

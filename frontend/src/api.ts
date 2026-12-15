@@ -437,3 +437,15 @@ export interface PasswordPolicy {
 export interface PlanPreferences {
   maxCreditsPerTerm: number | null;
 }
+
+/** A user on the site administrator's advisor screen (GET /api/advising/advisor-assignments, REQ-ADV-12). */
+export interface AdvisorAssignee {
+  username: string;
+  firstname: string;
+  lastname: string;
+  suspended: boolean;
+  advisor: AdvisingPerson | null;
+  assignedAt: string | null;
+  assignedBy: string | null;
+  adviseeCount: number;
+}

@@ -25,6 +25,7 @@ import Participants from './pages/Participants';
 import CourseSettings from './pages/CourseSettings';
 import NewCourse from './pages/NewCourse';
 import Users from './pages/Users';
+import AdvisorAssignments from './pages/AdvisorAssignments';
 import Groups from './pages/Groups';
 import { CourseLanguage } from './course-language';
 import Gradebook from './pages/Gradebook';
@@ -103,6 +104,12 @@ function Shell() {
                 <span>{t('nav.users')}</span>
               </NavLink>
             )}
+            {me?.siteAdmin && (
+              <NavLink to="/admin/advisors">
+                <NavIcon name="advisors" />
+                <span>{t('nav.advisors')}</span>
+              </NavLink>
+            )}
           </nav>
           <div className="usermenu">
             <AppearanceButton />
@@ -140,6 +147,7 @@ function Shell() {
           <Route path="/courses/:shortname/settings" element={<CourseSettings />} />
           <Route path="/admin/courses/new" element={<NewCourse />} />
           <Route path="/admin/users" element={<Users />} />
+          <Route path="/admin/advisors" element={<AdvisorAssignments />} />
           <Route path="/admin/categories" element={<ManageCategories />} />
           <Route path="/courses/:shortname/gradebook" element={<Gradebook />} />
           <Route path="/courses/:shortname/completion" element={<CompletionReport />} />

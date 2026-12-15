@@ -58,6 +58,7 @@ Golden master on 2026-11-28, and for REQ-CRS-12..15 on 2026-12-07: each of the 4
 | REQ-ADV-09 | new | #4, #6 | `advising.api.PrerequisiteService`, `advising.internal.PrerequisiteController`; UI `pages/CourseSettings.tsx` (prerequisites); `components/prerequisite-info.tsx` (before enrolling) | `PrerequisiteServiceTest`, `PrerequisiteControllerTest`, `AssignmentFlowTest`; golden master `PrerequisiteGoldenMasterTest` (#13), `e2e/new-screens.spec.ts` |
 | REQ-ADV-10 | new | | `advising.internal.ApprovalService`, `ApprovalController`, `ApprovalEnrolmentRule`; UI `frontend/src/pages/Approvals.tsx`, the approval step on `pages/Course.tsx` | `ApprovalAndCreditTest`, `e2e/new-screens.spec.ts` |
 | REQ-ADV-11 | new | | `advising.api.CreditPolicy`, `advising.internal.CreditLimitEnrolmentRule`; UI `pages/CourseSettings.tsx` (credits) | `ApprovalAndCreditTest`, `StudyPlannerCreditLimitTest`, `e2e/new-screens.spec.ts` |
+| REQ-ADV-12 | new | | `advising.internal.AdvisorAssignmentService`, `AdvisorAssignmentController`, `advising.api.AdvisorChanged`; UI `frontend/src/pages/AdvisorAssignments.tsx`, `advisor-view.ts` | `AdvisorAssignmentTest`, `advisor-view.test.ts` |
 
 ## Assignments
 
