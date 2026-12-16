@@ -19,6 +19,7 @@ import NewActivity, { EditActivity } from './pages/ActivityForm';
 import ActivityPage from './pages/ActivityPage';
 import Discussion from './pages/Discussion';
 import QuizAttempt from './pages/QuizAttempt';
+import PrivateFiles from './pages/PrivateFiles';
 import SubmissionDetail from './pages/SubmissionDetail';
 import Grades from './pages/Grades';
 import Plan from './pages/Plan';
@@ -117,6 +118,9 @@ function Shell() {
           </nav>
           <div className="usermenu">
             <AppearanceButton />
+            <Link to="/files" className="button quiet icon-only files-link" title={t('nav.files')} aria-label={t('nav.files')}>
+              <NavIcon name="files" />
+            </Link>
             <Link to="/profile" className="userlink" title={t('shell.profile')}>
               <span className="avatar" aria-hidden="true">
                 {initials}
@@ -126,14 +130,15 @@ function Shell() {
               </span>
             </Link>
             <button
-              className="quiet small"
+              className="quiet small logout"
               onClick={async () => {
                 // Straight to the login page: the next user should not land on this user's last page.
                 navigate('/login', { replace: true });
                 await logout();
               }}
             >
-              {t('shell.logout')}
+              <NavIcon name="logout" />
+              <span className="logout-label">{t('shell.logout')}</span>
             </button>
           </div>
         </div>
@@ -168,6 +173,7 @@ function Shell() {
           <Route path="/calendar" element={<Calendar />} />
           <Route path="/approvals" element={<Approvals />} />
           <Route path="/profile" element={<Profile />} />
+          <Route path="/files" element={<PrivateFiles />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="/appearance" element={<Appearance />} />
           <Route path="/theme-preview" element={<ThemePreview />} />

@@ -10,6 +10,7 @@ import com.figlms.course.api.CourseStructure;
 import com.figlms.course.api.CourseSummary;
 import com.figlms.files.api.FileNames;
 import com.figlms.files.api.FileStore;
+import com.figlms.files.api.PrivateFiles;
 import com.figlms.files.api.StoredFile;
 import com.figlms.grading.api.GradebookService;
 import com.figlms.identity.api.Capability;
@@ -87,11 +88,13 @@ class ActivityService {
     private final GradebookService gradebook;
     private final FileStore files;
     private final QuizGrader grader;
+    private final PrivateFiles privateFiles;
     private final Clock clock;
 
     ActivityService(ActivityRepository repository, CourseCatalog courses, AccessControl access,
             CourseStructure structure, UserDirectory users, CompletionService completion, GradebookService gradebook,
-            FileStore files, QuizGrader grader, Clock clock) {
+            FileStore files, QuizGrader grader, PrivateFiles privateFiles, Clock clock) {
+        this.privateFiles = privateFiles;
         this.repository = repository;
         this.courses = courses;
         this.access = access;
@@ -266,13 +269,37 @@ class ActivityService {
         return fileViews(id);
     }
 
-    /** Copies a stored file of another area (for example the caller's private files) into a file resource. */
-    List<FileView> addStoredFile(long id, StoredFile source, long userId) {
-        try (InputStream in = files.open(source)) {
-            files.store(FILE_COMPONENT, FILE_AREA, id, source.filename(), source.mimetype(), in, userId);
-        } catch (IOException e) {
-            throw new UncheckedIOException(e);
+    /**
+     * Copies files of the caller's private files into a file resource (REQ-FIL-08, Moodle's file picker with the
+     * "Private files" repository). The content is shared, not stored twice (REQ-FIL-01); a file of the same name is
+     * replaced.
+     */
+    List<FileView> addPrivateFiles(String caller, long id, List<Long> fileIds) {
+        ActivityRow row = repository.find(id).orElseThrow(ActivityService::notFound);
+        access.require(caller, row.courseId(), Capability.MANAGE_ACTIVITIES);
+        requireType(row, ActivityType.RESOURCE);
+        UserAccount user = users.require(caller);
+        if (fileIds == null || fileIds.isEmpty()) {
+            throw ApiException.invalid("NO_FILES", "Choose at least one file.");
         }
+        List<StoredFile> sources = fileIds.stream().distinct()
+                .map(fileId -> privateFiles.ownedBy(user.id(), fileId).orElseThrow(
+                        () -> ApiException.notFound("FILE_NOT_FOUND", "Sorry, the requested file could not be found")))
+                .toList();
+        Set<String> names = new HashSet<>();
+        files.list(FILE_COMPONENT, FILE_AREA, id).forEach(f -> names.add(f.filename()));
+        sources.forEach(f -> names.add(f.filename()));
+        if (names.size() > MAX_FILES) {
+            throw ApiException.invalid("TOO_MANY_FILES", "A file resource can hold at most " + MAX_FILES + " files.");
+        }
+        for (StoredFile source : sources) {
+            try (InputStream in = files.open(source)) {
+                files.store(FILE_COMPONENT, FILE_AREA, id, source.filename(), source.mimetype(), in, user.id());
+            } catch (IOException e) {
+                throw new UncheckedIOException(e);
+            }
+        }
+        repository.update(row, clock.instant());
         return fileViews(id);
     }
 

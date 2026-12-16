@@ -182,6 +182,7 @@ function ActivityEditor({
               </ul>
             )}
             <p className="muted small-print">{t('activityForm.filesHint')}</p>
+            <p className="muted small-print">{t('activityForm.privateHint')}</p>
           </fieldset>
         )}
 

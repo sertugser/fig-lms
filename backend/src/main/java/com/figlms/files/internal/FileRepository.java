@@ -65,4 +65,26 @@ class FileRepository {
                 rs.getString("filename"), rs.getString("mimetype"), rs.getLong("size_bytes"),
                 rs.getString("content_hash"), rs.getLong("user_id"), instant(rs, "time_created"));
     }
+
+    // ---- private files (REQ-FIL-08)
+
+    /** Renames a file and moves it to another item of the same area. */
+    void move(long id, long itemId, String filename) {
+        jdbc.sql("UPDATE fil_file SET item_id = ?, filename = ? WHERE id = ?").params(itemId, filename, id).update();
+    }
+
+    /** Bytes used by the files of an area in the given items. */
+    long bytesIn(String component, String area, java.util.Collection<Long> itemIds) {
+        if (itemIds.isEmpty()) {
+            return 0;
+        }
+        return jdbc.sql("SELECT COALESCE(SUM(size_bytes), 0) FROM fil_file WHERE component = :component AND area = :area AND item_id IN (:items)")
+                .param("component", component).param("area", area).param("items", itemIds)
+                .query(Long.class).single();
+    }
+
+    int countIn(String component, String area, long itemId) {
+        return jdbc.sql("SELECT COUNT(*) FROM fil_file WHERE component = ? AND area = ? AND item_id = ?")
+                .params(component, area, itemId).query(Integer.class).single();
+    }
 }

@@ -1053,3 +1053,103 @@ button.danger {
 .attempt-score b {
   font: var(--weight-heavy) var(--text-3xl) / 1.1 var(--font-display);
 }
+
+.button.quiet {
+  background: transparent;
+  color: var(--color-text);
+  box-shadow: none;
+}
+.button.quiet:hover {
+  background: var(--color-surface-sunken);
+  color: var(--color-text);
+}
+.button.icon-only {
+  width: var(--target);
+  min-height: var(--target);
+  padding: 0;
+}
+.private-files {
+  display: grid;
+  gap: var(--gap-stack);
+}
+.private-files h1 {
+  margin: 0;
+}
+.quota {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 14rem;
+}
+.quota-bar {
+  display: block;
+  height: var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-sunken);
+  overflow: hidden;
+}
+.quota-bar span {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+}
+.quota-bar span.is-full {
+  background: var(--color-danger);
+}
+.folder-path {
+  margin: 0;
+}
+.drop-zone {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  border: 2px dashed var(--color-border-strong);
+  border-radius: var(--radius-card);
+  text-align: center;
+}
+.drop-zone p {
+  margin: 0;
+}
+.drop-zone.is-over {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+.file-name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: auto;
+  text-align: left;
+}
+.file-name .icon {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  background: none;
+}
+.row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+.row-actions select {
+  width: auto;
+  min-width: 7rem;
+  min-height: auto;
+  padding-block: var(--space-1);
+}
+.resource-upload {
+  margin-top: var(--space-4);
+}
+.file-button input {
+  position: absolute;
+}
+.picker-list {
+  list-style: none;
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-3) 0;
+  padding: 0;
+}
