@@ -384,6 +384,7 @@ const tr: Messages = {
   'curriculum.loadFailed': 'Müfredat yüklenemedi',
   'curriculum.lead': '{n} ders, {credits} kredi. Ders planlayıcı her öğrencinin planını bu listeden kurar.',
   'curriculum.toPlan': 'Ders planıma dön',
+  'curriculum.toPlans': 'Ders planlarına dön',
   'curriculum.add': 'Ders ekle',
   'curriculum.addButton': 'Dersi ekle',
   'curriculum.added': '{code} müfredata eklendi.',

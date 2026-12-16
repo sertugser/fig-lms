@@ -42,7 +42,7 @@ export default function CurriculumEditor() {
     <>
       <h1>{t('curriculum.title')}</h1>
       <p className="muted">
-        {t('curriculum.lead', { n: data.courses.length, credits: data.totalCredits })} <Link to="/plan">{t('curriculum.toPlan')}</Link>
+        {t('curriculum.lead', { n: data.courses.length, credits: data.totalCredits })} <Link to="/plan">{t(data.canEdit ? 'curriculum.toPlans' : 'curriculum.toPlan')}</Link>
       </p>
       {notice && <Notice>{notice}</Notice>}
       {actionError?.where === 'table' && <ErrorBox error={actionError.error} />}
