@@ -2,6 +2,8 @@
 # so Windows checkouts (core.autocrlf=true) do not break them.
 * text=auto
 *.sh text eol=lf
+# macOS double-click scripts run in bash too
+*.command text eol=lf
 *.php text eol=lf
 Dockerfile text eol=lf
 *.yml text eol=lf

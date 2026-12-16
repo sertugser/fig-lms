@@ -16,7 +16,7 @@ git switch docs/final-presentation
 | **3B mimari sayfaları** | [`final/mimari-1-katmanlar.html`](final/mimari-1-katmanlar.html), [`mimari-2-kod-sehri.html`](final/mimari-2-kod-sehri.html), [`mimari-3-backend-graf.html`](final/mimari-3-backend-graf.html) | Çift tıkla, internetsiz açılır. Slayt 7, 3 ve 8'deki düğmeler bunları açar; bu yüzden sunumla aynı klasörde kalmalılar. |
 | **Görsel demo rehberi** | [`demo-notlari/gorsel-rehber.html`](demo-notlari/gorsel-rehber.html) | Canlı demoda gösterilecek iki akış (derse kayıt, ön koşul) adım adım, işaretli ekran görüntüleriyle: nereye tıklanır, ne gösterilir, ne söylenir. GitHub'da açılmaz: indirip tarayıcıda aç. |
 | Demo notu (metin) | [`demo-notlari/demo-rehberi-akis-2-ve-5.txt`](demo-notlari/demo-rehberi-akis-2-ve-5.txt) | Aynı akışlar ayrıntılı; hocanın sorabilecekleri; iki sistemde öğrenci, öğretmen ve yöneticinin neler yapabildiği. |
-| **Tek tıkla demo** | [`demo-notlari/demo-baslat.cmd`](demo-notlari/demo-baslat.cmd) | Aşağıda. |
+| **Tek tıkla demo** | [`demo-notlari/demo-baslat.cmd`](demo-notlari/demo-baslat.cmd) (Windows), [`demo-notlari/demo-baslat.command`](demo-notlari/demo-baslat.command) (Mac) | Aşağıda. |
 | Yalnız sıfırlama | [`demo-notlari/sifirla.sh`](demo-notlari/sifirla.sh) | Demo öğrencilerini akışların başına döndürür (`demo-baslat.cmd` bunu zaten yapar). |
 | Yan yana videolar | [`videolar-1080p/`](videolar-1080p/) | Altı akışın eski ve yeni sistemdeki 1080p kayıtları: giriş, derse kayıt, not görüntüleme, ödev, ön koşul, çalışma planı. |
 | 3B sayfaların kaynağı | [`mimari/kaynak/`](mimari/kaynak/) | Sayfaları yeniden üretmek için (README orada). |
@@ -36,6 +36,18 @@ Gerekenler: **Docker Desktop**, **Git for Windows** (Git Bash) ve **Chrome**.
 4. Provadan sonra demo pencerelerini kapat ve `demo-baslat.cmd`'ye yeniden çift tıkla: her şey baştan hazırlanır.
 
 Not: `./reset.sh` Moodle'ı demo başlangıç kaydına döndürür ve "Home" bağlantısını yeniden kapatır. Sonrasında `demo-baslat.cmd`'yi bir kez daha çalıştır.
+
+### Mac'te
+
+Gerekenler: **Docker Desktop** ve **Chrome** (yoksa Edge). Git ve bash Mac'te zaten var.
+
+Finder'da `docs/presentation/demo-notlari/demo-baslat.command` dosyasına **çift tıkla**: Terminal açılır ve Windows'taki adımların aynısını yapar. Şifre kutusunda <kbd>Cmd</kbd>+<kbd>V</kbd>. Ya da Terminal'de, repo kökünde:
+
+```bash
+bash docs/presentation/demo-notlari/demo-baslat.command
+```
+
+Çift tıklayınca "açılamıyor" ya da "izin yok" uyarısı çıkarsa, bir kez Terminal'de çalıştır ya da şu komutla çalıştırma izni ver: `chmod +x docs/presentation/demo-notlari/demo-baslat.command`. macOS "tanımlanamayan geliştirici" uyarısı verirse dosyaya sağ tıklayıp **Aç**'ı seç.
 
 ## Paylaşmak için zip
 
