@@ -102,16 +102,31 @@ Add-Type -AssemblyName System.Windows.Forms
 $area = [System.Windows.Forms.Screen]::PrimaryScreen.WorkingArea
 $half = [int]($area.Width / 2)
 # One empty profile per side: logged out, nothing restored, and Windows keeps them as two separate windows.
+$exe = Split-Path $chrome -Leaf
 foreach ($side in @(@{ Name = 'eski'; Url = "$old/login/index.php"; X = $area.X },
                     @{ Name = 'yeni'; Url = "$new/login"; X = $area.X + $half })) {
     $profile = Join-Path $env:TEMP "fig-demo-$($side.Name)"
+    # A demo window from an earlier run (or a browser left running in the background after it was closed) keeps
+    # this profile in use: the folder cannot be deleted, and the new window would open in it, still logged in.
+    # Close only the browser processes of this profile; the person's own browser windows are not touched.
+    $stale = @(Get-CimInstance Win32_Process -Filter "Name='$exe'" -ErrorAction SilentlyContinue |
+               Where-Object { $_.CommandLine -and $_.CommandLine.Contains($profile) })
+    if ($stale.Count) {
+        Write-Host "Önceki $($side.Name) demo penceresi kapatılıyor."
+        foreach ($proc in $stale) { Stop-Process -Id $proc.ProcessId -Force -ErrorAction SilentlyContinue }
+        for ($i = 0; $i -lt 20 -and @($stale | Where-Object { Get-Process -Id $_.ProcessId -ErrorAction SilentlyContinue }).Count; $i++) {
+            Start-Sleep -Milliseconds 250
+        }
+    }
     if (Test-Path $profile) { Remove-Item -Recurse -Force $profile -ErrorAction SilentlyContinue }
+    if (Test-Path $profile) {
+        Write-Host "$profile silinemedi: $($side.Name) penceresi önceki oturumla açılabilir." -ForegroundColor Yellow
+    }
     $null = Start-Process $chrome -ArgumentList @("--user-data-dir=`"$profile`"", '--no-first-run',
         '--no-default-browser-check', '--disable-features=Translate', '--lang=tr', '--new-window', $side.Url)
     # The process Start-Process returns can hand its window to another browser process and exit (Edge does this),
     # and reading the window of an exited process gives $null. So find the window by this side's own profile folder.
     # Chrome scales its own size flags with the display; placing the window afterwards is exact.
-    $exe = Split-Path $chrome -Leaf
     $hwnd = [IntPtr]::Zero
     for ($i = 0; $i -lt 40 -and $hwnd -eq [IntPtr]::Zero; $i++) {
         Start-Sleep -Milliseconds 250
