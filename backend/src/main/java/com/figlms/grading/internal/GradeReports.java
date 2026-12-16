@@ -67,9 +67,12 @@ class GradeReports {
     private final AccessControl access;
     private final UserDirectory users;
     private final java.time.Clock clock;
+    private final org.springframework.context.ApplicationEventPublisher events;
 
     GradeReports(GradingRepository repository, Gradebook gradebook, CourseCatalog courses, AccessControl access,
-            UserDirectory users, com.figlms.course.api.CourseStructure structure, java.time.Clock clock) {
+            UserDirectory users, com.figlms.course.api.CourseStructure structure,
+            org.springframework.context.ApplicationEventPublisher events, java.time.Clock clock) {
+        this.events = events;
         this.structure = structure;
         this.clock = clock;
         this.repository = repository;
@@ -159,7 +162,10 @@ class GradeReports {
             throw ApiException.conflict("GRADE_IN_ACTIVITY", "This grade belongs to an activity; grade it there.");
         }
         UserAccount target = requireEnrolled(item.courseId(), username);
-        gradebook.pushGrade(itemId, target.id(), body.grade(), users.require(caller).id());
+        long grader = users.require(caller).id();
+        gradebook.pushGrade(itemId, target.id(), body.grade(), grader);
+        events.publishEvent(new com.figlms.grading.api.GradeUpdated(itemId, item.courseId(), item.itemname(), target.id(),
+                body.grade(), item.gradeMax(), grader));
     }
 
     void setGradeFlags(String caller, long itemId, String username, GradeFlags body) {

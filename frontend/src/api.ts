@@ -685,3 +685,43 @@ export interface CalendarOptions {
   site: boolean;
   courses: { shortname: string; fullname: string }[];
 }
+
+// ---- notifications (REQ-NTF-01..03, /api/notifications)
+
+export type NotificationType =
+  | 'ASSIGNMENT_CREATED'
+  | 'ASSIGNMENT_SUBMITTED'
+  | 'ASSIGNMENT_GRADED'
+  | 'GRADE_UPDATED'
+  | 'ANNOUNCEMENT'
+  | 'ENROLLED'
+  | 'APPROVAL_REQUESTED'
+  | 'APPROVAL_DECIDED'
+  | 'ADVISOR_CHANGED'
+  | 'ADVISEE_ADDED'
+  | 'FORUM_POST'
+  | 'CALENDAR_EVENT';
+
+export interface AppNotification {
+  id: number;
+  type: NotificationType;
+  course: string | null;
+  courseName: string | null;
+  actor: string | null;
+  actorName: string | null;
+  params: Record<string, string | number | boolean | null>;
+  link: string | null;
+  createdAt: string;
+  read: boolean;
+}
+
+export interface NotificationPage {
+  notifications: AppNotification[];
+  unread: number;
+  next: number | null;
+}
+
+export interface NotificationPreference {
+  type: NotificationType;
+  enabled: boolean;
+}

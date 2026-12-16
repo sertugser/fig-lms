@@ -20,6 +20,8 @@ import ActivityPage from './pages/ActivityPage';
 import Discussion from './pages/Discussion';
 import QuizAttempt from './pages/QuizAttempt';
 import PrivateFiles from './pages/PrivateFiles';
+import Notifications from './pages/Notifications';
+import { NotificationBell } from './components/notification-bell';
 import SubmissionDetail from './pages/SubmissionDetail';
 import Grades from './pages/Grades';
 import Plan from './pages/Plan';
@@ -117,6 +119,7 @@ function Shell() {
             )}
           </nav>
           <div className="usermenu">
+            <NotificationBell />
             <AppearanceButton />
             <Link to="/files" className="button quiet icon-only files-link" title={t('nav.files')} aria-label={t('nav.files')}>
               <NavIcon name="files" />
@@ -174,6 +177,7 @@ function Shell() {
           <Route path="/approvals" element={<Approvals />} />
           <Route path="/profile" element={<Profile />} />
           <Route path="/files" element={<PrivateFiles />} />
+          <Route path="/notifications" element={<Notifications />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="/appearance" element={<Appearance />} />
           <Route path="/theme-preview" element={<ThemePreview />} />

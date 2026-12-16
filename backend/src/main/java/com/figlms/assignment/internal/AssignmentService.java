@@ -63,12 +63,14 @@ class AssignmentService {
     private final AvailabilityService availability;
     private final com.figlms.files.api.FileStore files;
     private final CourseStructure structure;
+    private final org.springframework.context.ApplicationEventPublisher events;
     private final Clock clock;
 
     AssignmentService(AssignmentRepository repository, CourseCatalog courses, AccessControl access,
             UserDirectory users, GradebookService gradebook, CompletionService completion,
             AvailabilityService availability, com.figlms.files.api.FileStore files, CourseStructure structure,
-            Clock clock) {
+            org.springframework.context.ApplicationEventPublisher events, Clock clock) {
+        this.events = events;
         this.structure = structure;
         this.repository = repository;
         this.courses = courses;
@@ -96,6 +98,8 @@ class AssignmentService {
         repository.setGradeItem(id, itemId);
         completion.registerActivity(course.id(), key, row.name());
         place(course.id(), key, in.section() == null ? 0 : in.section());
+        events.publishEvent(new com.figlms.assignment.api.AssignmentCreated(id, course.id(), row.name(), row.dueDate(),
+                users.require(caller).id()));
         return view(caller, require(id));
     }
 

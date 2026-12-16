@@ -34,6 +34,7 @@ Fig LMS is a modular monolith (Java 21, Spring Boot 3, Spring Modulith, PostgreS
 | Study planner (new) | `PLN` | Term-by-term study plan from prerequisites and credit limits | [planning.md](modules/planning.md) |
 | Activities and resources (new) | `ACT` | Quiz, forum, page, file and URL in course sections | [activity.md](modules/activity.md) |
 | Calendar (new) | `CAL` | User, course and site events with weekly repeats | [calendar.md](modules/calendar.md) |
+| Notifications (new) | `NTF` | In-app notification centre with read/unread and preferences | [notification.md](modules/notification.md) |
 | Non-functional | `NFR` | Maintainability, security, performance, usability | [kpi.md](kpi.md) |
 
 Moodle bugs fixed in the new system: MDL-87490 (assignments), MDL-85503 (course categories). Out of scope: everything else in Moodle (forums, quizzes, messaging, plugins outside the flows above).
@@ -151,6 +152,7 @@ Complete example to copy from: `REQ-ADV-01` in [advising.md](modules/advising.md
 | Study planner | [planning.md](modules/planning.md) | `REQ-PLN-01`…`10`, 10 new |
 | Activities and resources | [activity.md](modules/activity.md) | `REQ-ACT-01`…`05`, 5 new |
 | Calendar | [calendar.md](modules/calendar.md) | `REQ-CAL-01`…`03`, 3 new |
+| Notifications | [notification.md](modules/notification.md) | `REQ-NTF-01`…`03`, 3 new |
 
 67 functional requirements in total: 48 preserved, 17 new, 2 bug fixes.
 

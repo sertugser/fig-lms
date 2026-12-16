@@ -56,9 +56,11 @@ class EnrolmentService {
     private final List<EnrolmentRule> rules;
     private final GroupService groups;
     private final Clock clock;
+    private final org.springframework.context.ApplicationEventPublisher events;
 
     EnrolmentService(CourseRepository repository, AccessControl access, UserDirectory users, List<EnrolmentRule> rules,
-            GroupService groups, Clock clock) {
+            GroupService groups, org.springframework.context.ApplicationEventPublisher events, Clock clock) {
+        this.events = events;
         this.groups = groups;
         this.repository = repository;
         this.access = access;
@@ -81,7 +83,12 @@ class EnrolmentService {
         }
         UserAccount user = users.require(input.username());
         UserAccount modifier = users.require(caller);
-        return enrolInternal(course.id(), user, role, input.timeStart(), input.timeEnd(), modifier.id());
+        boolean before = access.isEnrolled(user.id(), course.id(), false);
+        EnrolmentView view = enrolInternal(course.id(), user, role, input.timeStart(), input.timeEnd(), modifier.id());
+        if (!before) {
+            events.publishEvent(new com.figlms.course.api.UserEnrolled(course.id(), user.id(), role, modifier.id()));
+        }
+        return view;
     }
 
     /** Self enrolment (REQ-CRS-08): every condition of Moodle's {@code can_self_enrol()}, in the same order. */

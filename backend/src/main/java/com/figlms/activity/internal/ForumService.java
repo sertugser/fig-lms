@@ -60,10 +60,12 @@ class ForumService {
     private final AccessControl access;
     private final UserDirectory users;
     private final CompletionService completion;
+    private final org.springframework.context.ApplicationEventPublisher events;
     private final Clock clock;
 
     ForumService(ActivityRepository repository, ActivityService activities, AccessControl access, UserDirectory users,
-            CompletionService completion, Clock clock) {
+            CompletionService completion, org.springframework.context.ApplicationEventPublisher events, Clock clock) {
+        this.events = events;
         this.repository = repository;
         this.activities = activities;
         this.access = access;
@@ -91,8 +93,10 @@ class ForumService {
         String m = validMessage(message);
         Instant now = clock.instant();
         long id = repository.insertDiscussion(forum.id(), s, user.id(), now);
-        repository.insertPost(id, null, user.id(), m, now);
+        long post = repository.insertPost(id, null, user.id(), m, now);
         posted(forum, user);
+        events.publishEvent(new com.figlms.activity.api.ForumPostAdded(forum.id(), forum.courseId(), forum.name(), id, s,
+                post, user.id(), true, List.of()));
         return discussion(caller, id);
     }
 
@@ -124,9 +128,12 @@ class ForumService {
             throw ApiException.invalid("UNKNOWN_POST", "The post you reply to is not in this discussion.");
         }
         Instant now = clock.instant();
-        repository.insertPost(d.id(), parent, user.id(), validMessage(message), now);
+        List<Long> earlier = repository.postersIn(d.id());
+        long post = repository.insertPost(d.id(), parent, user.id(), validMessage(message), now);
         repository.touchDiscussion(d.id(), now);
         posted(forum, user);
+        events.publishEvent(new com.figlms.activity.api.ForumPostAdded(forum.id(), forum.courseId(), forum.name(), d.id(),
+                d.subject(), post, user.id(), false, earlier));
         return discussion(caller, d.id());
     }
 
