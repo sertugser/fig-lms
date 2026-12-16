@@ -1135,7 +1135,10 @@ button.danger {
   gap: var(--space-1);
 }
 .row-actions select {
+  width: auto;
   min-width: 7rem;
+  min-height: auto;
+  padding-block: var(--space-1);
 }
 .resource-upload {
   margin-top: var(--space-4);
