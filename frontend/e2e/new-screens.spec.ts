@@ -118,8 +118,8 @@ test('the interface switches to Turkish and back, and keeps the choice', async (
   expect(await page.evaluate(() => document.documentElement.lang)).toBe('tr');
 
   await page.reload();
-  await expect(page.getByRole('link', { name: 'Ders planım' })).toBeVisible();
-  await page.getByRole('link', { name: 'Ders planım' }).click();
+  await expect(page.getByRole('link', { name: 'Ders planım', exact: true })).toBeVisible();
+  await page.getByRole('link', { name: 'Ders planım', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Ders planım' })).toBeVisible();
 
   await page.goto('/settings');
@@ -323,8 +323,8 @@ test('the admin adds a course with Moodle’s settings; a forced language shows 
   await expect(page.getByTestId('section-0')).toContainText('Genel');
   await expect(page.locator('[data-testid^="section-"]')).toHaveCount(3);
   // Leaving the course gives the admin's own language back.
-  await page.getByRole('banner').getByRole('link', { name: 'Ders planım' }).click();
-  await expect(page.getByRole('heading', { name: 'My study plan' })).toBeVisible();
+  await page.getByRole('banner').getByRole('link', { name: 'Ders planları' }).click();
+  await expect(page.getByRole('heading', { name: 'Study plans' })).toBeVisible();
 });
 
 test('the teacher names, hides and adds sections, and makes a group that filters the participants', async ({ page }) => {

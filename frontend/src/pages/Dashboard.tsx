@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
-import { api, type Announcement, type ApprovalRequest, type CourseSummary } from '../api';
+import { api, type Announcement, type ApprovalRequest, type CourseOverview, type CourseSummary, type PlanningStudents } from '../api';
 import { ArrowIcon, EmptyShelfArt } from '../art';
 import { AnnouncementList } from '../components/announcements';
 import { Badge } from '../components/badge';
@@ -15,7 +15,12 @@ import { useLoad } from '../ui';
 export default function Dashboard() {
   const { me } = useSession();
   const { data, error } = useLoad(() => api.get<CourseSummary[]>('/api/course/my-courses'), []);
+  const planning = useLoad(() => api.get<PlanningStudents>('/api/planning/students'), []);
   const now = new Date();
+  // REQ-PLN-17, REQ-CRS-16: the site administrator and advisors do not plan their own terms; the administrator is
+  // enrolled in no course, so they see every course of the site instead of an empty list.
+  const staff = me?.siteAdmin || planning.data?.staff === true;
+  if (me?.siteAdmin) return <AdminDashboard now={now} />;
   return (
     <>
       <section className="today">
@@ -30,7 +35,7 @@ export default function Dashboard() {
             {t('dashboard.browse')}
           </Link>
           <Link to="/plan" className="button">
-            {t('dashboard.planTerms')}
+            {staff ? t('nav.planning') : t('dashboard.planTerms')}
           </Link>
         </div>
       </section>
@@ -47,7 +52,68 @@ export default function Dashboard() {
         </ul>
       )}
       {data && data.length > 0 && <LatestAnnouncements />}
-      {me?.siteAdmin && <p className="muted">{t('dashboard.admin')}</p>}
+    </>
+  );
+}
+
+/** REQ-CRS-16: every course of the site with its category, teachers and students, for the site administrator. */
+function AdminDashboard({ now }: { now: Date }) {
+  const { me } = useSession();
+  const { data, error } = useLoad(() => api.get<CourseOverview[]>('/api/course/admin/courses'), []);
+  return (
+    <>
+      <section className="today">
+        <DateStamp now={now} />
+        <div className="today-words">
+          <h1>{t('dashboard.adminTitle')}</h1>
+          <p className="greeting">{t('dashboard.welcome', { name: me?.firstname ?? '' })}</p>
+          {data && <p className="lead">{t('dashboard.adminLead', { n: data.length })}</p>}
+        </div>
+        <div className="quicklinks">
+          <Link to="/admin/courses/new" className="button secondary">
+            {t('dashboard.adminNewCourse')}
+          </Link>
+          <Link to="/plan" className="button">
+            {t('nav.planning')}
+          </Link>
+        </div>
+      </section>
+      {!data ? (
+        error ? <LoadFailed title={t('dashboard.loadFailed')} error={error} /> : <CoursesSkeleton />
+      ) : (
+        <div className="scroll curriculum" role="region" aria-label={t('dashboard.adminTitle')} tabIndex={0}>
+          <table data-testid="admin-courses">
+            <thead>
+              <tr>
+                <th scope="col">{t('plan.col.code')}</th>
+                <th scope="col">{t('plan.col.course')}</th>
+                <th scope="col">{t('dashboard.col.category')}</th>
+                <th scope="col">{t('dashboard.col.teachers')}</th>
+                <th scope="col">{t('dashboard.col.students')}</th>
+                <th scope="col">{t('dashboard.col.dates')}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.map((c) => (
+                <tr key={c.shortname} className={`c${courseColor(c.shortname)}`}>
+                  <th scope="row">
+                    <Link to={`/courses/${c.shortname}`}>{c.shortname}</Link>
+                  </th>
+                  <td>
+                    {c.fullname} {!c.visible && <Badge tone="warning">{t('dashboard.hidden')}</Badge>}
+                  </td>
+                  <td data-label={t('dashboard.col.category')}>{c.category}</td>
+                  <td data-label={t('dashboard.col.teachers')}>{c.teachers.length > 0 ? c.teachers.join(', ') : '–'}</td>
+                  <td data-label={t('dashboard.col.students')}>{c.students}</td>
+                  <td className="tight" data-label={t('dashboard.col.dates')}>
+                    {termMonths(c) || '–'}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
     </>
   );
 }

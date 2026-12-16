@@ -641,3 +641,109 @@ button.danger {
 .member-list {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
 }
+
+.plan-controls {
+  display: grid;
+  gap: var(--gap-stack);
+  margin-block: var(--space-4) var(--space-2);
+}
+@media (min-width: 960px) {
+  .plan-controls {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: start;
+  }
+}
+.plan-settings,
+.plan-rules {
+  display: grid;
+  gap: var(--space-3);
+}
+.plan-settings :is(h3, p),
+.plan-rules :is(h3, h4, ul) {
+  margin: 0;
+}
+.plan-settings button[type='submit'] {
+  justify-self: start;
+}
+.plan-settings-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: var(--space-3);
+}
+.plan-rules h4 {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+.plan-rules ul {
+  padding-left: var(--space-5);
+  line-height: var(--leading-snug);
+}
+.term-head .quiet {
+  display: block;
+  margin-top: var(--space-2);
+  padding-inline: 0;
+  text-align: start;
+}
+.timeline > li.skipped .stop {
+  background: var(--color-surface-sunken);
+  color: var(--color-muted);
+}
+.timeline > li.skipped .term {
+  background: var(--color-surface-sunken);
+  box-shadow: none;
+}
+.term-courses li.pinned {
+  outline: var(--line-2) solid var(--course);
+}
+.term-courses small.why {
+  font-style: italic;
+}
+.term-courses select {
+  width: 100%;
+  min-height: auto;
+  margin-top: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--text-xs);
+}
+.curriculum-add {
+  margin-block: var(--space-4);
+}
+.curriculum-add summary {
+  cursor: pointer;
+  font-weight: var(--weight-bold);
+}
+.curriculum-form {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+.curriculum-form-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  gap: var(--space-3);
+}
+.curriculum-prerequisites {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+.curriculum-form-actions,
+.curriculum-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.curriculum-actions {
+  flex-wrap: nowrap;
+}
+.curriculum-form h3 {
+  margin: 0;
+}
+.curriculum td.tight {
+  white-space: nowrap;
+}
+.plan-student {
+  max-width: 360px;
+  margin-block: var(--space-3);
+}

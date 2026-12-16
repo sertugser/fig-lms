@@ -1,6 +1,7 @@
 import { Link, Navigate, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { SessionProvider, useSession } from './session';
-import { ErrorBox } from './ui';
+import { ErrorBox, useLoad } from './ui';
+import { api, type PlanningStudents } from './api';
 import { Logo } from './logo';
 import { EmptyShelfArt, NavIcon } from './art';
 import { AppearanceButton } from './components/appearance-sheet';
@@ -18,6 +19,7 @@ import AssignmentPage from './pages/AssignmentPage';
 import SubmissionDetail from './pages/SubmissionDetail';
 import Grades from './pages/Grades';
 import Plan from './pages/Plan';
+import CurriculumEditor from './pages/CurriculumEditor';
 import Calendar from './pages/Calendar';
 import Approvals from './pages/Approvals';
 import Profile from './pages/Profile';
@@ -49,6 +51,11 @@ function Shell() {
   const { me, loading, startError, logout } = useSession();
   const location = useLocation();
   const navigate = useNavigate();
+  // REQ-PLN-17: the site administrator and advisors open students' plans, so the menu names the page for them.
+  const planning = useLoad(
+    () => (me ? api.get<PlanningStudents>('/api/planning/students') : Promise.resolve(null)),
+    [me?.username],
+  );
   if (loading) {
     return (
       <div className="splash" role="status">
@@ -95,7 +102,7 @@ function Shell() {
             </NavLink>
             <NavLink to="/plan">
               <NavIcon name="plan" />
-              <span>{t('nav.plan')}</span>
+              <span>{planning.data?.staff || me.siteAdmin ? t('nav.planning') : t('nav.plan')}</span>
             </NavLink>
             {me?.siteAdmin && (
               <NavLink to="/admin/users">
@@ -148,6 +155,7 @@ function Shell() {
           <Route path="/assignments/:id/submissions/:username" element={<SubmissionDetail />} />
           <Route path="/assignments/:id/edit" element={<EditAssignment />} />
           <Route path="/plan" element={<Plan />} />
+          <Route path="/curriculum" element={<CurriculumEditor />} />
           <Route path="/calendar" element={<Calendar />} />
           <Route path="/approvals" element={<Approvals />} />
           <Route path="/profile" element={<Profile />} />

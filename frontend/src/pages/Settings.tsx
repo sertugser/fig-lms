@@ -1,8 +1,8 @@
 import { useState, type FormEvent } from 'react';
-import { api, type PasswordPolicy, type PlanPreferences } from '../api';
+import { Link } from 'react-router-dom';
+import { api, type PasswordPolicy } from '../api';
 import { AppearanceControls, LanguageControl } from '../components/appearance-controls';
 import { t } from '../i18n';
-import { useSession } from '../session';
 import { ErrorBox, Notice, useLoad } from '../ui';
 
 /** The user's settings: language and appearance (this browser), study plan preference and password (the account). */
@@ -28,48 +28,14 @@ export default function Settings() {
   );
 }
 
-/** REQ-PLN-06: the preferred credits per term, which the planner tries to keep to. */
+/** The study plan settings live on the plan page (REQ-PLN-12); this card points there. */
 function PlanPreference() {
-  const { me } = useSession();
-  const path = `/api/planning/students/${encodeURIComponent(me!.username)}/preferences`;
-  const { data, error } = useLoad(() => api.get<PlanPreferences>(path), [path]);
-  const [value, setValue] = useState<string | null>(null);
-  const [saveError, setSaveError] = useState<unknown>(null);
-  const [saved, setSaved] = useState(false);
-  if (!data) return error ? <ErrorBox error={error} /> : null;
-  const shown = value ?? (data.maxCreditsPerTerm === null ? '' : String(data.maxCreditsPerTerm));
-
-  async function save(e: FormEvent) {
-    e.preventDefault();
-    setSaveError(null);
-    setSaved(false);
-    try {
-      await api.put(path, { maxCreditsPerTerm: shown === '' ? null : Number(shown) });
-      setSaved(true);
-    } catch (err) {
-      setSaveError(err);
-    }
-  }
-
   return (
-    <form className="card" onSubmit={save} aria-labelledby="settings-plan">
+    <section className="card" aria-labelledby="settings-plan">
       <h2 id="settings-plan">{t('settings.planTitle')}</h2>
-      <p className="muted">{t('settings.planHint')}</p>
-      {saved && <Notice>{t('settings.planSaved')}</Notice>}
-      <ErrorBox error={saveError} />
-      <label>
-        {t('settings.maxCredits')}
-        <input
-          type="number"
-          min={1}
-          max={60}
-          placeholder={t('settings.noPreference')}
-          value={shown}
-          onChange={(e) => setValue(e.target.value)}
-        />
-      </label>
-      <button type="submit">{t('common.save')}</button>
-    </form>
+      <p className="muted">{t('settings.planMoved')}</p>
+      <Link to="/plan">{t('settings.planOpen')}</Link>
+    </section>
   );
 }
 

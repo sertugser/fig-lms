@@ -42,6 +42,7 @@ Golden master on 2026-11-28, and for REQ-CRS-12..15 on 2026-12-07: each of the 4
 | REQ-CRS-13 | preserved | | `course.internal.SectionService`, `DefaultCourseStructure`, `course.api.CourseStructure`; `assignment.internal.AssignmentService` (placing, hidden sections); UI `components/course-sections.tsx`, `section-view.ts` | `CourseSettingsTest`, `section-view.test.ts`, `e2e/new-screens.spec.ts` |
 | REQ-CRS-14 | preserved | | `course.internal.GroupService`, `EnrolmentService.participants`; `assignment.internal.AssignmentGrading.table`, `grading.internal.GradeReports.graderReport`; UI `pages/Groups.tsx`, `components/group-filter.tsx` | `CourseSettingsTest`, `e2e/new-screens.spec.ts` |
 | REQ-CRS-15 | preserved | | `course.internal.CourseSettingsService` (role names, tags), `CourseService.details`, `CategoryService.view`; UI `admin-view.ts` `roleLabel`, `pages/Categories.tsx` | `CourseSettingsTest`, `e2e/new-screens.spec.ts` |
+| REQ-CRS-16 | new | | `course.internal.CourseOverviewController`; UI `pages/Dashboard.tsx` | `CourseOverviewTest` |
 
 ## Advising
 
@@ -112,6 +113,12 @@ Golden master on 2026-11-28, and for REQ-CRS-12..15 on 2026-12-07: each of the 4
 | REQ-PLN-09 | new | | `planning.internal.StudyPlanner` (solver configuration) | `StudyPlannerTest` |
 | REQ-PLN-10 | new | | `planning.internal.StudyPlanner.requireMayRead`, `advising.api.AdvisorDirectory` | `StudyPlannerTest` |
 | REQ-PLN-11 | new | | `planning.internal.StudentCurriculum`, `PlanningController`, `Term.containing`; UI `frontend/src/pages/Plan.tsx`, `plan-view.ts` | `StudentCurriculumTest`, `plan-view.test.ts`, `e2e/new-screens.spec.ts` |
+| REQ-PLN-12 | new | | `planning.internal.StudyPlanner.setPreferences`, `StudyPlanConstraints.balanceCredits`, `spreadHardCourses`, V19; UI `Plan.tsx` | `StudyPlanSettingsTest`, `StudyPlanConstraintsTest` |
+| REQ-PLN-13 | new | | `planning.internal.StudyPlanner.plan`, `TermSlot.skipped`, `StudyPlan.usableSlots`, V19 | `StudyPlanSettingsTest`, `plan-view.test.ts` |
+| REQ-PLN-14 | new | | `planning.internal.StudyPlanner.pin`, `unpin`, `pinProblems`, `PlannedCourse` (`@PlanningPin`), V19 | `StudyPlanSettingsTest`, `plan-view.test.ts` |
+| REQ-PLN-15 | new | | `planning.internal.StudyPlanner.why`; UI `plan-view.ts` `whyText`, `Plan.tsx` `Rules` | `StudyPlanSettingsTest`, `plan-view.test.ts` |
+| REQ-PLN-16 | new | | `planning.internal.CurriculumEditor`, `PlanningRepository`, `advising.api.AdvisorDirectory.isAdvisor`; UI `CurriculumEditor.tsx` | `CurriculumEditorTest` |
+| REQ-PLN-17 | new | | `planning.internal.StudyPlanner.students`, `advising.api.AdvisorDirectory.studentsOf`, `advisedStudents`; UI `Plan.tsx`, `App.tsx` | `StudyPlanSettingsTest`, `e2e/new-screens.spec.ts` |
 
 ## Non-functional
 

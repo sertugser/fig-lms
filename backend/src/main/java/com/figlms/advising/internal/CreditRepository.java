@@ -69,6 +69,10 @@ class CreditRepository {
         return jdbc.sql("SELECT advisor_id FROM adv_advisor WHERE student_id = ?").param(studentId).query(Long.class).optional();
     }
 
+    List<Long> advisedStudents() {
+        return jdbc.sql("SELECT DISTINCT student_id FROM adv_advisor ORDER BY student_id").query(Long.class).list();
+    }
+
     List<Long> studentsOf(long advisorId) {
         return jdbc.sql("SELECT student_id FROM adv_advisor WHERE advisor_id = ? ORDER BY student_id").param(advisorId)
                 .query(Long.class).list();
