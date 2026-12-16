@@ -1277,13 +1277,24 @@ button.danger {
   margin: 0;
   padding: 0;
 }
+@media (max-width: 759px) {
+  .bell-panel {
+    position: fixed;
+    top: calc(var(--target) + var(--space-4));
+    right: var(--space-4);
+    left: var(--space-4);
+    width: auto;
+  }
+}
 .bell-item button {
   white-space: normal;
   overflow-wrap: anywhere;
   display: grid;
+  justify-content: stretch;
   justify-items: start;
   gap: 2px;
   width: 100%;
+  text-align: start;
   min-height: auto;
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-inner);
