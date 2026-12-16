@@ -106,13 +106,27 @@ foreach ($side in @(@{ Name = 'eski'; Url = "$old/login/index.php"; X = $area.X 
                     @{ Name = 'yeni'; Url = "$new/login"; X = $area.X + $half })) {
     $profile = Join-Path $env:TEMP "fig-demo-$($side.Name)"
     if (Test-Path $profile) { Remove-Item -Recurse -Force $profile -ErrorAction SilentlyContinue }
-    $p = Start-Process $chrome -PassThru -ArgumentList @("--user-data-dir=`"$profile`"", '--no-first-run',
+    $null = Start-Process $chrome -ArgumentList @("--user-data-dir=`"$profile`"", '--no-first-run',
         '--no-default-browser-check', '--disable-features=Translate', '--lang=tr', '--new-window', $side.Url)
+    # The process Start-Process returns can hand its window to another browser process and exit (Edge does this),
+    # and reading the window of an exited process gives $null. So find the window by this side's own profile folder.
     # Chrome scales its own size flags with the display; placing the window afterwards is exact.
-    for ($i = 0; $i -lt 40 -and $p.MainWindowHandle -eq 0; $i++) { Start-Sleep -Milliseconds 250; $p.Refresh() }
-    if ($p.MainWindowHandle -ne 0) {
-        [void][DemoWin]::ShowWindow($p.MainWindowHandle, 9)   # restore if maximised
-        [void][DemoWin]::SetWindowPos($p.MainWindowHandle, [IntPtr]::Zero, $side.X, $area.Y, $half, $area.Height, 0x0040)
+    $exe = Split-Path $chrome -Leaf
+    $hwnd = [IntPtr]::Zero
+    for ($i = 0; $i -lt 40 -and $hwnd -eq [IntPtr]::Zero; $i++) {
+        Start-Sleep -Milliseconds 250
+        foreach ($proc in @(Get-CimInstance Win32_Process -Filter "Name='$exe'" -ErrorAction SilentlyContinue)) {
+            if ($proc.CommandLine -and $proc.CommandLine.Contains($profile)) {
+                $h = (Get-Process -Id $proc.ProcessId -ErrorAction SilentlyContinue).MainWindowHandle
+                if ($h -and $h -ne [IntPtr]::Zero) { $hwnd = $h; break }
+            }
+        }
+    }
+    if ($hwnd -ne [IntPtr]::Zero) {
+        [void][DemoWin]::ShowWindow($hwnd, 9)   # restore if maximised
+        [void][DemoWin]::SetWindowPos($hwnd, [IntPtr]::Zero, $side.X, $area.Y, $half, $area.Height, 0x0040)
+    } else {
+        Write-Host "$($side.Name) penceresi açıldı ama yerine oturtulamadı: elle ekranın o yarısına sürükle." -ForegroundColor Yellow
     }
 }
 
