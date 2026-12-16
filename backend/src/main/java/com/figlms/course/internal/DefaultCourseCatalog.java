@@ -23,4 +23,9 @@ class DefaultCourseCatalog implements CourseCatalog {
     public Optional<CourseSummary> findById(long id) {
         return repository.course(id);
     }
+
+    @Override
+    public java.util.List<CourseSummary> all() {
+        return repository.courses();
+    }
 }

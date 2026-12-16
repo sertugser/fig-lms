@@ -43,6 +43,8 @@ class CapabilityDefaultsTest {
             Map.entry("mod/forum:deleteanypost", STAFF),
             Map.entry("mod/quiz:attempt", EnumSet.of(Role.STUDENT)),
             Map.entry("mod/quiz:viewreports", STAFF),
+            Map.entry("moodle/calendar:manageentries", STAFF),
+            Map.entry("moodle/calendar:manageownentries", EnumSet.noneOf(Role.class)),
             Map.entry("mod/assign:view", EnumSet.allOf(Role.class)),
             Map.entry("mod/assign:submit", EnumSet.of(Role.STUDENT)),
             Map.entry("mod/assign:grade", STAFF),

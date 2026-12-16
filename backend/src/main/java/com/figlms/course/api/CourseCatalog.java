@@ -9,6 +9,9 @@ public interface CourseCatalog {
 
     Optional<CourseSummary> findById(long id);
 
+    /** Every course, by short name. */
+    java.util.List<CourseSummary> all();
+
     /** @throws UnknownCourseException if no course has this short name */
     default CourseSummary require(String shortname) {
         return findByShortname(shortname).orElseThrow(() -> new UnknownCourseException(shortname));

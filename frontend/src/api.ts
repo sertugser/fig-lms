@@ -657,3 +657,31 @@ export interface PrivateListing {
   quotaBytes: number;
   maxUploadBytes: number;
 }
+
+// ---- calendar events (REQ-CAL-01..03, /api/calendar)
+
+export type CalendarEntryType = 'USER' | 'COURSE' | 'SITE';
+
+export interface CalendarEntry {
+  id: number;
+  type: CalendarEntryType;
+  name: string;
+  description: string;
+  location: string;
+  course: string | null;
+  courseName: string | null;
+  start: string;
+  end: string;
+  durationMinutes: number;
+  repeatId: number | null;
+  seriesSize: number;
+  owner: string | null;
+  ownerName: string | null;
+  canEdit: boolean;
+}
+
+export interface CalendarOptions {
+  user: boolean;
+  site: boolean;
+  courses: { shortname: string; fullname: string }[];
+}
