@@ -121,7 +121,7 @@ function Shell() {
           <div className="usermenu">
             <NotificationBell />
             <AppearanceButton />
-            <Link to="/files" className="button quiet icon-only" title={t('nav.files')} aria-label={t('nav.files')}>
+            <Link to="/files" className="button quiet icon-only files-link" title={t('nav.files')} aria-label={t('nav.files')}>
               <NavIcon name="files" />
             </Link>
             <Link to="/profile" className="userlink" title={t('shell.profile')}>
@@ -133,14 +133,15 @@ function Shell() {
               </span>
             </Link>
             <button
-              className="quiet small"
+              className="quiet small logout"
               onClick={async () => {
                 // Straight to the login page: the next user should not land on this user's last page.
                 navigate('/login', { replace: true });
                 await logout();
               }}
             >
-              {t('shell.logout')}
+              <NavIcon name="logout" />
+              <span className="logout-label">{t('shell.logout')}</span>
             </button>
           </div>
         </div>

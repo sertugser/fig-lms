@@ -124,12 +124,43 @@
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+.usermenu .files-link {
+  display: none;
+}
+.usermenu .logout {
+  width: var(--target);
+  padding: 0;
+}
+.logout-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
 .page {
   max-width: var(--page-width);
   margin: 0 auto;
   padding: var(--space-6) var(--space-4) calc(var(--nav-height) + var(--space-12));
 }
 @media (min-width: 760px) {
+  .usermenu .files-link {
+    display: inline-flex;
+  }
+  .usermenu .logout {
+    width: auto;
+    padding: var(--space-1) var(--space-4);
+  }
+  .logout .icon {
+    display: none;
+  }
+  .logout-label {
+    position: static;
+    width: auto;
+    height: auto;
+    clip: auto;
+  }
   .topbar-inner {
     gap: var(--space-4);
     padding: var(--space-3) var(--space-4);
