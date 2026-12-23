@@ -19,6 +19,7 @@ git switch docs/final-presentation
 | **Tek tıkla demo** | [`demo-notlari/demo-baslat.cmd`](demo-notlari/demo-baslat.cmd) | Aşağıda. |
 | Yalnız sıfırlama | [`demo-notlari/sifirla.sh`](demo-notlari/sifirla.sh) | Demo öğrencilerini akışların başına döndürür (`demo-baslat.cmd` bunu zaten yapar). |
 | Yan yana videolar | [`videolar-1080p/`](videolar-1080p/) | Altı akışın eski ve yeni sistemdeki 1080p kayıtları: giriş, derse kayıt, not görüntüleme, ödev, ön koşul, çalışma planı. |
+| **Genel yöntem sunumu** | [`genel-yontem/yz-ile-modernizasyon-yontemi.pptx`](genel-yontem/yz-ile-modernizasyon-yontemi.pptx) ([PDF](genel-yontem/yz-ile-modernizasyon-yontemi.pdf)) | Ayrı bir sunum: yapay zekâ ile modernizasyon yöntemi ve Claude skill'i. Sistem adı geçmez, 11 slayt, 15 dakika. |
 | 3B sayfaların kaynağı | [`mimari/kaynak/`](mimari/kaynak/) | Sayfaları yeniden üretmek için (README orada). |
 
 ## Canlı demo: tek tıkla hazırlık
